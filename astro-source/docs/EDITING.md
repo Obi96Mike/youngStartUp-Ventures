@@ -133,3 +133,14 @@ Each event page also has navigation for Overview, For Startups, Investors & Spea
 `getFeaturedSummit()` chooses eligible upcoming events by promotion priority and then start date. When no eligible event remains, the header omits the summit row and shows the existing updates action. With multiple future events, set priority deliberately; the selected featured summit is not necessarily the chronologically earliest one.
 
 Rebuild after editing source content. The Node site checks event eligibility at request time. The hosted review is a snapshot and needs re-exporting and republishing to reflect content changes or an event rollover. The header height is measured for anchor and sticky-sidebar offsets; short viewports use a scrolling header.
+
+
+## Current-event path and investor-card detail
+
+The shared summit destinations live in `src/data/navigation.ts`; event-specific application guides use `src/components/EventApplication.astro`. Main ticket and application actions are selected from `src/data/site.ts` and retire when the featured event ends. Keep the eight navigation sections distinct from the additional `/apply/` route.
+
+Edit optional VC detail in `src/data/investor-profile-details.json`, using the existing stable person IDs. Place a fresh approved portrait or company logo under `public/images/` or `public/assets/`, then set `image` or `companyLogo` to an object with `src`, `alt`, `width` and `height`. Paths start with `/images/` or `/assets/`; do not prefix them with `public/`. Null media uses the neutral fallback. Existing historical New York images are inherited from `verified-assets.json` until replaced with an approved local asset.
+
+Set `biography` to `{ "text": "Approved summary", "source": { "url": "https://the-primary-source.example/", "checkedOn": "YYYY-MM-DD" } }` only after verifying the source. Set `companyWebsite` to `{ "url": "https://verified-company.example/", "label": null, "source": { "url": "https://the-primary-source.example/", "checkedOn": "YYYY-MM-DD" } }`. These are editing examples, not real publishable records. Keep both fields null when unverified. Never update the historical YSV affiliation just to match a current biography; label any difference explicitly.
+
+The signup preview uses `src/pages/signup/index.astro` and `src/scripts/signup-preview.ts`. Its text-entry stage/referral controls await the actual live option list. It has no account backend and must never use the lead-form API. Keep `/signup/` outside `indexableRoutes` until its purpose and production account architecture are deliberately changed. All event and account integration details are documented in `docs/EXPERIENCE-ENHANCEMENTS.md`.

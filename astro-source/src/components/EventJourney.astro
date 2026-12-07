@@ -1,0 +1,58 @@
+---
+import type { Summit } from '../data/site';
+import { isUpcoming } from '../data/site';
+import { summitLinks } from '../data/navigation';
+interface Props { event: Summit; compact?: boolean; id?: string; }
+const { event, compact = false, id = 'participation' } = Astro.props;
+const links = summitLinks(event);
+const active = isUpcoming(event);
+---
+{active && <section id={id} class:list={['section', 'event-journey', { 'event-journey-compact': compact }]} aria-labelledby={`${id}-title`}>
+  <div class="container">
+    <div class="section-head"><h2 id={`${id}-title`}>Choose your way into {event.shortName}.</h2><p>Attend for the programme and conversations, or apply to put your company on stage.</p></div>
+    <div class="journey-choices">
+      <article class="journey-choice">
+        <h3>Attend and make connections.</h3>
+        <p>Meet the venture community, hear investor perspectives and explore the companies building what comes next.</p>
+        <ol class="journey-sequence">
+          <li><a href={links.people}>Explore the investor community</a><span>Read profiles and their event context.</span></li>
+          <li><a href={links.agenda}>Find your programme interests</a><span>Review the formats relevant to your startup.</span></li>
+          <li><a href={links.tickets}>Choose your startup pass</a><span>Compare access, ticket quantities and the published offer.</span></li>
+        </ol>
+        <a class="button" href={links.tickets} data-journey="startup-attendance" data-event-id={event.id}>Compare Startup Passes</a>
+      </article>
+      <article class="journey-choice">
+        <h3>Present your startup.</h3>
+        <p>Apply for consideration as a Top Innovator and introduce your company to investors and potential partners.</p>
+        <ol class="journey-sequence">
+          <li><a href={links.startups}>Review the startup programme</a><span>Explore the sectors and your company’s fit.</span></li>
+          <li><a href={links.apply}>Prepare your application</a><span>Understand the account, company profile and submission steps.</span></li>
+          <li><span class="sequence-label">Review a selection offer</span><span>If selected, check the presentation terms and confirm participation.</span></li>
+        </ol>
+        <a class="button button-secondary" href={links.apply} data-journey="startup-presentation" data-event-id={event.id}>Apply to Present</a>
+      </article>
+    </div>
+    <div class="journey-other"><p>Investing in startups? <a href="/investors/">Explore investor participation</a>.</p><p>Serving founders and investors? <a href={links.partners}>Partner with this summit</a>.</p></div>
+  </div>
+</section>}
+<style>
+  .event-journey { border-block: 1px solid var(--line); background: var(--surface); }
+  .event-journey-compact { padding-block: 64px; }
+  .journey-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .journey-choice { padding: 36px 48px 0 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .journey-choice + .journey-choice { padding: 36px 0 0 48px; border-left: 1px solid var(--line); }
+  .journey-choice h3 { font-size: clamp(1.6rem, 2.6vw, 2.15rem); }
+  .journey-choice > p { color: var(--soft); max-width: 490px; }
+  .journey-sequence { padding: 0; list-style: none; width: 100%; margin: 4px 0 28px; }
+  .journey-sequence li { border-top: 1px solid var(--line); margin: 0; padding: 16px 0; }
+  .journey-sequence li > a, .sequence-label { display: block; font-weight: 550; }
+  .journey-sequence li > a { text-decoration-color: #6f766d; text-underline-offset: 5px; padding-bottom: 5px; }
+  .journey-sequence li > a:hover { color: var(--accent); }
+  .journey-sequence li > span:last-child { display: block; color: var(--muted); font-size: 1rem; }
+  .journey-choice > .button { margin-top: auto; }
+  .journey-other { display: flex; flex-wrap: wrap; gap: 12px 48px; border-top: 1px solid var(--line); margin-top: 40px; padding-top: 24px; color: var(--muted); }
+  .journey-other p { margin: 0; }
+  .journey-other a { color: var(--soft); }
+  @media(max-width: 800px) { .journey-choice { padding-right: 28px; } .journey-choice + .journey-choice { padding-left: 28px; } }
+  @media(max-width: 640px) { .journey-choices { grid-template-columns: 1fr; } .journey-choice, .journey-choice + .journey-choice { border-left: 0; padding: 28px 0; } .journey-choice + .journey-choice { border-top: 1px solid var(--line); padding-bottom: 0; } .journey-other { margin-top: 28px; gap: 16px; } }
+</style>

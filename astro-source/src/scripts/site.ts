@@ -20,7 +20,13 @@ if (menu && toggle) {
   }
   toggle.addEventListener('click', () => { menu.showModal(); toggle.setAttribute('aria-expanded', 'true'); document.documentElement.classList.add('dialog-open'); });
   menu.querySelector('.menu-close')?.addEventListener('click', () => menu.close());
-  menu.addEventListener('close', () => { toggle.setAttribute('aria-expanded', 'false'); document.documentElement.classList.remove('dialog-open'); toggle.focus(); });
+  menu.addEventListener('close', () => {
+    toggle.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('dialog-open');
+    const returnTarget = toggle.getClientRects().length ? toggle : siteHeader?.querySelector<HTMLAnchorElement>('a.wordmark');
+    returnTarget?.focus();
+  });
+  window.matchMedia('(min-width: 1101px)').addEventListener('change', event => { if (event.matches && menu.open) menu.close(); });
   menu.addEventListener('click', event => { if (event.target === menu) { const r = menu.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) menu.close(); } });
 }
 
@@ -30,6 +36,22 @@ document.querySelectorAll<HTMLDetailsElement>('[data-summit-menu]').forEach(disc
     event.preventDefault();
     disclosure.open = false;
     disclosure.querySelector('summary')?.focus();
+  });
+});
+
+// Native disclosures work without JavaScript; enhancement adds familiar dismissal.
+document.querySelectorAll<HTMLDetailsElement>('[data-header-menu]').forEach(disclosure => {
+  disclosure.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !disclosure.open) return;
+    event.preventDefault();
+    disclosure.open = false;
+    disclosure.querySelector('summary')?.focus();
+  });
+  document.addEventListener('click', event => {
+    if (disclosure.open && event.target instanceof Node && !disclosure.contains(event.target)) disclosure.open = false;
+  });
+  disclosure.addEventListener('focusout', () => {
+    requestAnimationFrame(() => { if (!disclosure.contains(document.activeElement)) disclosure.open = false; });
   });
 });
 

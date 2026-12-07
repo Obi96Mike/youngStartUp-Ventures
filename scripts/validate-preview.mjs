@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { Server } from 'node:http';
-import { publicRoutes } from '../astro-source/src/data/routes.ts';
+import { publicRoutes, indexableRoutes } from '../astro-source/src/data/routes.ts';
 import worker from '../dist/server/index.js';
 
 const origin='https://ysv-private-preview.example';
 const assets=JSON.parse(await readFile(new URL('../preview/assets.json',import.meta.url),'utf8'));
+const manifest=JSON.parse(await readFile(new URL('../preview/export-manifest.json',import.meta.url),'utf8'));
 const counts={pages:0,assets:0,assetBytes:0,forms:0,missingRoutes:0,headRequests:0,redirects:0,formPosts:0,healthChecks:0,requests:0};
 const previousFetch=globalThis.fetch;
 const previousListen=Server.prototype.listen;
@@ -32,8 +33,9 @@ async function post(input) {
 
 try {
   assert.equal(typeof worker.fetch,'function');
-  assert.equal(publicRoutes.length,37);
-  assert.equal(Object.keys(assets).length,27);
+  assert.equal(publicRoutes.length,40);
+  assert.equal(manifest.publicRoutes,publicRoutes.length);
+  assert.equal(Object.keys(assets).length,manifest.assetEntries);
   for (const path of publicRoutes) {
     const response=await invoke(path);
     assert.equal(response.status,200,`${path}: expected direct successful response`);
@@ -43,6 +45,11 @@ try {
     assert.match(html,/<title>[^<]+<\/title>/i,`${path}: missing title`);
     assert.match(html,/<meta[^>]+name="robots"[^>]+noindex/i,`${path}: missing preview robots meta`);
     assert.match(html,/<link[^>]+rel="canonical"/i,`${path}: missing canonical`);
+    if (path==='/signup/') {
+      assert.match(html,/data-signup-preview/);
+      assert.doesNotMatch(html,/<form\b[^>]*data-lead-form/i);
+      assert.match(html,/no account is created/);
+    }
     const formCount=(html.match(/<form\b[^>]*data-lead-form/gi) || []).length;
     if (formCount) {
       assert.match(html,/This preview validates test entries without saving or sending them\./,`${path}: test-only explanation missing`);
@@ -110,6 +117,10 @@ try {
     const text=await response.text();
     assert.ok(text.length>0);
     if (path==='/robots.txt') assert.match(text,/Disallow:\s*\//);
+    if (path==='/sitemap.xml') {
+      assert.equal((text.match(/<loc>/g)||[]).length,indexableRoutes.length);
+      assert.ok(!text.includes('youngstartup.com/signup/'),'The account design preview must stay out of the sitemap.');
+    }
     if (path.endsWith('.ics')) assert.match(text,/BEGIN:VCALENDAR/);
   }
   const closedCalendar=await invoke('/events/nyvs26/calendar.ics');

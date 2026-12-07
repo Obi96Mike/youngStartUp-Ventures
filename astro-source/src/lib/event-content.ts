@@ -27,6 +27,9 @@ export interface EventParticipant extends EditionRecord {
   biography: string | null;
   image: EventImage | null;
   website: string | null;
+  companyLogo?: EventImage | null;
+  biographySource?: EventSource | null;
+  websiteSource?: EventSource | null;
 }
 
 export interface AgendaSession extends EditionRecord {
@@ -149,8 +152,13 @@ export function validateEventContent(content: EventContent, event: Summit): stri
     if (person.publication !== 'published') continue;
     add(person.confirmation === 'confirmed', `${person.id}: a published participant must be confirmed for this edition.`);
     add(nonempty(person.name) && nonempty(person.firm), `${person.id}: published participants need a name and firm.`);
-    if (person.website) add(secureUrl(person.website), `${person.id}: website must use HTTPS.`);
+    if (person.website) {
+      add(secureUrl(person.website), `${person.id}: website must use HTTPS.`);
+      add(Boolean(person.websiteSource && secureUrl(person.websiteSource.url) && validDate(person.websiteSource.checkedOn)), `${person.id}: company websites need a source and review date.`);
+    }
+    if (person.biographySource) add(secureUrl(person.biographySource.url) && validDate(person.biographySource.checkedOn), `${person.id}: biography source must be traceable.`);
     picture(person.image, person.id);
+    picture(person.companyLogo ?? null, `${person.id} company logo`);
   }
   const confirmedIds = new Set(getConfirmedParticipants(content, event).map(person => person.id));
   const dayIds = new Set<string>();

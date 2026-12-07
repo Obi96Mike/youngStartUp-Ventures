@@ -1,0 +1,63 @@
+---
+import PersonDialog from './PersonDialog.astro';
+import PersonProfileContent from './PersonProfileContent.astro';
+import { companyInitials, type PersonProfile } from '../lib/person-profiles';
+interface Props { person: PersonProfile; id: string; }
+const { person, id } = Astro.props;
+const dialogId = `${id}-dialog`;
+---
+
+<article class="person-profile-card" data-person-profile aria-labelledby={`${id}-name`}>
+  <div class:list={['person-portrait', { 'person-portrait-missing': !person.image }]}>
+    {person.image
+      ? <img src={person.image.src} alt="" width={person.image.width} height={person.image.height} loading="lazy" decoding="async" />
+      : <div class="person-portrait-placeholder" role="img" aria-label="Portrait not provided">
+          <svg width="92" height="112" viewBox="0 0 92 112" fill="none" aria-hidden="true"><circle cx="46" cy="31" r="22" stroke="currentColor" stroke-width="1.5" /><path d="M9 106v-9c0-21 16-37 37-37s37 16 37 37v9" stroke="currentColor" stroke-width="1.5" /></svg>
+        </div>}
+  </div>
+  <div class="person-card-content">
+    <h3 id={`${id}-name`}>{person.name}</h3>
+    {person.role && <p class="person-card-role">{person.role}</p>}
+    <div class="person-card-company">
+      {person.companyLogo
+        ? <img src={person.companyLogo.src} alt="" width={person.companyLogo.width} height={person.companyLogo.height} loading="lazy" decoding="async" />
+        : <span class="person-card-initials" aria-hidden="true">{companyInitials(person.firm)}</span>}
+      <p>{person.firm}</p>
+    </div>
+    <p class="person-card-context">{person.publication.label}</p>
+    <button class="person-profile-trigger" type="button" data-person-open aria-haspopup="dialog" aria-controls={dialogId} aria-label={`View ${person.name}’s profile and company information`} hidden>View profile</button>
+    <details class="person-inline-profile" data-person-inline>
+      <summary>View profile and company information</summary>
+      <PersonProfileContent person={person} />
+    </details>
+  </div>
+  <PersonDialog person={person} id={dialogId} />
+</article>
+
+<style>
+  .person-profile-card { position: relative; display: flex; flex-direction: column; min-width: 0; height: 100%; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
+  .person-profile-card:has(.person-profile-trigger:focus-visible) { outline: 3px solid var(--focus); outline-offset: 5px; }
+  .person-profile-card:has(.person-profile-trigger:hover) { border-color: #879080; }
+  .person-portrait { display: grid; place-items: center; min-height: 248px; padding: 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); border-radius: 4px 4px 0 0; }
+  .person-portrait > img { width: min(100%, 220px); height: auto; max-height: 220px; object-fit: contain; }
+  .person-portrait-placeholder { display: grid; place-items: center; width: 100%; min-height: 220px; color: #8a9387; }
+  .person-card-content { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 1.35rem; }
+  .person-card-content h3 { font-size: 1.25rem; line-height: 1.3; margin: 0 0 .5rem; letter-spacing: -.025em; overflow-wrap: anywhere; }
+  .person-card-role { font-size: 1rem; color: var(--soft); line-height: 1.5; margin: 0 0 1rem; }
+  .person-card-company { display: flex; align-items: center; gap: .75rem; min-width: 0; margin: .4rem 0 1.2rem; }
+  .person-card-company > img { flex-shrink: 0; max-width: 64px; max-height: 42px; width: auto; height: auto; object-fit: contain; }
+  .person-card-company p { color: var(--text); margin: 0; font-size: 1rem; line-height: 1.45; font-weight: 550; overflow-wrap: anywhere; }
+  .person-card-initials { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 40px; height: 40px; border: 1px solid #687166; border-radius: 3px; color: var(--soft); font-size: .875rem; font-weight: 600; letter-spacing: .02em; }
+  .person-card-context { margin: auto 0 1rem; font-size: .875rem; line-height: 1.5; color: var(--muted); }
+  .person-profile-trigger { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 44px; padding: .65rem 0 0; border: 0; border-top: 1px solid var(--line); text-align: left; font-size: .9375rem; font-weight: 550; color: var(--text); }
+  .person-profile-trigger::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 5px; cursor: pointer; }
+  .person-profile-trigger:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+  .person-inline-profile { border-top: 1px solid var(--line); }
+  .person-inline-profile summary { cursor: pointer; min-height: 44px; padding: .8rem 0; font-size: .9375rem; line-height: 1.5; }
+  @media (max-width: 540px) {
+    .person-portrait { min-height: 248px; }
+    .person-card-content { padding: 1.25rem; }
+  }
+</style>
+
+<script src="../scripts/person-profiles.ts"></script>

@@ -1,0 +1,35 @@
+---
+import { publishedProfileText, type PersonProfile } from '../lib/person-profiles';
+import { formatContentDate } from '../lib/event-content';
+interface Props { person: PersonProfile; contextId?: string; headingLevel?: 3 | 4; }
+const { person, contextId, headingLevel = 4 } = Astro.props;
+const Heading = headingLevel === 3 ? 'h3' : 'h4';
+---
+
+<div class="profile-content">
+  <p class="profile-context" id={contextId}>{person.publication.label}. {person.publication.note}</p>
+  <Heading>{person.biography ? 'Biography' : 'Published profile'}</Heading>
+  <p>{person.biography?.text ?? publishedProfileText(person)}</p>
+  {!person.biography && <p class="profile-unavailable">An extended biography is not available in this profile.</p>}
+  {person.biography && <p class="profile-source">Biographical summary from the <a href={person.biography.source.url}>published profile source</a>, checked <time datetime={person.biography.source.checkedOn}>{formatContentDate(person.biography.source.checkedOn)}</time>.</p>}
+
+  <Heading>Company</Heading>
+  <p class="profile-company-name">{person.firm}</p>
+  {person.companyWebsite ? <>
+    <a class="button button-secondary profile-company-link" href={person.companyWebsite.url}>{person.companyWebsite.label ?? `Visit ${person.firm}`}</a>
+    <p class="profile-source">Company link checked against its <a href={person.companyWebsite.source.url}>source</a> on <time datetime={person.companyWebsite.source.checkedOn}>{formatContentDate(person.companyWebsite.source.checkedOn)}</time>.</p>
+  </> : <p class="profile-unavailable">A verified company website is not available in this profile. The original YSV listing remains available below.</p>}
+  <p class="profile-source profile-edition-source"><a href={person.source.url}>View the original YSV listing</a> · Checked <time datetime={person.source.checkedOn}>{formatContentDate(person.source.checkedOn)}</time>.</p>
+</div>
+
+<style>
+  .profile-content { min-width: 0; }
+  .profile-content p { color: var(--soft); overflow-wrap: anywhere; }
+  .profile-content :is(h3, h4) { margin: 1.75rem 0 .65rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -.02em; }
+  .profile-context { padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); font-size: .9375rem; }
+  .profile-content .profile-unavailable, .profile-content .profile-source { color: var(--muted); font-size: .875rem; line-height: 1.65; }
+  .profile-content .profile-company-name { font-weight: 600; color: var(--text); margin-bottom: 1rem; }
+  .profile-company-link { gap: .75rem; max-width: 100%; text-align: left; }
+  .profile-company-link + .profile-source { margin-top: 1rem; }
+  .profile-edition-source { padding-top: 1.25rem; margin: 1.5rem 0 0; border-top: 1px solid var(--line); }
+</style>

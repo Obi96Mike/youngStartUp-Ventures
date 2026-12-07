@@ -1,0 +1,50 @@
+---
+import PersonCard from './PersonCard.astro';
+import { assertPersonProfiles, type PersonProfile } from '../lib/person-profiles';
+interface Props {
+  people: PersonProfile[];
+  id?: string;
+  searchable?: boolean;
+  limit?: number;
+  columns?: 3 | 4;
+  itemIdPrefix?: string;
+}
+const { people, id = 'investor-profiles', searchable = false, limit, columns, itemIdPrefix } = Astro.props;
+assertPersonProfiles(people);
+const records = limit === undefined ? people : people.slice(0, Math.max(0, limit));
+const gridColumns = columns ?? (records.length >= 4 && records.length % 4 === 0 ? 4 : 3);
+---
+
+<div class="person-cards-directory" data-directory={searchable ? '' : undefined} data-person-directory={searchable ? '' : undefined}>
+  {searchable && <form class="person-cards-controls" data-person-controls hidden role="search" aria-label="Search investor profiles">
+    <div>
+      <label for={`${id}-search`}>Search by name, company or published role</label>
+      <input id={`${id}-search`} type="search" name="q" data-directory-search autocomplete="off" aria-controls={`${id}-list`} aria-describedby={`${id}-count`} />
+    </div>
+    <button type="reset" class="button button-secondary button-small" data-person-search-reset>Clear search</button>
+  </form>}
+  {searchable && <p class="person-cards-count" id={`${id}-count`} data-directory-count role="status" aria-live="polite" aria-atomic="true">{records.length} results</p>}
+  <ul id={`${id}-list`} class:list={['person-cards-list', { 'person-cards-four': gridColumns === 4 }]} role="list">
+    {records.map(person => <li id={itemIdPrefix ? `${itemIdPrefix}-${person.id}` : undefined} data-directory-item data-search={`${person.name} ${person.firm} ${person.role ?? ''}`}>
+      <PersonCard person={person} id={`${id}-${person.id}`} />
+    </li>)}
+  </ul>
+  {searchable && <p class="person-cards-empty" data-directory-empty hidden>No profiles match your search. Try another name or company, or clear the search to see all {records.length} listings.</p>}
+  {records.length === 0 && <p class="person-cards-empty">No profiles are available in this selection. Follow the event’s official announcements for the latest information.</p>}
+</div>
+
+<style>
+  .person-cards-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 1.5rem; margin-bottom: 1.25rem; }
+  .person-cards-controls > div { flex: 1 1 280px; min-width: 0; }
+  .person-cards-controls label { display: block; margin-bottom: .5rem; }
+  .person-cards-controls input { min-width: 0; }
+  .person-cards-controls button { min-height: 48px; }
+  .person-cards-count { color: var(--muted); font-size: .9375rem; margin: 0 0 1.5rem; }
+  .person-cards-list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 1.5rem; margin: 0; padding: 0; }
+  .person-cards-list.person-cards-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .person-cards-list > li { margin: 0; padding: 0; min-width: 0; }
+  .person-cards-empty { padding: 1.5rem 0; color: var(--soft); }
+  @media (max-width: 1050px) { .person-cards-list.person-cards-four { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 850px) { .person-cards-list, .person-cards-list.person-cards-four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 540px) { .person-cards-list, .person-cards-list.person-cards-four { grid-template-columns: minmax(0, 1fr); } }
+</style>

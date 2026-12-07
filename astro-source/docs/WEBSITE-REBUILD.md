@@ -12,7 +12,7 @@ This specification consolidates the chat decisions, the earlier Website Rebuild 
 
 The deliverables are a standalone Astro source package, an updated restricted live review and this master document. The local package can run on a laptop after extraction and dependency installation. The current work does not install software on Steve’s physical Desktop or replace the production youngstartup.com domain.
 
-Existing photographs and brand assets stay in place. Missing pictures and videos are optional fields or documented insertion points. Empty media fields do not produce broken image frames, invented portraits or stock-video substitutes. Steve can add the approved files locally later.
+Existing photographs and brand assets stay in place. Missing pictures and videos are optional fields or documented insertion points. Investor cards reserve portrait space with a neutral silhouette and use plain company initials until approved local portraits and logos are supplied. These are explicit fallbacks, not invented people or official logos. Steve can add the files locally later.
 
 ### Status language used in this document
 
@@ -72,7 +72,7 @@ The homepage begins with the proposition and actions. The event page begins with
 
 ### Header order
 
-The upcoming summit strip sits at the very top, above the youngStartup Ventures brand navigation. For the currently featured event it shows Venture Summit West, 2027, May 18–19, the Computer History Museum, Silicon Valley, CA, and a View Summit action. The full event page gives Mountain View and the venue address.
+The upcoming summit strip sits at the very top, above the youngStartup Ventures brand navigation. For the currently featured event it shows Venture Summit West, 2027, May 18–19, the Computer History Museum, Silicon Valley, CA, and an Explore Summit action. The full event page gives Mountain View and the venue address.
 
 Below it, the global header contains the YSV logo, Summits, Startups, Investors, Partners, Resources, About and Get Tickets. The six navigation links lead to useful overview pages; this release does not introduce an oversized mega-menu. Testimonials are discoverable through the content pages and the footer’s explicit Testimonials link. Contact, FAQ, accessibility, applicant login and privacy choices are available through the relevant support areas and footer.
 
@@ -87,8 +87,8 @@ Every local event edition uses the same eight sections, with its own edition’s
 | Overview | `/events/{event}/` | Event identity, proposition, participation choices and contextual proof |
 | For Startups | `/events/{event}/startups/` | Attendance, presentation, sectors and relevant preparation |
 | Investors & Speakers | `/events/{event}/speakers/` | Correctly labelled participant evidence and any verified current confirmations |
-| Agenda | `/events/{event}/agenda/` | Actual approved schedule when available, programme formats and official information |
-| Passes | `/events/{event}/registration/` | Startup access comparison and transaction handoff |
+| Programme | `/events/{event}/agenda/` | Actual approved schedule when available, programme formats and official information |
+| Startup Passes | `/events/{event}/registration/` | Startup access comparison and transaction handoff |
 | Venue & Travel | `/events/{event}/venue/` | Address, directions and approved practical guidance |
 | Partners | `/events/{event}/partners/` | Edition-specific organisations and partnership route |
 | FAQs | `/events/{event}/faq/` | Participation, logistics and commercial decision support |
@@ -101,7 +101,7 @@ The standalone Node site evaluates event eligibility when it handles a request. 
 
 ## 4. Page-by-page content specification
 
-The release has 37 public content routes: 21 organisation, audience, resource and policy routes, plus eight sections for each of two local event editions. Additional historical editions are links to original pages, not invented local migrations.
+The release has 40 reachable content routes: 22 organisation, audience, resource, account-preview and policy routes, plus nine sections for each of two local event editions. The sitemap contains 39 eligible routes; the signup design preview is excluded. Additional historical editions are links to original pages, not invented local migrations.
 
 ### Organisation and audience pages
 
@@ -120,6 +120,7 @@ The release has 37 public content routes: 21 organisation, audience, resource an
 | `/contact-us/` | Clear enquiry entry, useful event context, privacy explanation and truthful submission status. It is not a confidential pitch-deck upload. |
 | `/faq/` | General attendance/presentation distinction, application review, meeting access, startup passes and service-provider participation; link to edition-specific answers. |
 | `/media/` | Media enquiry route and verified event facts. Media credentials, releases and downloadable kits require actual approved material before being offered. |
+| `/signup/` | Dark account-form design preview using the recovered official field structure; isolated browser-only validation and explicit live-portal handoffs. |
 
 ### Resources and policies
 
@@ -140,7 +141,7 @@ The three resource articles are original editorial material written for the rebu
 
 Venture Summit West 2027 is the featured upcoming edition. The verified project record gives May 18–19, 2027, at the Computer History Museum, 1401 N Shoreline Blvd, Mountain View, California, with the America/Los_Angeles event timezone. New York Venture Summit 2026 is a past edition, dated November 18–19, 2026 at the Javits Center. The [original New York page](https://youngstartup.com/events/nyvs26/) supplies its historical identity. New York ticket/application actions remain closed or direct to future updates.
 
-The eight routes in the navigation table exist for both `vsw27` and `nyvs26`. Current West sections use West content; New York sections retain historical identity. A future event’s details must never overwrite a previous edition’s people, terms, agenda or venue.
+The eight routes in the navigation table and an additional `/apply/` guide exist for both `vsw27` and `nyvs26`. The application guide is reached through the presentation actions, keeping the event navigation concise. Current West sections use West content; New York sections retain historical identity. A future event’s details must never overwrite a previous edition’s people, terms, agenda or venue.
 
 West’s overview should move through these decisions: event facts, founder relevance, attend or apply, investor evidence, meeting process, participant experiences, programme/logistics links, then the next action. “What happens at the summit” describes formats; it must not masquerade as a timed agenda.
 
@@ -154,7 +155,7 @@ Keep the homepage headline “Accelerate Your Capital Raise.” Supporting copy 
 
 The homepage sequence has a deliberate purpose:
 
-1. Establish who the event is for, the next event and the two founder actions.
+1. Establish who the event is for and name the next event. Lead into the current summit, with a separate presentation action and a direct pass-comparison link.
 2. Give relevant investor evidence with its historical scope visible.
 3. Explain attending and presenting as separate choices.
 4. Place a small, credible testimonial selection beside that decision.
@@ -177,6 +178,10 @@ Each major page has one dominant next step and a relevant alternative. A ticket 
 | [Slush meetings guidance](https://slush.org/meetings-info) | Make meeting preparation and practical use understandable | Explain profile setup, matching, requests, acceptance and planning according to YSV’s actual access rules. |
 | [Slush event information](https://slush.org/event-info) | Keep practical information close to event planning | Provide dedicated agenda and venue routes with current operational fields. |
 | [Startup Grind](https://www.startupgrind.tech/) | Founder-oriented event/community presentation | Give preparation and founder experiences a clear role alongside the event action. |
+| [Bits & Pretzels](https://www.bitsandpretzels.com/) | Current event identity and a role, goal and relevant-format path | Explain what attending or presenting helps a founder pursue, then lead to the appropriate action. |
+| [TechBBQ](https://techbbq.dk/) | Named current-event navigation and separate startup/investor routes | Provide an event menu and an edition-specific path without losing the organisation pages. |
+| [South Summit Madrid](https://www.southsummit.io/content/madrid) | Separate ticket and startup-competition actions | Explain that founders can attend without applying to present. |
+| [Slush speaker profile](https://slush.org/2026-speakers/sonya-huang) | A portrait, person, firm and edition-specific biography | Add readable VC details while retaining the source and event context. |
 
 These are design and content hypotheses. They are not proof of competitor conversion rates, YSV conversion uplift or competitor accessibility conformance. No competitor policy, sponsor benefit, meeting guarantee or scale claim becomes a YSV fact.
 
@@ -191,6 +196,8 @@ Use one set of reusable content records, rendered in the relevant places. This r
 | Testimonials | `src/data/testimonials.json` | Quote/summary separation, source collection versus actual experience, placement and publication state |
 | Historical keynotes and archive | `src/data/organisation-history.ts` | Historical labels, verified spelling/association, original source URLs and bounded archive coverage |
 | West people and sectors | `src/data/vsw27-published-people.json` and `src/data/vsw27-published-sectors.json` | Preserve published historical scope and separate stage from sector |
+| Investor profile detail | `src/data/investor-profile-details.json` | Local portraits/logos, sourced biographies and verified company destinations; retain historical scope |
+| Event journey and breadcrumbs | `src/data/navigation.ts` and `src/data/breadcrumbs.ts` | Stable edition-specific destinations and meaningful page hierarchy |
 | Existing media and six New York profiles | `src/data/verified-assets.json` | Real local files, dimensions, descriptive alternatives and provenance |
 | Preparation articles | `src/data/resources.ts` | Original editorial status, date, content owner and a useful next action |
 
@@ -298,7 +305,8 @@ Cookie preferences and email permission are separate. A contact or partner enqui
 
 | Environment | Actual behaviour |
 | --- | --- |
-| Hosted review | Validates fictional test entries and returns a test response. It saves nothing and sends nothing to YSV. |
+| Signup design preview | Browser-only field checks. Sends and saves nothing, clears both passwords after each check and never creates an account. |
+| Hosted review lead forms | Validates fictional test entries and returns a test response. It saves nothing and sends nothing to YSV. |
 | Downloaded local build | Validates and stores a private SQLite receipt by default. It does not email or deliver the enquiry to YSV. |
 | Configured webhook mode | Sends validated data to an approved HTTPS receiver and records acceptance/failure privately. A 2xx response means receiver acceptance under the current contract. |
 
@@ -308,7 +316,7 @@ Before live collection, verify receiver routing, idempotency, permissions, failu
 
 ## 12. SEO, performance and measurement
 
-Every public page has a descriptive title, description, canonical URL, social metadata and server-rendered content. The event identity should supply the visible facts and structured data from the same record. [Google’s Event guidance](https://developers.google.com/search/docs/appearance/structured-data/event) supports date-only values when a start time is unannounced. Do not invent midnight, precise prices or availability to fill schema fields.
+Every reachable content page has a descriptive title, description, canonical URL, social metadata and server-rendered content. Known inner pages also expose visible breadcrumbs and matching BreadcrumbList structured data. The signup preview remains noindex even when the production indexing switch is enabled. The event identity should supply the visible facts and structured data from the same record. [Google’s Event guidance](https://developers.google.com/search/docs/appearance/structured-data/event) supports date-only values when a start time is unannounced. Do not invent midnight, precise prices or availability to fill schema fields.
 
 Keep one stable URL per event edition. Preserve accurate past, postponed and cancelled identity. Include only appropriate canonical routes in the sitemap. Resource articles are useful editorial pages; internal filtering must not create a large set of thin indexable URLs. Structured data eligibility does not guarantee a rich result or ranking.
 
@@ -372,13 +380,13 @@ The roles needed for production are content/event operations, ticketing, applica
 
 | Check | Result and scope |
 | --- | --- |
-| Astro and TypeScript diagnostics | 68 files checked; zero errors, warnings or hints |
-| Automated tests | 37 passed, covering forms, lifecycle, testimonial validation/filtering, event edition isolation, publication requirements and verified offer quantities |
+| Astro and TypeScript diagnostics | 85 files checked; zero errors, warnings or hints |
+| Automated tests | 48 passed, covering forms, lifecycle and action retirement, testimonials, event isolation, profile provenance, signup validation and credential-serialization boundaries |
 | Standalone production build | Passed with the delivered lockfile and Node runtime |
-| Built-handler route audit | 37 public pages, 38 internal destinations, 123 anchors, 24 referenced assets, 12 forms and 79 handler requests passed |
-| Hosted review build/check | 37 public pages, 27 packaged assets and 89 in-process requests passed; forms remain validation-only |
-| Script policy integrity | 90 inline scripts and their content-security-policy hashes verified during export |
-| Content structure | Verified 13 directory accounts, contextual selections, seven past keynotes, nine legacy links, filter labels, historical isolation and the summit-strip order |
+| Built-handler route audit | 40 content pages, 41 internal destinations, 171 anchors, 26 referenced assets, 12 lead forms and 84 handler requests passed |
+| Hosted review build/check | 40 content pages, 29 packaged assets and 94 in-process requests passed; lead forms remain validation-only and signup remains browser-only |
+| Script policy integrity | 102 inline scripts and their content-security-policy hashes verified during export |
+| Content structure | Validated 26 investor profiles with 26 sourced company destinations and 20 sourced biographical summaries, alongside 13 testimonial records, seven historical keynotes and nine legacy links |
 | Media preservation | All 16 files in the public asset directory matched the prior source; no added, changed or removed media |
 
 The in-process route/export checks made no external network requests and opened no listening server. The route audit removed its fictional form fixtures. It was corrected to inspect CSS URLs only in CSS contexts, avoiding a false asset report from JavaScript’s URL constructor; caption tracks and query-linked local destinations are included in its reference checks.
@@ -393,4 +401,40 @@ The remaining input is concrete: the approved current agenda, confirmed particip
 
 Steve can add pictures and videos locally without changing the overall design. Populate verified facts, run the relevant checks, and inspect the affected pages. Keep the operational gaps visible until they are actually closed; do not remove a truthful limitation merely to make the review appear production-ready.
 
-Maintain this document with `docs/EDITING.md`, `docs/EVENT-DATA.md`, `docs/TESTIMONIALS.md`, `docs/ORGANISATION-CONTENT.md`, `docs/OFFER-SNAPSHOT.md`, `docs/LAUNCH.md` and `docs/QA.md`. The source files contain the complete current page copy and implementation. The document records why that structure exists, what can be edited and what evidence is still required before production release.
+Maintain this document with `docs/EXPERIENCE-ENHANCEMENTS.md`, `docs/EDITING.md`, `docs/EVENT-DATA.md`, `docs/TESTIMONIALS.md`, `docs/ORGANISATION-CONTENT.md`, `docs/OFFER-SNAPSHOT.md`, `docs/LAUNCH.md` and `docs/QA.md`. The source files contain the complete current page copy and implementation. The document records why that structure exists, what can be edited and what evidence is still required before production release.
+
+
+## 17. Current-event marketing, signup and VC profiles
+
+### A defined path for the summit being marketed
+
+The homepage’s main event action leads to Venture Summit West 2027. The summit strip stays above the YSV navigation, and the desktop Summits disclosure exposes the current edition’s startup, investor, programme, venue, pass and application routes. The mobile menu supplies the same event shortcuts. Breadcrumbs help visitors understand where they are and return to the summit.
+
+| Intent | Path | Meaning of the final action |
+| --- | --- | --- |
+| Attend as a startup | Home or campaign link, West overview, investor/programme context, startup passes, official registration | A checkout handoff; purchase requires confirmation from the ticketing system |
+| Present a startup | West overview or startup page, West application guide, official signup/account portal, company profile, available event application | Account creation and application are completed by the existing portal; selection remains a later decision |
+| Participate as an investor | Investor page, current-event context, programme and participation enquiry | An enquiry or category-specific registration; startup prices do not define investor access |
+| Market services to the community | Partner page, current-event partnership context, sponsorship enquiry | A request to discuss audience, format and deliverables; it does not purchase a package |
+
+The new application pages are `/events/vsw27/apply/` and `/events/nyvs26/apply/`. The New York page preserves its closed state and account-support route. Upcoming status alone does not establish an open application window: the West guide tells users to select the event if its applications are available in the portal. The real signup URL is not treated as a way to preselect an event automatically.
+
+Use the West overview as the landing destination for general event campaigns. More specific campaigns may link directly to the startup or pass page when their message matches that destination. CTA markers provide a later analytics integration point; no analytics provider or conversion tracking was activated. Measurement should distinguish a landing visit, route choice, registration handoff, account creation, submitted application and paid order. Compare results against an actual baseline before claiming a conversion improvement.
+
+### Account design and production integration
+
+The recovered official [account portal](https://account.youngstartup.com/) presents first name, last name, email, company stage, password and confirm password as required, plus an optional referral field. Its progression is account creation, company profile and presentation application. Direct retrieval of the requested signup URL yielded an unreadable application shell and a plain HTTP request was refused. The indexed form supplies the field evidence; this is not a completed registration audit.
+
+The rebuilt `/signup/` page applies the dark design, visible labels, appropriate autocomplete tokens, password visibility controls, linked errors and a responsive composition. Company-stage and referral option lists could not be recovered; the preview uses explicitly labelled text-entry controls instead of inventing choices. The password check follows the published length and character-class guidance without claiming to replicate the portal’s server validation.
+
+This is a design preview. Inputs have no submission names, the submit control starts disabled, and the cancelling handler is attached before enabling interaction. Both password fields are cleared after every check. No credentials enter the lead receiver, SQLite, browser storage or an external request. The result says that no account was created. Separate links open the real account portal and signup service.
+
+Before making this page the production account experience, obtain the actual stage/referral values, account-service contract, approved policy links and response states. Integrate and test account creation, existing-account handling, verification, authentication and recovery through the chosen account system. Do not turn local validation into a fabricated success page or reuse the lead-enquiry endpoint for passwords.
+
+### VC card content and local media
+
+Every reusable investor card supports a portrait, name, published role, company name and local company logo. Activating its profile button opens a native dialog with biographical text or an honest published-profile summary, source context and the verified company website. Escape, focus containment, focus return and a visible close control are implemented; an inline disclosure retains the content without JavaScript. Manual interaction checks remain part of acceptance.
+
+The implementation preserves six New York profiles and 20 West recent-summit records. All 26 have sourced company destinations, and 20 have sourced biographical summaries. The remaining six show an honest published-profile summary. Biographies and company links are maintained separately from the original event affiliation. Where those sources differ, the copy keeps their scopes explicit. An extended biography is never invented from a person’s job title. The historical collection remains distinct from the separate current-edition confirmation dataset.
+
+To add assets locally, place approved files under `public/images/` or `public/assets/`, then update that person’s entry in `src/data/investor-profile-details.json`. The `image` and `companyLogo` fields each accept a local path, alternative text and intrinsic width/height. Keep biographical and company-link source URLs and review dates beside the text. Run the build and route audit so a missing file or invalid profile is caught before release. The full field contract and competitor rationale are also recorded in `docs/EXPERIENCE-ENHANCEMENTS.md`.

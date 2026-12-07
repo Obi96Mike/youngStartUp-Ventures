@@ -1,6 +1,24 @@
 # Verification record
 
-## Current full rebuild release — 7 December 2026
+## Current whole-site enhancement — 7 December 2026
+
+| Check | Result and scope |
+| --- | --- |
+| Astro diagnostics | 85 files; zero errors, warnings or hints |
+| Unit and contract tests | 48 passed, including event-action retirement, profile provenance and isolated signup validation |
+| Standalone build | Passed with the existing lockfile; no dependency additions |
+| Built-handler route audit | 40 pages, 41 internal destinations, 171 anchors, 26 referenced assets, 12 lead forms, four missing-route cases, eight POST checks and 84 requests |
+| Sitemap boundary | 39 eligible routes; `/signup/` excluded and independently noindexed |
+| Review export | 49 page/endpoint entries, 29 assets and 102 verified inline-script CSP hashes |
+| Review Worker check | 40 pages, 29 assets, 12 lead forms and 94 in-process requests; no persistent test records |
+| Profile source data | 26 profiles, 26 sourced company destinations, 20 sourced biographical summaries; historical scope retained |
+| Media | All 16 original public files unchanged byte-for-byte; no new media |
+
+The full audits prohibit external requests and listening servers. Signup is separate from the lead receiver: seven unnamed preview inputs, initially disabled submission, browser-only validation and explicit live account links. New source-level lifecycle review corrected focus return after crossing the desktop breakpoint, cancelled/postponed page language, and the distinction between future event dates and an open application window.
+
+This release has not received a fresh rendered browser, mobile-device or screen-reader audit. Native-dialog interaction, keyboard traversal, responsive reflow, visual contrast and the external account/checkout journeys still require manual acceptance. Automated passes are not a WCAG conformance certificate or proof of conversion improvement.
+
+## Previous full rebuild release — 7 December 2026
 
 This is the latest verification pass. Earlier sections below preserve the previous build history and its narrower browser observations.
 

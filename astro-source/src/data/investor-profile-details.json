@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "notes": "Local optional profile media and sourced detail. Null images/logos remain honest placeholders. These details do not establish participation in a future summit. Existing historical portraits are inherited unchanged from verified-assets.json.",
+  "profiles": {
+    "corey-christian": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "Bosch Ventures’ team profile describes Corey’s climate technology investing experience and earlier systems engineering work at Draper Labs.",
+        "source": {
+          "url": "https://bosch.ventures/team/",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://bosch.ventures/",
+        "label": null,
+        "source": {
+          "url": "https://bosch.ventures/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "erica-duignan": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "Reign Ventures’ team profile describes Erica’s experience in venture investing and investment banking, her work in consumer technology and AI, and her background in small-business capital formation.",
+        "source": {
+          "url": "https://www.reignvc.com/our-team",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://www.reignvc.com/",
+        "label": null,
+        "source": {
+          "url": "https://www.reignvc.com/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "petra-franklin": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "Petra’s current website describes her earlier work co-founding Vault Capital and now building products at Tandem Works. The original Vault Capital investment site remains available separately.",
+        "source": {
+          "url": "https://www.vaultcapital.com/",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://www.vaultcapital.com/vault",
+        "label": "Visit the original Vault Capital site",
+        "source": {
+          "url": "https://www.vaultcapital.com/vault",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "seda-goff": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "Flintlock Capital’s profile describes Seda’s experience founding and growing businesses, investing in startups and supporting veteran entrepreneurs.",
+        "source": {
+          "url": "https://flintlockcapital.com/about/",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://flintlockcapital.com/",
+        "label": null,
+        "source": {
+          "url": "https://flintlockcapital.com/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "sergey-gribov": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "MIT’s entrepreneurship profile describes Sergey’s background as a technology entrepreneur and investor, with experience across software, cybersecurity, financial technology and digital health.",
+        "source": {
+          "url": "https://entrepreneurship.mit.edu/profile/sergey-gribov/",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://flintcap.com/",
+        "label": null,
+        "source": {
+          "url": "https://reports.adviserinfo.sec.gov/reports/ADV/315994/PDF/315994.pdf",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "erica-van": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "Intel Capital’s profile describes Erica’s enterprise software investing and earlier experience at CRV and JPMorgan Chase. The firm lists her as Investment Director; the historical YSV listing uses Partner.",
+        "source": {
+          "url": "https://www.intelcapital.com/team/erica-van/",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://www.intelcapital.com/",
+        "label": null,
+        "source": {
+          "url": "https://www.intelcapital.com/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "mark-adams": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "Two Bear Capital’s profile describes Mark’s work across life sciences, artificial intelligence and cybersecurity, alongside earlier biotechnology leadership and data science experience.",
+        "source": {
+          "url": "https://www.twobearcapital.com/team/mark-adams/",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://www.twobearcapital.com/",
+        "label": null,
+        "source": {
+          "url": "https://www.twobearcapital.com/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "kareem-afzal": {
+      "image": null,
+      "companyLogo": null,
+      "biography": null,
+      "companyWebsite": {
+        "url": "https://www.e8angels.com/",
+        "label": null,
+        "source": {
+          "url": "https://www.e8angels.com/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "adit-arora": {
+      "image": null,
+      "companyLogo": null,
+      "biography": null,
+      "companyWebsite": {
+        "url": "https://www.lightscape.vc/",
+        "label": null,
+        "source": {
+          "url": "https://www.lightscape.vc/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "venkat-atluri": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "SanTuri’s profile describes Venkat’s work in technology investing, business transformation and private capital, alongside earlier operating experience at GE and 3M.",
+        "source": {
+          "url": "https://santuriventures.com/team/venkat-atluri/",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://santuriventures.com/our-philosophy/",
+        "label": null,
+        "source": {
+          "url": "https://santuriventures.com/team/venkat-atluri/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "george-baker": {
+      "image": null,
+      "companyLogo": null,
+      "biography": null,
+      "companyWebsite": {
+        "url": "https://2themoon.ventures/",
+        "label": null,
+        "source": {
+          "url": "https://2themoon.ventures/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "mel-barsky": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "CABHI’s leadership profile describes Mel’s experience across venture capital, healthcare technology, financial services and business development.",
+        "source": {
+          "url": "https://www.cabhi.com/leadership",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://www.cabhi.com/investors",
+        "label": null,
+        "source": {
+          "url": "https://www.cabhi.com/investors",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "samiz-bayan": {
+      "image": null,
+      "companyLogo": null,
+      "biography": null,
+      "companyWebsite": {
+        "url": "https://www.draperdragon.com/",
+        "label": null,
+        "source": {
+          "url": "https://www.draperdragon.com/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "michael-beer": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "His investment work spans pre-seed through Series C companies, with particular attention to enterprise AI, energy transition and media.",
+        "source": {
+          "url": "https://www.av.vc/people/michael-beer",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://www.av.vc/",
+        "label": null,
+        "source": {
+          "url": "https://www.av.vc/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "luke-bender": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "His background includes AI infrastructure and agent development at Microsoft, alongside engineering work with early-stage AI companies.",
+        "source": {
+          "url": "https://www.inspiredcapital.com/team",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://www.inspiredcapital.com/",
+        "label": null,
+        "source": {
+          "url": "https://www.inspiredcapital.com/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "kimberly-blakemore": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "She established ADVentures, Analog Devices’ corporate venture fund, drawing on experience in corporate strategy and investment.",
+        "source": {
+          "url": "https://adventures.analog.com/team",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://adventures.analog.com/",
+        "label": null,
+        "source": {
+          "url": "https://adventures.analog.com/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "sarah-blicker": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "Her work spans technology and AI investing; earlier experience includes capital-markets intelligence at Nasdaq and management consulting.",
+        "source": {
+          "url": "https://sixtydegreecapital.com/teammember/sarah-blicker/",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://sixtydegreecapital.com/",
+        "label": null,
+        "source": {
+          "url": "https://sixtydegreecapital.com/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "will-borthwick": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "His background combines software and technology investing at Marlin Equity Partners with mergers-and-acquisitions advisory work at Morgan Stanley.",
+        "source": {
+          "url": "https://boldcapitalpartners.com/team/will-borthwick/",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://boldcapitalpartners.com/",
+        "label": null,
+        "source": {
+          "url": "https://boldcapitalpartners.com/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "timothy-brent": {
+      "image": null,
+      "companyLogo": null,
+      "biography": null,
+      "companyWebsite": {
+        "url": "https://www.pathwaytocures.org/",
+        "label": null,
+        "source": {
+          "url": "https://www.pathwaytocures.org/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "maxime-bucaille": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "His investment work includes blockchain and cryptocurrency, alongside broader technology sectors; he also established Draper’s BitcoinFi Accelerator.",
+        "source": {
+          "url": "https://www.draper.vc/team",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://www.draper.vc/",
+        "label": null,
+        "source": {
+          "url": "https://www.draper.vc/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "zenetta-burger": {
+      "image": null,
+      "companyLogo": null,
+      "biography": null,
+      "companyWebsite": {
+        "url": "https://www.giant.vc/",
+        "label": null,
+        "source": {
+          "url": "https://www.giant.vc/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "daniel-burstein": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "He co-founded Millennium in 2002 after working as a senior adviser at Blackstone, and has written extensively about technology and global economic change.",
+        "source": {
+          "url": "https://mtvlp.com/2024/12/31/daniel-burstein/",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://mtvlp.com/",
+        "label": null,
+        "source": {
+          "url": "https://mtvlp.com/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "heath-butler": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "Before Mercury, he founded Gestalt Theory Venture Partners and held corporate-development and fintech leadership roles at Insperity.",
+        "source": {
+          "url": "https://www.mercuryfund.com/team",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://www.mercuryfund.com/",
+        "label": null,
+        "source": {
+          "url": "https://www.mercuryfund.com/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "chris-byers": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "In PS27’s 2023 profile, he describes supporting portfolio-company financial planning and overseeing fund accounting, reporting and investment financial reviews.",
+        "source": {
+          "url": "https://ps27ventures.com/news/get-to-know-chris-byers/",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://ps27ventures.com/",
+        "label": null,
+        "source": {
+          "url": "https://ps27ventures.com/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "keli-callaghan": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "Before joining Arrington, she led marketing and communications at Algorand, with earlier experience in technology marketing and customer engagement.",
+        "source": {
+          "url": "https://www.arringtoncapital.com/blog/keli-callaghan-becomes-arrington-capitals-newest-partner/",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://arringtoncapital.com/",
+        "label": null,
+        "source": {
+          "url": "https://arringtoncapital.com/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    },
+    "urs-cete": {
+      "image": null,
+      "companyLogo": null,
+      "biography": {
+        "text": "Before co-founding 1745 Ventures, he spent more than a decade building and leading Bertelsmann’s US venture operation, BDMI.",
+        "source": {
+          "url": "https://www.1745ventures.com/",
+          "checkedOn": "2026-12-07"
+        }
+      },
+      "companyWebsite": {
+        "url": "https://www.1745ventures.com/",
+        "label": null,
+        "source": {
+          "url": "https://www.1745ventures.com/",
+          "checkedOn": "2026-12-07"
+        }
+      }
+    }
+  }
+}

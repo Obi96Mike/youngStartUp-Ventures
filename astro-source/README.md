@@ -51,7 +51,7 @@ HOST=127.0.0.1 PORT=4321 npm start
 
 ## Included pages
 
-There are **37 public content routes**, plus error, calendar and API endpoints:
+There are **40 reachable content routes**, with **39 sitemap-eligible routes**, plus error, calendar and API endpoints:
 
 | Area | Routes |
 | --- | --- |
@@ -60,16 +60,19 @@ There are **37 public content routes**, plus error, calendar and API endpoints:
 | Supporting participation | `/investors/`, `/partners/`, `/contact-us/` |
 | Company and community | `/about-us/`, `/alumni/`, `/testimonials/`, `/media/`, `/faq/` |
 | Resources | `/resources/` and three complete preparation guides |
+| Account design | `/signup/`, a noindex browser-only design preview |
 | Policies | `/privacy/`, `/cookies/`, `/terms/`, `/accessibility/` |
-| Venture Summit West 2027 | Overview, investors/speakers, agenda, passes, venue, FAQs, partners and startup participation |
-| New York Venture Summit 2026 | The same eight sections, with historical context and closed participation states |
+| Venture Summit West 2027 | Overview, investors/speakers, agenda, passes, venue, FAQs, partners, startup participation and application guide |
+| New York Venture Summit 2026 | The same nine sections, with historical context and closed participation states |
 
 The upcoming summit strip sits **above** the youngStartup Ventures logo and global navigation. It includes a live-text Venture Summit [West] wordmark, dates, location and a link to the summit. The global navigation is **Summits, Startups, Investors, Partners, Resources, About, Get Tickets**. Every event exposes all eight sections, with an **Explore this summit** disclosure on mobile. The main startup actions are **Get Startup Tickets** and **Apply to Present**. Decorative eyebrows are omitted throughout the templates.
 
 ## What works locally
 
 - Responsive page layouts, global navigation, mobile menu and event navigation.
-- Native accessible FAQ disclosures and a searchable historical investor directory.
+- Native FAQ disclosures and searchable investor cards with accessible profile dialogs, company links and inline fallbacks.
+- A clear current-event path, edition-specific application guides and breadcrumbs.
+- A dark signup design preview with browser-only validation; real accounts remain in the YSV portal.
 - A shared 13-record testimonial catalogue with contextual selections, labelled directory filters and optional local portraits/videos.
 - Seven distinctly historical keynote names and nine original summit archive links with year/series filters.
 - Editable, validated edition-specific agenda, confirmed people, partner tiers and practical venue records; unrecovered current records remain empty without broken media placeholders.
@@ -80,10 +83,12 @@ The upcoming summit strip sits **above** the youngStartup Ventures logo and glob
 - Optional HTTPS webhook delivery with acceptance/error semantics and stable idempotency references.
 - Consent choices, a keyboard-accessible settings dialog, persistence, withdrawal and blocked-storage handling.
 - Event-timezone-aware promotion and an empty state when no upcoming event remains.
-- Calendar-date downloads, metadata, social image, canonical URLs, event/organization structured data, sitemap and robots controls.
+- Calendar-date downloads, metadata, social image, canonical URLs, event, organisation and breadcrumb structured data, sitemap and robots controls.
 - Security response headers and Astro-generated CSP hashes in production builds.
 
 ### Local form receipts are not delivery
+
+This section describes lead-enquiry forms only. The signup preview never stores or delivers credentials.
 
 The default mode is `YSV_FORM_MODE=local`. A valid submission is stored privately in **`data/leads.sqlite`** on the computer running the server. The form explicitly says it is a local receipt: no message is sent to YSV, no email is issued, and no real subscription is created. Use fictional information for testing. The supplied archive contains no submitted records or credentials.
 
@@ -95,6 +100,7 @@ The copy retains useful YSV programme names and wording, with adapted body conte
 
 Real YSV event photography and a logo derivative are included. Their photographed editions have not been established, so captions identify general YSV event scenes. You can replace these with your fresh approved assets while preserving dimensions and relevant alt text.
 
+- [Experience enhancements](docs/EXPERIENCE-ENHANCEMENTS.md): current-event paths, Bits & Pretzels/allied benchmarks, VC cards, signup and measurement boundaries.
 - [Editing guide](docs/EDITING.md): exact files for text, events, images, navigation and design.
 - [Full rebuild specification](docs/WEBSITE-REBUILD.md): agreed design, navigation, all page requirements, content architecture, acceptance and release sequence.
 - [Testimonial guide](docs/TESTIMONIALS.md): shared accounts, publication context, filters and adding local portrait/video files.

@@ -3,11 +3,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CTA from '../../components/CTA.astro';
 import Testimonials from '../../components/Testimonials.astro';
-import { getFeaturedSummit, getTicketAction } from '../../data/site';
+import EventJourney from '../../components/EventJourney.astro';
+import { getFeaturedSummit, getTicketAction, getApplicationAction } from '../../data/site';
 
 const featuredSummit = getFeaturedSummit();
 const { href: ticketHref, label: ticketLabel } = getTicketAction();
 const speakersHref = featuredSummit ? `/events/${featuredSummit.id}/speakers/` : '/summits/#past';
+const applicationAction = getApplicationAction();
 
 const benefits = [
   { title: 'Brand Exposure', text: 'Selected presenters introduce their companies to investors, industry decision-makers and potential partners.' },
@@ -19,7 +21,7 @@ const benefits = [
 
 <BaseLayout title="Present Your Startup at a Venture Summit | youngStartup Ventures" description="Explore Top Innovator presentation opportunities, startup attendance and practical preparation for a youngStartup Venture Summit.">
   <PageHero title="Call for Top Innovators" intro="Introduce your company to investors and strategic partners. Explore a Top Innovator presentation, or attend a Venture Summit to learn, meet people and build relevant relationships." image="/images/startups-banner-desktop-B1huye5A.webp" imageAlt="Attendees in conversation at a previous Venture Summit">
-    <div class="button-group"><a class="button" href="/startups/apply/">Apply to Present</a><a class="button button-secondary" href={ticketHref}>{featuredSummit ? 'Attend a Summit' : ticketLabel}</a></div>
+    <div class="button-group"><a class="button" href={applicationAction.href}>{applicationAction.label}</a><a class="button button-secondary" href={ticketHref}>{featuredSummit ? 'Attend a Summit' : ticketLabel}</a></div>
   </PageHero>
 
   <section class="section" aria-labelledby="startup-participation">
@@ -30,7 +32,7 @@ const benefits = [
           <h3>Present your company</h3>
           <p>Put your startup forward for consideration as a Top Innovator and introduce your business to an audience of investors, industry decision-makers and potential partners.</p>
           <p>Applying starts a review process. A presentation place and its included benefits depend on selection and the terms of your confirmed package.</p>
-          <a class="text-link" href="/startups/apply/">Review the application process</a>
+          <a class="text-link" href={applicationAction.href}>Review the application process</a>
         </article>
         <article class="prose">
           <h3>Attend without presenting</h3>
@@ -43,6 +45,7 @@ const benefits = [
   </section>
 
   <Testimonials placement="startups" limit={3} />
+  {featuredSummit && <EventJourney event={featuredSummit} compact id="startup-summit-path" />}
 
   <section class="section" aria-labelledby="startup-benefits">
     <div class="container split">

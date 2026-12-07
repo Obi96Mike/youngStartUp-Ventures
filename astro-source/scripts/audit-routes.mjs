@@ -145,9 +145,9 @@ function localReference(value, source) {
 }
 
 async function run() {
-  const { publicRoutes } = await import(pathToFileURL(join(root, 'src/data/routes.ts')).href);
+  const { publicRoutes, indexableRoutes } = await import(pathToFileURL(join(root, 'src/data/routes.ts')).href);
   const { brand, summits, isUpcoming } = await import(pathToFileURL(join(root, 'src/data/site.ts')).href);
-  check(publicRoutes.length === 37, `Expected 37 declared public routes; found ${publicRoutes.length}. Update the audit intentionally when scope changes.`);
+  check(publicRoutes.length === 40, `Expected 40 declared public routes; found ${publicRoutes.length}. Update the audit intentionally when scope changes.`);
   check(new Set(publicRoutes).size === publicRoutes.length, 'Declared route list contains duplicates');
   const titleOwners = new Map();
   const linkReferences = [];
@@ -281,10 +281,24 @@ async function run() {
   const sitemap = await get('/sitemap.xml');
   check(sitemap.status === 200 && /xml/iu.test(sitemap.headers.get('content-type') ?? ''), '/sitemap.xml: invalid response');
   const locations = [...sitemap.text.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(match => decode(match[1]));
-  check(locations.length === publicRoutes.length && new Set(locations).size === publicRoutes.length, '/sitemap.xml: missing or duplicate route locations');
-  for (const path of publicRoutes) check(locations.includes(new URL(path, brand.site).href), `/sitemap.xml: missing ${path}`);
-  check(!locations.some(location => /\/api\/|\/404\//u.test(location)), '/sitemap.xml: includes a private or error route');
+  check(locations.length === indexableRoutes.length && new Set(locations).size === indexableRoutes.length, '/sitemap.xml: missing or duplicate route locations');
+  for (const path of indexableRoutes) check(locations.includes(new URL(path, brand.site).href), `/sitemap.xml: missing ${path}`);
+  check(!locations.some(location => /\/api\/|\/404\/|\/signup\//u.test(location)), '/sitemap.xml: includes a private, preview-only or error route');
   checkHeaders(sitemap, '/sitemap.xml');
+
+  const signup = (await get('/signup/')).text;
+  const signupForm = [...signup.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/giu)].find(match => Object.hasOwn(attributes(match[1]), 'data-signup-preview'));
+  check(Boolean(signupForm), '/signup/: missing separate account preview form');
+  if (signupForm) {
+    check(!Object.hasOwn(attributes(signupForm[1]), 'data-lead-form'), '/signup/: account preview must not use the lead receiver');
+    check(tags(signupForm[2], 'input').every(input => !input.name), '/signup/: preview input must not be serializable by native submission');
+    check(tags(signupForm[2], 'button').some(button => button.type === 'submit' && Object.hasOwn(button, 'disabled')), '/signup/: submission must start disabled');
+  }
+  check(tags(signup, 'a').some(link => link.href === brand.signup), '/signup/: missing actual YSV signup handoff');
+  const westApplication = (await get('/events/vsw27/apply/')).text;
+  check(tags(westApplication, 'a').some(link => link.href === brand.signup), '/events/vsw27/apply/: missing real account entry');
+  check(tags(westApplication, 'a').some(link => link.href === brand.portal), '/events/vsw27/apply/: missing existing-account entry');
+  check(/applications are closed|application cycle has ended/iu.test((await get('/events/nyvs26/apply/')).text), '/events/nyvs26/apply/: historical applications must be closed');
 
   for (const event of summits) {
     const path = `/events/${event.id}/calendar.ics`;
