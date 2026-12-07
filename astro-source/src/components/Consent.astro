@@ -1,0 +1,89 @@
+---
+// This component stores preferences only. No analytics or advertising integration is installed.
+---
+<aside class="cookie-banner" data-consent-banner aria-labelledby="cookie-banner-title" hidden>
+  <div class="cookie-banner-copy">
+    <h2 id="cookie-banner-title">Your privacy choices</h2>
+    <p>Choose how optional analytics and advertising are used. This local preview does not load either. You can change your preferences at any time. <a href="/cookies/">Read the cookie notice</a>.</p>
+  </div>
+  <div class="cookie-banner-actions">
+    <button class="cookie-choice" type="button" data-consent-accept>Accept optional</button>
+    <button class="cookie-choice" type="button" data-consent-reject>Reject optional</button>
+    <button class="cookie-settings" type="button" data-cookie-settings>Choose settings</button>
+  </div>
+</aside>
+
+<dialog class="cookie-dialog" data-consent-dialog aria-labelledby="cookie-dialog-title" aria-describedby="cookie-dialog-description">
+  <div class="cookie-dialog-heading">
+    <h2 id="cookie-dialog-title" tabindex="-1">Cookie settings</h2>
+    <button type="button" class="cookie-close" data-consent-close aria-label="Close cookie settings">×</button>
+  </div>
+  <p id="cookie-dialog-description">Choose which optional tools you would allow. You can change this choice at any time using Cookie settings in the footer. Rejecting optional tools does not prevent enquiries or registration links from working.</p>
+  <form data-consent-form>
+    <div class="cookie-category">
+      <div><h3>Essential preferences</h3><span class="cookie-essential">Always active</span></div>
+      <p>A first-party local-storage entry remembers the settings you choose. It is not an advertising cookie and is not sent with page requests.</p>
+    </div>
+    <div class="cookie-category">
+      <label class="cookie-toggle" for="consent-analytics"><span>Analytics</span><input id="consent-analytics" name="analytics" type="checkbox" aria-describedby="consent-analytics-description" /></label>
+      <p id="consent-analytics-description">Optional measurement of website use. No analytics service is configured in this build; allowing this category does not load a service.</p>
+    </div>
+    <div class="cookie-category">
+      <label class="cookie-toggle" for="consent-marketing"><span>Marketing</span><input id="consent-marketing" name="marketing" type="checkbox" aria-describedby="consent-marketing-description" /></label>
+      <p id="consent-marketing-description">Optional advertising measurement or personalised marketing. No advertising service is configured in this build. This setting does not subscribe you to emails.</p>
+    </div>
+    <p class="cookie-persistence" data-consent-persistence>Preferences are stored in this browser for up to 180 days. Clearing site data removes them.</p>
+    <p class="cookie-dialog-status" data-consent-status role="status" aria-live="polite"></p>
+    <div class="cookie-dialog-actions">
+      <button class="cookie-save" type="submit">Save preferences</button>
+      <button class="cookie-choice" type="button" data-consent-accept>Accept optional</button>
+      <button class="cookie-choice" type="button" data-consent-reject>Reject optional</button>
+    </div>
+  </form>
+  <p class="cookie-policy-link"><a href="/cookies/">Cookie notice</a> · <a href="/privacy/">Privacy notice</a></p>
+</dialog>
+
+<script>
+  import '../scripts/consent';
+</script>
+
+<style>
+  :global(html) { scroll-padding-bottom: calc(var(--ysv-cookie-inset, 0px) + 1rem); }
+  :global(body) { padding-bottom: var(--ysv-cookie-inset, 0px); }
+  .cookie-banner { position: fixed; inset: auto 1rem 1rem; z-index: 80; display: flex; gap: 2rem; align-items: center; padding: 1.35rem 1.5rem; background: #1a1d1b; color: #f3f1ec; border: 1px solid #737a72; box-shadow: 0 8px 35px #0005; }
+  .cookie-banner[hidden] { display: none; }
+  .cookie-banner-copy { flex: 1; }
+  .cookie-banner h2 { font-size: 1.1rem; line-height: 1.25; margin: 0 0 .45rem; letter-spacing: -.02em; }
+  .cookie-banner p { margin: 0; font-size: .875rem; color: #b9bdb6; line-height: 1.6; max-width: 80ch; }
+  .cookie-banner a { color: #f3f1ec; text-decoration: underline; text-underline-offset: .2em; }
+  .cookie-banner-actions { display: flex; gap: .65rem; flex-wrap: wrap; flex: 0 0 auto; }
+  .cookie-choice, .cookie-settings, .cookie-save, .cookie-close { font: inherit; font-size: .875rem; font-weight: 650; line-height: 1.3; cursor: pointer; border-radius: 2px; min-height: 44px; padding: .75rem 1rem; }
+  .cookie-choice { background: #f3f1ec; color: #111312; border: 1px solid #f3f1ec; }
+  .cookie-settings { color: #f3f1ec; border: 1px solid #737a72; background: transparent; }
+  .cookie-choice:hover { background: #deded7; }
+  .cookie-settings:hover { background: #30342f; }
+  .cookie-banner :focus-visible { outline: 3px solid #f4ce7d; outline-offset: 3px; }
+  .cookie-dialog { max-width: min(38rem, calc(100vw - 2rem)); max-height: calc(100dvh - 3rem); padding: 1.75rem; color: #f3f1ec; background: #111312; border: 1px solid #737a72; border-radius: 4px; overflow-y: auto; box-sizing: border-box; }
+  .cookie-dialog::backdrop { background: #050b08b8; }
+  .cookie-dialog-heading { display: flex; align-items: start; gap: 1rem; justify-content: space-between; }
+  .cookie-dialog h2 { margin: 0 0 1rem; font-size: 1.9rem; letter-spacing: -.035em; line-height: 1.2; }
+  .cookie-dialog h3 { margin: 0; font-size: 1rem; }
+  .cookie-dialog p { font-size: 1rem; line-height: 1.65; color: #b9bdb6; }
+  .cookie-close { background: transparent; color: #f3f1ec; border: 1px solid #737a72; min-width: 44px; padding: .4rem; font-size: 1.5rem; }
+  .cookie-category { padding: 1.25rem 0; border-top: 1px solid #737a72; }
+  .cookie-category > div { display: flex; gap: 1rem; align-items: center; justify-content: space-between; }
+  .cookie-category p { margin-bottom: 0; }
+  .cookie-essential { color: #b9bdb6; font-size: .875rem; }
+  .cookie-toggle { display: flex; align-items: center; justify-content: space-between; font-weight: 650; gap: 1rem; cursor: pointer; min-height: 44px; }
+  .cookie-toggle input { width: 24px; height: 24px; accent-color: #f3f1ec; }
+  .cookie-dialog-actions { display: flex; gap: .7rem; flex-wrap: wrap; }
+  .cookie-dialog .cookie-choice { color: #f3f1ec; border: 1px solid #737a72; background: transparent; }
+  .cookie-save { background: #f3f1ec; color: #111312; border: 1px solid #f3f1ec; }
+  .cookie-dialog :focus-visible { outline: 3px solid #f4ce7d; outline-offset: 3px; }
+  .cookie-dialog h2:focus { outline: none; }
+  .cookie-dialog-status:not(:empty) { padding: .8rem; border: 1px solid #737a72; }
+  .cookie-dialog a { color: #f3f1ec; text-decoration: underline; text-underline-offset: .2em; }
+  .cookie-policy-link { margin-bottom: 0; }
+  @media (max-width: 980px) { .cookie-banner { align-items: start; flex-direction: column; gap: 1rem; } }
+  @media (max-width: 560px) { .cookie-banner { inset: auto .5rem .5rem; padding: 1rem; max-height: 55dvh; overflow-y: auto; } .cookie-banner-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; } .cookie-settings { grid-column: 1 / -1; } .cookie-dialog { padding: 1.2rem; } .cookie-dialog-actions { display: grid; grid-template-columns: 1fr 1fr; } .cookie-save { grid-column: 1 / -1; } }
+</style>

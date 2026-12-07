@@ -1,0 +1,157 @@
+---
+import type { LeadKind } from '../lib/leads';
+
+interface Props {
+  kind: LeadKind;
+  heading?: string;
+  defaultEvent?: string;
+  defaultIntent?: string;
+}
+const { kind, heading, defaultEvent = 'general', defaultIntent } = Astro.props;
+const subscription = kind === 'updates' || kind === 'newsletter';
+const isLocal = process.env.YSV_FORM_MODE !== 'webhook';
+const id = `lead-${crypto.randomUUID()}`;
+const titles: Record<LeadKind, string> = {
+  contact: 'Talk to the team', sponsor: 'Discuss sponsorship opportunities', investor: 'Explore investor participation', updates: 'Get the updates you want', newsletter: 'Stay connected to the Venture Summit community',
+};
+const buttons: Record<LeadKind, string> = {
+  contact: 'Send enquiry', sponsor: 'Send sponsorship enquiry', investor: 'Send investor enquiry', updates: 'Request updates', newsletter: 'Request newsletter signup',
+};
+const eventOptions = [{ value: 'general', label: 'General enquiry / future summits' }, { value: 'vsw27', label: 'Venture Summit West 2027' }, ...(kind === 'updates' ? [] : [{ value: 'nyvs26', label: 'New York Venture Summit 2026 — past edition' }])];
+const eventValue = eventOptions.some(item => item.value === defaultEvent) ? defaultEvent : 'general';
+const contactIntents = [
+  { value: 'general', label: 'General enquiry' }, { value: 'startup-attendance', label: 'Startup attendance' }, { value: 'presentation', label: 'Applying to present' }, { value: 'investor-participation', label: 'Investor participation' }, { value: 'sponsorship', label: 'Partners and sponsors' }, { value: 'venture-nurturing', label: 'Venture Nurturing' }, { value: 'media', label: 'Media' }, { value: 'accessibility', label: 'Accessibility support' },
+];
+const updateIntents = [{ value: 'general', label: 'General summit announcements' }, { value: 'ticket', label: 'Ticket availability' }, { value: 'application', label: 'Presentation applications' }, { value: 'nurturing', label: 'Venture Nurturing availability' }];
+const requestedIntent = kind === 'updates' && defaultIntent === 'venture-nurturing' ? 'nurturing' : defaultIntent;
+const intentOptions = kind === 'updates' ? updateIntents : contactIntents;
+const singleIntent = kind === 'sponsor' ? 'sponsorship' : kind === 'investor' ? 'investor-participation' : kind === 'newsletter' ? 'newsletter' : undefined;
+const intentValue = singleIntent ?? (intentOptions.some(item => item.value === requestedIntent) ? requestedIntent : 'general');
+const investorOptions = [{ value: 'venture-capital', label: 'Venture capital' }, { value: 'corporate-venture', label: 'Corporate venture capital' }, { value: 'angel', label: 'Angel investor' }, { value: 'family-office', label: 'Family office' }, { value: 'private-equity', label: 'Private equity' }, { value: 'other-investor', label: 'Other active investor' }];
+const messageLabel = kind === 'sponsor' ? 'Who do you want to reach, and what are your goals?' : kind === 'investor' ? 'Tell us about your investment focus' : 'How can we help?';
+---
+
+<section class="lead-panel" aria-labelledby={`${id}-heading`}>
+  <h2 id={`${id}-heading`}>{heading ?? titles[kind]}</h2>
+  {isLocal && <p class="lead-mode" data-form-mode="local"><strong>Preview form.</strong> Submissions are saved on this preview’s server. They are not sent to youngStartup Ventures and do not create an email subscription. Use test details when trying the form.</p>}
+  {kind === 'investor' && <p class="lead-intro">Tell us about your participation interest. This enquiry is separate from investor approval or event registration. Individual investors are welcome to describe their focus.</p>}
+  <p class="lead-required">Fields marked <span aria-hidden="true">*</span> are required.</p>
+  <form action="/api/leads/" method="post" data-lead-form data-kind={kind} aria-labelledby={`${id}-heading`}>
+    <input type="hidden" name="kind" value={kind} />
+    <input type="hidden" name="requestId" value={crypto.randomUUID()} />
+    <input type="hidden" name="sourcePath" value={Astro.url.pathname} />
+    {singleIntent && <input type="hidden" name="intent" value={singleIntent} />}
+    {kind === 'newsletter' && <input type="hidden" name="event" value="general" />}
+    <div class="form-honeypot" aria-hidden="true">
+      <label for={`${id}-website`}>Leave this field empty</label>
+      <input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" maxlength="200" />
+    </div>
+    <div class="form-error-summary" data-error-summary role="alert" tabindex="-1" hidden></div>
+    <fieldset class="lead-fieldset">
+      <legend class="form-sr-only">Your {subscription ? 'update preferences' : 'enquiry details'}</legend>
+      <div class="lead-fields">
+        <div class="lead-field">
+          <label for={`${id}-name`}>Name {!subscription ? <span aria-hidden="true">*</span> : <span class="field-optional">(optional)</span>}</label>
+          <input id={`${id}-name`} name="name" type="text" autocomplete="name" maxlength="120" required={!subscription} aria-describedby={`${id}-name-error`} />
+          <span id={`${id}-name-error`} class="field-error" data-field-error="name"></span>
+        </div>
+        <div class="lead-field">
+          <label for={`${id}-email`}>{subscription ? 'Email' : 'Email address'} <span aria-hidden="true">*</span></label>
+          <input id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby={`${id}-email-error`} />
+          <span id={`${id}-email-error`} class="field-error" data-field-error="email"></span>
+        </div>
+        {!subscription && <div class="lead-field">
+          <label for={`${id}-organization`}>Company or organisation {kind === 'sponsor' ? <span aria-hidden="true">*</span> : <span class="field-optional">(optional)</span>}</label>
+          <input id={`${id}-organization`} name="organization" type="text" autocomplete="organization" maxlength="160" required={kind === 'sponsor'} aria-describedby={`${id}-organization-error`} />
+          <span id={`${id}-organization-error`} class="field-error" data-field-error="organization"></span>
+        </div>}
+        {kind !== 'newsletter' && <div class="lead-field">
+          <label for={`${id}-event`}>Event <span aria-hidden="true">*</span></label>
+          <select id={`${id}-event`} name="event" required aria-describedby={`${id}-event-error`}>
+            {eventOptions.map(option => <option value={option.value} selected={option.value === eventValue}>{option.label}</option>)}
+          </select>
+          <span id={`${id}-event-error`} class="field-error" data-field-error="event"></span>
+        </div>}
+        {!singleIntent && <div class="lead-field lead-field-wide">
+          <label for={`${id}-intent`}>{kind === 'updates' ? 'Which updates would you like?' : 'Reason for your enquiry'} <span aria-hidden="true">*</span></label>
+          <select id={`${id}-intent`} name="intent" required aria-describedby={`${id}-intent-error`}>
+            {intentOptions.map(option => <option value={option.value} selected={option.value === intentValue}>{option.label}</option>)}
+          </select>
+          <span id={`${id}-intent-error`} class="field-error" data-field-error="intent"></span>
+        </div>}
+        {kind === 'investor' && <div class="lead-field lead-field-wide">
+          <label for={`${id}-investorType`}>Investor type <span aria-hidden="true">*</span></label>
+          <select id={`${id}-investorType`} name="investorType" required aria-describedby={`${id}-investorType-error`}>
+            <option value="">Choose an investor type</option>
+            {investorOptions.map(option => <option value={option.value}>{option.label}</option>)}
+          </select>
+          <span id={`${id}-investorType-error`} class="field-error" data-field-error="investorType"></span>
+        </div>}
+        {!subscription && <div class="lead-field lead-field-wide">
+          <label for={`${id}-message`}>{messageLabel} <span aria-hidden="true">*</span></label>
+          <textarea id={`${id}-message`} name="message" rows="5" required minlength="10" maxlength="3000" aria-describedby={`${id}-message-hint ${id}-message-error`}></textarea>
+          <small id={`${id}-message-hint`}>Up to 3,000 characters. Please avoid confidential pitch material, payment details or sensitive personal information.</small>
+          <span id={`${id}-message-error`} class="field-error" data-field-error="message"></span>
+        </div>}
+      </div>
+      {subscription && <div class="lead-check">
+        <input id={`${id}-subscriptionPermission`} name="subscriptionPermission" type="checkbox" value="true" required aria-describedby={`${id}-subscriptionPermission-error`} />
+        <label for={`${id}-subscriptionPermission`}>{kind === 'newsletter' ? 'I would like to receive the youngStartup Ventures newsletter by email.' : 'I would like to receive email updates for the event and topic selected above.'} <span aria-hidden="true">*</span> I can unsubscribe from future emails.</label>
+        <span id={`${id}-subscriptionPermission-error`} class="field-error" data-field-error="subscriptionPermission"></span>
+      </div>}
+      {kind !== 'newsletter' && <div class="lead-check">
+        <input id={`${id}-marketingPermission`} name="marketingPermission" type="checkbox" value="true" aria-describedby={`${id}-marketingPermission-error`} />
+        <label for={`${id}-marketingPermission`}>Also send me general youngStartup Ventures news and opportunities by email. <span class="field-optional">Optional; separate from this request.</span></label>
+        <span id={`${id}-marketingPermission-error`} class="field-error" data-field-error="marketingPermission"></span>
+      </div>}
+      <p class="lead-privacy">Your details are used to handle this request and the email preferences you choose. Read the <a href="/privacy/">privacy notice</a>. Submitting an enquiry does not purchase a pass or reserve a presentation place.</p>
+      <button class="button lead-submit" type="submit" data-submit-label={buttons[kind]}>{buttons[kind]} <span aria-hidden="true">↗</span></button>
+      <noscript><p class="lead-privacy">Your receipt will open on a separate page after submission.</p></noscript>
+    </fieldset>
+    <div class="form-status" data-form-status role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
+    <button type="button" class="button button-secondary lead-again" data-form-again hidden>Start another request</button>
+    <p class="lead-fallback">For the existing service, use the contact options at <a href="https://youngstartup.com/contact-us/">youngstartup.com</a>.</p>
+  </form>
+</section>
+
+<script>
+  import '../scripts/forms';
+</script>
+
+<style>
+  .lead-panel { padding: clamp(1.35rem, 4vw, 3rem); background: #1a1d1b; border: 1px solid #737a72; border-radius: 4px; color: #f3f1ec; }
+  .lead-panel h2 { margin: 0 0 1.2rem; max-width: 24ch; font-size: clamp(1.55rem, 3vw, 2.3rem); line-height: 1.16; letter-spacing: -.035em; }
+  .lead-mode { border-left: 3px solid #737a72; padding: .8rem 1rem; background: #252925; font-size: 1rem; line-height: 1.6; margin: 0 0 1.4rem; }
+  .lead-intro, .lead-required { color: #b9bdb6; line-height: 1.65; }
+  .lead-required { font-size: .875rem; margin: 0 0 1rem; }
+  .lead-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .lead-fieldset:disabled { opacity: .75; }
+  .lead-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.4rem; }
+  .lead-field { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+  .lead-field-wide { grid-column: 1 / -1; }
+  .lead-field label { font-size: .9rem; font-weight: 600; }
+  .field-optional { color: #b9bdb6; font-size: .875rem; font-weight: 400; }
+  .lead-field input, .lead-field select, .lead-field textarea { width: 100%; min-height: 48px; padding: .7rem .85rem; color: #f3f1ec; background: #111312; border: 1px solid #737a72; border-radius: 3px; font: inherit; font-size: 1rem; box-sizing: border-box; }
+  .lead-field textarea { resize: vertical; min-height: 9rem; }
+  .lead-field select { color-scheme: dark; }
+  .lead-field input:focus-visible, .lead-field select:focus-visible, .lead-field textarea:focus-visible, .lead-check input:focus-visible { outline: 3px solid #f4ce7d; outline-offset: 3px; }
+  .lead-field [aria-invalid='true'] { border-color: #ffc3b7; }
+  .lead-field small { font-size: .875rem; line-height: 1.6; color: #b9bdb6; }
+  .field-error { color: #ffc3b7; font-size: .875rem; line-height: 1.5; }
+  .field-error:empty { display: none; }
+  .lead-check { display: grid; grid-template-columns: 24px 1fr; gap: .55rem .7rem; margin-top: 1.3rem; align-items: start; }
+  .lead-check input { margin: .12rem 0 0; min-width: 24px; min-height: 24px; accent-color: #f3f1ec; }
+  .lead-check label { font-size: 1rem; line-height: 1.6; cursor: pointer; }
+  .lead-check .field-error { grid-column: 2; }
+  .lead-privacy, .lead-fallback { font-size: 1rem; color: #b9bdb6; line-height: 1.7; margin: 1.3rem 0; }
+  .lead-panel a { color: #f3f1ec; text-decoration: underline; text-underline-offset: .2em; }
+  .lead-submit { margin-top: .3rem; }
+  .lead-submit:disabled { cursor: wait; }
+  .form-status:not(:empty), .form-error-summary { padding: 1rem; border: 1px solid #737a72; background: #252925; margin: 1.2rem 0; line-height: 1.65; overflow-wrap: anywhere; }
+  .form-error-summary { border-color: #e7a291; background: #30201c; }
+  .form-status:focus, .form-error-summary:focus { outline: 3px solid #f4ce7d; outline-offset: 4px; }
+  .lead-again { margin-top: .25rem; }
+  [hidden] { display: none !important; }
+  .form-honeypot, .form-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  @media (max-width: 620px) { .lead-fields { grid-template-columns: 1fr; } .lead-submit, .lead-again { width: 100%; } }
+</style>

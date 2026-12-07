@@ -1,0 +1,7 @@
+---
+import { getTicketAction } from '../data/site';
+const { href: ticketHref, label: ticketLabel } = getTicketAction();
+interface Props { title?: string; description?: string; }
+const { title = 'Find your next Venture Summit.', description = 'Explore the investors, programme and participation options. Choose the next step for your startup.' } = Astro.props;
+---
+<section class="cta-section"><div class="container cta-inner"><div><h2>{title}</h2><p>{description}</p></div><div class="button-group"><a href={ticketHref} class="button">{ticketLabel}</a><a href="/startups/apply/" class="button button-secondary">Apply to Present</a></div></div></section>

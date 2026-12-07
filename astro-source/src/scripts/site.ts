@@ -1,0 +1,30 @@
+const menu = document.querySelector<HTMLDialogElement>('#mobile-navigation');
+const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+if (menu && toggle) {
+  toggle.addEventListener('click', () => { menu.showModal(); toggle.setAttribute('aria-expanded', 'true'); document.documentElement.classList.add('dialog-open'); });
+  menu.querySelector('.menu-close')?.addEventListener('click', () => menu.close());
+  menu.addEventListener('close', () => { toggle.setAttribute('aria-expanded', 'false'); document.documentElement.classList.remove('dialog-open'); toggle.focus(); });
+  menu.addEventListener('click', event => { if (event.target === menu) { const r = menu.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) menu.close(); } });
+}
+
+document.querySelectorAll<HTMLElement>('[data-directory]').forEach(directory => {
+  const search = directory.querySelector<HTMLInputElement>('[data-directory-search]');
+  const filter = directory.querySelector<HTMLSelectElement>('[data-directory-filter]');
+  const items = [...directory.querySelectorAll<HTMLElement>('[data-directory-item]')];
+  const count = directory.querySelector<HTMLElement>('[data-directory-count]');
+  const empty = directory.querySelector<HTMLElement>('[data-directory-empty]');
+  function update() {
+    const query = (search?.value || '').trim().toLowerCase();
+    let visible = 0;
+    for (const item of items) {
+      const matchesQuery = (item.dataset.search || item.textContent || '').toLowerCase().includes(query);
+      const matchesFilter = !filter?.value || item.dataset.category === filter.value;
+      item.hidden = !(matchesQuery && matchesFilter);
+      if (!item.hidden) visible++;
+    }
+    if (count) count.textContent = `${visible} ${visible === 1 ? 'result' : 'results'}`;
+    if (empty) empty.hidden = visible !== 0;
+  }
+  search?.addEventListener('input', update);
+  filter?.addEventListener('change', update);
+});

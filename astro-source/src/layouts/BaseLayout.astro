@@ -1,0 +1,48 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Consent from '../components/Consent.astro';
+import { brand, isSiteLive } from '../data/site';
+interface Props { title: string; description: string; image?: string; noindex?: boolean; schema?: Record<string, unknown> | Record<string, unknown>[]; }
+const { title, description, image = '/og-image.png', noindex = false, schema } = Astro.props;
+const fullTitle = title.includes('youngStartup') ? title : `${title} | youngStartup Ventures`;
+const canonical = new URL(Astro.url.pathname, brand.site).href;
+const imageUrl = new URL(image, brand.site).href;
+const baseSchema = { '@context': 'https://schema.org', '@type': 'Organization', name: brand.name, url: brand.site, logo: `${brand.site}/images/ysv-wordmark.webp` };
+const jsonLd = JSON.stringify(schema || baseSchema).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#111312" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex || !isSiteLive ? 'noindex, nofollow' : 'index, follow'} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={jsonLd} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <Header />
+    <main id="main-content" tabindex="-1"><slot /></main>
+    <Footer />
+    <Consent />
+    <script src="../scripts/site.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { resources, getResourceBySlug, resourceReadingMinutes } from '../../data/resources';
+
+const resource = getResourceBySlug(Astro.params.slug);
+if (!resource) Astro.response.status = 404;
+
+const publishedLabel = resource
+  ? new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${resource.publishedAt}T12:00:00Z`))
+  : '';
+const articleSchema = resource ? {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: resource.title,
+  description: resource.description,
+  datePublished: resource.publishedAt,
+  author: { '@type': 'Organization', name: resource.publisher },
+  publisher: { '@type': 'Organization', name: resource.publisher, url: 'https://youngstartup.com/' },
+  mainEntityOfPage: `https://youngstartup.com/resources/${resource.slug}/`,
+} : undefined;
+---
+
+<BaseLayout title={resource ? `${resource.title} | youngStartup Ventures` : 'Guide not found | youngStartup Ventures'} description={resource?.description ?? 'This guide could not be found. Explore the Venture Summit preparation resources.'} noindex={!resource} schema={articleSchema}>
+  {resource ? (
+    <>
+      <PageHero title={resource.title} intro={resource.intro}>
+        <div class="article-meta">
+          <span>Published by {resource.publisher}</span>
+          <time datetime={resource.publishedAt}>{publishedLabel}</time>
+          <span>About {resourceReadingMinutes(resource)} minutes to read</span>
+        </div>
+      </PageHero>
+
+      <div class="container section">
+        <div class="article-layout">
+          <article class="prose" aria-label={resource.title}>
+            <nav class="article-contents" aria-label="In this guide">
+              <h2>In this guide</h2>
+              <ul>{resource.sections.map((section) => <li><a href={`#${section.id}`}>{section.title}</a></li>)}</ul>
+            </nav>
+            {resource.sections.map((section) => (
+              <section aria-labelledby={section.id}>
+                <h2 id={section.id}>{section.title}</h2>
+                {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                {section.example && <div class="notice"><h3>{section.example.title}</h3><p>{section.example.text}</p></div>}
+                {section.items && <ul>{section.items.map((item) => <li>{item}</li>)}</ul>}
+              </section>
+            ))}
+            <p><a class="text-link" href="/resources/">Explore all startup resources</a></p>
+          </article>
+
+          <aside class="article-aside" aria-label="Related resources and next steps">
+            <h2>Your next step</h2>
+            <p>{resource.action.description}</p>
+            <a href={resource.action.href}>{resource.action.label}</a>
+            <h2>Related guides</h2>
+            {resources.filter((item) => item.slug !== resource.slug).map((item) => <a href={`/resources/${item.slug}/`}>{item.title}</a>)}
+            <h2>Planning your participation?</h2>
+            <a href="/events/vsw27/registration/">Explore startup passes</a>
+            <a href="/startups/apply/">Apply to present</a>
+            <a href="/faq/">Venture Summit FAQs</a>
+          </aside>
+        </div>
+      </div>
+
+      <section class="section section-border" aria-labelledby="guide-next-step">
+        <div class="container split">
+          <div class="prose"><h2 id="guide-next-step">Choose your next step</h2><p>{resource.action.description}</p></div>
+          <div class="button-group"><a class="button" href={resource.action.href}>{resource.action.label}</a><a class="button button-secondary" href="/resources/">More Startup Guides</a></div>
+        </div>
+      </section>
+    </>
+  ) : (
+    <>
+      <PageHero title="That guide could not be found" intro="The link may have changed, or the guide may no longer be available. Explore the current startup resources or find your next Venture Summit.">
+        <div class="button-group"><a class="button" href="/resources/">Explore Startup Resources</a><a class="button button-secondary" href="/summits/">Explore Summits</a></div>
+      </PageHero>
+    </>
+  )}
+</BaseLayout>
+
+<style>
+  .article-contents { border-block: 1px solid var(--line); margin-bottom: 3rem; padding-block: 1.5rem; }
+  .article-contents h2 { font-size: 1.15rem; letter-spacing: -.02em; margin: 0 0 1rem; }
+  .article-contents ul { margin-bottom: 0; }
+  .article-contents li { margin-bottom: .65rem; }
+  .article-contents li:last-child { margin-bottom: 0; }
+  .article-aside h2:not(:first-child) { margin-top: 2rem; }
+  article > section + section { margin-top: 3rem; }
+  article > section > h2 { margin-top: 0; }
+  article > p:last-child { margin-top: 3rem; }
+</style>

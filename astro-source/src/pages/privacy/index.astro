@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+const local = process.env.YSV_FORM_MODE !== 'webhook';
+---
+<BaseLayout title="Privacy notice | youngStartup Ventures" description="How this website build handles enquiries, email preferences and local privacy choices.">
+  <PageHero title="Privacy notice" intro="Understand what this website collects, how requests are handled and which choices remain in your control." />
+  <section class="section-tight"><div class="container prose">
+    <div class="notice"><h2>About this notice</h2><p>This is an implementation notice for the rebuilt website. It describes the features that exist in this build. The operating company’s legal identity, production service providers, retention schedule and privacy contact must be confirmed before public launch. This notice is not a legal compliance certification.</p></div>
+    <h2>Information you choose to provide</h2>
+    <p>Enquiry forms collect your name, email address, selected event, reason for contacting us and message. Sponsorship enquiries also require your company or organisation. Investor enquiries ask for your investor type and investment focus; an individual investor can leave the organisation field blank. Update and newsletter requests require an email address and a separate choice to receive the selected communications.</p>
+    <p>We record the page path, request reference, submission time and the permissions you select. We do not include page-query parameters, pitch files, payment details or analytics identifiers in a form submission. Please do not send sensitive personal information or confidential pitch material through these forms.</p>
+    <h2>What happens when you submit</h2>
+    {local ? <p><strong>This deployment is in local preview mode.</strong> A valid submission is saved to a private database on the preview server. The application does not send it to youngStartup Ventures or an email platform. A local receipt is not a sent enquiry, active subscription, purchased ticket or presentation application.</p> : <p><strong>This deployment uses a connected submission service.</strong> Valid requests are recorded privately and sent to the receiver configured by the site operator. The website reports receipt only after that receiver accepts the request. If delivery cannot be confirmed, the form reports an error and allows a retry using the same reference. A signup request alone is not confirmation of an active email subscription.</p>}
+    <p>The private record supports request handling, retries and duplicate prevention. A valid request is recorded only after you submit; simply opening a form does not create a lead. There is no public endpoint for browsing submissions.</p>
+    <h2>Email choices</h2>
+    <p>Event updates are tied to the event and topic you select. General marketing permission is optional and separate from an enquiry or event-update request. No marketing checkbox is selected in advance. Cookie preferences do not subscribe you to email. An operational email provider and working unsubscribe process must be connected and verified before real subscriptions are offered.</p>
+    <h2>Browser storage and measurement</h2>
+    <p>The application stores a versioned privacy preference in your browser’s local storage when you make a choice. It does not install an analytics or advertising service. See the <a href="/cookies/">cookie notice</a> for the exact storage entry and duration. Form names, email addresses, messages and other personal details are not sent to analytics by this application.</p>
+    <p>The form endpoint uses short-lived, in-memory rate limits to control repeated submissions. It hashes the connection address for that purpose and does not store that address in the lead record. Hosting infrastructure may maintain separate operational logs; the production operator must document its actual logging and retention.</p>
+    <h2>Recipients and external services</h2>
+    <p>The server operator can access private submission records. In connected mode, the configured receiver also receives the submitted fields and permissions. The production version of this notice must identify the responsible organisation, relevant service providers and any applicable international processing arrangements.</p>
+    <p>Ticketing, application portals and the existing youngstartup.com website are separate destinations. When you follow those links, review the destination’s privacy information before providing details. Their data practices are not controlled by this preview’s cookie settings.</p>
+    <h2>Retention and removal</h2>
+    <p>This development build does not yet run an automatic retention schedule. Local test records remain until the server operator removes them. Use fictional test details while reviewing the preview. Before production, the operator must set and implement an appropriate retention period for enquiries, delivery records and marketing preferences, including deletion and backup handling.</p>
+    <h2>Your questions and choices</h2>
+    <p>You can change browser preferences using <button class="text-link" type="button" data-cookie-settings>Cookie settings</button> and clear this site’s data in your browser. To request access, correction or deletion of preview submissions, contact the person or team that supplied this preview and provide your receipt reference. Avoid sending additional sensitive information.</p>
+    <p>For requests about the existing youngStartup Ventures service, use the <a href="https://youngstartup.com/contact-us/">official contact options</a>. The preview’s local form does not deliver privacy requests to that team. A verified privacy contact and the applicable rights process must be published here before launch.</p>
+    <h2>Changes to this notice</h2>
+    <p>Review this notice whenever a form, service provider, measurement tool or data-handling practice changes. The public notice must reflect the deployed system, rather than planned features.</p>
+  </div></section>
+</BaseLayout>

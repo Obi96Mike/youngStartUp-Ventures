@@ -1,0 +1,33 @@
+{
+  "source": "YSV Astro rebuild 1.0.0",
+  "exportedAt": "2026-12-07T11:33:58.480Z",
+  "publicRoutes": 37,
+  "pageEntries": 46,
+  "assetEntries": 25,
+  "inlineScriptsVerified": 88,
+  "handlerRequests": 46,
+  "networkRequests": 0,
+  "listeningServers": 0,
+  "formMode": "validation-only",
+  "formEntriesSaved": false,
+  "formMessagesSent": false,
+  "modifications": {
+    "Submissions are saved on this preview’s server. They are not sent to youngStartup Ventures and do not create an email subscription. Use test details when trying the form.": 12,
+    "Your details are used to handle this request and the email preferences you choose.": 12,
+    "Your receipt will open on a separate page after submission.": 12,
+    "Submitting your request. Please keep this page open.": 12,
+    "Request recorded": 12,
+    "Reference: ": 12,
+    "We record the page path, request reference, submission time and the permissions you select. We do not include page-query parameters, pitch files, payment details or analytics identifiers in a form submission. Please do not send sensitive personal information or confidential pitch material through these forms.": 1,
+    "<strong>This deployment is in local preview mode.</strong> A valid submission is saved to a private database on the preview server. The application does not send it to youngStartup Ventures or an email platform. A local receipt is not a sent enquiry, active subscription, purchased ticket or presentation application.": 1,
+    "The private record supports request handling, retries and duplicate prevention. A valid request is recorded only after you submit; simply opening a form does not create a lead. There is no public endpoint for browsing submissions.": 1,
+    "The form endpoint uses short-lived, in-memory rate limits to control repeated submissions. It hashes the connection address for that purpose and does not store that address in the lead record. Hosting infrastructure may maintain separate operational logs; the production operator must document its actual logging and retention.": 1,
+    "The server operator can access private submission records. In connected mode, the configured receiver also receives the submitted fields and permissions. The production version of this notice must identify the responsible organisation, relevant service providers and any applicable international processing arrangements.": 1,
+    "This development build does not yet run an automatic retention schedule. Local test records remain until the server operator removes them. Use fictional test details while reviewing the preview. Before production, the operator must set and implement an appropriate retention period for enquiries, delivery records and marketing preferences, including deletion and backup handling.": 1,
+    "To request access, correction or deletion of preview submissions, contact the person or team that supplied this preview and provide your receipt reference. Avoid sending additional sensitive information.": 1,
+    "Form submissions are saved on the server, not in browser storage.": 1,
+    "The preview explains when a request is only saved locally. In that mode, no enquiry is sent to youngStartup Ventures and no email subscription is created. In connected mode, a successful receipt means the configured submission receiver accepted the request; it does not approve investor eligibility or a presentation place.": 1
+  },
+  "pagesBytes": 904987,
+  "assetsBytes": 1324870
+}

@@ -1,0 +1,221 @@
+import test, { type TestContext } from 'node:test';
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { existsSync, mkdtempSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { handleLeadRequest, LeadRateLimiter, validateLead, type LeadRequestOptions } from '../src/lib/leads.ts';
+
+const origin = 'https://preview.example.test';
+function payload(overrides: Record<string, unknown> = {}) {
+  return { kind: 'contact', name: 'Test Founder', email: 'founder@example.test', organization: 'Example Test Company', event: 'vsw27', intent: 'general', message: 'A fictional test enquiry about startup attendance.', investorType: '', marketingPermission: false, subscriptionPermission: false, sourcePath: '/contact-us/', requestId: randomUUID(), website: '', ...overrides };
+}
+function request(data: unknown, extraHeaders: Record<string, string> = {}) {
+  return new Request(`${origin}/api/leads/`, { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', Accept: 'application/json', ...extraHeaders }, body: JSON.stringify(data) });
+}
+function setup(t: TestContext, overrides: LeadRequestOptions = {}): LeadRequestOptions & { storePath: string } {
+  const folder = mkdtempSync(join(tmpdir(), 'ysv-form-test-'));
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  return { mode: 'local', storePath: join(folder, 'private', 'leads.sqlite'), clientAddress: '127.0.0.1', limiter: new LeadRateLimiter(), ...overrides };
+}
+function stored(path: string) {
+  const db = new DatabaseSync(path, { readOnly: true });
+  try { return db.prepare('SELECT id, status, payload_json FROM leads').all(); } finally { db.close(); }
+}
+
+test('validation keeps individual investors eligible and marketing optional', () => {
+  const result = validateLead(payload({ kind: 'investor', intent: 'investor-participation', organization: '', investorType: 'angel' }));
+  assert.deepEqual(result.errors, {});
+  assert.equal(result.value?.marketingPermission, false);
+  assert.equal(result.value?.organization, '');
+});
+
+test('updates require explicit subscription permission and reject past-event subscriptions', () => {
+  const input = payload({ kind: 'updates', intent: 'ticket', name: '', message: '' });
+  assert.ok(validateLead(input).errors.subscriptionPermission);
+  assert.ok(validateLead({ ...input, subscriptionPermission: true, event: 'nyvs26' }).errors.event);
+  const valid = validateLead({ ...input, subscriptionPermission: true, intent: 'venture-nurturing' });
+  assert.equal(valid.value?.intent, 'nurturing');
+  assert.equal(valid.value?.marketingPermission, false);
+});
+
+test('valid local submission is privately persisted and explicitly not sent', async t => {
+  const options = setup(t);
+  assert.equal(existsSync(options.storePath), false);
+  const response = await handleLeadRequest(request(payload()), options);
+  assert.equal(response.status, 201);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  const result = await response.json();
+  assert.equal(result.code, 'saved_locally');
+  assert.match(result.message, /not been sent/);
+  assert.match(result.message, /no email subscription/);
+  const rows = stored(options.storePath);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0]?.status, 'local');
+  assert.equal(statSync(options.storePath).mode & 0o777, 0o600);
+});
+
+test('invalid data and honeypots never create a database', async t => {
+  const options = setup(t);
+  const invalid = await handleLeadRequest(request(payload({ email: 'not-an-email', message: 'short' })), options);
+  assert.equal(invalid.status, 422);
+  const result = await invalid.json();
+  assert.ok(result.fieldErrors.email);
+  assert.ok(result.fieldErrors.message);
+  const honeypot = await handleLeadRequest(request(payload({ website: 'automated-input' })), options);
+  assert.equal(honeypot.status, 422);
+  assert.equal(existsSync(options.storePath), false);
+});
+
+test('cross-origin, absent-origin and cross-site requests are rejected before persistence', async t => {
+  const options = setup(t);
+  const rejectedHeaders: Record<string, string>[] = [{ Origin: 'https://other.example.test' }, { Origin: '' }, { 'Sec-Fetch-Site': 'cross-site' }];
+  for (const headers of rejectedHeaders) {
+    const response = await handleLeadRequest(request(payload(), headers), options);
+    assert.equal(response.status, 403);
+  }
+  assert.equal(existsSync(options.storePath), false);
+});
+
+test('GET cannot list private submissions', async t => {
+  const options = setup(t);
+  const response = await handleLeadRequest(new Request(`${origin}/api/leads/`), options);
+  assert.equal(response.status, 405);
+  assert.equal(existsSync(options.storePath), false);
+});
+
+test('body size is bounded with and without a Content-Length header', async t => {
+  const options = setup(t);
+  const large = payload({ message: 'x'.repeat(20_000) });
+  assert.equal((await handleLeadRequest(request(large), options)).status, 413);
+  assert.equal((await handleLeadRequest(request(payload(), { 'Content-Length': '99999' }), options)).status, 413);
+  assert.equal(existsSync(options.storePath), false);
+});
+
+test('unsupported, malformed and duplicate-field bodies fail safely', async t => {
+  const options = setup(t);
+  assert.equal((await handleLeadRequest(request(payload(), { 'Content-Type': 'text/plain' }), options)).status, 415);
+  const broken = new Request(`${origin}/api/leads/`, { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: '{broken' });
+  assert.equal((await handleLeadRequest(broken, options)).status, 400);
+  const duplicate = new Request(`${origin}/api/leads/`, { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'email=one%40example.test&email=two%40example.test' });
+  assert.equal((await handleLeadRequest(duplicate, options)).status, 400);
+  assert.equal(existsSync(options.storePath), false);
+});
+
+test('idempotent retry and equivalent new request share one receipt; changed content conflicts', async t => {
+  const options = setup(t);
+  const input = payload();
+  const first = await (await handleLeadRequest(request(input), options)).json();
+  const repeat = await (await handleLeadRequest(request(input), options)).json();
+  const equivalent = await (await handleLeadRequest(request({ ...input, requestId: randomUUID(), sourcePath: '/startups/' }), options)).json();
+  assert.equal(repeat.receipt, first.receipt);
+  assert.equal(equivalent.receipt, first.receipt);
+  assert.equal(repeat.duplicate, true);
+  assert.equal(stored(options.storePath).length, 1);
+  const conflict = await handleLeadRequest(request({ ...input, message: 'A different fictional enquiry with the same reference.' }), options);
+  assert.equal(conflict.status, 409);
+});
+
+test('header and payload request references must agree', async t => {
+  const options = setup(t);
+  const response = await handleLeadRequest(request(payload(), { 'Idempotency-Key': randomUUID() }), options);
+  assert.equal(response.status, 409);
+  assert.equal(existsSync(options.storePath), false);
+});
+
+test('rate limit returns retry guidance and expires', async t => {
+  let clock = 1_800_000_000_000;
+  const options = setup(t, { now: () => clock });
+  const input = payload();
+  for (let attempt = 0; attempt < 8; attempt++) assert.ok((await handleLeadRequest(request(input), options)).ok);
+  const limited = await handleLeadRequest(request(input), options);
+  assert.equal(limited.status, 429);
+  assert.ok(Number(limited.headers.get('retry-after')) > 0);
+  clock += 10 * 60_000;
+  assert.ok((await handleLeadRequest(request(input), options)).ok);
+});
+
+test('webhook must be configured securely before any data is stored', async t => {
+  const options = setup(t, { mode: 'webhook', webhookUrl: 'http://insecure.example.test/receive' });
+  const response = await handleLeadRequest(request(payload()), options);
+  assert.equal(response.status, 503);
+  assert.equal(existsSync(options.storePath), false);
+});
+
+test('connected success follows receiver acceptance and repeat never sends twice', async t => {
+  let calls = 0;
+  let sent: Record<string, unknown> | undefined;
+  const options = setup(t, { mode: 'webhook', webhookUrl: 'https://receiver.example.test/leads', webhookToken: 'test-only-secret', fetcher: (async (_url, init) => {
+    calls++;
+    const headers = new Headers(init?.headers);
+    assert.equal(headers.get('authorization'), 'Bearer test-only-secret');
+    assert.match(headers.get('idempotency-key') ?? '', /^YSV-/);
+    assert.equal(init?.redirect, 'error');
+    sent = JSON.parse(String(init?.body));
+    return new Response(null, { status: 202 });
+  }) as typeof fetch });
+  const input = payload({ kind: 'newsletter', name: '', event: 'general', intent: 'newsletter', message: '', subscriptionPermission: true });
+  const first = await handleLeadRequest(request(input), options);
+  const result = await first.json();
+  assert.equal(first.status, 201);
+  assert.equal(result.code, 'received');
+  assert.equal(sent?.subscriptionPermission, true);
+  assert.equal(sent?.marketingPermission, false);
+  assert.equal(stored(options.storePath)[0]?.status, 'delivered');
+  await handleLeadRequest(request(input), options);
+  assert.equal(calls, 1);
+  assert.doesNotMatch(JSON.stringify(result), /test-only-secret/);
+});
+
+test('failed delivery stays failed, preserves retry identity and can subsequently succeed', async t => {
+  const keys: string[] = [];
+  let accepted = false;
+  const options = setup(t, { mode: 'webhook', webhookUrl: 'https://receiver.example.test/leads', fetcher: (async (_url, init) => {
+    keys.push(new Headers(init?.headers).get('idempotency-key') ?? '');
+    return new Response(null, { status: accepted ? 204 : 502 });
+  }) as typeof fetch });
+  const input = payload();
+  const failure = await handleLeadRequest(request(input), options);
+  assert.equal(failure.status, 503);
+  assert.equal((await failure.json()).code, 'delivery_unconfirmed');
+  assert.equal(stored(options.storePath)[0]?.status, 'failed');
+  accepted = true;
+  assert.equal((await handleLeadRequest(request(input), options)).status, 201);
+  assert.equal(keys.length, 2);
+  assert.equal(keys[0], keys[1]);
+  assert.equal(stored(options.storePath).length, 1);
+  assert.equal(stored(options.storePath)[0]?.status, 'delivered');
+});
+
+test('concurrent duplicate waits instead of sending a second webhook request', async t => {
+  let finish: (() => void) | undefined;
+  let started: (() => void) | undefined;
+  const began = new Promise<void>(resolve => { started = resolve; });
+  const hold = new Promise<void>(resolve => { finish = resolve; });
+  let calls = 0;
+  const options = setup(t, { mode: 'webhook', webhookUrl: 'https://receiver.example.test/leads', fetcher: (async () => { calls++; started?.(); await hold; return new Response(null, { status: 204 }); }) as typeof fetch });
+  const input = payload();
+  const first = handleLeadRequest(request(input), options);
+  await began;
+  const second = await handleLeadRequest(request(input), options);
+  assert.equal(second.status, 409);
+  assert.equal((await second.json()).code, 'request_in_progress');
+  finish?.();
+  assert.equal((await first).status, 201);
+  assert.equal(calls, 1);
+});
+
+test('native form receives a readable HTML receipt without exposing entered content', async t => {
+  const options = setup(t);
+  const input = payload({ message: '<script>alert("not executable")</script> Fictional test content.' });
+  const data = new URLSearchParams(Object.entries(input).map(([key, value]) => [key, String(value)]));
+  const response = await handleLeadRequest(new Request(`${origin}/api/leads/`, { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'text/html' }, body: data }), options);
+  assert.equal(response.status, 201);
+  assert.match(response.headers.get('content-type') ?? '', /text\/html/);
+  const html = await response.text();
+  assert.match(html, /Your request receipt/);
+  assert.doesNotMatch(html, /<script>|founder@example/);
+  assert.match(response.headers.get('content-security-policy') ?? '', /default-src 'none'/);
+  assert.match(String(stored(options.storePath)[0]?.payload_json), /not executable/);
+});

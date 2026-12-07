@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import LeadForm from '../../../components/LeadForm.astro';
+
+const portal = 'https://account.youngstartup.com/';
+---
+
+<BaseLayout title="Apply to Present | youngStartup Ventures" description="Prepare your startup for a Venture Summit presentation application. Review the event, selection process, participation terms and official application portal.">
+  <PageHero title="Apply to present at a Venture Summit" intro="Submit your startup for consideration as a Top Innovator. Choose your event, review its presentation terms and continue to the official application portal." />
+
+  <section class="section-tight" aria-labelledby="application-event">
+    <div class="container split">
+      <div>
+        <h2 id="application-event">Venture Summit West 2027</h2>
+        <p><time datetime="2027-05-18">May 18</time>–<time datetime="2027-05-19">19, 2027</time> · Mountain View, California</p>
+        <p>Computer History Museum</p>
+        <p><a class="text-link" href="/events/vsw27/">Review this summit</a></p>
+      </div>
+      <div class="prose">
+        <p>Check the available event applications and current submission terms in your youngStartup account. Select the summit you intend to participate in before submitting your company.</p>
+        <p><a class="button" href={portal}>Continue to Application Portal</a></p>
+        <p>This link takes you to <strong>account.youngstartup.com</strong>, the official youngStartup application portal. Your application is completed there.</p>
+        <p>Already started? <a href={portal}>Return to your application account</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="before-application">
+    <div class="container split">
+      <div class="prose">
+        <h2 id="before-application">Before you apply</h2>
+        <p>Review the current event’s selection criteria and prepare the company information and presentation materials requested in the portal. Applying is the first step in the selection process.</p>
+        <p>Use the requirements shown for your chosen event. The portal provides its required fields and any document-upload instructions.</p>
+        <p>If you need help with your account or the application, contact <a href="mailto:topinnovators@youngstartup.com">topinnovators@youngstartup.com</a>.</p>
+      </div>
+      <ul class="rule-list">
+        <li><h3>Know your company’s story</h3><p>Be ready to explain the problem, the customer, your product, your progress and what you want to achieve through the summit.</p></li>
+        <li><h3>Check the event fit</h3><p>Review the sector, stage and other criteria for the selected summit. Ask the team if your company’s circumstances need clarification.</p></li>
+        <li><h3>Review the financial commitment</h3><p>Check any application charge separately from the cost of participating if selected. Review included tickets, additional attendees and the terms attached to a presentation package.</p></li>
+        <li><h3>Keep your information appropriate</h3><p>Read the portal’s privacy and submission terms before providing company material. Use the application’s instructions for document formats and handling.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="application-process">
+    <div class="container">
+      <h2 id="application-process">What happens after you apply</h2>
+      <ol class="rule-list">
+        <li><h3>Submit your company</h3><p>Choose the summit and provide the information requested in its application. Keep the acknowledgement or reference issued by the portal.</p></li>
+        <li><h3>The team reviews your application</h3><p>The selection process considers your company, development, commercial progress, market and relevance to the event’s investors.</p></li>
+        <li><h3>Review your presentation offer</h3><p>If selected, review the presentation terms, costs and package before confirming participation. An application acknowledgement is not a selection decision.</p></li>
+        <li><h3>Prepare for your summit</h3><p>Follow the instructions provided for your presentation and included activities. Check the programme, travel arrangements and any meeting-service access.</p></li>
+      </ol>
+      <p><a class="text-link" href="/resources/">Read the summit preparation guides</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="application-other-routes">
+    <div class="container grid-2">
+      <div class="prose">
+        <h2 id="application-other-routes">Prefer to attend?</h2>
+        <p>You do not need to apply to present to explore startup attendance. Compare the available passes and choose the access that fits your plans.</p>
+        <a class="button button-secondary" href="/events/vsw27/registration/">Explore Startup Passes</a>
+      </div>
+      <div class="prose">
+        <h2>Looking for a past application?</h2>
+        <p class="notice">New York Venture Summit 2026 presentation applications are closed.</p>
+        <p>For an existing application, return to your account or contact application support. For a future presentation opportunity, review the <a href="/summits/">upcoming summits</a>.</p>
+        <a class="text-link" href={portal}>Open your application account</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="application-updates">
+    <div class="container">
+      <LeadForm kind="updates" heading="Hear about presentation opportunities" defaultEvent="vsw27" defaultIntent="application" />
+    </div>
+  </section>
+</BaseLayout>

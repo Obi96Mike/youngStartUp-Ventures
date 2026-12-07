@@ -1,0 +1,120 @@
+# youngStartup Ventures — Astro website
+
+A fresh website built from the approved YSV Website Rebuild Blueprint, Version 1.5. The project uses Astro 7.4.14, TypeScript and the standalone Node adapter. Its default is a dark, startup-focused local preview, with authentic YSV images and source-dated historical investor records.
+
+## Start on your Mac Desktop
+
+1. Extract the downloaded ZIP. It contains a folder named `ysv-website`.
+2. Move that folder onto your Desktop.
+3. Install Node.js **24 or newer** from [nodejs.org](https://nodejs.org/en/download) if it is not already installed. The project was built and checked on Node 24.22.3.
+4. Open Terminal and run:
+
+```sh
+cd "$HOME/Desktop/ysv-website"
+bash Start-YSV.command
+```
+
+The launcher installs dependencies on the first run, starts the site at **http://127.0.0.1:4321/** and opens your browser after its health check succeeds. It binds to your computer's loopback address. Keep Terminal open while using the website. Press **Control+C** in Terminal to stop it. Run the same command to start it again.
+
+If Terminal reports that port 4321 is occupied, stop your other development process or use the manual command with another port. The launcher does not terminate other applications or silently switch ports. If another YSV copy is already running, it asks you to stop that process before launching this folder.
+
+The folder also contains `Start-YSV.command`, which can be launched from Finder where your Mac permits local command files. The Terminal command above is the consistent way to start it. Do not enter your administrator password; this project does not require `sudo` or an administrator installation.
+
+### Windows Desktop
+
+Extract the ZIP and move `ysv-website` to your Desktop. Install Node.js 24 or newer, then double-click **`Start-YSV.cmd`** in that folder. Keep its terminal window open while using the website. The same local address and Control+C shutdown apply.
+
+You can also open a terminal in the extracted folder and run `npm ci`, followed by `npm run dev -- --host 127.0.0.1 --port 4321`. The app source is portable; native macOS and Windows startup have not been executed in the Linux build environment.
+
+### Manual commands
+
+```sh
+npm ci
+npm run dev -- --host 127.0.0.1 --port 4321
+```
+
+Use `npm ci` again if the dependency lockfile changes. Do not copy `node_modules` between Linux and macOS; the source archive deliberately excludes it.
+
+To build and run the standalone server:
+
+```sh
+npm run build
+```
+
+Then, in the same folder:
+
+```sh
+HOST=127.0.0.1 PORT=4321 npm start
+```
+
+`npm start` reads a local `.env` file if present. See `.env.example` for the supported settings. Copy the example only if you do not already have a local environment file; preserve any existing secrets.
+
+## Included pages
+
+There are **37 public content routes**, plus error, calendar and API endpoints:
+
+| Area | Routes |
+| --- | --- |
+| Home and summits | `/`, `/summits/` |
+| Startups | `/startups/`, `/startups/apply/`, `/startups/venture-nurturing/` |
+| Supporting participation | `/investors/`, `/partners/`, `/contact-us/` |
+| Company and community | `/about-us/`, `/alumni/`, `/testimonials/`, `/media/`, `/faq/` |
+| Resources | `/resources/` and three complete preparation guides |
+| Policies | `/privacy/`, `/cookies/`, `/terms/`, `/accessibility/` |
+| Venture Summit West 2027 | Overview, investors/speakers, agenda, passes, venue, FAQs, partners and startup participation |
+| New York Venture Summit 2026 | The same eight sections, with historical context and closed participation states |
+
+The global navigation is **Summits, Startups, Investors, Partners, Resources, About, Get Tickets**. The main startup actions are **Get Startup Tickets** and **Apply to Present**. Decorative eyebrows are omitted throughout the templates.
+
+## What works locally
+
+- Responsive page layouts, global navigation, mobile menu and event navigation.
+- Native accessible FAQ disclosures and a searchable historical investor directory.
+- Startup offer comparison with a dated, sourced price snapshot and official registration handoff.
+- Application guidance and handoff to the existing YSV account portal.
+- Contact, sponsor, investor, event-update and newsletter forms with server validation.
+- Private local SQLite receipts, duplicate prevention, retry handling and useful field errors.
+- Optional HTTPS webhook delivery with acceptance/error semantics and stable idempotency references.
+- Consent choices, a keyboard-accessible settings dialog, persistence, withdrawal and blocked-storage handling.
+- Event-timezone-aware promotion and an empty state when no upcoming event remains.
+- Calendar-date downloads, metadata, social image, canonical URLs, event/organization structured data, sitemap and robots controls.
+- Security response headers and Astro-generated CSP hashes in production builds.
+
+### Local form receipts are not delivery
+
+The default mode is `YSV_FORM_MODE=local`. A valid submission is stored privately in **`data/leads.sqlite`** on the computer running the server. The form explicitly says it is a local receipt: no message is sent to YSV, no email is issued, and no real subscription is created. Use fictional information for testing. The supplied archive contains no submitted records or credentials.
+
+For connected forms, configure an approved HTTPS receiver and set `YSV_FORM_MODE=webhook`. A successful receiver response means acceptance under the documented contract; it does not independently prove an email was sent or a marketing subscription activated. See [the launch guide](docs/LAUNCH.md).
+
+## Content and assets
+
+The copy retains useful YSV programme names and wording, with adapted body content. The three preparation guides are original drafts created for this rebuild. Historical profiles are explicitly identified as **listed for New York Venture Summit 2026**, and do not claim confirmed 2027 attendance.
+
+Real YSV event photography and a logo derivative are included. Their photographed editions have not been established, so captions identify general YSV event scenes. You can replace these with your fresh approved assets while preserving dimensions and relevant alt text.
+
+- [Editing guide](docs/EDITING.md): exact files for text, events, images, navigation and design.
+- [Content sources](docs/CONTENT-SOURCES.md): image and historical participant provenance.
+- [Offer snapshot](docs/OFFER-SNAPSHOT.md): observed prices, benefits and unverified commercial details.
+- [Launch guide](docs/LAUNCH.md): integrations, policies, deployment and operating requirements.
+- [Verification record](docs/QA.md): checks performed and remaining validation.
+
+Content is maintained in the repository. A CMS, lead-management dashboard and custom investor-matching platform are not part of this local project. Existing ticketing and application services are used through explicit handoffs.
+
+## Checks
+
+```sh
+npm run check
+npm test
+npm run build
+npm run audit:routes
+```
+
+Run the route audit after a successful build. It exercises the built Node handler without opening a listening server. Automated checks supplement browser and assistive-technology testing; they are not a WCAG certificate.
+
+## Before public launch
+
+This build defaults to **noindex** and blocks crawling in its robots response. Keep `PUBLIC_SITE_LIVE=false` while reviewing. A public release needs approved event/offer data, production notices, a tested receiver and email workflow, end-to-end commercial handoffs, accessibility assessment, and deployment/operating ownership.
+
+The existing checkout shares the `youngstartup.com` domain with this rebuild. A domain cutover must preserve/proxy the legacy registration application and its required paths, or use a newly verified checkout destination. The application portal is on the separate `account.youngstartup.com` host. Do not replace the live domain until those paths are proven.
+
+No hosting service has been created and no public deployment is included. You can run the project locally without connecting a hosting, CRM or analytics account.

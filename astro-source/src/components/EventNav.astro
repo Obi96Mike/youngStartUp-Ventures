@@ -1,0 +1,8 @@
+---
+import type { Summit } from '../data/site';
+interface Props { event: Summit; }
+const { event } = Astro.props;
+const base = `/events/${event.id}/`;
+const links = [ ['Overview', ''], ['Investors & Speakers', 'speakers/'], ['Agenda', 'agenda/'], ['Passes', 'registration/'], ['Venue & Travel', 'venue/'], ['FAQs', 'faq/'] ];
+---
+<nav class="event-nav" aria-label={`${event.shortName} navigation`}><div class="container"><ul>{links.map(([label, path]) => <li><a href={base + path} aria-current={Astro.url.pathname === base + path ? 'page' : undefined}>{label}</a></li>)}</ul></div></nav>

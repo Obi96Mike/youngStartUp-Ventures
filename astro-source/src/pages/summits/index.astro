@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { summits, isUpcoming } from '../../data/site';
+const upcoming = summits.filter(event => isUpcoming(event));
+const previous = summits.filter(event => event.status === 'past' || (event.status === 'upcoming' && !isUpcoming(event)));
+---
+<BaseLayout title="Upcoming & Past Venture Summits" description="Find your next Venture Summit. Explore startup passes, investor participation and presentation opportunities, or revisit a past edition.">
+  <PageHero title="Find your next Venture Summit." intro="Bring your startup into the conversation. Explore upcoming events, find your participation route and revisit past editions." />
+  <section class="section"><div class="container"><div class="section-head"><h2>Upcoming summits</h2><a class="text-link" href="#past">Explore past editions</a></div>
+    {upcoming.length ? upcoming.map(event => <article class="event-feature"><img src={event.image} alt="A speaker addressing a YSV event audience" width="972" height="589" loading="lazy" /><div><h3>{event.name}</h3><p class="event-date">{event.dates}</p><p class="event-meta">{event.venue}<br />{event.city}</p><p class="muted">{event.intro}</p><div class="button-group"><a class="button" href={`/events/${event.id}/`}>Explore the Summit</a><a class="text-link" href={`/events/${event.id}/registration/`}>View startup passes</a></div></div></article>) : <div class="empty-state"><h3>Be first to hear about the next summit.</h3><p>Get updates when a new edition is announced. In the meantime, explore our historical events and preparation guides.</p><a class="button" href="#updates">Get Summit Updates</a></div>}
+  </div></section>
+  <section id="past" class="section section-border"><div class="container"><div class="section-head"><h2>Past editions</h2><p>Historical event pages preserve the context of each edition. Their rosters and offers do not carry forward to a new summit.</p></div>{previous.map(event => <article class="event-row"><div><h3>{event.name}</h3><p>{event.city}</p></div><div><p class="event-date">{event.dates}</p><p>This edition has ended.</p></div><a class="text-link" href={`/events/${event.id}/`}>Revisit the Summit</a></article>)}</div></section>
+  <section id="updates" class="section section-surface"><div class="container newsletter-section"><div><h2>Stay close to what’s next.</h2><p>Choose the summit and updates that matter to your startup.</p><a class="text-link" href="/resources/">Prepare for your summit</a></div><LeadForm kind="updates" heading="Get summit updates" defaultEvent="general" defaultIntent="general" /></div></section>
+</BaseLayout>

@@ -1,0 +1,7 @@
+---
+interface Props { title: string; intro?: string; image?: string; imageAlt?: string; }
+const { title, intro, image, imageAlt = 'A moment from the Venture Summit community' } = Astro.props;
+---
+<section class:list={['page-hero', { 'page-hero-photo': image }]}>
+  <div class="container page-hero-inner"><div><h1>{title}</h1>{intro && <p class="lead">{intro}</p>}<slot /></div>{image && <img src={image} alt={imageAlt} width="800" height="620" fetchpriority="high" />}</div>
+</section>

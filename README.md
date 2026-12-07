@@ -1,0 +1,22 @@
+# YSV private website review
+
+This Site provides an owner-only interactive preview of the YSV Astro rebuild. Its pages and assets are exported from the verified desktop project. It preserves the same design, copy, navigation, consent controls, search and event pages.
+
+## Test behaviour
+
+Forms validate the original field rules but do not save submissions, send messages or activate subscriptions. Their confirmation explicitly states that nothing was saved or sent to YSV. Use fictional test information. Ticket and application links lead to the existing official YSV services.
+
+The preview is a dated content snapshot. It is not the live youngstartup.com website. Production indexing is disabled, and access is restricted to the owner through Sites. It does not use analytics, advertising, CRM credentials or external form delivery.
+
+## Source and build
+
+- `astro-source/` contains the downloadable Astro project used for this review.
+- `scripts/export-astro.mjs` renders an already built Astro checkout in process, without a listening server.
+- `preview/pages.json` and `preview/assets.json` are the tracked, self-contained page and asset snapshots.
+- `preview/form-handler.mjs` provides standard-Web-API test validation, with no persistence or network calls.
+- `worker/runtime.mjs` serves the snapshot and validation endpoint.
+- `scripts/build-preview.mjs` embeds those inputs into the standalone Worker at `dist/server/index.js`.
+
+The build has no npm dependencies. Run `npm test`, `npm run build`, then `npm run check`. To refresh the snapshot after changing Astro content, first install/build the Astro source, then pass its absolute directory to `node scripts/export-astro.mjs` and rebuild the preview.
+
+Keep this preview private. Hosting, public notices, real commercial handoffs, email delivery and complete accessibility verification remain separate release tasks in the Astro project's launch guide.

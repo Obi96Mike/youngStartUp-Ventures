@@ -1,0 +1,123 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { Server } from 'node:http';
+import { publicRoutes } from '../astro-source/src/data/routes.ts';
+import worker from '../dist/server/index.js';
+
+const origin='https://ysv-private-preview.example';
+const assets=JSON.parse(await readFile(new URL('../preview/assets.json',import.meta.url),'utf8'));
+const counts={pages:0,assets:0,assetBytes:0,forms:0,missingRoutes:0,headRequests:0,redirects:0,formPosts:0,healthChecks:0,requests:0};
+const previousFetch=globalThis.fetch;
+const previousListen=Server.prototype.listen;
+globalThis.fetch=async()=>{throw new Error('Preview verification does not allow external network requests.');};
+Server.prototype.listen=function(){throw new Error('Preview verification does not allow a listening server.');};
+
+function verifyHeaders(response,path) {
+  assert.match(response.headers.get('x-robots-tag') || '',/noindex/i,`${path}: missing noindex`);
+  assert.equal(response.headers.get('x-content-type-options'),'nosniff',`${path}: missing nosniff`);
+  assert.ok(response.headers.get('cache-control'),`${path}: missing cache control`);
+}
+async function invoke(path,options={}) {
+  counts.requests++;
+  const response=await worker.fetch(new Request(new URL(path,origin),options));
+  verifyHeaders(response,path);
+  return response;
+}
+function fixture(overrides={}) {
+  return {kind:'contact',name:'Preview Test',email:'preview@example.invalid',organization:'',event:'general',intent:'general',message:'This fictional entry tests the private preview.',investorType:'',marketingPermission:false,subscriptionPermission:false,sourcePath:'/contact-us/',requestId:crypto.randomUUID(),website:'',...overrides};
+}
+async function post(input) {
+  return invoke('/api/leads/',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',Accept:'application/json','Idempotency-Key':input.requestId},body:JSON.stringify(input)});
+}
+
+try {
+  assert.equal(typeof worker.fetch,'function');
+  assert.equal(publicRoutes.length,37);
+  assert.equal(Object.keys(assets).length,25);
+  for (const path of publicRoutes) {
+    const response=await invoke(path);
+    assert.equal(response.status,200,`${path}: expected direct successful response`);
+    assert.match(response.headers.get('content-type') || '',/text\/html/);
+    const html=await response.text();
+    assert.equal((html.match(/<h1(?:\s|>)/gi) || []).length,1,`${path}: expected one H1`);
+    assert.match(html,/<title>[^<]+<\/title>/i,`${path}: missing title`);
+    assert.match(html,/<meta[^>]+name="robots"[^>]+noindex/i,`${path}: missing preview robots meta`);
+    assert.match(html,/<link[^>]+rel="canonical"/i,`${path}: missing canonical`);
+    const formCount=(html.match(/<form\b[^>]*data-lead-form/gi) || []).length;
+    if (formCount) {
+      assert.match(html,/This preview validates test entries without saving or sending them\./,`${path}: test-only explanation missing`);
+      assert.ok(!html.includes('Submissions are saved on this preview’s server.'),`${path}: obsolete storage claim`);
+      counts.forms+=formCount;
+    }
+    counts.pages++;
+  }
+  for (const [path,asset] of Object.entries(assets)) {
+    const response=await invoke(path);
+    assert.equal(response.status,200,`${path}: asset unavailable`);
+    assert.equal(response.headers.get('content-type'),asset.type,`${path}: wrong asset type`);
+    const expected=Buffer.from(asset.bodyBase64,'base64');
+    const actual=Buffer.from(await response.arrayBuffer());
+    assert.equal(actual.length,expected.length,`${path}: wrong asset byte count`);
+    assert.deepEqual(actual,expected,`${path}: asset bytes changed during serving`);
+    counts.assets++;
+    counts.assetBytes+=actual.length;
+  }
+  for (const path of ['/missing-preview-route/','/events/missing/','/resources/missing-guide/','/404/']) {
+    const response=await invoke(path);
+    assert.equal(response.status,404,`${path}: missing content must return 404`);
+    assert.match(await response.text(),/<h1(?:\s|>)/i);
+    counts.missingRoutes++;
+  }
+  for (const path of ['/',Object.keys(assets)[0],'/missing-preview-route/','/api/health/']) {
+    const get=await invoke(path);
+    const head=await invoke(path,{method:'HEAD'});
+    assert.equal(head.status,get.status,`${path}: HEAD status differs from GET`);
+    assert.equal(head.headers.get('content-type'),get.headers.get('content-type'));
+    assert.equal((await head.arrayBuffer()).byteLength,0,`${path}: HEAD must be empty`);
+    counts.headRequests++;
+  }
+  for (const [path,destination] of [['/about/','/about-us/'],['/contact/','/contact-us/'],['/events/','/summits/'],['/startups','/startups/'],['/events/vsw27/registration','/events/vsw27/registration/']]) {
+    const response=await invoke(path);
+    assert.equal(response.status,301,`${path}: missing canonical redirect`);
+    assert.equal(response.headers.get('location'),new URL(destination,origin).href);
+    counts.redirects++;
+  }
+  const health=await invoke('/api/health/');
+  assert.equal(health.status,200);
+  assert.deepEqual(await health.json(),{application:'ysv-preview',status:'ok',mode:'preview',storesSubmissions:false});
+  counts.healthChecks++;
+  const success=await post(fixture());
+  assert.equal(success.status,200);
+  const result=await success.json();
+  assert.equal(result.ok,true);
+  assert.equal(result.message,'Preview test passed. Nothing was saved or sent to YSV.');
+  assert.equal(result.stored,false);
+  assert.equal(result.delivered,false);
+  assert.match(result.receipt,/^PREVIEW-/);
+  counts.formPosts++;
+  const invalid=await post(fixture({email:'invalid'}));
+  assert.equal(invalid.status,422);
+  const invalidResult=await invalid.json();
+  assert.equal(invalidResult.ok,false);
+  assert.ok(invalidResult.fieldErrors.email);
+  counts.formPosts++;
+  const unsupported=await invoke('/api/leads/');
+  assert.equal(unsupported.status,405);
+  assert.equal(unsupported.headers.get('allow'),'POST');
+  for (const path of ['/robots.txt','/sitemap.xml','/events/vsw27/calendar.ics']) {
+    const response=await invoke(path);
+    assert.equal(response.status,200,`${path}: supporting endpoint missing`);
+    const text=await response.text();
+    assert.ok(text.length>0);
+    if (path==='/robots.txt') assert.match(text,/Disallow:\s*\//);
+    if (path.endsWith('.ics')) assert.match(text,/BEGIN:VCALENDAR/);
+  }
+  const closedCalendar=await invoke('/events/nyvs26/calendar.ics');
+  assert.equal(closedCalendar.status,404,'Past-event calendars must remain closed, matching the Astro source.');
+  assert.match(await closedCalendar.text(),/not available for this event/);
+  console.log('Private preview Worker integration passed.');
+  console.log(JSON.stringify({...counts,networkRequests:0,listeningServers:0,persistentTestRecords:0},null,2));
+} finally {
+  globalThis.fetch=previousFetch;
+  Server.prototype.listen=previousListen;
+}

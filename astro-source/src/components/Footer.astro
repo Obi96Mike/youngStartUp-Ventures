@@ -1,0 +1,14 @@
+---
+import { brand, getTicketAction } from '../data/site';
+const { href: ticketHref, label: ticketLabel } = getTicketAction();
+---
+<footer class="site-footer">
+  <div class="container footer-top"><a class="wordmark" href="/" aria-label="youngStartup Ventures home"><img src="/images/ysv-wordmark.webp" alt="youngStartup Ventures" width="190" height="51" loading="lazy" /></a><p>{brand.tagline}</p></div>
+  <div class="container footer-links">
+    <div><h2>Take part</h2><a href={ticketHref}>{ticketLabel}</a><a href="/startups/apply/">Apply to present</a><a href="/investors/">Investor participation</a><a href="/partners/">Partner with us</a></div>
+    <div><h2>Explore</h2><a href="/summits/">Upcoming summits</a><a href="/summits/#past">Past editions</a><a href="/resources/">Prepare for your summit</a><a href="/alumni/">Startup community</a></div>
+    <div><h2>youngStartup</h2><a href="/about-us/">About us</a><a href="/testimonials/">Community experiences</a><a href="/media/">Media enquiries</a><a href="/contact-us/">Contact</a></div>
+    <div><h2>Here to help</h2><a href="/faq/">Frequently asked questions</a><a href="/accessibility/">Accessibility</a><a href="https://account.youngstartup.com/">Applicant login</a><button class="footer-control" type="button" data-cookie-settings>Cookie settings</button></div>
+  </div>
+  <div class="container footer-bottom"><p>© {new Date().getFullYear()} youngStartup Ventures.</p><div><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/terms/">Terms</a></div></div>
+</footer>

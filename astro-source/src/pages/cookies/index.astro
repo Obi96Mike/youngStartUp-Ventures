@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+---
+<BaseLayout title="Cookie notice | youngStartup Ventures" description="The storage used by this build and how to change optional privacy preferences.">
+  <PageHero title="Cookie notice" intro="Your choices are yours to make. Essential form journeys work with optional tracking rejected." />
+  <section class="section-tight"><div class="container prose">
+    <h2>What this build uses</h2>
+    <p>The application does not set HTTP cookies or install analytics, advertising pixels or embedded social tracking. It uses one first-party local-storage entry to remember the privacy choice you make. Local storage stays in your browser and is not automatically sent with page requests.</p>
+    <div class="storage-table"><table>
+      <caption>Application storage inventory</caption>
+      <thead><tr><th scope="col">Entry</th><th scope="col">Purpose</th><th scope="col">Duration</th></tr></thead>
+      <tbody><tr><th scope="row"><code>ysv-consent:v1</code></th><td>Remembers essential, analytics and marketing preferences, their version and the time of your choice. Stored by this site in local storage.</td><td>Valid for 180 days from your choice. You can replace it through Cookie settings or remove it by clearing site data.</td></tr></tbody>
+    </table></div>
+    <p>When a preference expires, the application asks again. Changing the policy version also requires a fresh choice. If your browser blocks storage, the choice applies in memory to the current page and may need to be made again on a later visit.</p>
+    <h2>Essential, analytics and marketing</h2>
+    <p><strong>Essential preferences:</strong> the entry above keeps a record of your choice. Form submissions are saved on the server, not in browser storage.</p>
+    <p><strong>Analytics:</strong> no analytics provider is configured. Allowing this category stores a preference; it does not load a measurement tool.</p>
+    <p><strong>Marketing:</strong> no advertising provider is configured. Allowing this category stores a preference; it does not load a pixel, share an advertising profile or sign you up for email.</p>
+    <h2>Change your choice</h2>
+    <p>You can accept or reject optional categories with equal-choice controls, or choose each category in the preferences dialog. You can reopen the same controls at any time.</p>
+    <p><button class="button" type="button" data-cookie-settings>Open cookie settings</button></p>
+    <p>Rejecting optional categories does not prevent you from reading event information, using enquiry forms or following registration links. Email communication choices are made separately in the relevant form.</p>
+    <h2>External sites and future integrations</h2>
+    <p>The ticketing and presentation-application destinations are separate websites with their own notices and settings. A normal link does not load their tracking scripts into this application.</p>
+    <div class="notice"><p>Before adding a production analytics, advertising, video or map integration, the operator must review the new vendor and purpose, update this inventory, increment the consent-policy version and ask for a fresh choice. Verify that optional requests are blocked until the appropriate permission is given, and that withdrawal stops future optional activity. A choice made in this preview must not silently authorise a future provider. This build makes no claim about providers that have not been connected.</p></div>
+    <p>Read the <a href="/privacy/">privacy notice</a> for form data and contact information. Hosting-platform storage or operational controls must be verified for the final deployment.</p>
+  </div></section>
+</BaseLayout>
+<style>
+  .storage-table { max-width: 100%; overflow-x: auto; margin: 1.5rem 0; }
+  table { border-collapse: collapse; width: 100%; text-align: left; font-size: 1rem; }
+  caption { text-align: left; font-weight: 600; margin-bottom: .75rem; }
+  th, td { border: 1px solid #737a72; padding: 1rem; vertical-align: top; line-height: 1.6; }
+  th { color: #f3f1ec; }
+  code { overflow-wrap: anywhere; }
+  @media (max-width: 600px) { th, td { padding: .65rem; font-size: .875rem; } }
+</style>
