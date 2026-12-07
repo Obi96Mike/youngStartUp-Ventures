@@ -115,3 +115,14 @@ Every page’s title and description must describe its visible content. Review c
 Preview the changed page and its connected journey. Check the mobile layout, headings, keyboard focus, links, image dimensions, closed/empty states and the exact form or commercial outcome affected by the edit. Run the applicable repository checks and build. Broaden testing when a concrete change affects another journey, not merely to accumulate checks.
 
 Record the source and decision for factual changes, then have the responsible content or operations owner review commercial, policy and participation changes. Production release remains subject to [LAUNCH.md](LAUNCH.md). A successful local edit or build does not deploy the site or verify external integrations.
+
+
+## Summit details in the navigation
+
+The header has a second, clickable row that uses the same selected upcoming summit as the ticket button. It shows the event name, dates, venue and a compact location. On small screens it shows the name, dates and compact location; the full venue and city remain inside the mobile navigation dialog.
+
+Edit the summit record in `src/data/site.ts`: `name`, `dates`, `venue`, `city` and the optional `navigationLocation` field. The compact location currently reads “Silicon Valley, CA”, matching the official event's regional wording. The link is derived from the event `id`; the ticket button goes to that event's registration page. Keep `startDate`, `endDate`, `timezone` and `status` accurate as well.
+
+`getFeaturedSummit()` chooses eligible upcoming events by promotion priority and then start date. When no eligible event remains, the header omits the summit row and shows the existing updates action. With multiple future events, set priority deliberately; the selected featured summit is not necessarily the chronologically earliest one.
+
+Rebuild after editing source content. The Node site checks event eligibility at request time. The hosted review is a snapshot and needs re-exporting and republishing to reflect content changes or an event rollover. The header height is measured for anchor and sticky-sidebar offsets; short viewports use a scrolling header.

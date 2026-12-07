@@ -1,8 +1,10 @@
 ---
-import { navigation, getFeaturedSummit, getTicketAction } from '../data/site';
+import { navigation, getFeaturedSummit } from '../data/site';
 const path = Astro.url.pathname;
 const featuredSummit = getFeaturedSummit();
-const { href: ticketHref, label: ticketLabel } = getTicketAction();
+const ticketHref = featuredSummit ? `/events/${featuredSummit.id}/registration/` : '/summits/#updates';
+const ticketLabel = featuredSummit ? 'Get Startup Tickets' : 'Get Summit Updates';
+const summitHref = featuredSummit ? `/events/${featuredSummit.id}/` : undefined;
 ---
 <header class="site-header">
   <div class="header-inner">
@@ -15,8 +17,27 @@ const { href: ticketHref, label: ticketLabel } = getTicketAction();
       <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobile-navigation" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
+  {featuredSummit && <div class="header-summit-band">
+    <nav class="header-summit" aria-label="Upcoming summit">
+      <a class="header-summit-link" href={summitHref}>
+        <strong class="header-summit-name">{featuredSummit.name}</strong>
+        <span class="header-summit-details">
+          <span>{featuredSummit.dates}</span>
+          <span class="header-summit-divider" aria-hidden="true">·</span>
+          <span><span class="header-summit-venue">{featuredSummit.venue}<span aria-hidden="true"> · </span></span>{featuredSummit.navigationLocation ?? featuredSummit.city}</span>
+        </span>
+        <span class="header-summit-action">View Summit</span>
+      </a>
+    </nav>
+  </div>}
   <dialog id="mobile-navigation" class="mobile-menu">
     <div class="mobile-menu-top"><span class="wordmark">young<strong>Startup</strong><span class="brand-period">.</span></span><button type="button" class="menu-close" aria-label="Close navigation menu">Close</button></div>
+    {featuredSummit && <a class="mobile-summit" href={summitHref}>
+      <strong>{featuredSummit.name}</strong>
+      <span>{featuredSummit.dates}</span>
+      <span>{featuredSummit.venue}<br />{featuredSummit.city}</span>
+      <span class="mobile-summit-action">View Summit</span>
+    </a>}
     <nav aria-label="Mobile navigation"><ul>{navigation.map(item => <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>)}</ul></nav>
     <div class="mobile-menu-bottom"><a class="button" href={ticketHref}>{ticketLabel}</a><a class="text-link" href="/startups/apply/">Apply to Present</a><a class="text-link" href="/contact-us/">Contact the team</a></div>
   </dialog>

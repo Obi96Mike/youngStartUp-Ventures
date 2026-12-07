@@ -1,3 +1,14 @@
+const siteHeader = document.querySelector<HTMLElement>('.site-header');
+if (siteHeader) {
+  const updateHeaderOffset = () => {
+    const height = getComputedStyle(siteHeader).position === 'sticky' ? Math.ceil(siteHeader.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty('--site-header-offset', `${height + 20}px`);
+  };
+  new ResizeObserver(updateHeaderOffset).observe(siteHeader);
+  window.addEventListener('resize', updateHeaderOffset, { passive: true });
+  updateHeaderOffset();
+}
+
 const menu = document.querySelector<HTMLDialogElement>('#mobile-navigation');
 const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
 if (menu && toggle) {

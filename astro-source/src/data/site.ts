@@ -24,6 +24,7 @@ export interface Summit {
   endDate: string;
   timezone: string;
   city: string;
+  navigationLocation?: string;
   venue: string;
   address?: string;
   status: 'upcoming' | 'past' | 'postponed' | 'cancelled';
@@ -38,7 +39,7 @@ export const summits: Summit[] = [
   {
     id: 'vsw27', name: 'Venture Summit West 2027', shortName: 'Venture Summit West', year: 2027,
     dates: 'May 18–19, 2027', startDate: '2027-05-18', endDate: '2027-05-19', timezone: 'America/Los_Angeles',
-    city: 'Mountain View, California', venue: 'Computer History Museum', address: '1401 N Shoreline Blvd, Mountain View, CA',
+    city: 'Mountain View, California', navigationLocation: 'Silicon Valley, CA', venue: 'Computer History Museum', address: '1401 N Shoreline Blvd, Mountain View, CA',
     status: 'upcoming', priority: 100, source: 'https://youngstartup.com/events/vsw27/', image: '/images/who-we-are.4f4e329cc967608320c1.webp',
     intro: 'Bring your startup to Silicon Valley. Explore company presentations, investor perspectives and opportunities to connect at Venture Summit West.',
     sectors: ['Software & AI', 'Fintech & InsurTech', 'Climate & Clean Tech', 'Medtech', 'Digital Health', 'Life Sciences & BioTech', 'Hardware & Deep Tech'],

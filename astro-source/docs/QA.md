@@ -62,3 +62,10 @@ The website was built and tested on Linux. The macOS and Windows launchers are p
 Ticket purchase and presentation application links hand off to existing YSV services. Their complete journeys, production routing preservation, final checkout amounts, receipts and provider-side acceptance require separate validation. The connected webhook path was tested with controlled responses, not a real email or CRM system.
 
 Keep the default local form mode and preview noindex settings until the relevant operating requirements in [LAUNCH.md](LAUNCH.md) are complete.
+
+
+## Navigation update
+
+The header now includes the selected upcoming summit's name, dates, venue and compact location, with one link to its overview. The mobile menu includes the full venue and city. The ticket destination uses the same selected event. Measured header offsets replace fixed anchor/sidebar offsets, and short viewports use a nonsticky header.
+
+The Astro diagnostics and production build passed for this change. The hosted preview's integration check passed across all 37 public pages, assets and supporting endpoints. The responsive implementation received a source review; no new browser-based mobile or keyboard check is claimed.
