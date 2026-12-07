@@ -1,0 +1,51 @@
+---
+import type { Summit } from '../data/site';
+import { summitLinks } from '../data/navigation';
+import SummitEventPanel from './SummitEventPanel.astro';
+interface Props { event?: Summit; }
+const { event } = Astro.props;
+const links = event ? summitLinks(event) : undefined;
+---
+<section class="brand-hero" aria-labelledby="brand-hero-title">
+  <div class="container brand-hero-grid">
+    <div class="brand-hero-copy">
+      <h1 id="brand-hero-title">Accelerate Your <span>Capital Raise.</span></h1>
+      <p class="brand-hero-intro">Meet the venture community through startup presentations, investor perspectives and relevant conversations at youngStartup Ventures.</p>
+    </div>
+    <div class="brand-hero-panel"><SummitEventPanel event={event} context="home" /></div>
+    <figure class="brand-hero-scene">
+      <img src="/images/startups-banner-desktop-B1huye5A.webp" alt="Participants talking and networking at a past youngStartup Ventures event" width="1800" height="691" fetchpriority="high" />
+      <figcaption><span>Where Innovation Meets Capital</span><span>A scene from the Venture Summit community.</span></figcaption>
+    </figure>
+  </div>
+  <div class="container">
+    <nav class="brand-hero-paths" aria-label="Explore startup participation">
+      <a href={links?.startups ?? '/startups/'}><strong>Present your company</strong><span>Explore startup participation</span></a>
+      <a href={links?.people ?? '/investors/'}><strong>Meet the investment community</strong><span>Explore people and firms</span></a>
+      <a href={links ? `${links.overview}#meetings` : '/faq/#investor-meetings'}><strong>Plan your conversations</strong><span>Understand meeting access</span></a>
+    </nav>
+  </div>
+</section>
+<style>
+  .brand-hero { padding-top: clamp(36px, 4.5vw, 64px); border-bottom: 1px solid var(--line); }
+  .brand-hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, .85fr); gap: 32px 56px; align-items: start; }
+  .brand-hero-copy { grid-column: 1; grid-row: 1; min-width: 0; }
+  .brand-hero-copy h1 { font-size: clamp(3.4rem, 5.65vw, 5.35rem); line-height: 1.04; letter-spacing: -.06em; max-width: 740px; margin: 0 0 26px; overflow-wrap: break-word; }
+  .brand-hero-copy h1 span { color: var(--accent); }
+  .brand-hero-intro { font-size: 1.125rem; line-height: 1.7; color: var(--soft); max-width: 610px; margin: 0; }
+  .brand-hero-panel { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; min-width: 0; }
+  .brand-hero-scene { grid-column: 1; grid-row: 2; min-width: 0; align-self: end; }
+  .brand-hero-scene img { width: 100%; aspect-ratio: 2.8; object-fit: cover; object-position: center; background: var(--surface); }
+  .brand-hero-scene figcaption { display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; margin: 0; padding-top: 13px; color: var(--muted); font-size: .875rem; line-height: 1.5; }
+  .brand-hero-scene figcaption span:first-child { color: var(--soft); }
+  .brand-hero-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 44px; border-top: 1px solid var(--line); }
+  .brand-hero-paths a { display: flex; flex-direction: column; gap: 5px; padding: 24px 28px; text-decoration: none; min-width: 0; }
+  .brand-hero-paths a:first-child { padding-left: 0; }
+  .brand-hero-paths a + a { border-left: 1px solid var(--line); }
+  .brand-hero-paths strong { font-size: 1rem; font-weight: 550; line-height: 1.5; color: var(--text); }
+  .brand-hero-paths span { font-size: .875rem; color: var(--muted); line-height: 1.5; }
+  .brand-hero-paths a:hover strong { color: var(--accent); text-decoration: underline; text-underline-offset: 6px; }
+  @media(max-width: 1100px) { .brand-hero-grid { gap: 28px 32px; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); } .brand-hero-copy h1 { font-size: clamp(3.15rem, 5.6vw, 4.8rem); } }
+  @media(max-width: 900px) { .brand-hero-grid { grid-template-columns: 1fr; gap: 28px; } .brand-hero-copy, .brand-hero-panel, .brand-hero-scene { grid-column: auto; grid-row: auto; } .brand-hero-copy h1 { font-size: clamp(3.1rem, 8vw, 4.7rem); max-width: 740px; } .brand-hero-intro { max-width: 740px; } .brand-hero-scene img { aspect-ratio: 2.8; max-height: 300px; } .brand-hero-paths a { padding-inline: 20px; } }
+  @media(max-width: 600px) { .brand-hero { padding-top: 32px; } .brand-hero-copy h1 { font-size: clamp(2.65rem, 9vw, 3.7rem); margin-bottom: 20px; } .brand-hero-intro { font-size: 1rem; } .brand-hero-scene img { aspect-ratio: 1.8; } .brand-hero-paths { grid-template-columns: 1fr; margin-top: 30px; } .brand-hero-paths a, .brand-hero-paths a:first-child { padding: 18px 0; } .brand-hero-paths a + a { border-left: 0; border-top: 1px solid var(--line); } .brand-hero-scene figcaption { gap: 5px; } }
+</style>

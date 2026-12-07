@@ -72,7 +72,7 @@ The homepage begins with the proposition and actions. The event page begins with
 
 ### Header order
 
-The upcoming summit strip sits at the very top, above the youngStartup Ventures brand navigation. For the currently featured event it shows Venture Summit West, 2027, May 18–19, the Computer History Museum, Silicon Valley, CA, and an Explore Summit action. The full event page gives Mountain View and the venue address.
+The upcoming summit strip sits at the very top, above the youngStartup Ventures brand navigation. For the currently featured event it shows Venture Summit West, 2027, May 18–19, the Computer History Museum, Silicon Valley, CA, and a contextual action. Organisation pages use Explore Summit; the current event uses View Startup Passes; its pass page offers Apply to Present. The identity itself links to the event overview. The full event page gives Mountain View and the venue address.
 
 Below it, the global header contains the YSV logo, Summits, Startups, Investors, Partners, Resources, About and Get Tickets. The Summits menu adds current-event shortcuts; the other items lead to audience and organisation pages. Testimonials are discoverable through the content pages and the footer’s explicit Testimonials link. Contact, FAQ, accessibility, applicant login and privacy choices are available through the relevant support areas and footer.
 
@@ -93,7 +93,7 @@ Every local event edition uses the same eight sections, with its own edition’s
 | Partners | `/events/{event}/partners/` | Edition-specific organisations and partnership route |
 | FAQs | `/events/{event}/faq/` | Participation, logistics and commercial decision support |
 
-Desktop exposes all eight destinations. Mobile uses the labelled “Explore this summit” disclosure, with the current page identified. The main mobile menu is a named native dialog with a close action and focus return. Header measurements inform scroll offsets, and short viewports use a nonsticky header. These controls still need the complete keyboard, screen-reader and narrow-screen checks in Section 10.
+Desktop exposes all eight destinations. At widths up to 1100px, a native disclosure identifies the event and shows “Explore this summit” with the current section. The main mobile menu is a named native dialog with a close action and focus return. On event pages, the brand header scrolls away and the local event navigation stays visible. Its expanded mobile disclosure has a bounded scrollable list; short viewports use nonsticky navigation. Measurements of the active sticky navigation inform scroll offsets, and breakpoint changes close hidden menus with appropriate focus handling. These controls still need the complete keyboard, screen-reader and narrow-screen checks in Section 10.
 
 Featured-event selection is shared rather than copied into each header. When no eligible upcoming event remains, general ticket prompts fall back to summit updates. Tickets, application availability and offer expiry need separate operational facts; an event being in the future does not prove that every commercial route is open.
 
@@ -401,7 +401,7 @@ The remaining input is concrete: the approved current agenda, confirmed particip
 
 Steve can add pictures and videos locally without changing the overall design. Populate verified facts, run the relevant checks, and inspect the affected pages. Keep the operational gaps visible until they are actually closed; do not remove a truthful limitation merely to make the review appear production-ready.
 
-Maintain this document with `docs/EXPERIENCE-ENHANCEMENTS.md`, `docs/EDITING.md`, `docs/EVENT-DATA.md`, `docs/TESTIMONIALS.md`, `docs/ORGANISATION-CONTENT.md`, `docs/OFFER-SNAPSHOT.md`, `docs/LAUNCH.md` and `docs/QA.md`. The source files contain the complete current page copy and implementation. The document records why that structure exists, what can be edited and what evidence is still required before production release.
+Maintain this document with `docs/DESIGN-PASS-01.md`, `docs/EXPERIENCE-ENHANCEMENTS.md`, `docs/EDITING.md`, `docs/EVENT-DATA.md`, `docs/TESTIMONIALS.md`, `docs/ORGANISATION-CONTENT.md`, `docs/OFFER-SNAPSHOT.md`, `docs/LAUNCH.md` and `docs/QA.md`. The source files contain the complete current page copy and implementation. The document records why that structure exists, what can be edited and what evidence is still required before production release.
 
 
 ## 17. Current-event marketing, signup and VC profiles

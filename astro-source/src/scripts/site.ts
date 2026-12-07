@@ -1,12 +1,16 @@
 const siteHeader = document.querySelector<HTMLElement>('.site-header');
-if (siteHeader) {
-  const updateHeaderOffset = () => {
-    const height = getComputedStyle(siteHeader).position === 'sticky' ? Math.ceil(siteHeader.getBoundingClientRect().height) : 0;
+const eventNavigation = document.querySelector<HTMLElement>('.event-nav');
+const navigationBars = [siteHeader, eventNavigation].filter((bar): bar is HTMLElement => Boolean(bar));
+if (navigationBars.length) {
+  const updateNavigationOffset = () => {
+    const height = navigationBars.reduce((total, bar) => total + (getComputedStyle(bar).position === 'sticky' ? Math.ceil(bar.getBoundingClientRect().height) : 0), 0);
     document.documentElement.style.setProperty('--site-header-offset', `${height + 20}px`);
   };
-  new ResizeObserver(updateHeaderOffset).observe(siteHeader);
-  window.addEventListener('resize', updateHeaderOffset, { passive: true });
-  updateHeaderOffset();
+  const observer = new ResizeObserver(updateNavigationOffset);
+  navigationBars.forEach(bar => observer.observe(bar));
+  window.addEventListener('resize', updateNavigationOffset, { passive: true });
+  document.querySelectorAll<HTMLDetailsElement>('[data-summit-menu]').forEach(disclosure => disclosure.addEventListener('toggle', updateNavigationOffset));
+  updateNavigationOffset();
 }
 
 const menu = document.querySelector<HTMLDialogElement>('#mobile-navigation');
@@ -37,6 +41,15 @@ document.querySelectorAll<HTMLDetailsElement>('[data-summit-menu]').forEach(disc
     disclosure.open = false;
     disclosure.querySelector('summary')?.focus();
   });
+  window.matchMedia('(min-width: 1101px)').addEventListener('change', event => {
+    if (!event.matches) {
+      if (eventNavigation?.querySelector('.event-nav-desktop')?.contains(document.activeElement)) disclosure.querySelector('summary')?.focus();
+      return;
+    }
+    const hadFocus = disclosure.contains(document.activeElement);
+    disclosure.open = false;
+    if (hadFocus) (eventNavigation?.querySelector<HTMLAnchorElement>('.event-nav-desktop a[aria-current]') || eventNavigation?.querySelector<HTMLAnchorElement>('.event-nav-desktop a'))?.focus();
+  });
 });
 
 // Native disclosures work without JavaScript; enhancement adds familiar dismissal.
@@ -52,6 +65,12 @@ document.querySelectorAll<HTMLDetailsElement>('[data-header-menu]').forEach(disc
   });
   disclosure.addEventListener('focusout', () => {
     requestAnimationFrame(() => { if (!disclosure.contains(document.activeElement)) disclosure.open = false; });
+  });
+  window.matchMedia('(max-width: 1100px)').addEventListener('change', event => {
+    if (!event.matches) return;
+    const hadFocus = disclosure.contains(document.activeElement);
+    disclosure.open = false;
+    if (hadFocus) toggle?.focus();
   });
 });
 

@@ -67,6 +67,8 @@ There are **40 reachable content routes**, with **39 sitemap-eligible routes**, 
 
 The upcoming summit strip sits **above** the youngStartup Ventures logo and global navigation. It includes a live-text Venture Summit [West] wordmark, dates, location and a link to the summit. The global navigation is **Summits, Startups, Investors, Partners, Resources, About, Get Tickets**. Every event exposes all eight sections, with an **Explore this summit** disclosure on mobile. The main startup actions are **Get Startup Tickets** and **Apply to Present**. Decorative eyebrows are omitted throughout the templates.
 
+The first paired homepage/event design pass is recorded in [Design pass 01](docs/DESIGN-PASS-01.md). It retains existing media and refines the event panel, contextual summit-strip actions, local event navigation and mobile reading order.
+
 ## What works locally
 
 - Responsive page layouts, global navigation, mobile menu and event navigation.

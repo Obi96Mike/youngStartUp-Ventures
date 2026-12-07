@@ -1,5 +1,5 @@
 ---
-import { navigation, getFeaturedSummit, getApplicationAction } from '../data/site';
+import { navigation, getFeaturedSummit, getApplicationAction, getSummit } from '../data/site';
 import { summitLinks } from '../data/navigation';
 import SummitWordmark from './SummitWordmark.astro';
 const path = Astro.url.pathname;
@@ -9,20 +9,25 @@ const ticketLabel = featuredSummit ? 'Get Startup Tickets' : 'Get Summit Updates
 const summitHref = featuredSummit ? `/events/${featuredSummit.id}/` : undefined;
 const eventLinks = featuredSummit ? summitLinks(featuredSummit) : undefined;
 const applicationAction = getApplicationAction();
-const navState = (href: string) => path === href ? 'page' : path.startsWith(href) ? 'location' : undefined;
+const viewedEvent = getSummit(path.match(/^\/events\/([^/]+)(?:\/|$)/)?.[1]);
+const onFeaturedSummit = Boolean(summitHref && path.startsWith(summitHref));
+const onFeaturedPasses = Boolean(eventLinks && path === eventLinks.tickets);
+const promotionHref = onFeaturedPasses ? eventLinks?.apply : onFeaturedSummit ? eventLinks?.tickets : summitHref;
+const promotionLabel = onFeaturedPasses ? 'Apply to Present' : onFeaturedSummit ? 'View Startup Passes' : 'Explore Summit';
+const navState = (href: string) => path === href ? 'page' : (href === '/summits/' && viewedEvent) || path.startsWith(href) ? 'location' : undefined;
 ---
-<header class="site-header">
+<header class:list={['site-header', { 'site-header-event': Boolean(viewedEvent) }]}>
   {featuredSummit && <div class="header-summit-band">
-    <nav class="header-summit" aria-label="Upcoming summit">
-      <a class="header-summit-link" href={summitHref}>
+    <nav class="header-summit" aria-label={onFeaturedSummit ? 'Current summit' : 'Upcoming summit'}>
+      <a class="header-summit-link" href={summitHref} aria-label={`${featuredSummit.name} overview`}>
         <span class="header-summit-identity"><SummitWordmark event={featuredSummit} /><span class="header-summit-year" aria-hidden="true">{featuredSummit.year}</span></span>
-        <span class="header-summit-details">
+      </a>
+      <span class="header-summit-details">
           <span>{featuredSummit.dates}</span>
           <span class="header-summit-divider" aria-hidden="true">·</span>
           <span><span class="header-summit-venue">{featuredSummit.venue}<span aria-hidden="true"> · </span></span>{featuredSummit.navigationLocation ?? featuredSummit.city}</span>
-        </span>
-        <span class="header-summit-action">Explore Summit</span>
-      </a>
+      </span>
+      <a class="header-summit-action" href={promotionHref}>{promotionLabel}</a>
     </nav>
   </div>}
   <div class="header-inner">
@@ -48,7 +53,7 @@ const navState = (href: string) => path === href ? 'page' : path.startsWith(href
     </div>
   </div>
   <dialog id="mobile-navigation" class="mobile-menu" aria-label="Navigation menu">
-    <div class="mobile-menu-top"><span class="wordmark">young<strong>Startup</strong><span class="brand-period">.</span></span><button type="button" class="menu-close" aria-label="Close navigation menu">Close</button></div>
+    <div class="mobile-menu-top"><a href="/" class="wordmark" aria-label="youngStartup Ventures home"><img src="/images/ysv-wordmark.webp" alt="youngStartup Ventures" width="190" height="51" /></a><button type="button" class="menu-close" aria-label="Close navigation menu">Close</button></div>
     {featuredSummit && <a class="mobile-summit" href={summitHref}>
       <span class="header-summit-identity"><SummitWordmark event={featuredSummit} /><span class="header-summit-year" aria-hidden="true">{featuredSummit.year}</span></span>
       <span>{featuredSummit.dates}</span>

@@ -1,6 +1,23 @@
 # Verification record
 
-## Current whole-site enhancement — 7 December 2026
+## Homepage and summit design, first pass — 8 December 2026
+
+| Check | Result and scope |
+| --- | --- |
+| Astro diagnostics | 87 files; zero errors, warnings or hints |
+| Unit and contract tests | 48 passed; form, event lifecycle, profile and signup boundaries retained |
+| Standalone build | Passed; no dependency changes |
+| Built-handler route audit | 40 pages, 41 internal destinations, 171 anchors, 27 referenced assets, 12 lead forms, four missing-route cases, eight POST checks and 85 requests |
+| Review export | 49 page/endpoint entries, 30 assets and 102 verified inline-script CSP hashes |
+| Review Worker check | 40 pages, 30 assets, 12 lead forms and 95 in-process requests; no persistent test records |
+| Hero and navigation contracts | 28 static rendered-HTML checks passed: contextual summit actions, separate anchors, page headings, event identity, mobile disclosure defaults, event facts, DOM order and historical-proof placement |
+| Media | All 16 original public files unchanged byte-for-byte; no new media |
+
+Both opening sections now share an event-information panel. The mobile DOM places event facts and actions before the photograph. The top summit strip retains its position above the brand navigation, and its action adapts to the visitor's current page. On event pages, the brand header scrolls away and local navigation stays visible; expanded mobile navigation has a bounded scrollable list. Source review corrected focus handling across both responsive transitions.
+
+The checks used source analysis and in-process handlers with no external network requests or listening servers. This pass has not received rendered browser, screen-reader or mobile-device acceptance. Final reflow, keyboard behaviour, focus visibility, contrast, image crops and external transaction journeys remain to be reviewed. No WCAG conformance or conversion-rate improvement is claimed. See [DESIGN-PASS-01.md](DESIGN-PASS-01.md) for scope and decisions.
+
+## Previous whole-site enhancement — 7 December 2026
 
 | Check | Result and scope |
 | --- | --- |
@@ -20,7 +37,7 @@ This release has not received a fresh rendered browser, mobile-device or screen-
 
 ## Previous full rebuild release — 7 December 2026
 
-This is the latest verification pass. Earlier sections below preserve the previous build history and its narrower browser observations.
+This section preserves the earlier full-rebuild verification and its narrower browser observations.
 
 | Check | Latest result |
 | --- | --- |
