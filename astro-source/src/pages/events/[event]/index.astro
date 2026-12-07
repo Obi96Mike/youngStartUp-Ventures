@@ -5,11 +5,18 @@ import EventNav from '../../../components/EventNav.astro';
 import FAQ from '../../../components/FAQ.astro';
 import LeadForm from '../../../components/LeadForm.astro';
 import RecentWestInvestors from '../../../components/RecentWestInvestors.astro';
+import EventParticipants from '../../../components/EventParticipants.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import { getEventContent } from '../../../data/event-content';
+import testimonialFeed from '../../../data/testimonials.json';
+import { selectTestimonials, validateTestimonialFeed } from '../../../lib/testimonials';
 import { getSummit, isUpcoming, generalFaqs, brand } from '../../../data/site';
 const event = getSummit(Astro.params.event);
+const content = event ? getEventContent(event) : undefined;
 if (!event) Astro.response.status = 404;
 const active = event ? isUpcoming(event) : false;
 const isWest = event?.id === 'vsw27';
+const hasTestimonials = event ? selectTestimonials(validateTestimonialFeed(testimonialFeed), { placement: 'event-overview', collection: event.id, limit: 3 }).length > 0 : false;
 const statusText = event?.status === 'cancelled' ? 'This edition has been cancelled. Contact the team about existing registrations.' : event?.status === 'postponed' ? 'This edition has been postponed. Check with the team for revised dates and participation information.' : 'This edition has ended. Applications and ticket sales for this edition are closed.';
 const schema = event ? { '@context':'https://schema.org', '@type':'Event', name:event.name, description:event.intro, startDate:event.startDate, endDate:event.endDate, eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode', eventStatus:event.status === 'cancelled' ? 'https://schema.org/EventCancelled' : event.status === 'postponed' ? 'https://schema.org/EventPostponed' : 'https://schema.org/EventScheduled', url:`${brand.site}/events/${event.id}/`, location:{'@type':'Place',name:event.venue,address:event.address || event.city}, organizer:{'@type':'Organization',name:brand.name,url:brand.site} } : undefined;
 ---
@@ -20,7 +27,8 @@ const schema = event ? { '@context':'https://schema.org', '@type':'Event', name:
       {active ? <div class="button-group"><a class="button" href={`/events/${event.id}/registration/`}>Get Startup Tickets</a><a class="button button-secondary" href="/startups/apply/">Apply to Present</a></div> : <div class="notice"><p>{statusText}</p><a class="text-link" href="/summits/">Explore upcoming summits</a></div>}
     </PageHero>
     <EventNav event={event} />
-    <section class="section"><div class="container split"><div><h2>Where Innovation Meets Capital</h2><p class="lead">Company presentations. Investor perspectives. Conversations with people building what comes next.</p></div><div><p class="lead">The Venture Summit brings emerging companies together with the investment community.</p><p class="muted">Explore the programme, understand your participation options and make a plan for the conversations most relevant to your startup.</p><a class="text-link" href={`/events/${event.id}/speakers/`}>{active ? 'Explore investor participation' : 'View the historical investor lineup'}</a></div></div></section>
+    <section class="section"><div class="container split"><div><h2>Where Innovation Meets Capital</h2><p class="lead">Company presentations. Investor perspectives. Conversations with people building what comes next.</p></div><div><p class="lead">The Venture Summit brings emerging companies together with the investment community.</p><p class="muted">Explore the programme, understand your participation options and make a plan for the conversations most relevant to your startup.</p><p><a class="text-link" href={`/events/${event.id}/speakers/`}>{active ? 'Explore investor participation' : 'View the historical investor lineup'}</a></p>{hasTestimonials && <a class="text-link" href="#testimonials">Read experiences from past Venture Summits</a>}</div></div></section>
+    {content && !['cancelled', 'postponed'].includes(event.status) && <EventParticipants event={event} content={content} limit={6} />}
     {isWest && <section class="section section-border" aria-labelledby="recent-west-investors"><div class="container">
       <div class="section-head"><h2 id="recent-west-investors">Investors from a recent summit.</h2><p>The official West page features these investors from a recent summit. Explore their published names and firms as you learn about the Venture Summit community.</p></div>
       <RecentWestInvestors limit={6} id="west-investor-preview" />
@@ -41,6 +49,7 @@ const schema = event ? { '@context':'https://schema.org', '@type':'Event', name:
         {isWest && <><p class="proof-note">Meeting-service access does not guarantee an investor meeting, contact with a particular person or funding. App and pass information checked against the <a href="https://youngstartup.com/events/vsw27/">official event page</a> on <time datetime="2026-12-07">7 December 2026</time>.</p><a class="text-link" href={`/events/${event.id}/registration/`}>Compare meeting access by pass</a></>}
       </div>
     </div></section>
+    <Testimonials placement="event-overview" collection={event.id} id="testimonials" limit={3} />
     <section class="section section-surface"><div class="container split"><div><h2>Plan your participation.</h2><p class="muted">Keep the practical details close, so you can focus on the event.</p>{active && <a class="text-link" href={`/events/${event.id}/calendar.ics`}>Add the event dates to your calendar</a>}</div><div class="grid-2"><div><h3>Programme</h3><p class="muted">Explore formats, sessions and published schedule information.</p><a class="text-link" href={`/events/${event.id}/agenda/`}>View the agenda</a></div><div><h3>Venue &amp; travel</h3><p class="muted">Find the venue, map link and assistance for your visit.</p><a class="text-link" href={`/events/${event.id}/venue/`}>Plan your visit</a></div><div><h3>Startup preparation</h3><p class="muted">Prepare your introduction and arrive with a useful plan.</p><a class="text-link" href="/resources/">Read the guides</a></div><div><h3>Partners</h3><p class="muted">Explore the businesses serving startups and investors.</p><a class="text-link" href={`/events/${event.id}/partners/`}>Explore partnerships</a></div></div></div></section>
     <section class="section"><div class="container split"><div><h2>Your questions, answered.</h2><a class="text-link" href={`/events/${event.id}/faq/`}>All event FAQs</a></div><FAQ items={generalFaqs.slice(0,4)} /></div></section>
     {active && <section class="section section-border"><div class="container newsletter-section"><div><h2>Keep this summit on your radar.</h2><p class="muted">Choose whether you want ticket, application or general event updates.</p></div><LeadForm kind="updates" defaultEvent={event.id} defaultIntent="general" heading="Get event updates" /></div></section>}

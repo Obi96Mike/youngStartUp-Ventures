@@ -1,0 +1,244 @@
+export const testimonialPlacements = ['home', 'event-overview', 'startups', 'investors', 'partners', 'alumni'] as const;
+export type TestimonialPlacement = typeof testimonialPlacements[number];
+
+export const audienceLabels = {
+  startups: 'Startups',
+  investors: 'Investors',
+  partners: 'Partners',
+} as const;
+export type TestimonialAudience = keyof typeof audienceLabels;
+
+export const themeLabels = {
+  'investor-conversations': 'Investor conversations',
+  'learning-and-networking': 'Learning and networking',
+  'company-discovery': 'Discovering companies',
+  'capital-connections': 'Capital connections',
+  'top-innovators': 'Top Innovator programme',
+  'participant-recommendation': 'Participant recommendations',
+} as const;
+export type TestimonialTheme = keyof typeof themeLabels;
+
+export interface TestimonialCollection {
+  id: string;
+  label: string;
+  url: string;
+  checkedAt: string;
+}
+
+export interface Testimonial {
+  id: string;
+  personId: string;
+  displayName: string;
+  organisationAsPublished: string;
+  roleAsPublished: string | null;
+  text: { kind: 'excerpt' | 'summary'; body: string };
+  /** The page on which the account is published; never an attendance claim. */
+  sourcePageEventId: string;
+  sourceLocator: string;
+  sourceCheckedAt: string;
+  experienceEventId: string | null;
+  experienceDate: string | null;
+  contextNote: string | null;
+  /** Editorial relevance, not a claim about the author's role. */
+  audiences: TestimonialAudience[];
+  themes: TestimonialTheme[];
+  allowedPlacements: TestimonialPlacement[];
+  featuredPriority: number;
+  status: 'draft' | 'published' | 'retired';
+  reuseBasis: 'existing-ysv-publication' | 'organiser-approved-submission';
+  permissionRecord: string | null;
+  reviewedAt: string;
+  media: {
+    portrait: { src: string; alt: string; width: number; height: number } | null;
+    video: {
+      src: string;
+      poster: string | null;
+      captionsSrc: string;
+      captionLanguage: string;
+      captionLabel: string;
+      transcript: string;
+    } | null;
+  };
+}
+
+export interface TestimonialFeed {
+  schemaVersion: 1;
+  editorialBasis: string;
+  sourceCollections: TestimonialCollection[];
+  records: Testimonial[];
+}
+
+export interface TestimonialFilters {
+  query?: string;
+  audience?: string;
+  theme?: string;
+  collection?: string;
+}
+
+/** A small public search index; it contains no private provenance or permissions. */
+export interface TestimonialSearchEntry {
+  id: string;
+  searchText: string;
+  audiences: readonly string[];
+  themes: readonly string[];
+  collection: string;
+}
+
+function requireValue(condition: unknown, message: string): asserts condition {
+  if (!condition) throw new Error(`Invalid testimonial data: ${message}`);
+}
+
+function object(value: unknown, label: string): Record<string, unknown> {
+  requireValue(value !== null && typeof value === 'object' && !Array.isArray(value), `${label} must be an object`);
+  return value as Record<string, unknown>;
+}
+
+function nonblank(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function nullableText(value: unknown): boolean {
+  return value === null || nonblank(value);
+}
+
+function isDate(value: unknown): value is string {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function isHttpsUrl(value: unknown): value is string {
+  if (typeof value !== 'string') return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+
+/** Root-relative public assets only; rejects external URLs and path traversal. */
+export function isLocalMediaPath(value: unknown): value is string {
+  if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//')) return false;
+  if (/[\\?#\s]/.test(value)) return false;
+  try {
+    const decoded = decodeURIComponent(value);
+    return !/[\\?#%\s]/.test(decoded) && !decoded.startsWith('//') &&
+      !decoded.split('/').some(part => part === '.' || part === '..');
+  } catch {
+    return false;
+  }
+}
+
+function enumList(value: unknown, allowed: readonly string[], label: string): void {
+  requireValue(Array.isArray(value) && value.length > 0, `${label} must be a non-empty list`);
+  requireValue(value.every(item => typeof item === 'string' && allowed.includes(item)), `${label} contains an unknown value`);
+  requireValue(new Set(value).size === value.length, `${label} contains duplicates`);
+}
+
+/** Fail the build on malformed attribution, ambiguous context, or unsafe media. */
+export function validateTestimonialFeed(value: unknown): TestimonialFeed {
+  const feed = object(value, 'feed');
+  requireValue(feed.schemaVersion === 1, 'schemaVersion must be 1');
+  requireValue(nonblank(feed.editorialBasis), 'editorialBasis is required');
+  requireValue(Array.isArray(feed.sourceCollections) && feed.sourceCollections.length > 0, 'sourceCollections is required');
+  const collectionIds = new Set<string>();
+  for (const raw of feed.sourceCollections) {
+    const collection = object(raw, 'source collection');
+    requireValue(nonblank(collection.id) && /^[a-z0-9-]+$/.test(collection.id), 'collection id is required');
+    requireValue(!collectionIds.has(collection.id), `duplicate collection ${collection.id}`);
+    collectionIds.add(collection.id);
+    requireValue(nonblank(collection.label), `${collection.id}: collection label is required`);
+    requireValue(isHttpsUrl(collection.url), `${collection.id}: HTTPS source URL is required`);
+    requireValue(isDate(collection.checkedAt), `${collection.id}: checkedAt must be a valid date`);
+  }
+  requireValue(Array.isArray(feed.records), 'records must be a list');
+  const ids = new Set<string>();
+  for (const raw of feed.records) {
+    const item = object(raw, 'record');
+    requireValue(nonblank(item.id) && /^[a-z0-9-]+$/.test(item.id), 'record id is required');
+    const id = item.id;
+    requireValue(!ids.has(id), `duplicate record ${id}`);
+    ids.add(id);
+    for (const field of ['personId', 'displayName', 'organisationAsPublished', 'sourceLocator']) {
+      requireValue(nonblank(item[field]), `${id}: ${field} is required`);
+    }
+    for (const field of ['roleAsPublished', 'experienceEventId', 'contextNote', 'permissionRecord']) {
+      requireValue(nullableText(item[field]), `${id}: ${field} must be text or null`);
+    }
+    requireValue(item.experienceDate === null || isDate(item.experienceDate), `${id}: experienceDate must be a date or null`);
+    requireValue(item.experienceEventId !== null || item.experienceDate === null, `${id}: a dated experience requires a verified event identity`);
+    requireValue(typeof item.sourcePageEventId === 'string' && collectionIds.has(item.sourcePageEventId), `${id}: unknown published collection`);
+    requireValue(isDate(item.sourceCheckedAt) && isDate(item.reviewedAt), `${id}: valid source and review dates are required`);
+    const text = object(item.text, `${id}: text`);
+    requireValue(text.kind === 'excerpt' || text.kind === 'summary', `${id}: text kind must be excerpt or summary`);
+    requireValue(nonblank(text.body), `${id}: visible text is required`);
+    enumList(item.audiences, Object.keys(audienceLabels), `${id}: audiences`);
+    enumList(item.themes, Object.keys(themeLabels), `${id}: themes`);
+    enumList(item.allowedPlacements, testimonialPlacements, `${id}: placements`);
+    requireValue(typeof item.featuredPriority === 'number' && Number.isFinite(item.featuredPriority), `${id}: featuredPriority must be finite`);
+    requireValue(['draft', 'published', 'retired'].includes(String(item.status)), `${id}: invalid status`);
+    requireValue(['existing-ysv-publication', 'organiser-approved-submission'].includes(String(item.reuseBasis)), `${id}: reuse basis is required`);
+    if (item.reuseBasis === 'organiser-approved-submission' && item.status === 'published') {
+      requireValue(nonblank(item.permissionRecord), `${id}: approved submission needs an internal permission reference`);
+    }
+    const media = object(item.media, `${id}: media`);
+    if (media.portrait !== null) {
+      const portrait = object(media.portrait, `${id}: portrait`);
+      requireValue(isLocalMediaPath(portrait.src) && /\.(avif|webp|png|jpe?g)$/i.test(portrait.src), `${id}: portrait requires a local image`);
+      requireValue(typeof portrait.alt === 'string', `${id}: portrait alt must be explicit (empty is allowed)`);
+      requireValue(Number.isInteger(portrait.width) && Number(portrait.width) > 0 && Number.isInteger(portrait.height) && Number(portrait.height) > 0, `${id}: portrait dimensions are required`);
+    }
+    if (media.video !== null) {
+      const video = object(media.video, `${id}: video`);
+      requireValue(isLocalMediaPath(video.src) && /\.(mp4|webm)$/i.test(video.src), `${id}: video requires a local MP4 or WebM`);
+      requireValue(video.poster === null || (isLocalMediaPath(video.poster) && /\.(avif|webp|png|jpe?g)$/i.test(video.poster)), `${id}: poster must be a local image or null`);
+      requireValue(isLocalMediaPath(video.captionsSrc) && /\.vtt$/i.test(video.captionsSrc), `${id}: video captions are required`);
+      requireValue(nonblank(video.captionLanguage) && nonblank(video.captionLabel), `${id}: caption language and label are required`);
+      requireValue(nonblank(video.transcript), `${id}: video transcript is required`);
+    }
+  }
+  return value as TestimonialFeed;
+}
+
+export function publishedTestimonials(feed: TestimonialFeed): Testimonial[] {
+  return feed.records.filter(item => item.status === 'published')
+    .sort((a, b) => a.featuredPriority - b.featuredPriority || a.displayName.localeCompare(b.displayName));
+}
+
+export function selectTestimonials(
+  feed: TestimonialFeed,
+  options: { placement: TestimonialPlacement; collection?: string; limit?: number },
+): Testimonial[] {
+  const items = publishedTestimonials(feed).filter(item =>
+    item.allowedPlacements.includes(options.placement) &&
+    (!options.collection || item.sourcePageEventId === options.collection));
+  return options.limit === undefined ? items : items.slice(0, Math.max(0, Math.floor(options.limit)));
+}
+
+export function normaliseSearch(value: string): string {
+  return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('en').trim();
+}
+
+export function testimonialSearchEntry(item: Testimonial, collections: TestimonialCollection[]): TestimonialSearchEntry {
+  const collection = collections.find(source => source.id === item.sourcePageEventId);
+  return {
+    id: item.id,
+    searchText: normaliseSearch([
+      item.displayName, item.organisationAsPublished, item.text.body,
+      ...item.themes.map(theme => themeLabels[theme]), collection?.label ?? '',
+    ].join(' ')),
+    audiences: item.audiences,
+    themes: item.themes,
+    collection: item.sourcePageEventId,
+  };
+}
+
+/** Every selected dimension must match; search terms can occur in any order. */
+export function matchesTestimonial(entry: TestimonialSearchEntry, filters: TestimonialFilters = {}): boolean {
+  const terms = normaliseSearch(filters.query ?? '').split(/\s+/).filter(Boolean);
+  return terms.every(term => entry.searchText.includes(term)) &&
+    (!filters.audience || entry.audiences.includes(filters.audience)) &&
+    (!filters.theme || entry.themes.includes(filters.theme)) &&
+    (!filters.collection || entry.collection === filters.collection);
+}

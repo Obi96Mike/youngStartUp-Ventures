@@ -2,11 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FAQ from '../components/FAQ.astro';
 import LeadForm from '../components/LeadForm.astro';
+import Testimonials from '../components/Testimonials.astro';
+import HistoricalKeynotes from '../components/HistoricalKeynotes.astro';
 import { getFeaturedSummit, generalFaqs, getTicketAction } from '../data/site';
 import verified from '../data/verified-assets.json';
 const featuredSummit = getFeaturedSummit();
 const { href: ticketHref, label: ticketLabel } = getTicketAction();
 const people = verified.historicalParticipants.slice(0, 4);
+const meetingsHref = featuredSummit ? `/events/${featuredSummit.id}/#meetings` : '/faq/#investor-meetings';
 ---
 <BaseLayout title="youngStartup Ventures | Venture Summits for Startup Funding & Growth" description="Bring your startup into the venture community. Explore Venture Summits, investor participation, startup passes and Top Innovator presentation opportunities.">
   <section class="home-hero">
@@ -27,27 +30,31 @@ const people = verified.historicalParticipants.slice(0, 4);
   <section class="section"><div class="container">
     <div class="section-head"><h2>Meet the investment community.</h2><p>These investors were listed for New York Venture Summit 2026. Get to know the people and firms in our historical lineup.</p></div>
     <div class="proof-grid">{people.map(person => <article class="person-card"><img src={person.image} alt={person.name} width="220" height="220" loading="lazy" /><h3>{person.name}</h3><p class="person-firm">{person.firm}</p><p>{person.role}</p></article>)}</div>
-    <p class="proof-note">New York 2026 listing; not a confirmation of participation in Venture Summit West 2027. Titles and firms reflect the named edition.</p>
+    <p class="proof-note">Titles and firms reflect New York Venture Summit 2026. Find participation information for your chosen edition on its event pages.</p>
     <a class="text-link" href="/events/nyvs26/speakers/">Explore the New York 2026 lineup</a>
   </div></section>
 
   <section class="section section-surface"><div class="container">
     <div class="section-head"><h2>Choose how your startup takes part.</h2><p>Come for the programme and conversations, or put your company forward for a presentation opportunity.</p></div>
     <div class="participation-grid">
-      <article class="participation-option"><h3>Attend a summit.</h3><p>Join founders, investors and professionals working with growing companies. Explore the programme and choose the pass that fits your plans.</p><ul><li>Hear perspectives from the investment community.</li><li>Build relationships through the event programme.</li><li>Compare meeting access and ticket inclusions.</li></ul><a href="/events/vsw27/registration/" class="button">Explore Startup Passes</a></article>
+      <article class="participation-option"><h3>Attend a summit.</h3><p>Join founders, investors and professionals working with growing companies. Explore the programme and choose the pass that fits your plans.</p><ul><li>Hear perspectives from the investment community.</li><li>Build relationships through the event programme.</li><li>Compare meeting access and ticket inclusions.</li></ul><a href={ticketHref} class="button">{featuredSummit ? 'Explore Startup Passes' : ticketLabel}</a></article>
       <article class="participation-option"><h3>Present your startup.</h3><p>Apply for your company to be considered for a Top Innovator presentation. Review the selection criteria and participation terms before you begin.</p><ul><li>Introduce your company to a relevant audience.</li><li>Prepare the materials the application requires.</li><li>Understand the review and selection process.</li></ul><a href="/startups/apply/" class="button button-secondary">Apply to Present</a></article>
     </div>
   </div></section>
 
+  <Testimonials placement="home" limit={3} />
+
   <section class="section"><div class="container editorial-split">
     <figure><img src="/images/matchmaking-D3nMfirn.webp" alt="Two participants having a focused conversation at a YSV event" width="1716" height="1144" loading="lazy" /><figcaption>A conversation from the Venture Summit community.</figcaption></figure>
-    <div><h2>Make the most of every conversation.</h2><div class="feature-line"><h3>Matchmaking &amp; 1-on-1 Meetings</h3><p>Explore relevant connections through the summit’s meeting service. Check your participation option for access and timing.</p></div><div class="feature-line"><h3>Exclusive Networking</h3><p>Meet founders, investors and potential partners through the programme and dedicated networking opportunities.</p></div><div class="feature-line"><h3>Insightful Content</h3><p>Hear investors discuss emerging technologies, investment themes and the questions facing startup leaders.</p></div><a class="text-link link-spaced" href="/events/vsw27/#meetings">How investor meetings work</a></div>
+    <div><h2>Make the most of every conversation.</h2><div class="feature-line"><h3>Matchmaking &amp; 1-on-1 Meetings</h3><p>Explore relevant connections through the summit’s meeting service. Access and timing depend on your participation option.</p></div><div class="feature-line"><h3>Exclusive Networking</h3><p>Meet founders, investors and potential partners through the programme and dedicated networking opportunities.</p></div><div class="feature-line"><h3>Insightful Content</h3><p>Hear investors discuss emerging technologies, investment themes and the questions facing startup leaders.</p></div><a class="text-link link-spaced" href={meetingsHref}>How investor meetings work</a></div>
   </div></section>
 
   <section class="section section-border"><div class="container">
     <div class="section-head"><h2>Your next Venture Summit.</h2><a class="text-link" href="/summits/">Explore all summits</a></div>
     {featuredSummit ? <article class="event-feature"><img src={featuredSummit.image} alt="A speaker presenting to an audience at a YSV event" width="972" height="589" loading="lazy" /><div><h3>{featuredSummit.name}</h3><p class="event-date">{featuredSummit.dates}</p><p class="event-meta">{featuredSummit.venue}<br />{featuredSummit.city}</p><p class="muted">{featuredSummit.intro}</p><a href={`/events/${featuredSummit.id}/`} class="button button-secondary">Explore the Summit</a></div></article> : <div class="empty-state"><h3>Stay in the loop.</h3><p>Get updates when the next summit is announced, or explore previous editions.</p><a class="button" href="/summits/#updates">Get Summit Updates</a></div>}
   </div></section>
+
+  <HistoricalKeynotes />
 
   <section class="section section-border"><div class="container">
     <div class="section-head"><h2>Prepare for your next move.</h2><a class="text-link" href="/resources/">Explore startup resources</a></div>

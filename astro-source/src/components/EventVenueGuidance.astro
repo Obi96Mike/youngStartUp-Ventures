@@ -1,0 +1,32 @@
+---
+import type { Summit } from '../data/site';
+import { formatContentDate, getVenueInstructions, type EventContent } from '../lib/event-content';
+
+interface Props { event: Summit; content: EventContent; }
+const { event, content } = Astro.props;
+const groups = getVenueInstructions(content, event);
+const headings: Record<string, string> = { arrival: 'Arrival and check-in', travel: 'Travel and parking', accessibility: 'Venue accessibility', accommodation: 'Accommodation' };
+---
+
+{groups.length > 0 && <section class="section section-border" aria-labelledby="venue-practical-details">
+  <div class="container">
+    <div class="section-head"><h2 id="venue-practical-details">Practical information for {event.name}</h2><p>Use these edition-specific instructions alongside your booking confirmation when planning your visit.</p></div>
+    <div class="venue-guidance">{groups.map(group => <section aria-labelledby={`venue-${group.category}`}>
+      <h3 id={`venue-${group.category}`}>{headings[group.category]}</h3>
+      {group.items.map(item => <article class="venue-instruction">
+        <h4>{item.title}</h4><p>{item.text}</p>
+        {item.link && <a class="text-link" href={item.link.href}>{item.link.label}</a>}
+        <p class="proof-note"><a href={item.source.url}>Published instructions</a> checked <time datetime={item.source.checkedOn}>{formatContentDate(item.source.checkedOn)}</time>.</p>
+      </article>)}
+    </section>)}</div>
+  </div>
+</section>}
+
+<style>
+  .venue-guidance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
+  .venue-guidance h3 { font-size: 1.6rem; margin: 0 0 1.5rem; }
+  .venue-instruction { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+  .venue-instruction h4 { font-size: 1.25rem; margin: 0 0 .75rem; }
+  .venue-instruction p { max-width: 65ch; }
+  @media (max-width: 660px) { .venue-guidance { grid-template-columns: 1fr; } }
+</style>

@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import LeadForm from '../../components/LeadForm.astro';
+import { getFeaturedSummit } from '../../data/site';
+const featuredSummit = getFeaturedSummit();
 ---
 
 <BaseLayout title="Reach Startups & Investors | youngStartup Ventures Partnerships" description="Discuss sponsorship, exhibiting and partnership opportunities that put your business in front of startups and the investment community.">
@@ -14,7 +16,7 @@ import LeadForm from '../../components/LeadForm.astro';
       <div class="prose">
         <h2 id="partner-audience">Connect your expertise with the people who need it</h2>
         <p>Startup teams need experienced partners as they build, raise capital and grow. Investment firms also work with specialists who understand their companies and business priorities.</p>
-        <p>Tell us which startup teams and investors you want to reach. We will discuss the available formats and participation options for your chosen summit.</p>
+        <p>Whether you provide legal advice, finance services, technology or business support, introduce your expertise to the founders and investment firms it serves. Tell us the audience you want to reach and the summit you are considering.</p>
       </div>
       <ul class="rule-list">
         <li><h3>Exposure</h3><p>Put your brand, products or expertise in front of the startups and investors you want to reach.</p></li>
@@ -36,7 +38,7 @@ import LeadForm from '../../components/LeadForm.astro';
         </div>
         <div class="prose">
           <h3>The deliverables that matter</h3>
-          <p>Ask about the available branding, exhibiting, content and participation options. Confirm the specific deliverables, dates and costs in the current proposal before committing.</p>
+          <p>Discuss branding, exhibiting, content and participation opportunities that help your team start useful conversations. The current proposal sets out the available deliverables, dates and costs.</p>
           <h3>A clear agreed package</h3>
           <p>Your agreement should explain the audience, format, included access and responsibilities. Stage time, contact information and other benefits are included only where expressly agreed.</p>
         </div>
@@ -62,7 +64,7 @@ import LeadForm from '../../components/LeadForm.astro';
 
   <section class="section" id="partnership-enquiry">
     <div class="container">
-      <LeadForm kind="sponsor" heading="Tell us who you want to reach" defaultEvent="vsw27" defaultIntent="sponsorship" />
+      <LeadForm kind="sponsor" heading="Tell us who you want to reach" defaultEvent={featuredSummit?.id || 'general'} defaultIntent="sponsorship" />
     </div>
   </section>
 </BaseLayout>

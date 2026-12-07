@@ -2,8 +2,13 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { resources, getResourceBySlug, resourceReadingMinutes } from '../../data/resources';
+import { getTicketAction } from '../../data/site';
 
 const resource = getResourceBySlug(Astro.params.slug);
+const ticketAction = getTicketAction();
+const nextAction = resource?.slug === 'summit-preparation'
+  ? { ...ticketAction, description: 'Explore the available participation options for your next Venture Summit.' }
+  : resource?.action;
 if (!resource) Astro.response.status = 404;
 
 const publishedLabel = resource
@@ -52,12 +57,12 @@ const articleSchema = resource ? {
 
           <aside class="article-aside" aria-label="Related resources and next steps">
             <h2>Your next step</h2>
-            <p>{resource.action.description}</p>
-            <a href={resource.action.href}>{resource.action.label}</a>
+            <p>{nextAction?.description}</p>
+            <a href={nextAction?.href}>{nextAction?.label}</a>
             <h2>Related guides</h2>
             {resources.filter((item) => item.slug !== resource.slug).map((item) => <a href={`/resources/${item.slug}/`}>{item.title}</a>)}
             <h2>Planning your participation?</h2>
-            <a href="/events/vsw27/registration/">Explore startup passes</a>
+            <a href={ticketAction.href}>{ticketAction.label}</a>
             <a href="/startups/apply/">Apply to present</a>
             <a href="/faq/">Venture Summit FAQs</a>
           </aside>
@@ -66,8 +71,8 @@ const articleSchema = resource ? {
 
       <section class="section section-border" aria-labelledby="guide-next-step">
         <div class="container split">
-          <div class="prose"><h2 id="guide-next-step">Choose your next step</h2><p>{resource.action.description}</p></div>
-          <div class="button-group"><a class="button" href={resource.action.href}>{resource.action.label}</a><a class="button button-secondary" href="/resources/">More Startup Guides</a></div>
+          <div class="prose"><h2 id="guide-next-step">Choose your next step</h2><p>{nextAction?.description}</p></div>
+          <div class="button-group"><a class="button" href={nextAction?.href}>{nextAction?.label}</a><a class="button button-secondary" href="/resources/">More Startup Guides</a></div>
         </div>
       </section>
     </>

@@ -1,0 +1,35 @@
+---
+import { isUpcoming, type Summit } from '../data/site';
+import { formatContentDate, getConfirmedPartners, type EventContent } from '../lib/event-content';
+
+interface Props { event: Summit; content: EventContent; }
+const { event, content } = Astro.props;
+const partners = getConfirmedPartners(content, event);
+const tiers = [...new Set(partners.map(partner => partner.tier))];
+---
+
+{partners.length > 0 && <section class="section" aria-labelledby="edition-partners">
+  <div class="container">
+    <div class="section-head"><h2 id="edition-partners">{isUpcoming(event) ? `Partners for ${event.name}` : `Published partners for ${event.name}`}</h2><p>Explore the organizations supporting this edition and the products, services and expertise they bring to the startup and investment community.</p></div>
+    {tiers.map((tier, index) => <section class="partner-tier" aria-labelledby={`partner-tier-${index}`}>
+      <h3 id={`partner-tier-${index}`}>{tier}</h3>
+      <ul class="event-partner-list" role="list">{partners.filter(partner => partner.tier === tier).map(partner => <li>
+        {partner.image && <img src={partner.image.src} alt={partner.image.alt} width={partner.image.width} height={partner.image.height} loading="lazy" decoding="async" />}
+        <h4>{partner.name}</h4><p>{partner.description}</p>
+        {partner.website && <a class="text-link" href={partner.website}>Visit {partner.name}</a>}
+        <p class="proof-note"><a href={partner.source.url}>Edition information</a> checked <time datetime={partner.source.checkedOn}>{formatContentDate(partner.source.checkedOn)}</time>.</p>
+      </li>)}</ul>
+    </section>)}
+  </div>
+</section>}
+
+<style>
+  .partner-tier + .partner-tier { margin-top: 3.5rem; }
+  .partner-tier > h3 { font-size: 1.6rem; margin-bottom: 1.5rem; }
+  .event-partner-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
+  .event-partner-list > li { min-width: 0; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  .event-partner-list img { max-width: min(100%, 240px); height: auto; max-height: 100px; object-fit: contain; object-position: left center; margin-bottom: 1.5rem; }
+  .event-partner-list h4 { font-size: 1.3rem; margin-bottom: .75rem; }
+  .event-partner-list p { max-width: 65ch; }
+  @media (max-width: 620px) { .event-partner-list { grid-template-columns: 1fr; } }
+</style>

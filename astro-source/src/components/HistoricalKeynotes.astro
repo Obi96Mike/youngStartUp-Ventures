@@ -1,0 +1,25 @@
+---
+import { historicalKeynotes } from '../data/organisation-history';
+interface Props { id?: string; }
+const { id = 'past-keynotes' } = Astro.props;
+---
+<section class="section section-border" aria-labelledby={`${id}-title`}>
+  <div class="container">
+    <div class="section-head">
+      <h2 id={`${id}-title`}>Past keynote speakers</h2>
+      <p>Company builders who have shared their perspectives with the Venture Summit community.</p>
+    </div>
+    <ul class="keynote-list" role="list">
+      {historicalKeynotes.map(person => <li><h3>{person.name}</h3><p>{person.association}</p></li>)}
+    </ul>
+    <p class="proof-note">Names and company associations reflect youngStartup’s published keynote history. This is a historical selection; current summit participants are listed with their event.</p>
+  </div>
+</section>
+<style>
+  .keynote-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;list-style:none;padding:0;margin:0}
+  .keynote-list li{padding:25px 0;margin:0;border-top:1px solid var(--line)}
+  .keynote-list h3{font-size:1.3rem;margin:0 0 6px}
+  .keynote-list p{color:var(--muted);margin:0}
+  @media(max-width:800px){.keynote-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}}
+  @media(max-width:380px){.keynote-list{grid-template-columns:1fr}}
+</style>

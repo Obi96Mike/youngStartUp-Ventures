@@ -1,5 +1,28 @@
 # Verification record
 
+## Current full rebuild release — 7 December 2026
+
+This is the latest verification pass. Earlier sections below preserve the previous build history and its narrower browser observations.
+
+| Check | Latest result |
+| --- | --- |
+| `npm run check` | Passed, 68 files; zero errors, warnings or hints |
+| `npm test` | All 37 passed: 20 form/lifecycle tests, 11 event-content tests and six testimonial tests |
+| `npm run build` | Standalone Node build passed |
+| `npm run audit:routes` | Passed, 37 pages, 38 internal destinations, 123 anchors, 24 referenced assets, 12 forms, four missing-route cases, eight POST checks and 79 handler requests |
+| Review export | 46 page/endpoint entries, 27 packaged assets and 90 verified inline-script CSP hashes; no network requests or listening server |
+| Review Worker check | Passed, 37 pages, 27 assets, 12 forms and 89 requests; no persistent test records |
+| New content integration | 13 directory accounts; home/startup/investor/West selections of three, application/alumni selections of two; seven keynotes and nine external archive links |
+| Existing asset preservation | All 16 public files unchanged against the previous review source |
+
+Rendered-HTML inspection confirmed labelled testimonial filters, historical-source isolation, no empty testimonial section/anchor on New York or the partner page, correct summit-strip order and use of the verified West overview for unreconciled original agenda/partner handoffs. Source review corrected an archive select's erased chevron, retained its control-border contrast, protected testimonial filter sizing at narrow widths, and synchronised the selected publication collection with the directory URL.
+
+The route auditor previously treated JavaScript's `new URL(window.location.href)` as a CSS asset reference. Its CSS-URL scan now inspects style blocks/attributes only; the built audit passes while still checking actual CSS assets. It also includes caption-track references and local destinations reached with query parameters.
+
+No new browser or headless test was performed. Complete mobile, keyboard, screen-reader, zoom/reflow, rendered contrast, caption/media and external transaction checks remain pending. Populated future agenda/roster/partner/venue records must be reviewed after actual content is supplied. This release does not establish WCAG conformance, commercial delivery or measured conversion improvement.
+
+## Prior verification history
+
 Reviewed **7 December 2026**. This record applies to the source supplied in the YSV Astro website download. The build environment was Linux with Node **24.22.3**, Astro **7.4.14** and `@astrojs/node` **11.1.15**. A separate hosted review is available with restricted access. No live commercial transaction or message delivery was performed.
 
 ## Completed checks

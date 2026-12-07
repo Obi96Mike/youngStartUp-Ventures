@@ -1,6 +1,6 @@
 # youngStartup Ventures — Astro website
 
-A fresh website built from the approved YSV Website Rebuild Blueprint, Version 1.5. The project uses Astro 7.4.14, TypeScript and the standalone Node adapter. Its default is a dark, startup-focused local preview, with authentic YSV images and source-dated historical investor records.
+A fresh website built from the chat decisions, the YSV Website Rebuild Blueprint and the Content Migration Audit. The complete current specification is [Website rebuild](docs/WEBSITE-REBUILD.md). The project uses Astro 7.4.14, TypeScript and the standalone Node adapter. Its default is a dark, startup-focused local preview, with authentic YSV images and source-dated historical investor records.
 
 ## Start on your Mac Desktop
 
@@ -70,6 +70,9 @@ The upcoming summit strip sits **above** the youngStartup Ventures logo and glob
 
 - Responsive page layouts, global navigation, mobile menu and event navigation.
 - Native accessible FAQ disclosures and a searchable historical investor directory.
+- A shared 13-record testimonial catalogue with contextual selections, labelled directory filters and optional local portraits/videos.
+- Seven distinctly historical keynote names and nine original summit archive links with year/series filters.
+- Editable, validated edition-specific agenda, confirmed people, partner tiers and practical venue records; unrecovered current records remain empty without broken media placeholders.
 - Startup offer comparison with a dated, sourced price snapshot and official registration handoff.
 - Application guidance and handoff to the existing YSV account portal.
 - Contact, sponsor, investor, event-update and newsletter forms with server validation.
@@ -93,6 +96,10 @@ The copy retains useful YSV programme names and wording, with adapted body conte
 Real YSV event photography and a logo derivative are included. Their photographed editions have not been established, so captions identify general YSV event scenes. You can replace these with your fresh approved assets while preserving dimensions and relevant alt text.
 
 - [Editing guide](docs/EDITING.md): exact files for text, events, images, navigation and design.
+- [Full rebuild specification](docs/WEBSITE-REBUILD.md): agreed design, navigation, all page requirements, content architecture, acceptance and release sequence.
+- [Testimonial guide](docs/TESTIMONIALS.md): shared accounts, publication context, filters and adding local portrait/video files.
+- [Event data guide](docs/EVENT-DATA.md): exact fields for agenda, confirmed people, partners, venue operations and offers.
+- [Organisation content guide](docs/ORGANISATION-CONTENT.md): historical keynotes, archive scope, source records and unpublished claims.
 - [Content sources](docs/CONTENT-SOURCES.md): image and historical participant provenance.
 - [Event experience](docs/EVENT-EXPERIENCE.md): event content map, competitor findings, accessibility requirements and details still requiring current confirmation.
 - [Offer snapshot](docs/OFFER-SNAPSHOT.md): observed prices, benefits and unverified commercial details.

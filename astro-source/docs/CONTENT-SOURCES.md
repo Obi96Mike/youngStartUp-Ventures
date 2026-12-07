@@ -1,5 +1,13 @@
 # Verified YSV content and visual sources
 
+## Full rebuild additions — 7 December 2026
+
+The current release adds shared source-qualified testimonials, historical keynotes and selected archive links. [TESTIMONIALS.md](TESTIMONIALS.md) records the 13-account seed, source collection versus actual experience, quotation/summary treatment and optional local media. [ORGANISATION-CONTENT.md](ORGANISATION-CONTENT.md) records seven past keynote names, the verified Ram Shriram spelling correction, nine original edition links and the unpublished aggregate-claims register.
+
+[EVENT-DATA.md](EVENT-DATA.md) records the editable current-event structures and verified handoff matrix. Empty local agenda, confirmed-participant, partner and venue-operation collections describe migration gaps, not the original site's publication state. The existing West people/sectors and dated offers below retain their own evidence scope.
+
+No public asset file was added, modified or removed in this release. The user's later local media replacements should follow the corresponding editing guides.
+
 Verified 7 December 2026 for the YSV website rebuild. The machine-readable source of truth is [`src/data/verified-assets.json`](../src/data/verified-assets.json).
 
 ## Editorial boundaries

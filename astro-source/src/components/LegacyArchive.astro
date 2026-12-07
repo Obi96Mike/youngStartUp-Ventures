@@ -1,0 +1,69 @@
+---
+import { legacySummits } from '../data/organisation-history';
+const years = [...new Set(legacySummits.map(event => event.year))].sort((a,b) => b - a);
+const series = [...new Set(legacySummits.map(event => event.series))].sort();
+---
+<section class="section section-border" id="earlier-editions" aria-labelledby="archive-title" data-legacy-archive>
+  <div class="container">
+    <div class="section-head">
+      <h2 id="archive-title">Earlier editions</h2>
+      <p>Explore selected past summits on their original event websites. Programmes, participants and offers belong to the named edition.</p>
+    </div>
+    <div class="archive-controls" data-archive-controls hidden>
+      <div><label for="archive-year">Year</label><select id="archive-year" data-archive-year><option value="">All years</option>{years.map(year => <option value={year}>{year}</option>)}</select></div>
+      <div><label for="archive-series">Summit series</label><select id="archive-series" data-archive-series><option value="">All summits</option>{series.map(name => <option value={name}>{name}</option>)}</select></div>
+      <button type="button" class="button button-secondary" data-archive-reset>Clear filters</button>
+    </div>
+    <p class="archive-count" data-archive-count role="status" aria-live="polite" aria-atomic="true">{legacySummits.length} earlier editions</p>
+    <ul class="archive-list" role="list">
+      {legacySummits.map(event => <li data-archive-item data-year={event.year} data-series={event.series}>
+        <div><h3>{event.name}</h3><p>{event.region}</p></div>
+        <a class="text-link" href={event.originalUrl} aria-label={`Original event page for ${event.name}`}>Original event page</a>
+      </li>)}
+    </ul>
+    <p class="archive-empty" data-archive-empty hidden>No editions match those filters. Choose another year or summit series, or clear the filters.</p>
+  </div>
+</section>
+<style>
+  .archive-controls{display:flex;flex-wrap:wrap;align-items:end;gap:20px;margin-bottom:24px}
+  .archive-controls>div{flex:1 1 220px;max-width:390px}
+  .archive-controls label{display:block;margin-bottom:8px;font-weight:550}
+  .archive-controls select{width:100%;min-height:52px;padding:12px 44px 12px 12px;border:1px solid #737c72;border-radius:0;background-color:var(--surface);color:var(--text)}
+  .archive-controls button{min-height:52px}
+  .archive-count{color:var(--muted);font-size:.9375rem}
+  .archive-list{list-style:none;padding:0;margin:0}
+  .archive-list li{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0;margin:0;border-top:1px solid var(--line)}
+  .archive-list li:last-child{border-bottom:1px solid var(--line)}
+  .archive-list h3{font-size:1.3rem;margin-bottom:6px}
+  .archive-list p{margin:0;color:var(--muted)}
+  .archive-list a{flex-shrink:0}
+  .archive-empty{padding-block:24px}
+  @media(max-width:800px){.archive-list li{align-items:flex-start;flex-direction:column;gap:12px}}
+  @media(max-width:520px){.archive-controls>div{max-width:none;flex-basis:100%}}
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-legacy-archive]').forEach(archive => {
+    const controls = archive.querySelector<HTMLElement>('[data-archive-controls]');
+    const year = archive.querySelector<HTMLSelectElement>('[data-archive-year]');
+    const series = archive.querySelector<HTMLSelectElement>('[data-archive-series]');
+    const reset = archive.querySelector<HTMLButtonElement>('[data-archive-reset]');
+    const count = archive.querySelector<HTMLElement>('[data-archive-count]');
+    const empty = archive.querySelector<HTMLElement>('[data-archive-empty]');
+    const items = [...archive.querySelectorAll<HTMLElement>('[data-archive-item]')];
+    if (!controls || !year || !series || !count || !empty || !reset) return;
+    const update = () => {
+      let visible = 0;
+      for (const item of items) {
+        item.hidden = Boolean((year.value && item.dataset.year !== year.value) || (series.value && item.dataset.series !== series.value));
+        if (!item.hidden) visible++;
+      }
+      count.textContent = `${visible} earlier ${visible === 1 ? 'edition' : 'editions'}`;
+      empty.hidden = visible !== 0;
+    };
+    year.addEventListener('change', update);
+    series.addEventListener('change', update);
+    reset.addEventListener('click', () => { year.value = ''; series.value = ''; update(); });
+    controls.hidden = false;
+    update();
+  });
+</script>

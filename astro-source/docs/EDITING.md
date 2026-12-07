@@ -12,6 +12,9 @@ The current website uses content stored in this repository. There is no CMS back
 | Startup participation and presentation entry | `src/pages/startups/` | The named event, official application portal, eligibility/cost guidance and update intent |
 | Investor, partner, contact, media, company, FAQ, alumni and testimonial pages | Matching directories under `src/pages/` | Source/edition context, relevant form kind, any default event and support destinations |
 | Resource guides | `src/data/resources.ts`, `src/pages/resources/index.astro`, `src/pages/resources/[slug].astro` | Guide slug, publisher approval, publication/review date, related actions and article metadata |
+| Shared testimonials | `src/data/testimonials.json`, `src/components/Testimonials.astro` | Excerpt versus summary, publication collection versus actual experience, placements and optional local media; see [TESTIMONIALS.md](TESTIMONIALS.md) |
+| Agenda, current participants, partners and venue operations | `src/data/event-content.ts` | Exact edition, publication/source fields, confirmed participation, local assets and current commercial evidence; see [EVENT-DATA.md](EVENT-DATA.md) |
+| Past keynotes and original archive links | `src/data/organisation-history.ts` | Historical scope, original URL preservation and verified names/associations; see [ORGANISATION-CONTENT.md](ORGANISATION-CONTENT.md) |
 | Event routes | Corresponding templates under `src/pages/events/` | Summit IDs, source URLs, independent availability, historical context, internal links and route audit |
 | Header, footer, shared calls to action and event navigation | `src/components/Header.astro`, `Footer.astro`, `CTA.astro`, `EventNav.astro` | Dynamic event fallback, navigation destinations, cookie settings and accessible labels |
 | Form fields and labels | `src/components/LeadForm.astro` | Server validation, receiver contract, field errors and privacy notice |
@@ -100,7 +103,7 @@ Never paste credentials, real lead records, private pitch material or payment de
 
 ## Copy, resources, testimonials and metadata
 
-Keep the startup audience first. Preserve the approved phrases where they fit: **“Accelerate Your Capital Raise.”**, **“Get Noticed | Get Funded | Grow Faster.”** and **“Where Innovation Meets Capital.”** Use literal, descriptive headings. Do not add decorative eyebrow labels above headings. Maintain the dark default, restrained red accent and authentic event imagery.
+Keep the startup audience first. Preserve the approved phrases where they fit: **“Accelerate Your Capital Raise.”**, **“Get Noticed | Get Funded | Grow Faster.”** and **“Where Innovation Meets Capital”**. Use literal, descriptive headings. Do not add decorative eyebrow labels above headings. Maintain the dark default, restrained red accent and authentic event imagery.
 
 Keep attendance and presentation routes distinct. Investors and partners have clear supporting participation routes. A partner benefits statement must match the actual agreement; a logo alone does not establish sponsorship, stage access, attendee-list access or endorsement.
 

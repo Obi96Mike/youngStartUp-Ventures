@@ -2,11 +2,17 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import LeadForm from '../../components/LeadForm.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import { getFeaturedSummit } from '../../data/site';
+const featuredSummit = getFeaturedSummit();
+const summitHref = featuredSummit ? `/events/${featuredSummit.id}/` : '/summits/';
+const agendaHref = featuredSummit ? `/events/${featuredSummit.id}/agenda/` : '/summits/';
+const speakersHref = featuredSummit ? `/events/${featuredSummit.id}/speakers/` : '/summits/#past';
 ---
 
 <BaseLayout title="Investor Participation | youngStartup Ventures" description="Explore investor participation at youngStartup Venture Summits, including startup presentations, programme information and participation enquiries.">
   <PageHero title="Discover startups relevant to your investment focus" intro="Discover emerging companies through selected startup presentations and conversations with founders. Explore the summit’s programme, then discuss investor participation for the edition you want to attend.">
-    <div class="button-group"><a class="button" href="#investor-enquiry">Explore Investor Participation</a><a class="button button-secondary" href="/events/vsw27/">Explore the Summit</a></div>
+    <div class="button-group"><a class="button" href="#investor-enquiry">Explore Investor Participation</a><a class="button button-secondary" href={summitHref}>{featuredSummit ? 'Explore the Summit' : 'Explore Venture Summits'}</a></div>
   </PageHero>
 
   <section class="section" aria-labelledby="investor-programme">
@@ -15,7 +21,7 @@ import LeadForm from '../../components/LeadForm.astro';
         <h2 id="investor-programme">A closer look at emerging companies</h2>
         <p>Company presentations, investor perspectives and conversations with founders form the centre of the Venture Summit experience.</p>
         <p>Use the event’s programme and company information to assess its relevance to your sector interests and investment stage. Each edition has its own participants and programme.</p>
-        <p><a class="text-link" href="/events/vsw27/agenda/">Explore the summit programme</a></p>
+        <p><a class="text-link" href={agendaHref}>{featuredSummit ? 'Explore the summit programme' : 'Explore Venture Summits'}</a></p>
       </div>
       <ul class="rule-list">
         <li><h3>Hear directly from founders</h3><p>Explore the businesses selected to present and the problems they are working to solve.</p></li>
@@ -30,11 +36,11 @@ import LeadForm from '../../components/LeadForm.astro';
       <div class="prose">
         <h2 id="investor-fit">Discuss your participation</h2>
         <p>Tell us your investment focus, the organization you represent where applicable, and the summit you are interested in. The team can help you identify the relevant participation route and current requirements.</p>
-        <p>Venture capital, corporate venture, angel, family-office and other investment perspectives can be relevant to the startup community. A category description does not establish a place in a particular event’s lineup.</p>
+        <p>Venture capital firms, corporate venture teams, angels, family offices and private equity firms bring different investment interests. Share your focus so the team can assess the right fit for the summit.</p>
       </div>
       <div class="prose">
         <h3>Before you register</h3>
-        <p>Check the current eligibility, pass conditions and any approval steps for the edition you choose. Review what is included rather than assuming that all participation options carry the same access.</p>
+        <p>Investor participation follows the eligibility and approval process for the edition you choose. The event’s registration information explains the access and benefits included in each option.</p>
         <h3>Meeting access</h3>
         <p>A meeting service supports introductions and scheduling where included. Meetings depend on the other person’s availability and agreement.</p>
         <a class="text-link" href="/faq/#investor-meetings">Read the meeting FAQs</a>
@@ -42,9 +48,11 @@ import LeadForm from '../../components/LeadForm.astro';
     </div>
   </section>
 
+  <Testimonials placement="investors" limit={3} />
+
   <section class="section" id="investor-enquiry">
     <div class="container">
-      <LeadForm kind="investor" heading="Tell us about your investment focus" defaultEvent="vsw27" defaultIntent="investor-participation" />
+      <LeadForm kind="investor" heading="Tell us about your investment focus" defaultEvent={featuredSummit?.id || 'general'} defaultIntent="investor-participation" />
     </div>
   </section>
 
@@ -52,7 +60,7 @@ import LeadForm from '../../components/LeadForm.astro';
     <div class="container prose">
       <h2 id="investor-founder-route">Are you a founder exploring the investors?</h2>
       <p>Use the investor and speaker directory to assess the summit’s relevance to your company. Current participants and historical profiles have different event contexts.</p>
-      <p><a class="text-link" href="/events/vsw27/speakers/">Explore investors and speakers</a> · <a class="text-link" href="/startups/">Explore startup participation</a></p>
+      <p><a class="text-link" href={speakersHref}>{featuredSummit ? 'Explore investors and speakers' : 'Explore past summit editions'}</a> · <a class="text-link" href="/startups/">Explore startup participation</a></p>
     </div>
   </section>
 </BaseLayout>

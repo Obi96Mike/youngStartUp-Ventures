@@ -33,7 +33,7 @@ async function post(input) {
 try {
   assert.equal(typeof worker.fetch,'function');
   assert.equal(publicRoutes.length,37);
-  assert.equal(Object.keys(assets).length,25);
+  assert.equal(Object.keys(assets).length,27);
   for (const path of publicRoutes) {
     const response=await invoke(path);
     assert.equal(response.status,200,`${path}: expected direct successful response`);

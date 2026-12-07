@@ -139,7 +139,7 @@ function localReference(value, source) {
   if (!value || /^(?:mailto:|tel:|data:|javascript:|blob:)/iu.test(value)) return null;
   try {
     const target = new URL(value, new URL(source, auditOrigin));
-    if (target.origin !== auditOrigin || target.search) return null;
+    if (target.origin !== auditOrigin) return null;
     return target;
   } catch { failures.push(`${source}: malformed reference ${value}`); return null; }
 }
@@ -198,7 +198,7 @@ async function run() {
       linkReferences.push({ source: path, target });
       if (target.hash) anchorReferences.push({ source: path, target });
     }
-    for (const tagName of ['link', 'script', 'img', 'source', 'video', 'audio']) {
+    for (const tagName of ['link', 'script', 'img', 'source', 'video', 'audio', 'track']) {
       for (const item of tags(html, tagName)) {
         const candidates = [item.src, item.poster];
         if (tagName === 'link' && item.rel !== 'canonical') candidates.push(item.href);
@@ -209,9 +209,18 @@ async function run() {
         }
       }
     }
-    for (const match of html.matchAll(/url\(\s*["']?([^\s"')]+)["']?\s*\)/giu)) {
-      const target = localReference(match[1], path);
-      if (target) assetPaths.add(target.pathname);
+    // CSS url() references belong to style blocks and style attributes. Scanning
+    // script bodies mistakes JavaScript's new URL(window.location.href) for an asset.
+    const inlineStyles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/giu)].map(match => match[1]);
+    for (const match of html.matchAll(/<[a-z][^>]*>/giu)) {
+      const style = attributes(match[0]).style;
+      if (style) inlineStyles.push(style);
+    }
+    for (const style of inlineStyles) {
+      for (const match of style.matchAll(/url\(\s*["']?([^\s"')]+)["']?\s*\)/giu)) {
+        const target = localReference(match[1], path);
+        if (target) assetPaths.add(target.pathname);
+      }
     }
   }
 

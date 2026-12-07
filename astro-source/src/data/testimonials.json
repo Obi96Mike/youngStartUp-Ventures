@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 1,
+  "editorialBasis": "Existing YSV-published accounts curated as short excerpts or original summaries for the user-directed YSV website rebuild. This does not record fresh participant consent or verify the original experience date.",
+  "sourceCollections": [
+    {
+      "id": "vsw27",
+      "label": "Venture Summit West 2027 overview",
+      "url": "https://www.youngstartup.com/events/vsw27/",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "id": "nyvs25",
+      "label": "New York Venture Summit 2025 testimonial collection",
+      "url": "https://www.youngstartup.com/events/nyvs25/testimonials",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "records": [
+    {
+      "id": "ysv-t-stephen-mckay-01",
+      "personId": "stephen-mckay",
+      "displayName": "Stephen McKay",
+      "organisationAsPublished": "CIRQ+",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "excerpt",
+        "body": "I highly recommend this event."
+      },
+      "sourcePageEventId": "vsw27",
+      "sourceLocator": "Testimonial attributed to Stephen McKay",
+      "sourceCheckedAt": "2026-12-07",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "startups"
+      ],
+      "themes": [
+        "participant-recommendation"
+      ],
+      "allowedPlacements": [
+        "home",
+        "event-overview",
+        "startups"
+      ],
+      "featuredPriority": 10,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-07",
+      "media": {
+        "portrait": null,
+        "video": null
+      }
+    },
+    {
+      "id": "ysv-t-scott-larson-01",
+      "personId": "scott-larson",
+      "displayName": "Scott Larson",
+      "organisationAsPublished": "Helios Wire Group",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "excerpt",
+        "body": "Blown away with the amount of investors."
+      },
+      "sourcePageEventId": "nyvs25",
+      "sourceLocator": "Testimonial attributed to Scott Larson",
+      "sourceCheckedAt": "2026-12-07",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "startups"
+      ],
+      "themes": [
+        "investor-conversations"
+      ],
+      "allowedPlacements": [
+        "home",
+        "startups"
+      ],
+      "featuredPriority": 20,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-07",
+      "media": {
+        "portrait": null,
+        "video": null
+      }
+    },
+    {
+      "id": "ysv-t-chenoa-farnsworth-01",
+      "personId": "chenoa-farnsworth",
+      "displayName": "Chenoa Farnsworth",
+      "organisationAsPublished": "Blue Startups",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "excerpt",
+        "body": "We've invested in two startups we met at this event."
+      },
+      "sourcePageEventId": "vsw27",
+      "sourceLocator": "Testimonial attributed to Chenoa Farnsworth",
+      "sourceCheckedAt": "2026-12-07",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "startups",
+        "investors"
+      ],
+      "themes": [
+        "capital-connections"
+      ],
+      "allowedPlacements": [
+        "home",
+        "event-overview",
+        "investors"
+      ],
+      "featuredPriority": 30,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-07",
+      "media": {
+        "portrait": null,
+        "video": null
+      }
+    },
+    {
+      "id": "ysv-t-dennis-kambeitz-01",
+      "personId": "dennis-kambeitz",
+      "displayName": "Dennis Kambeitz",
+      "organisationAsPublished": "EZ-Robot",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "excerpt",
+        "body": "I’ve met lots of investors"
+      },
+      "sourcePageEventId": "vsw27",
+      "sourceLocator": "Testimonial attributed to Dennis Kambeitz",
+      "sourceCheckedAt": "2026-12-07",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "startups"
+      ],
+      "themes": [
+        "investor-conversations"
+      ],
+      "allowedPlacements": [
+        "event-overview",
+        "startups"
+      ],
+      "featuredPriority": 40,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-07",
+      "media": {
+        "portrait": null,
+        "video": null
+      }
+    },
+    {
+      "id": "ysv-t-ross-bundy-01",
+      "personId": "ross-bundy",
+      "displayName": "Ross Bundy",
+      "organisationAsPublished": "CrisprQC",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "summary",
+        "body": "Ross describes investor introductions and a personal fundraising experience."
+      },
+      "sourcePageEventId": "vsw27",
+      "sourceLocator": "Testimonial attributed to Ross Bundy",
+      "sourceCheckedAt": "2026-12-07",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "startups"
+      ],
+      "themes": [
+        "investor-conversations",
+        "capital-connections"
+      ],
+      "allowedPlacements": [
+        "home",
+        "event-overview",
+        "startups"
+      ],
+      "featuredPriority": 50,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-07",
+      "media": {
+        "portrait": null,
+        "video": null
+      }
+    },
+    {
+      "id": "ysv-t-dan-burstein-01",
+      "personId": "dan-burstein",
+      "displayName": "Dan Burstein",
+      "organisationAsPublished": "Millenium Technology",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "summary",
+        "body": "Dan highlights shared learning and new professional relationships."
+      },
+      "sourcePageEventId": "vsw27",
+      "sourceLocator": "Testimonial attributed to Dan Burstein",
+      "sourceCheckedAt": "2026-12-07",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "investors",
+        "startups"
+      ],
+      "themes": [
+        "learning-and-networking"
+      ],
+      "allowedPlacements": [
+        "investors"
+      ],
+      "featuredPriority": 60,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-07",
+      "media": {
+        "portrait": null,
+        "video": null
+      }
+    },
+    {
+      "id": "ysv-t-dan-conley-01",
+      "personId": "dan-conley",
+      "displayName": "Dan Conley",
+      "organisationAsPublished": "NJ Angels",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "summary",
+        "body": "Dan describes access to relationships within the capital community."
+      },
+      "sourcePageEventId": "vsw27",
+      "sourceLocator": "Testimonial attributed to Dan Conley",
+      "sourceCheckedAt": "2026-12-07",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "startups"
+      ],
+      "themes": [
+        "capital-connections"
+      ],
+      "allowedPlacements": [
+        "startups"
+      ],
+      "featuredPriority": 70,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-07",
+      "media": {
+        "portrait": null,
+        "video": null
+      }
+    },
+    {
+      "id": "ysv-t-dave-kirkpatrick-01",
+      "personId": "dave-kirkpatrick",
+      "displayName": "Dave Kirkpatrick",
+      "organisationAsPublished": "SJF Ventures",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "summary",
+        "body": "Dave recounts an EnTouch financing connection through the summit."
+      },
+      "sourcePageEventId": "vsw27",
+      "sourceLocator": "Testimonial attributed to Dave Kirkpatrick",
+      "sourceCheckedAt": "2026-12-07",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": "An expanded historical account refers to a New York summit; the edition is not verified.",
+      "audiences": [
+        "investors",
+        "startups"
+      ],
+      "themes": [
+        "capital-connections"
+      ],
+      "allowedPlacements": [
+        "investors",
+        "alumni"
+      ],
+      "featuredPriority": 80,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-07",
+      "media": {
+        "portrait": null,
+        "video": null
+      }
+    },
+    {
+      "id": "ysv-t-peter-longo-01",
+      "personId": "peter-longo",
+      "displayName": "Peter Longo",
+      "organisationAsPublished": "Connecticut Innovations",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "summary",
+        "body": "Peter highlights promising companies and the investor community."
+      },
+      "sourcePageEventId": "vsw27",
+      "sourceLocator": "Testimonial attributed to Peter Longo",
+      "sourceCheckedAt": "2026-12-07",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "investors"
+      ],
+      "themes": [
+        "company-discovery"
+      ],
+      "allowedPlacements": [
+        "investors"
+      ],
+      "featuredPriority": 90,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-07",
+      "media": {
+        "portrait": null,
+        "video": null
+      }
+    },
+    {
+      "id": "ysv-t-sonali-vijayavargiya-01",
+      "personId": "sonali-vijayavargiya",
+      "displayName": "Sonali Vijayavargiya",
+      "organisationAsPublished": "Augment Ventures",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "summary",
+        "body": "Sonali describes investments in companies from past Top Innovator programmes."
+      },
+      "sourcePageEventId": "vsw27",
+      "sourceLocator": "Testimonial attributed to Sonali Vijayavargiya",
+      "sourceCheckedAt": "2026-12-07",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "startups",
+        "investors"
+      ],
+      "themes": [
+        "top-innovators",
+        "capital-connections"
+      ],
+      "allowedPlacements": [
+        "startups",
+        "alumni"
+      ],
+      "featuredPriority": 100,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-07",
+      "media": {
+        "portrait": null,
+        "video": null
+      }
+    },
+    {
+      "id": "ysv-t-nicole-shimer-01",
+      "personId": "nicole-shimer",
+      "displayName": "Nicole Shimer",
+      "organisationAsPublished": "Insight Venture Partners",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "excerpt",
+        "body": "Awesome way to get in touch with early - stage companies."
+      },
+      "sourcePageEventId": "nyvs25",
+      "sourceLocator": "Testimonial attributed to Nicole Shimer",
+      "sourceCheckedAt": "2026-12-07",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "investors"
+      ],
+      "themes": [
+        "company-discovery"
+      ],
+      "allowedPlacements": [
+        "investors"
+      ],
+      "featuredPriority": 110,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-07",
+      "media": {
+        "portrait": null,
+        "video": null
+      }
+    },
+    {
+      "id": "ysv-t-mary-lincoln-campbell-01",
+      "personId": "mary-lincoln-campbell",
+      "displayName": "Mary Lincoln Campbell",
+      "organisationAsPublished": "EDF Ventures",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "excerpt",
+        "body": "I highly recommend this conference."
+      },
+      "sourcePageEventId": "nyvs25",
+      "sourceLocator": "Testimonial attributed to Mary Lincoln Campbell",
+      "sourceCheckedAt": "2026-12-07",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "investors",
+        "startups"
+      ],
+      "themes": [
+        "participant-recommendation"
+      ],
+      "allowedPlacements": [
+        "investors"
+      ],
+      "featuredPriority": 120,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-07",
+      "media": {
+        "portrait": null,
+        "video": null
+      }
+    },
+    {
+      "id": "ysv-t-mo-hamzian-01",
+      "personId": "mo-hamzian",
+      "displayName": "Mo Hamzian",
+      "organisationAsPublished": "VEL",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "summary",
+        "body": "Mo encourages entrepreneurs to broaden their investor connections."
+      },
+      "sourcePageEventId": "nyvs25",
+      "sourceLocator": "Testimonial attributed to Mo Hamzian",
+      "sourceCheckedAt": "2026-12-07",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "startups"
+      ],
+      "themes": [
+        "investor-conversations",
+        "participant-recommendation"
+      ],
+      "allowedPlacements": [
+        "startups"
+      ],
+      "featuredPriority": 130,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-07",
+      "media": {
+        "portrait": null,
+        "video": null
+      }
+    }
+  ]
+}

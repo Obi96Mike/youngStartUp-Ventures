@@ -1,0 +1,38 @@
+---
+import { isUpcoming, type Summit } from '../data/site';
+import { formatContentDate, getConfirmedParticipants, type EventContent } from '../lib/event-content';
+
+interface Props { event: Summit; content: EventContent; limit?: number; }
+const { event, content, limit } = Astro.props;
+const participants = getConfirmedParticipants(content, event);
+const people = limit ? participants.slice(0, limit) : participants;
+const current = isUpcoming(event);
+---
+
+{people.length > 0 && <section class="section section-border" aria-labelledby="edition-participants">
+  <div class="container">
+    <div class="section-head"><h2 id="edition-participants">{current ? `Confirmed for ${event.name}` : `Published participants for ${event.name}`}</h2><p>{current ? 'Explore the people confirmed for this edition and the experience they bring to the programme.' : 'These records preserve the participant information approved for this edition. They do not establish attendance or participation in a later event.'}</p></div>
+    <ul class="edition-people" role="list">{people.map(person => <li id={`participant-${person.id}`}>
+      {person.image && <img src={person.image.src} alt={person.image.alt} width={person.image.width} height={person.image.height} loading="lazy" decoding="async" />}
+      <h3>{person.name}</h3>
+      <p class="participant-firm">{person.firm}</p>
+      {person.role && <p>{person.role}</p>}
+      {person.biography && <p>{person.biography}</p>}
+      {person.website && <p><a class="text-link" href={person.website}>Visit {person.firm}</a></p>}
+      <p class="proof-note"><a href={person.source.url}>Edition information</a> checked <time datetime={person.source.checkedOn}>{formatContentDate(person.source.checkedOn)}</time>.</p>
+    </li>)}</ul>
+    {limit && participants.length > limit && <a class="text-link link-spaced" href={`/events/${event.id}/speakers/#edition-participants`}>Explore all confirmed participants</a>}
+    <p class="proof-note">Participant listings do not guarantee a meeting, contact access or investment. Check event announcements for changes.</p>
+  </div>
+</section>}
+
+<style>
+  .edition-people { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+  .edition-people > li { min-width: 0; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  .edition-people img { width: min(100%, 220px); height: auto; aspect-ratio: 1; object-fit: contain; margin-bottom: 1.5rem; }
+  .edition-people h3 { font-size: 1.3rem; margin-bottom: .5rem; }
+  .edition-people p { margin: .5rem 0; overflow-wrap: anywhere; }
+  .participant-firm { color: var(--text); font-weight: 600; }
+  @media (max-width: 900px) { .edition-people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 540px) { .edition-people { grid-template-columns: 1fr; } }
+</style>
