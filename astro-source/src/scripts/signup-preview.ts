@@ -104,7 +104,7 @@ export function initialiseSignupPreview(): void {
         return;
       }
 
-      status.textContent = 'Preview checked successfully. Nothing was sent or saved, and no account was created. Both password fields have been cleared. Continue to the live portal below to create your account.';
+      status.textContent = 'Preview checked successfully. Nothing was sent or saved, and no account was created. Both password fields have been cleared. You can review the company preparation guide below or explore the presentation process.';
       status.focus();
     });
 

@@ -1,5 +1,7 @@
 # Venture Summit West: content, navigation and accessibility
 
+> **8 December 2026 UI correction:** Event information, programme exploration, pass selection and account setup now remain within the rebuilt website. Older references below to old-site handoffs describe the earlier implementation and are superseded by [UI-NAVIGATION.md](UI-NAVIGATION.md). Published source URLs are retained as editorial evidence.
+
 Reviewed 7 December 2026. This is the implementation and content plan for the YSV rebuild, based on the official Venture Summit West 2027 overview, the verified registration snapshot, and the competitor references below.
 
 ## 1. Keep the event visible above the organiser navigation

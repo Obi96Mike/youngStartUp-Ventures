@@ -1,5 +1,24 @@
 # Verification record
 
+## Self-contained event UI and social footer — 8 December 2026
+
+| Check | Result and scope |
+| --- | --- |
+| Astro diagnostics | 90 files; zero errors, warnings or hints |
+| Unit and contract tests | 48 passed; content, lifecycle, signup and lead-handling boundaries retained |
+| Standalone build | Passed with no dependency or media additions |
+| Built-handler route audit | 40 pages, 41 internal destinations, 244 anchors, 26 referenced assets, 12 lead forms, four missing-route cases, eight POST checks and 84 requests |
+| Old-site navigation | Zero anchors to youngstartup.com or its subdomains across all 40 declared content routes |
+| Social footer | Four published profile links on each route: 160 checked destinations with new-tab labels and noopener protection |
+| Review export | 49 page/endpoint entries, 30 assets and 103 verified inline-script CSP hashes |
+| Review Worker check | 40 pages, 30 assets, 12 lead forms and 95 in-process requests; no persistent test records |
+| Extended HTML check | 41 rendered HTML pages including the error page: zero legacy navigation links, 164 footer social links, on-page programme facts and three local pass choices |
+| Media | All 16 original public files unchanged byte-for-byte |
+
+The programme now contains its own event-information panel and local next steps. Pass cards lead to an in-page selector; account actions use the signup preview and internal support page. Source review corrected duplicated scroll clearance, honest no-JavaScript card labels and focus visibility for pass selection. Original evidence URLs remain in data rather than visitor navigation. Calendar reminders contain no old-site destination.
+
+These checks use source analysis and in-process handlers. No new rendered-browser, mobile-device or screen-reader assessment was performed. The Facebook footer URL is the exact link published by YSV's Flickr profile; current target availability was not independently verified. Full keyboard, reflow, contrast, social-destination and transaction acceptance remain release tasks. See [UI-NAVIGATION.md](UI-NAVIGATION.md).
+
 ## Homepage and summit design, first pass — 8 December 2026
 
 | Check | Result and scope |

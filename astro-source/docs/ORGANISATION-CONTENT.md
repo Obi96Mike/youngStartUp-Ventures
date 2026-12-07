@@ -1,5 +1,7 @@
 # Organisation content and historical archive
 
+> **8 December 2026 UI correction:** Event information, programme exploration, pass selection and account setup now remain within the rebuilt website. Older references below to old-site handoffs describe the earlier implementation and are superseded by [UI-NAVIGATION.md](UI-NAVIGATION.md). Published source URLs are retained as editorial evidence.
+
 Content review date: **7 December 2026**. This note covers the organisation-level changes made for the rebuild. It supplements the main rebuild specification, the existing content-source register and the testimonial documentation.
 
 ## 1. The content decision

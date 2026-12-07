@@ -14,5 +14,5 @@ const { searchable = false, limit, id = 'west-investors' } = Astro.props;
 
 <div class="west-investors">
   <PersonCards people={recentWestInvestorProfiles} searchable={searchable} limit={limit} id={id} />
-  <p class="proof-note">Names and firms as published on the <a href={published.source}>official Venture Summit West page</a>, checked <time datetime={published.checkedOn}>7 December 2026</time>. These recent-summit listings do not verify participation in the 2027 event.</p>
+  <p class="proof-note">Names and firms as published in the Venture Summit West collection, checked <time datetime={published.checkedOn}>7 December 2026</time>. These recent-summit listings do not verify participation in the 2027 event.</p>
 </div>

@@ -7,7 +7,7 @@ const series = [...new Set(legacySummits.map(event => event.series))].sort();
   <div class="container">
     <div class="section-head">
       <h2 id="archive-title">Earlier editions</h2>
-      <p>Explore selected past summits on their original event websites. Programmes, participants and offers belong to the named edition.</p>
+      <p>A selection of past Venture Summits. Programmes, participants and offers belong to the named edition.</p>
     </div>
     <div class="archive-controls" data-archive-controls hidden>
       <div><label for="archive-year">Year</label><select id="archive-year" data-archive-year><option value="">All years</option>{years.map(year => <option value={year}>{year}</option>)}</select></div>
@@ -18,7 +18,7 @@ const series = [...new Set(legacySummits.map(event => event.series))].sort();
     <ul class="archive-list" role="list">
       {legacySummits.map(event => <li data-archive-item data-year={event.year} data-series={event.series}>
         <div><h3>{event.name}</h3><p>{event.region}</p></div>
-        <a class="text-link" href={event.originalUrl} aria-label={`Original event page for ${event.name}`}>Original event page</a>
+        <span class="archive-edition">{event.year} edition</span>
       </li>)}
     </ul>
     <p class="archive-empty" data-archive-empty hidden>No editions match those filters. Choose another year or summit series, or clear the filters.</p>
@@ -37,6 +37,7 @@ const series = [...new Set(legacySummits.map(event => event.series))].sort();
   .archive-list h3{font-size:1.3rem;margin-bottom:6px}
   .archive-list p{margin:0;color:var(--muted)}
   .archive-list a{flex-shrink:0}
+  .archive-edition{flex-shrink:0;color:var(--muted);font-size:.9375rem}
   .archive-empty{padding-block:24px}
   @media(max-width:800px){.archive-list li{align-items:flex-start;flex-direction:column;gap:12px}}
   @media(max-width:520px){.archive-controls>div{max-width:none;flex-basis:100%}}

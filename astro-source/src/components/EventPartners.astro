@@ -17,7 +17,7 @@ const tiers = [...new Set(partners.map(partner => partner.tier))];
         {partner.image && <img src={partner.image.src} alt={partner.image.alt} width={partner.image.width} height={partner.image.height} loading="lazy" decoding="async" />}
         <h4>{partner.name}</h4><p>{partner.description}</p>
         {partner.website && <a class="text-link" href={partner.website}>Visit {partner.name}</a>}
-        <p class="proof-note"><a href={partner.source.url}>Edition information</a> checked <time datetime={partner.source.checkedOn}>{formatContentDate(partner.source.checkedOn)}</time>.</p>
+        <p class="proof-note">Edition information checked <time datetime={partner.source.checkedOn}>{formatContentDate(partner.source.checkedOn)}</time>.</p>
       </li>)}</ul>
     </section>)}
   </div>

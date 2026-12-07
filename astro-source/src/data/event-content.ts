@@ -3,7 +3,7 @@ import { assertValidEventContent, type EventContent } from '../lib/event-content
 
 const programmeFormats = [
   { title: 'Startup presentations', text: 'Hear selected companies introduce their businesses, products and the problems they are working to solve. Use the published company information to identify presentations relevant to your interests.' },
-  { title: 'Investor perspectives', text: 'Explore discussion of emerging technologies, markets and the questions facing startup leaders and investors. Review the official programme for specific topics and participants.' },
+  { title: 'Investor perspectives', text: 'Explore discussion of emerging technologies, markets and the questions facing startup leaders and investors. Review topics and participant information here as programme details are added.' },
   { title: 'Workshops and practical discussion', text: 'Consider sessions that connect with the decisions your company is working through. Check the programme and your participation option for the activities available to you.' },
   { title: 'Networking and conversations', text: 'Leave time to meet founders, investors and relevant partners. Use any included meeting service according to its access instructions, and distinguish requests from accepted appointments.' },
 ];

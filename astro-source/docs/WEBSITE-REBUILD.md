@@ -1,5 +1,7 @@
 # YSV website rebuild
 
+> **8 December 2026 UI correction:** Event information, programme exploration, pass selection and account setup now remain within the rebuilt website. Older references below to old-site handoffs describe the earlier implementation and are superseded by [UI-NAVIGATION.md](UI-NAVIGATION.md). Published source URLs are retained as editorial evidence.
+
 Full specification and implementation record
 
 Prepared for Steve, 7 December 2026

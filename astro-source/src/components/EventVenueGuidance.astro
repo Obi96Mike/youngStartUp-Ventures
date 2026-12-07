@@ -16,7 +16,7 @@ const headings: Record<string, string> = { arrival: 'Arrival and check-in', trav
       {group.items.map(item => <article class="venue-instruction">
         <h4>{item.title}</h4><p>{item.text}</p>
         {item.link && <a class="text-link" href={item.link.href}>{item.link.label}</a>}
-        <p class="proof-note"><a href={item.source.url}>Published instructions</a> checked <time datetime={item.source.checkedOn}>{formatContentDate(item.source.checkedOn)}</time>.</p>
+        <p class="proof-note">Published instructions checked <time datetime={item.source.checkedOn}>{formatContentDate(item.source.checkedOn)}</time>.</p>
       </article>)}
     </section>)}</div>
   </div>

@@ -11,15 +11,15 @@ const Heading = headingLevel === 3 ? 'h3' : 'h4';
   <Heading>{person.biography ? 'Biography' : 'Published profile'}</Heading>
   <p>{person.biography?.text ?? publishedProfileText(person)}</p>
   {!person.biography && <p class="profile-unavailable">An extended biography is not available in this profile.</p>}
-  {person.biography && <p class="profile-source">Biographical summary from the <a href={person.biography.source.url}>published profile source</a>, checked <time datetime={person.biography.source.checkedOn}>{formatContentDate(person.biography.source.checkedOn)}</time>.</p>}
+  {person.biography && <p class="profile-source">Biographical summary from the published profile source, checked <time datetime={person.biography.source.checkedOn}>{formatContentDate(person.biography.source.checkedOn)}</time>.</p>}
 
   <Heading>Company</Heading>
   <p class="profile-company-name">{person.firm}</p>
   {person.companyWebsite ? <>
     <a class="button button-secondary profile-company-link" href={person.companyWebsite.url}>{person.companyWebsite.label ?? `Visit ${person.firm}`}</a>
-    <p class="profile-source">Company link checked against its <a href={person.companyWebsite.source.url}>source</a> on <time datetime={person.companyWebsite.source.checkedOn}>{formatContentDate(person.companyWebsite.source.checkedOn)}</time>.</p>
-  </> : <p class="profile-unavailable">A verified company website is not available in this profile. The original YSV listing remains available below.</p>}
-  <p class="profile-source profile-edition-source"><a href={person.source.url}>View the original YSV listing</a> · Checked <time datetime={person.source.checkedOn}>{formatContentDate(person.source.checkedOn)}</time>.</p>
+    <p class="profile-source">Company website verified against its published source on <time datetime={person.companyWebsite.source.checkedOn}>{formatContentDate(person.companyWebsite.source.checkedOn)}</time>.</p>
+  </> : <p class="profile-unavailable">A verified company website is not available in this profile.</p>}
+  <p class="profile-source profile-edition-source">YSV published listing · Checked <time datetime={person.source.checkedOn}>{formatContentDate(person.source.checkedOn)}</time>.</p>
 </div>
 
 <style>

@@ -51,7 +51,7 @@ const schema = event ? { '@context':'https://schema.org', '@type':'Event', name:
           <li><strong>Request and accept</strong>Send relevant meeting requests and respond to invitations. A request becomes an appointment when the other participant agrees; availability and mutual interest determine which meetings take place.</li>
           <li><strong>Plan and follow up</strong>Check the service for confirmed time and location details, and agree useful next steps during the conversation.</li>
         </ol>
-        {isWest && <><p class="proof-note">Meeting-service access does not guarantee an investor meeting, contact with a particular person or funding. App and pass information checked against the <a href="https://youngstartup.com/events/vsw27/">official event page</a> on <time datetime="2026-12-07">7 December 2026</time>.</p><a class="text-link" href={`/events/${event.id}/registration/`}>Compare meeting access by pass</a></>}
+        {isWest && <><p class="proof-note">Meeting-service access does not guarantee an investor meeting, contact with a particular person or funding. App and pass information checked against published Venture Summit West information on <time datetime="2026-12-07">7 December 2026</time>.</p><a class="text-link" href={`/events/${event.id}/registration/`}>Compare meeting access by pass</a></>}
       </div>
     </div></section>
     <Testimonials placement="event-overview" collection={event.id} id="testimonials" limit={3} />

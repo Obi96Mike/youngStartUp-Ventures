@@ -69,17 +69,20 @@ The upcoming summit strip sits **above** the youngStartup Ventures logo and glob
 
 The first paired homepage/event design pass is recorded in [Design pass 01](docs/DESIGN-PASS-01.md). It retains existing media and refines the event panel, contextual summit-strip actions, local event navigation and mobile reading order.
 
+The subsequent [UI navigation update](docs/UI-NAVIGATION.md) keeps event details, programme exploration, pass selection and account setup within this interface. It removes visitor links back to the old YSV site and adds the published social profiles to the shared footer.
+
 ## What works locally
 
 - Responsive page layouts, global navigation, mobile menu and event navigation.
 - Native FAQ disclosures and searchable investor cards with accessible profile dialogs, company links and inline fallbacks.
 - A clear current-event path, edition-specific application guides and breadcrumbs.
-- A dark signup design preview with browser-only validation; real accounts remain in the YSV portal.
+- A dark signup design preview with browser-only validation and local account-support links; no account creation.
 - A shared 13-record testimonial catalogue with contextual selections, labelled directory filters and optional local portraits/videos.
-- Seven distinctly historical keynote names and nine original summit archive links with year/series filters.
+- Seven distinctly historical keynote names and nine historical summit records with year/series filters.
 - Editable, validated edition-specific agenda, confirmed people, partner tiers and practical venue records; unrecovered current records remain empty without broken media placeholders.
-- Startup offer comparison with a dated, sourced price snapshot and official registration handoff.
-- Application guidance and handoff to the existing YSV account portal.
+- Startup offer comparison with a dated price snapshot, local pass selector and selection summary; no order or payment.
+- Application guidance leading to the local signup design and support information.
+- LinkedIn, X / Twitter, YouTube and Facebook links in the shared footer.
 - Contact, sponsor, investor, event-update and newsletter forms with server validation.
 - Private local SQLite receipts, duplicate prevention, retry handling and useful field errors.
 - Optional HTTPS webhook delivery with acceptance/error semantics and stable idempotency references.
@@ -114,7 +117,7 @@ Real YSV event photography and a logo derivative are included. Their photographe
 - [Launch guide](docs/LAUNCH.md): integrations, policies, deployment and operating requirements.
 - [Verification record](docs/QA.md): checks performed and remaining validation.
 
-Content is maintained in the repository. A CMS, lead-management dashboard and custom investor-matching platform are not part of this local project. Existing ticketing and application services are used through explicit handoffs.
+Content is maintained in the repository. A CMS, lead-management dashboard and custom investor-matching platform are not part of this local project. Ticketing and account setup remain local design previews until connected services are implemented.
 
 ## Checks
 
@@ -129,8 +132,8 @@ Run the route audit after a successful build. It exercises the built Node handle
 
 ## Before public launch
 
-This build defaults to **noindex** and blocks crawling in its robots response. Keep `PUBLIC_SITE_LIVE=false` while reviewing. A public release needs approved event/offer data, production notices, a tested receiver and email workflow, end-to-end commercial handoffs, accessibility assessment, and deployment/operating ownership.
+This build defaults to **noindex** and blocks crawling in its robots response. Keep `PUBLIC_SITE_LIVE=false` while reviewing. A public release needs approved event/offer data, production notices, a tested receiver and email workflow, connected registration and application journeys, accessibility assessment, and deployment/operating ownership.
 
-The existing checkout shares the `youngstartup.com` domain with this rebuild. A domain cutover must preserve/proxy the legacy registration application and its required paths, or use a newly verified checkout destination. The application portal is on the separate `account.youngstartup.com` host. Do not replace the live domain until those paths are proven.
+Before changing the live domain, implement connected registration and application journeys inside this interface and preserve existing customer account and booking access. This frontend does not migrate account data or complete commercial transactions.
 
 A separate hosted review is available at [ysv-website-review.cyborgonacid.chatgpt.site](https://ysv-website-review.cyborgonacid.chatgpt.site). It validates test form entries without storing or sending them. This download is the standalone local Astro project and uses the local receipt behaviour described above. You can run it without connecting a hosting, CRM or analytics account.

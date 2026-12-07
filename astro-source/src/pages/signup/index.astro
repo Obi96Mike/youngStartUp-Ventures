@@ -1,12 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { brand, getFeaturedSummit } from '../../data/site';
+import { getFeaturedSummit } from '../../data/site';
 
 const featuredSummit = getFeaturedSummit();
-const officialSignup = brand.signup;
 ---
 
-<BaseLayout title="Create your youngStartup account | Signup design preview" description="Explore the youngStartup account signup design. Create an account, fill out your company profile and apply to present through the official youngStartup portal." noindex={true}>
+<BaseLayout title="Create your youngStartup account | Signup design preview" description="Explore the youngStartup account signup design. Review account details and the path toward your company profile and presentation application." noindex={true}>
   <section class="signup-page">
     <div class="container signup-layout">
       <div class="signup-introduction">
@@ -17,7 +16,7 @@ const officialSignup = brand.signup;
       <section class="signup-panel" aria-labelledby="signup-form-title">
         <div class="signup-panel-heading">
           <h2 id="signup-form-title">Account details</h2>
-          <p>Already have an account? <a href={brand.portal}>Log in</a>.</p>
+          <p>Already have an account? <a href="/contact-us/#contact-support">Get account support</a>.</p>
         </div>
         <p class="signup-preview-note" id="signup-preview-note"><strong>Design preview.</strong> Try the form with fictional details. Checks run in your browser; nothing is sent or saved, and no account is created.</p>
         <p class="signup-required" id="signup-required">All fields are required except “Referred by?”.</p>
@@ -45,7 +44,7 @@ const officialSignup = brand.signup;
             <div class="signup-field signup-field-wide">
               <label for="signup-company-stage">Company stage</label>
               <input id="signup-company-stage" type="text" required autocomplete="off" maxlength="120" data-signup-field="companyStage" aria-describedby="signup-company-stage-hint signup-company-stage-error" />
-              <p class="signup-hint" id="signup-company-stage-hint">Text entry for this preview. The live portal provides the available stage options.</p>
+              <p class="signup-hint" id="signup-company-stage-hint">Describe your company’s current stage, such as pre-seed, seed or growth.</p>
               <p class="signup-error" id="signup-company-stage-error" data-signup-error="companyStage" hidden></p>
             </div>
             <div class="signup-field signup-field-wide">
@@ -68,7 +67,7 @@ const officialSignup = brand.signup;
             <div class="signup-field signup-field-wide">
               <label for="signup-referral">Referred by? <span class="signup-optional">(optional)</span></label>
               <input id="signup-referral" type="text" autocomplete="off" maxlength="160" data-signup-field="referral" aria-describedby="signup-referral-hint" />
-              <p class="signup-hint" id="signup-referral-hint">Sponsor, Industry Partner, etc. This preview uses text entry; the live portal provides the available referral options.</p>
+              <p class="signup-hint" id="signup-referral-hint">Name the sponsor, industry partner or person who referred you, if applicable.</p>
             </div>
           </div>
           <div class="signup-actions">
@@ -76,14 +75,14 @@ const officialSignup = brand.signup;
             <button class="signup-reset" type="reset">Clear form</button>
           </div>
           <p class="signup-password-note">Both password fields are cleared after every preview check.</p>
-          <noscript><p class="signup-no-script">This form preview needs JavaScript for its local checks. You can create your account through the live portal below.</p></noscript>
+          <noscript><p class="signup-no-script">This form preview needs JavaScript for its local checks. You can still explore the presentation steps and account support on this website.</p></noscript>
           <div class="signup-status" data-signup-status role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
         </form>
 
-        <div class="signup-live-handoff">
-          <h3>Ready to create your account?</h3>
-          <p>Continue on account.youngstartup.com to create an account and start your company profile.</p>
-          <a class="text-link" href={officialSignup}>Create an account on the live portal</a>
+        <div class="signup-next-step">
+          <h3>Prepare your company profile</h3>
+          <p>Gather a clear description of your business, your customers and the progress you have made.</p>
+          <a class="text-link" href="/resources/company-introduction/">Prepare your company introduction</a>
         </div>
       </section>
 
@@ -101,7 +100,7 @@ const officialSignup = brand.signup;
           <h2 id="signup-event-title">{featuredSummit.name}</h2>
           <p class="signup-event-date">{featuredSummit.dates}</p>
           <p>{featuredSummit.venue}<br />{featuredSummit.city}</p>
-          <p class="signup-event-note">Considering this edition? Select it in the live application portal.</p>
+          <p class="signup-event-note">Explore this edition’s presentation process and participation options.</p>
           <a class="text-link" href={`/events/${featuredSummit.id}/`}>Explore this summit</a>
         </aside> : <aside class="signup-event" aria-labelledby="signup-event-title">
           <h2 id="signup-event-title">Find your next Venture Summit.</h2>
@@ -175,10 +174,10 @@ const officialSignup = brand.signup;
   .signup-error-summary :global(ul){padding-left:20px;margin:0}
   .signup-error-summary :global(li){margin-bottom:5px}
   .signup-error-summary :global(a){color:var(--soft)}
-  .signup-live-handoff{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
-  .signup-live-handoff h3{font-size:1.125rem;letter-spacing:-.02em;margin-bottom:10px}
-  .signup-live-handoff p{font-size:.875rem;color:var(--muted);margin-bottom:14px;overflow-wrap:anywhere}
-  .signup-live-handoff a{font-size:.875rem}
+  .signup-next-step{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+  .signup-next-step h3{font-size:1.125rem;letter-spacing:-.02em;margin-bottom:10px}
+  .signup-next-step p{font-size:.875rem;color:var(--muted);margin-bottom:14px;overflow-wrap:anywhere}
+  .signup-next-step a{font-size:.875rem}
   @media(max-width:1100px){.signup-layout{column-gap:42px;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.signup-panel{padding:28px}.signup-introduction h1{font-size:3.3rem}}
   @media(max-width:850px){.signup-page{padding-top:34px}.signup-layout{grid-template-columns:1fr;grid-template-areas:'intro' 'panel' 'support';grid-template-rows:auto;gap:36px;max-width:760px}.signup-introduction{padding-top:0}.signup-introduction h1{max-width:620px;font-size:clamp(2.8rem,6vw,3.7rem)}.signup-introduction>.lead{max-width:620px}.signup-journey{margin-top:0}.signup-steps li{padding:18px 0}.signup-event{margin-top:10px}.signup-panel{padding:30px}}
   @media(max-width:520px){.signup-page{padding-top:26px;padding-bottom:64px}.signup-panel{padding:24px 20px}.signup-introduction h1{font-size:2.7rem}.signup-panel-heading h2{font-size:1.7rem}.signup-fields{grid-template-columns:1fr;gap:21px}.signup-actions{align-items:stretch;flex-direction:column;gap:8px}.signup-reset{min-height:44px}.signup-steps li{grid-template-columns:26px minmax(0,1fr);gap:15px}.signup-preview-note{padding:14px}}

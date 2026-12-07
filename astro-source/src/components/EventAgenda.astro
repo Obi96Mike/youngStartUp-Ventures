@@ -6,7 +6,6 @@ interface Props { event: Summit; content: EventContent; id?: string; }
 const { event, content, id = 'event-agenda' } = Astro.props;
 const days = getAgendaDays(content, event);
 const people = new Map(getConfirmedParticipants(content, event).map(person => [person.id, person]));
-const agendaUsesOverview = new URL(content.official.agenda).pathname.replace(/\/$/, '') === `/events/${event.id}`;
 ---
 
 {days.length > 0 && <section class="section agenda-section" aria-labelledby={`${id}-heading`}>
@@ -25,17 +24,18 @@ const agendaUsesOverview = new URL(content.official.agenda).pathname.replace(/\/
             {session.speakerIds.length > 0 && <p><strong>Participants: </strong>{session.speakerIds.map((speakerId, index) => { const person = people.get(speakerId)!; return <>{index > 0 && '; '}<a href={`/events/${event.id}/speakers/#participant-${person.id}`}>{person.name}</a>{person.firm && `, ${person.firm}`}</>; })}</p>}
             <div class="session-access"><p><strong>Session access</strong></p><ul>{session.access.map(instruction => <li>{instruction}</li>)}</ul></div>
             {session.accessibility.length > 0 && <div class="session-access"><p><strong>Accessibility information</strong></p><ul>{session.accessibility.map(instruction => <li>{instruction}</li>)}</ul></div>}
-            <p class="proof-note"><a href={session.source.url}>Session information</a> checked <time datetime={session.source.checkedOn}>{formatContentDate(session.source.checkedOn)}</time>.</p>
+            <p class="proof-note">Session information checked <time datetime={session.source.checkedOn}>{formatContentDate(session.source.checkedOn)}</time>.</p>
           </div>
         </article>
       </li>)}</ol>
     </section>)}
-    <p class="proof-note">Programme details can change. Review the <a href={content.official.agenda}>{agendaUsesOverview ? 'official event information' : 'official event agenda'}</a> before attending.</p>
+    <p class="proof-note">Programme details can change. Review session times, rooms and access information before attending.</p>
   </div>
 </section>}
 
 <style>
   .agenda-days ul { display: flex; flex-wrap: wrap; gap: 1rem 2rem; list-style: none; padding: 0; margin: 0 0 2.5rem; }
+  .agenda-days a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border: 1px solid var(--line); font-size: 1rem; }
   .agenda-day + .agenda-day { margin-top: 3.5rem; }
   .agenda-day h3 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 1.75rem; }
   .session-list { list-style: none; padding: 0; margin: 0; }

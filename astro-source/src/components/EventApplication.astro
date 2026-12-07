@@ -1,6 +1,6 @@
 ---
 import type { Summit } from '../data/site';
-import { brand, isUpcoming, isSiteLive } from '../data/site';
+import { isUpcoming } from '../data/site';
 import { summitLinks } from '../data/navigation';
 interface Props { event: Summit; }
 const { event } = Astro.props;
@@ -11,9 +11,9 @@ const links = summitLinks(event);
   <section class="section" aria-labelledby="application-route"><div class="container application-layout">
     <div>
       <h2 id="application-route">Your route to a Top Innovator presentation.</h2>
-      <p class="lead">Tell the story of your company and the opportunity you are building. Start with the event criteria, then complete your application in your youngStartup account.</p>
+      <p class="lead">Tell the story of your company and the opportunity you are building. Review the event criteria, prepare your company profile and explore the account setup below.</p>
       <ol class="application-stages">
-        <li><h3>Create an account</h3><p>Use the official account portal to sign up, or sign in if you already have an account.</p></li>
+        <li><h3>Create an account</h3><p>Start with your contact details and account setup. The signup design is available here to review.</p></li>
         <li><h3>Fill out your company profile</h3><p>Follow the portal’s fields and material instructions. Prepare a clear description of your product, customers and progress.</p></li>
         <li><h3>Apply to present</h3><p>If applications are available, select <strong>{event.name}</strong> in your account. Review the current terms and submit the information requested for that event.</p></li>
       </ol>
@@ -22,11 +22,10 @@ const links = summitLinks(event);
     <aside class="application-action" aria-label="Start your presentation application">
       <h2>Ready to introduce your company?</h2>
       <p>{event.name}<br />{event.dates}<br />{event.venue}</p>
-      <a class="button" href={brand.signup} data-journey="application-account" data-event-id={event.id}>Create Your Account</a>
-      <p class="application-handoff">Continue at <strong>account.youngstartup.com</strong>. Choose your event in the portal; this link does not select it automatically.</p>
-      <p>Already started? <a href={brand.portal}>Open your application account</a>.</p>
+      <a class="button" href="/signup/" data-journey="application-account" data-event-id={event.id}>Explore Account Setup</a>
+      <p class="application-handoff">Account setup is a design preview. You can review the form here; it does not create an account or submit an application.</p>
+      <p>Already started? <a href="/contact-us/#contact-support">Get application support</a>.</p>
       <p>Questions? <a href="mailto:topinnovators@youngstartup.com">Contact application support</a>.</p>
-      {!isSiteLive && <details class="application-preview"><summary>Review the redesigned signup page</summary><p>This website review includes a local account-form design. It does not create accounts.</p><a class="text-link" href="/signup/">Open the signup preview</a></details>}
     </aside>
   </div></section>
   <section class="section section-border"><div class="container split">
@@ -34,7 +33,7 @@ const links = summitLinks(event);
     <ul class="rule-list"><li><h3>Check the fit</h3><p>Review the <a href={links.startups}>startup programme and sectors</a>, along with the stage and other criteria shown for this edition.</p></li><li><h3>Understand the commitment</h3><p>Check any application charge separately from the selected-company presentation package, included tickets and additional attendees.</p></li><li><h3>Keep the next step clear</h3><p>Retain the portal’s acknowledgement. An acknowledgement confirms receipt, not selection or a ticket purchase.</p></li></ul>
   </div></section>
   <section class="section-tight section-surface"><div class="container application-alternative"><div><h2>Want to attend without presenting?</h2><p>Explore the programme, meet the venture community and choose a pass for your startup.</p></div><a class="button button-secondary" href={links.tickets}>Compare Startup Passes</a></div></section>
-</> : <section class="section"><div class="container grid-2"><div class="prose"><h2>This application cycle has ended.</h2><p>New presentation applications for {event.name} are closed. Use your existing account if you need to review a previous submission.</p><a class="button button-secondary" href={brand.portal}>Open Your Application Account</a></div><div class="prose"><h2>Find your next presentation opportunity.</h2><p>Explore upcoming Venture Summits and the criteria published for the event you want to join.</p><a class="button" href="/summits/">Explore Upcoming Summits</a></div></div></section>}
+</> : <section class="section"><div class="container grid-2"><div class="prose"><h2>This application cycle has ended.</h2><p>New presentation applications for {event.name} are closed. Include your application reference when asking for help with a previous submission.</p><a class="button button-secondary" href="/contact-us/#contact-support">Get Application Support</a></div><div class="prose"><h2>Find your next presentation opportunity.</h2><p>Explore upcoming Venture Summits and the criteria published for the event you want to join.</p><a class="button" href="/summits/">Explore Upcoming Summits</a></div></div></section>}
 <style>
   .application-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); gap: 72px; align-items: start; }
   .application-stages { list-style: none; padding: 0; margin: 32px 0; }

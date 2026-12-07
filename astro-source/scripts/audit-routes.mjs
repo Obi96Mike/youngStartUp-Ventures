@@ -17,7 +17,7 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const entry = join(root, 'dist/server/entry.mjs');
 const auditOrigin = 'http://localhost:4321';
 const failures = [];
-const counts = { pages: 0, internalLinks: 0, anchors: 0, assets: 0, forms: 0, missingRoutes: 0, posts: 0 };
+const counts = { pages: 0, internalLinks: 0, anchors: 0, assets: 0, forms: 0, missingRoutes: 0, posts: 0, legacySiteLinks: 0, footerSocialLinks: 0 };
 const responses = new Map();
 let handler;
 let requestNumber = 0;
@@ -193,10 +193,26 @@ async function run() {
       check(form.action === '/api/leads/', `${path}: lead form must use canonical action /api/leads/ (found ${form.action})`);
     }
     for (const link of tags(html, 'a')) {
+      try {
+        const url = new URL(link.href, auditOrigin);
+        if (/^https?:$/u.test(url.protocol) && (url.hostname === 'youngstartup.com' || url.hostname.endsWith('.youngstartup.com'))) {
+          counts.legacySiteLinks++;
+          failures.push(`${path}: navigation leaves the rebuilt UI for the old website: ${link.href}`);
+        }
+      } catch { /* The ordinary destination audit records malformed links below. */ }
       const target = localReference(link.href, path);
       if (!target) continue;
       linkReferences.push({ source: path, target });
       if (target.hash) anchorReferences.push({ source: path, target });
+    }
+    const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/iu)?.[1] ?? '';
+    for (const destination of ['https://www.linkedin.com/company/youngstartup-ventures', 'https://twitter.com/youngstartupven', 'https://www.youtube.com/user/youngStartup', 'https://www.facebook.com/pages/youngStartUp-Ventures/600332763334585']) {
+      const social = tags(footer, 'a').find(link => link.href === destination);
+      check(Boolean(social), `${path}: missing footer social destination ${destination}`);
+      if (social) {
+        counts.footerSocialLinks++;
+        check(social.target === '_blank' && /noopener/u.test(social.rel ?? '') && /new tab/iu.test(social['aria-label'] ?? ''), `${path}: social destination needs safe new-tab behaviour and an accessible label`);
+      }
     }
     for (const tagName of ['link', 'script', 'img', 'source', 'video', 'audio', 'track']) {
       for (const item of tags(html, tagName)) {
@@ -294,10 +310,16 @@ async function run() {
     check(tags(signupForm[2], 'input').every(input => !input.name), '/signup/: preview input must not be serializable by native submission');
     check(tags(signupForm[2], 'button').some(button => button.type === 'submit' && Object.hasOwn(button, 'disabled')), '/signup/: submission must start disabled');
   }
-  check(tags(signup, 'a').some(link => link.href === brand.signup), '/signup/: missing actual YSV signup handoff');
+  check(tags(signup, 'a').some(link => link.href === '/contact-us/#contact-support'), '/signup/: missing local account support');
   const westApplication = (await get('/events/vsw27/apply/')).text;
-  check(tags(westApplication, 'a').some(link => link.href === brand.signup), '/events/vsw27/apply/: missing real account entry');
-  check(tags(westApplication, 'a').some(link => link.href === brand.portal), '/events/vsw27/apply/: missing existing-account entry');
+  check(tags(westApplication, 'a').some(link => link.href === '/signup/'), '/events/vsw27/apply/: missing local account setup');
+  check(tags(westApplication, 'a').some(link => link.href === '/contact-us/#contact-support'), '/events/vsw27/apply/: missing local existing-account support');
+  const westProgramme = (await get('/events/vsw27/agenda/')).text;
+  check(identifiers(westProgramme).includes('programme-event-information'), '/events/vsw27/agenda/: missing on-page event information');
+  check(/Computer History Museum/u.test(westProgramme) && /Pacific Time/u.test(westProgramme), '/events/vsw27/agenda/: missing venue or timezone');
+  const westPasses = (await get('/events/vsw27/registration/')).text;
+  check(tags(westPasses, 'input').filter(input => Object.hasOwn(input, 'data-pass-choice')).length === 3, '/events/vsw27/registration/: expected three local pass choices');
+  check(identifiers(westPasses).includes('pass-selection'), '/events/vsw27/registration/: missing local pass review');
   check(/applications are closed|application cycle has ended/iu.test((await get('/events/nyvs26/apply/')).text), '/events/nyvs26/apply/: historical applications must be closed');
 
   for (const event of summits) {

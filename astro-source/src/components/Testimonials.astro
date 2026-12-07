@@ -104,7 +104,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
               </div>
               <p class="testimonial-source">
                 {record.text.kind === 'summary' ? 'Summary of the account in ' : 'Excerpt from '}
-                <a href={source.url}>{source.label}</a>.
+                <span>{source.label}</span>.
               </p>
               {directory && record.contextNote && <p class="testimonial-context">{record.contextNote}</p>}
             </figcaption>
