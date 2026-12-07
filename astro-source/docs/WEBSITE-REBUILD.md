@@ -74,7 +74,7 @@ The homepage begins with the proposition and actions. The event page begins with
 
 The upcoming summit strip sits at the very top, above the youngStartup Ventures brand navigation. For the currently featured event it shows Venture Summit West, 2027, May 18–19, the Computer History Museum, Silicon Valley, CA, and an Explore Summit action. The full event page gives Mountain View and the venue address.
 
-Below it, the global header contains the YSV logo, Summits, Startups, Investors, Partners, Resources, About and Get Tickets. The six navigation links lead to useful overview pages; this release does not introduce an oversized mega-menu. Testimonials are discoverable through the content pages and the footer’s explicit Testimonials link. Contact, FAQ, accessibility, applicant login and privacy choices are available through the relevant support areas and footer.
+Below it, the global header contains the YSV logo, Summits, Startups, Investors, Partners, Resources, About and Get Tickets. The Summits menu adds current-event shortcuts; the other items lead to audience and organisation pages. Testimonials are discoverable through the content pages and the footer’s explicit Testimonials link. Contact, FAQ, accessibility, applicant login and privacy choices are available through the relevant support areas and footer.
 
 The summit identity is presently a live-text Venture / Summit / West treatment. It has an accessible full-name label. It is not represented as an official retrieved summit logo. An optional approved image can replace it through the summit record while preserving dimensions and the accessible name.
 
@@ -107,7 +107,7 @@ The release has 40 reachable content routes: 22 organisation, audience, resource
 
 | Route | Content and intended next step |
 | --- | --- |
-| `/` | Startup-led hero, relevant historical investor evidence, attend/present choice, selected testimonials, meeting-access summary, next summit, past keynotes, preparation resources, About, FAQs and updates. Primary actions: Get Startup Tickets and Apply to Present. |
+| `/` | Startup-led hero, relevant historical investor evidence, attend/present choice, selected testimonials, meeting-access summary, next summit, past keynotes, preparation resources, About, FAQs and updates. Primary actions: Explore the current summit and Apply to Present. |
 | `/summits/` | Upcoming event with dates and venue; New York 2026 archive; selected older editions with year/series filtering; summit update form. Distinguish local event pages from original archive links. |
 | `/startups/` | Visibility, investor conversations, attendance and presentation routes, relevant participant experiences, preparation and support. Use the approved startup message without promising funding. |
 | `/startups/apply/` | Featured summit, official portal handoff, company preparation, application and selection explanation, financial-commitment prompts, contextual testimonials, support and presentation updates. |
