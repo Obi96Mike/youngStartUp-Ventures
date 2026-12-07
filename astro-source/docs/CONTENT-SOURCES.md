@@ -76,3 +76,21 @@ The official portraits are circular 220 × 220 composites that include a firm ba
 ## Verification
 
 All delivered image paths exist locally and match their declared dimensions. The five photo assets, six headshots and both logo variants are real, usable files. No old application code was copied into the rebuild. This inventory records official publication provenance for the YSV rebuild; it is not a separate grant of rights for unrelated third-party uses.
+
+## Venture Summit West published content — 7 December 2026
+
+The current [Venture Summit West overview](https://www.youngstartup.com/events/vsw27/) supplies the content recorded in `src/data/vsw27-published-people.json` and `src/data/vsw27-published-sectors.json`. The official page text was retrieved through the public web search index. Direct page extraction returned the JavaScript application shell; this verification does not establish the contents of every linked event subpage. Each JSON records the original URL, source heading, check date and verification method.
+
+| Content | Preserved publication context | Rebuild placement |
+|---|---|---|
+| 20 investor names and firms | The source heading is “FEATURED INVESTORS FROM THE RECENT SUMMIT.” The exact past edition is not identified in this selection. It is not a verified 2027 attendance list. | Six-name preview on the West overview; all 20 in the searchable West investor directory. |
+| Seven sector categories and 54 specialisms | Published under “Featured Sectors” on the current VSW27 overview. | Full native disclosure list on the West Startups page at `#sectors`, linked from the overview. |
+| Eight Seed Stage focus examples | Separate programme focus; examples are not stated to be exhaustive. | Separate Seed Stage heading and list after the sector categories. |
+| App and matchmaking explanation | The overview associates app access with Gold and Platinum and describes profiles, suggested matches and arranging conversations. | West overview meeting section, with links to the pass comparison and clear distinction between requests, accepted appointments and guarantees. |
+| Investor and general registration routes | [Official registration overview](https://youngstartup.com/events/vsw27/registration) provides the category selection. | Secondary routes after startup pass information; no category-specific prices or eligibility rules inferred. |
+
+The investor data includes only published names and firms. No roles, current affiliations, portraits, precise historical edition, physical attendance, access entitlement or 2027 participation have been inferred. The New York archive retains its own six explicitly sourced NYVS26 profiles; these are no longer substituted into the West event directory. Sarah Blicker’s firm is retained as **Sixty Degree Capital**, as published.
+
+The Silver and Gold individual-ticket quantities and three-attendee Platinum Package remain as documented in `OFFER-SNAPSHOT.md`. This content addition does not alter those verified quantities or infer investor/general pricing. No detailed 2027 agenda, sponsor roster, nomination conditions, nurturing offer, press eligibility or terms from an older edition were added without current verification. An unverified linked page is not described as empty or unpublished.
+
+The directory uses a visible search label, a live result count, semantic list items and the existing shared filtering behaviour. Sector details use native disclosure controls and server-rendered lists, so they remain available without scripting. Source and check-date lines are visible with the factual directory and sector content.

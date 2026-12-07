@@ -3,6 +3,15 @@ import type { Summit } from '../data/site';
 interface Props { event: Summit; }
 const { event } = Astro.props;
 const base = `/events/${event.id}/`;
-const links = [ ['Overview', ''], ['Investors & Speakers', 'speakers/'], ['Agenda', 'agenda/'], ['Passes', 'registration/'], ['Venue & Travel', 'venue/'], ['FAQs', 'faq/'] ];
+const links = [ ['Overview', ''], ['For Startups', 'startups/'], ['Investors & Speakers', 'speakers/'], ['Agenda', 'agenda/'], ['Passes', 'registration/'], ['Venue & Travel', 'venue/'], ['Partners', 'partners/'], ['FAQs', 'faq/'] ];
+const currentLabel = links.find(([, path]) => Astro.url.pathname === base + path)?.[0] ?? 'Overview';
 ---
-<nav class="event-nav" aria-label={`${event.shortName} navigation`}><div class="container"><ul>{links.map(([label, path]) => <li><a href={base + path} aria-current={Astro.url.pathname === base + path ? 'page' : undefined}>{label}</a></li>)}</ul></div></nav>
+<nav class="event-nav" aria-label={`${event.shortName} navigation`}>
+  <div class="container">
+    <ul class="event-nav-desktop">{links.map(([label, path]) => <li><a href={base + path} aria-current={Astro.url.pathname === base + path ? 'page' : undefined}>{label}</a></li>)}</ul>
+    <details class="event-nav-mobile" data-summit-menu>
+      <summary><span>Explore this summit</span><span class="event-nav-current">{currentLabel}</span><span class="event-nav-disclosure" aria-hidden="true"></span></summary>
+      <ul>{links.map(([label, path]) => <li><a href={base + path} aria-current={Astro.url.pathname === base + path ? 'page' : undefined}>{label}</a></li>)}</ul>
+    </details>
+  </div>
+</nav>

@@ -64,7 +64,7 @@ There are **37 public content routes**, plus error, calendar and API endpoints:
 | Venture Summit West 2027 | Overview, investors/speakers, agenda, passes, venue, FAQs, partners and startup participation |
 | New York Venture Summit 2026 | The same eight sections, with historical context and closed participation states |
 
-The global navigation is **Summits, Startups, Investors, Partners, Resources, About, Get Tickets**. The main startup actions are **Get Startup Tickets** and **Apply to Present**. Decorative eyebrows are omitted throughout the templates.
+The upcoming summit strip sits **above** the youngStartup Ventures logo and global navigation. It includes a live-text Venture Summit [West] wordmark, dates, location and a link to the summit. The global navigation is **Summits, Startups, Investors, Partners, Resources, About, Get Tickets**. Every event exposes all eight sections, with an **Explore this summit** disclosure on mobile. The main startup actions are **Get Startup Tickets** and **Apply to Present**. Decorative eyebrows are omitted throughout the templates.
 
 ## What works locally
 
@@ -88,12 +88,13 @@ For connected forms, configure an approved HTTPS receiver and set `YSV_FORM_MODE
 
 ## Content and assets
 
-The copy retains useful YSV programme names and wording, with adapted body content. The three preparation guides are original drafts created for this rebuild. Historical profiles are explicitly identified as **listed for New York Venture Summit 2026**, and do not claim confirmed 2027 attendance.
+The copy retains useful YSV programme names and wording, with adapted body content. The three preparation guides are original drafts created for this rebuild. West's event directory contains the 20 people and firms listed on its official overview under the recent-summit heading; these are explicitly historical examples, not confirmed 2027 attendees. New York profiles retain their own edition label. The West startup page includes the source's seven sector groups, 54 specialisms and eight separate Seed Stage focus areas.
 
 Real YSV event photography and a logo derivative are included. Their photographed editions have not been established, so captions identify general YSV event scenes. You can replace these with your fresh approved assets while preserving dimensions and relevant alt text.
 
 - [Editing guide](docs/EDITING.md): exact files for text, events, images, navigation and design.
 - [Content sources](docs/CONTENT-SOURCES.md): image and historical participant provenance.
+- [Event experience](docs/EVENT-EXPERIENCE.md): event content map, competitor findings, accessibility requirements and details still requiring current confirmation.
 - [Offer snapshot](docs/OFFER-SNAPSHOT.md): observed prices, benefits and unverified commercial details.
 - [Launch guide](docs/LAUNCH.md): integrations, policies, deployment and operating requirements.
 - [Verification record](docs/QA.md): checks performed and remaining validation.
@@ -117,4 +118,4 @@ This build defaults to **noindex** and blocks crawling in its robots response. K
 
 The existing checkout shares the `youngstartup.com` domain with this rebuild. A domain cutover must preserve/proxy the legacy registration application and its required paths, or use a newly verified checkout destination. The application portal is on the separate `account.youngstartup.com` host. Do not replace the live domain until those paths are proven.
 
-No hosting service has been created and no public deployment is included. You can run the project locally without connecting a hosting, CRM or analytics account.
+A separate hosted review is available at [ysv-website-review.cyborgonacid.chatgpt.site](https://ysv-website-review.cyborgonacid.chatgpt.site). It validates test form entries without storing or sending them. This download is the standalone local Astro project and uses the local receipt behaviour described above. You can run it without connecting a hosting, CRM or analytics account.

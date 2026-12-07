@@ -1,0 +1,40 @@
+---
+import published from '../data/vsw27-published-people.json';
+
+interface Props {
+  searchable?: boolean;
+  limit?: number;
+  id?: string;
+}
+
+const { searchable = false, limit, id = 'west-investors' } = Astro.props;
+const people = limit ? published.people.slice(0, limit) : published.people;
+---
+
+<div class="west-investors" data-directory={searchable ? '' : undefined}>
+  {searchable && <div class="filter-bar">
+    <div>
+      <label for={`${id}-search`}>Search by name or firm</label>
+      <input id={`${id}-search`} type="search" data-directory-search autocomplete="off" aria-describedby={`${id}-count`} aria-controls={`${id}-list`} />
+    </div>
+    <p id={`${id}-count`} data-directory-count role="status" aria-live="polite" aria-atomic="true">{people.length} results</p>
+  </div>}
+  <ul id={`${id}-list`} class="west-investor-list" role="list">
+    {people.map((person) => <li data-directory-item data-search={`${person.name} ${person.firm}`}>
+      <h3>{person.name}</h3>
+      <p>{person.firm}</p>
+    </li>)}
+  </ul>
+  {searchable && <p class="directory-empty" data-directory-empty hidden>No profiles match your search. Try another name or firm, or clear the search to see all {people.length} listings.</p>}
+  <p class="proof-note">Names and firms as published on the <a href={published.source}>official Venture Summit West page</a>, checked <time datetime={published.checkedOn}>7 December 2026</time>. These recent-summit listings do not verify participation in the 2027 event.</p>
+</div>
+
+<style>
+  .west-investor-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2.5rem; list-style: none; margin: 0; padding: 0; }
+  .west-investor-list > li { min-width: 0; margin: 0; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+  .west-investor-list h3 { font-size: 1.25rem; line-height: 1.35; margin: 0 0 .4rem; }
+  .west-investor-list p { color: var(--muted); font-size: 1rem; margin: 0; overflow-wrap: anywhere; }
+  .directory-empty { padding: 1.5rem 0; }
+  @media (max-width: 900px) { .west-investor-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; } }
+  @media (max-width: 520px) { .west-investor-list { grid-template-columns: 1fr; } }
+</style>

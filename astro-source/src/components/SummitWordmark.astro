@@ -1,0 +1,11 @@
+---
+import type { Summit } from '../data/site';
+interface Props { event: Summit; }
+const { event } = Astro.props;
+---
+<span class="summit-wordmark" role="img" aria-label={event.name}>
+  {event.logo ? <img src={event.logo.src} alt="" width={event.logo.width} height={event.logo.height} class="summit-wordmark-image" /> : event.wordmark ? <>
+    <span class="summit-wordmark-lines" aria-hidden="true"><span>{event.wordmark.lineOne}</span><span>{event.wordmark.lineTwo}</span></span>
+    <span class="summit-wordmark-region" aria-hidden="true">[{event.wordmark.region}]</span>
+  </> : <span class="summit-wordmark-fallback" aria-hidden="true">{event.shortName}</span>}
+</span>

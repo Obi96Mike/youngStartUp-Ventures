@@ -1,0 +1,111 @@
+{
+  "source": "https://www.youngstartup.com/events/vsw27/",
+  "checkedOn": "2026-12-07",
+  "sourceHeading": "Featured Sectors",
+  "verificationMethod": "Official VSW27 overview text retrieved through the public web search index",
+  "categories": [
+    {
+      "name": "Software & AI",
+      "subsectors": [
+        "AI Applications",
+        "AI Infrastructure",
+        "AI Platforms",
+        "Automation & Workflow",
+        "Cybersecurity",
+        "Data & Analytics",
+        "Developer Tools",
+        "Enterprise Software & SaaS",
+        "Productivity",
+        "RetailTech",
+        "Web & Platform Software"
+      ]
+    },
+    {
+      "name": "Fintech & InsurTech",
+      "subsectors": [
+        "Blockchain",
+        "Cryptocurrency",
+        "Digital Banking",
+        "Embedded Finance",
+        "Insurance Tech",
+        "Lending & Credit",
+        "Payments",
+        "RegTech / Compliance"
+      ]
+    },
+    {
+      "name": "Climate & Clean Tech",
+      "subsectors": [
+        "AgriTech",
+        "Carbon Tech",
+        "Clean Energy",
+        "Energy Storage",
+        "FoodTech",
+        "Grid & Infrastructure",
+        "Industrial Decarbonization",
+        "Sustainability",
+        "Water & Wastewater"
+      ]
+    },
+    {
+      "name": "Medtech",
+      "subsectors": [
+        "Diagnostics Hardware",
+        "Medical-Grade Wearables",
+        "Medical Devices",
+        "Regulated Medical Systems",
+        "Surgical & Clinical Equipment"
+      ]
+    },
+    {
+      "name": "Digital Health",
+      "subsectors": [
+        "Care Delivery Platforms",
+        "Healthcare Data Platforms",
+        "Healthcare IT / EHR Enablement",
+        "Patient Engagement",
+        "Provider Workflow Tools",
+        "Remote Monitoring & Connected Care"
+      ]
+    },
+    {
+      "name": "Life Sciences & BioTech",
+      "subsectors": [
+        "Biotech Platforms",
+        "Bioinformatics",
+        "Clinical Research Technologies",
+        "Drug Discovery",
+        "Genomics",
+        "Pharma & Bioprocess",
+        "Therapeutics"
+      ]
+    },
+    {
+      "name": "Hardware & Deep Tech",
+      "subsectors": [
+        "Advanced Manufacturing",
+        "Aerospace",
+        "Autonomous Systems",
+        "Computer Hardware",
+        "Dual-Use Technologies",
+        "IoT & Sensors",
+        "Robotics & Automation",
+        "Semiconductors"
+      ]
+    }
+  ],
+  "seedStage": {
+    "name": "Seed Stage",
+    "focusAreas": [
+      "Cleantech",
+      "CPG",
+      "Fintech",
+      "Foodtech",
+      "Healthcare",
+      "Life Sciences",
+      "Medtech",
+      "Tech"
+    ],
+    "note": "The source describes these as examples among others; Seed Stage is a separate programme focus."
+  }
+}

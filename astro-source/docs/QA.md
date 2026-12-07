@@ -1,12 +1,12 @@
 # Verification record
 
-Reviewed **7 December 2026**. This record applies to the source supplied in the YSV Astro website download. The build environment was Linux with Node **24.22.3**, Astro **7.4.14** and `@astrojs/node` **11.1.15**. No public deployment, live commercial transaction or message delivery was performed.
+Reviewed **7 December 2026**. This record applies to the source supplied in the YSV Astro website download. The build environment was Linux with Node **24.22.3**, Astro **7.4.14** and `@astrojs/node` **11.1.15**. A separate hosted review is available with restricted access. No live commercial transaction or message delivery was performed.
 
 ## Completed checks
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| `npm run check` | Passed: 51 files, 0 errors, 0 warnings, 0 hints | Astro and TypeScript diagnostics |
+| `npm run check` | Passed: 54 files, 0 errors, 0 warnings, 0 hints | Astro and TypeScript diagnostics, including the summit strip and expanded West content |
 | `npm test` | Passed: 20 tests | Server validation, private local receipts, origin checks, payload limits, honeypot, rate limits, idempotency, mocked webhook acceptance/failure, native form responses and event lifecycle |
 | `npm run build` | Passed | Standalone Node production build |
 | `npm run audit:routes` | Passed: 77 handler requests | Built pages, destinations, anchors, assets, metadata, endpoints and integrated form storage |
@@ -25,7 +25,7 @@ The audit imports the generated Node handler with automatic server startup disab
 | --- | --- |
 | Public content pages | 37 direct successful responses |
 | Internal link destinations | 38 |
-| Linked anchors | 119 |
+| Linked anchors | 120 |
 | Referenced assets | 22 |
 | Rendered lead forms | 12, all using `POST /api/leads/` |
 | Missing routes | 4 genuine 404 responses with noindex |
@@ -69,3 +69,15 @@ Keep the default local form mode and preview noindex settings until the relevant
 The header now includes the selected upcoming summit's name, dates, venue and compact location, with one link to its overview. The mobile menu includes the full venue and city. The ticket destination uses the same selected event. Measured header offsets replace fixed anchor/sidebar offsets, and short viewports use a nonsticky header.
 
 The Astro diagnostics and production build passed for this change. The hosted preview's integration check passed across all 37 public pages, assets and supporting endpoints. The responsive implementation received a source review; no new browser-based mobile or keyboard check is claimed.
+
+## Summit identity and West content update
+
+The summit strip now precedes the YSV navigation. Its live-text event wordmark has the full event name as an accessible label; it is not a retrieved official logo image. All eight event sections are exposed on desktop and in the native mobile disclosure. The mobile navigation dialog has an accessible name, exact-page current-link semantics and a measured scroll offset for its sticky internal toolbar. Escape closes the event disclosure and returns focus to its summary.
+
+West now uses its own 20 source-qualified recent-summit names and firms, with six examples on the overview and all 20 in a searchable directory. New York keeps its own historical records. The startup page includes seven sector categories, 54 specialisms and eight separate Seed Stage areas. Pass quantities remain one, one and three; investor and general registration routes point to the official category overview.
+
+For this update, the full Astro diagnostics passed with 54 files and no issues. The production build and built-handler route audit passed: 37 pages, 120 anchors, 22 referenced assets, 12 forms and 77 handler requests. No external network calls or listening server were used by that audit. The earlier 20-unit-test record remains applicable to the unchanged form and lifecycle logic; those unit tests were not rerun solely for copy and navigation changes.
+
+Source review supports the implemented hierarchy, labels and native controls. It does not establish mobile rendering, screen-reader output or full keyboard/reflow/contrast conformance. The remaining manual checks above still apply, particularly reverse tabbing within the mobile dialog and reviewing the expanded event pages at narrow widths. Current-source completeness limits are documented in [EVENT-EXPERIENCE.md](EVENT-EXPERIENCE.md).
+
+The updated hosted-preview export verified 88 inline scripts and their content-security-policy hashes. Its integration check passed across 37 public pages, 25 assets, 12 rendered forms and 87 in-process requests, with no network requests, listening server or persistent test records. A separate rendered-HTML structural check verified the top-strip order on all 37 pages, all eight navigation destinations on all 16 event pages, the 20 West directory records and six overview examples, all 54 specialisms and eight Seed Stage areas, and preservation of the New York archive records. These were handler/HTML checks, not browser interaction tests.

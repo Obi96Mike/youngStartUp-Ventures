@@ -119,9 +119,13 @@ Record the source and decision for factual changes, then have the responsible co
 
 ## Summit details in the navigation
 
-The header has a second, clickable row that uses the same selected upcoming summit as the ticket button. It shows the event name, dates, venue and a compact location. On small screens it shows the name, dates and compact location; the full venue and city remain inside the mobile navigation dialog.
+The summit strip is the first row of the header, above the youngStartup Ventures logo and global navigation. It uses the same selected upcoming summit as the ticket button. It shows the event wordmark, year, dates, venue and compact location. On small screens it retains the mark, dates and compact location; the full venue and city remain inside the mobile navigation dialog.
 
 Edit the summit record in `src/data/site.ts`: `name`, `dates`, `venue`, `city` and the optional `navigationLocation` field. The compact location currently reads “Silicon Valley, CA”, matching the official event's regional wording. The link is derived from the event `id`; the ticket button goes to that event's registration page. Keep `startDate`, `endDate`, `timezone` and `status` accurate as well.
+
+`SummitWordmark.astro` currently renders the published Venture / Summit / [West] naming in live text. This is a rebuild typography treatment, not a retrieved official logo file. An approved local SVG, PNG or WebP can replace it through the event's optional `logo` object: `src`, `width` and `height`. Keep the image separate from changing dates and retain the full event name for assistive technology.
+
+Each event page also has navigation for Overview, For Startups, Investors & Speakers, Agenda, Passes, Venue & Travel, Partners and FAQs. These links wrap on desktop. On small screens, a native “Explore this summit” disclosure makes every section available without horizontal scrolling. The event navigation scrolls with the page; only the global header is sticky when the viewport has sufficient height.
 
 `getFeaturedSummit()` chooses eligible upcoming events by promotion priority and then start date. When no eligible event remains, the header omits the summit row and shows the existing updates action. With multiple future events, set priority deliberately; the selected featured summit is not necessarily the chronologically earliest one.
 

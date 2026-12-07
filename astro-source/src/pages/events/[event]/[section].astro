@@ -5,6 +5,8 @@ import EventNav from '../../../components/EventNav.astro';
 import FAQ from '../../../components/FAQ.astro';
 import LeadForm from '../../../components/LeadForm.astro';
 import CTA from '../../../components/CTA.astro';
+import RecentWestInvestors from '../../../components/RecentWestInvestors.astro';
+import WestStartupSectors from '../../../components/WestStartupSectors.astro';
 import { getSummit, isUpcoming, brand } from '../../../data/site';
 import assets from '../../../data/verified-assets.json';
 
@@ -14,6 +16,7 @@ const knownSections = ['speakers', 'agenda', 'registration', 'venue', 'faq', 'pa
 const validSection = knownSections.includes(section);
 const validPage = Boolean(event && validSection);
 const upcoming = event ? isUpcoming(event) : false;
+const isWest = event?.id === 'vsw27';
 const unavailableState = event?.status === 'postponed' || event?.status === 'cancelled' ? event.status : null;
 const ended = Boolean(event && !upcoming && !unavailableState);
 if (!validPage) Astro.response.status = 404;
@@ -22,9 +25,10 @@ const name = event?.name ?? 'Venture Summit';
 const eventBase = event ? `/events/${event.id}/` : '/summits/';
 const officialBase = event ? `https://youngstartup.com/events/${event.id}/` : 'https://youngstartup.com/';
 const officialStartupRegistration = 'https://youngstartup.com/events/vsw27/registration/startups';
+const officialRegistration = `${officialBase}registration`;
 const localTimezone = event?.id === 'vsw27' ? 'Pacific Time' : 'Eastern Time';
 const pageTitles: Record<string, string> = {
-  speakers: upcoming ? 'Meet the Venture Summit community' : 'Historical investor and speaker profiles',
+  speakers: isWest ? 'Explore the Venture Summit West investor community' : 'Historical investor and speaker profiles',
   agenda: upcoming ? 'Plan your summit experience' : `Revisit the ${event?.year} programme`,
   registration: upcoming ? 'Choose your Venture Summit West pass' : `${name} registration is closed`,
   venue: upcoming ? 'Plan your visit' : `The ${name} venue`,
@@ -33,7 +37,7 @@ const pageTitles: Record<string, string> = {
   startups: upcoming ? 'Introduce your startup at Venture Summit West' : `Startup participation at ${name}`,
 };
 const intros: Record<string, string> = {
-  speakers: upcoming ? 'Explore the investor perspectives that shape the Venture Summit community. The historical profiles below provide context while the 2027 lineup is awaited.' : 'Explore a selection of investor profiles published for New York Venture Summit 2026, with their original event and role context.',
+  speakers: isWest ? 'Explore the names and firms featured on the official Venture Summit West page, with their recent-summit context preserved.' : 'Explore a selection of investor profiles published for New York Venture Summit 2026, with their original event and role context.',
   agenda: upcoming ? 'Explore the programme formats and plan the conversations relevant to your startup. Use the official agenda for the latest session announcements.' : 'Explore the presentation, discussion and networking formats associated with this past edition, and follow the link to its official agenda.',
   registration: upcoming ? 'Compare the three published startup options, review what each includes and continue to official registration to confirm the available offer.' : 'This event has ended. Find help with an existing registration or explore a future Venture Summit.',
   venue: upcoming ? 'Find the venue, directions and practical planning information for Venture Summit West 2027.' : `${name} was held at ${event?.venue} in ${event?.city}. This page preserves its event context.`,
@@ -73,11 +77,13 @@ const currentFaqs = [
   { question: 'Which passes include the matchmaking service?', answer: 'The published Gold and Platinum benefit lists include matchmaking access. It is not listed among the Silver inclusions. Follow the instructions for your purchased participation option.' },
   { question: 'Are investor meetings guaranteed?', answer: 'No. Meeting requests depend on the other participant’s agreement and availability. Service access does not guarantee meetings, investment or contact with a particular person.' },
   { question: 'Does applying guarantee a presentation place?', answer: 'No. Applications are reviewed under the event’s selection process. Acknowledgement of an application is not a selection decision or a ticket purchase. Review the presentation terms before confirming participation if selected.' },
-  { question: 'Are the historical investor profiles confirmed for 2027?', answer: 'No. The profiles in the historical selection were published for New York Venture Summit 2026. They do not confirm attendance or a role at Venture Summit West 2027.' },
+  { question: 'What does the recent-summit investor directory represent?', answer: 'The official Venture Summit West page features these 20 investors as people from a recent summit. Names and firms are preserved as published. Their participation in the 2027 event has not been independently verified for this directory; consult current event announcements for the participation relevant to your plans.' },
   { question: 'Where can I find session times and speakers?', answer: 'Use the official event agenda for the latest programme information. Recheck details before attending; session times, rooms and participants can change.' },
   { question: 'What are the cancellation or transfer terms?', answer: 'Review the terms in official registration and your booking confirmation. For help with an existing order, contact the team with the event name and registration reference. Do not rely on a policy from another summit edition.' },
   { question: 'How can I request accessibility support?', answer: 'Contact the team with the event name and the practical support that would help you participate. You do not need to include a diagnosis or medical history in the enquiry.' },
   { question: 'Can my business sponsor or exhibit?', answer: 'Explore partnership opportunities for this edition and tell the team which startup teams or investors you want to reach. The current proposal and agreement define available formats, access and deliverables.' },
+  { question: 'Where can I explore the featured sectors?', answer: 'The Startups page lists all seven published sector categories and their specialisms. Seed Stage is presented separately, with the example focus areas published for that programme. Review current application criteria before applying to present.' },
+  { question: 'How do investors and general attendees register?', answer: 'Use the official event registration overview and select the category that fits your participation. Investor and general registration have their own eligibility, available offers and terms; the startup pass prices on this site do not establish the prices for those categories.' },
 ];
 const pastFaqs = [
   { question: `Can I still register for ${name}?`, answer: `No. The ${event?.dates} event has ended and registration is closed. Explore upcoming summits for current attendance opportunities.` },
@@ -103,8 +109,11 @@ const pastFaqs = [
 
       {!unavailableState && section === 'speakers' && (
         <>
-          {upcoming && <section class="section-tight"><div class="container prose"><h2>The 2027 lineup</h2><p>No participants are confirmed for Venture Summit West 2027 in this directory. The selection below preserves the published New York Venture Summit 2026 profiles.</p><p>For the latest event announcements, consult the <a href={officialBase}>official Venture Summit West page</a> or request event updates below.</p></div></section>}
-          <section class="section historical-directory" aria-labelledby="historical-people">
+          {isWest ? <section class="section" aria-labelledby="recent-west-people"><div class="container">
+            <div class="section-head"><h2 id="recent-west-people">Investors from a recent summit.</h2><p>All 20 names featured in the official West page’s recent-summit investor selection.</p></div>
+            <p class="prose">These are published recent-summit profiles. The source does not identify an exact past edition for this selection. Current affiliations and participation in 2027 have not been independently verified here. Check the <a href={officialBase}>official event announcements</a> when planning whom you hope to meet.</p>
+            <RecentWestInvestors searchable />
+          </div></section> : <section class="section historical-directory" aria-labelledby="historical-people">
             <div class="container" data-directory>
               <h2 id="historical-people">Listed for New York Venture Summit 2026</h2>
               <p class="prose">A selection from the published 2026 investor directory. Roles and firms are shown as listed for that edition. These are historical listings, not an attendance record or a future-event confirmation.</p>
@@ -124,7 +133,7 @@ const pastFaqs = [
               <p data-directory-empty hidden>No profiles match your search. Try another name or firm, or clear the search to see all six listings.</p>
               <p class="proof-note">Published directory source: <a href="https://youngstartup.com/events/nyvs26/speakers">New York Venture Summit 2026</a>. A profile does not guarantee contact access or a meeting.</p>
             </div>
-          </section>
+          </section>}
           <section class="section"><div class="container split"><div class="prose"><h2>Find the relevance for your startup</h2><p>Consider a person’s published experience and the event context. Build your participation plan around the current programme and the people confirmed for your chosen edition.</p><a class="text-link" href="/resources/summit-preparation/">Plan your summit participation</a></div><div class="prose"><h2>Interested in participating as an investor?</h2><p>Share your investment focus and the event you would like to attend. Investor participation has its own enquiry route.</p><a class="text-link" href="/investors/">Explore investor participation</a></div></div></section>
           {upcoming && <section class="section"><div class="container"><LeadForm kind="updates" heading="Get Venture Summit West updates" defaultEvent={event.id} defaultIntent="general" /></div></section>}
         </>
@@ -144,6 +153,10 @@ const pastFaqs = [
             <section class="section-tight" aria-labelledby="startup-offers"><div class="container"><h2 id="startup-offers">Startup participation options</h2><p class="notice"><strong>Published prices checked 7 December 2026.</strong> Prices below are before additional fees. The final amount and availability are confirmed in official registration. Review the currency, quantity, inclusions and terms before paying.</p><div class="pass-grid">{startupOffers.map((offer) => <article class="pass-card"><h3>{offer.name}</h3><p class="offer-price">{offer.price}</p><p>{offer.unit}<br /><strong>{offer.quantity}</strong></p><p>{offer.description}</p><ul>{offer.benefits.map((benefit) => <li>{benefit}</li>)}</ul><a class="button" href={officialStartupRegistration} aria-label={`Continue to official registration to choose ${offer.name}`}>Continue to Registration</a></article>)}</div><p class="prose registration-handoff">You will continue to the existing youngStartup registration service at youngstartup.com. Select the offer there and review the final order before payment. Following this link does not buy a ticket.</p></div></section>
             <section class="section" aria-labelledby="compare-passes"><div class="container"><h2 id="compare-passes">Compare the published inclusions</h2><div class="comparison-wrap" tabindex="0" role="region" aria-label="Scrollable startup pass comparison"><table class="comparison"><caption>Venture Summit West 2027 startup offer snapshot · 7 December 2026</caption><thead><tr><th scope="col">Benefit</th><th scope="col">Silver</th><th scope="col">Gold</th><th scope="col">Platinum Package</th></tr></thead><tbody>{comparisonRows.map((row) => <tr><th scope="row">{row.label}</th>{row.values.map((value) => <td>{value}</td>)}</tr>)}</tbody></table></div><p class="prose">“Not listed” means the benefit did not appear in that offer’s published inclusion list. It does not describe every possible add-on. Confirm the available options and their terms during registration.</p><p class="prose">Matchmaking access enables eligible participants to request and arrange conversations. It does not guarantee a meeting, another participant’s availability or funding.</p></div></section>
             <section class="section"><div class="container split"><div class="prose"><h2>Before completing registration</h2><ul><li>Confirm the event and startup ticket category.</li><li>Check the number of attendees in your order.</li><li>Review the final amount, additional fees and currency.</li><li>Read the applicable cancellation and transfer terms.</li><li>Keep the confirmation and any access instructions issued after purchase.</li></ul><a class="button" href={officialStartupRegistration}>Continue to Official Registration</a></div><div class="prose"><h2>Presenting is a separate route</h2><p>A startup attendance pass is not an application to present. If you want your company considered as a Top Innovator, review the presentation process and its terms separately.</p><a class="text-link" href="/startups/apply/">Review the presentation application</a><h3>Need help with a booking?</h3><p>Contact the team with the event name and any registration reference you have.</p><a class="text-link" href="/contact-us/#enquiry">Get registration help</a></div></div></section>
+            {isWest && <section class="section section-border" aria-labelledby="other-registration"><div class="container">
+              <div class="section-head"><h2 id="other-registration">Other ways to attend.</h2><p>Investor and general registration are also available through the official event registration overview.</p></div>
+              <div class="grid-2"><div class="prose"><h3>Investor registration</h3><p>Choose the investor category to review its eligibility, available options and terms. Use that category’s current offer when planning your participation.</p><a class="text-link" href={officialRegistration}>Explore investor registration</a></div><div class="prose"><h3>General registration</h3><p>Choose the general category to review the participation options available to you. Confirm the category and its inclusions before completing your order.</p><a class="text-link" href={officialRegistration}>Explore general registration</a></div></div>
+            </div></section>}
             <section class="section"><div class="container"><h2>Pass questions</h2><FAQ items={currentFaqs.filter((_, index) => [2, 3, 4, 5, 9].includes(index))} /></div></section>
           </>
         ) : (
@@ -174,6 +187,7 @@ const pastFaqs = [
         upcoming ? (
           <>
             <section class="section"><div class="container split"><div class="prose"><h2>Call for Top Innovators</h2><p>Put your company forward for a presentation opportunity. Review the selected event’s current criteria and presentation terms in the application portal before submitting.</p><p>Describe your company, the customer problem, your development and commercial progress. Applying starts a selection process; it does not reserve a presentation place or purchase a ticket.</p><div class="button-group"><a class="button" href="/startups/apply/">Apply to Present</a><a class="button button-secondary" href={`${eventBase}registration/`}>Explore Startup Passes</a></div></div><div class="prose"><h2>Attend without presenting</h2><p>Join the programme and explore conversations with founders, investors and relevant partners. Choose a startup pass based on its included access and ticket quantity.</p><p>Meeting-service access depends on your participation option. Review the offer and official registration terms before booking.</p><a class="text-link" href={`${eventBase}speakers/`}>Explore investor and speaker context</a></div></div></section>
+            {isWest && <WestStartupSectors />}
             <section class="section"><div class="container"><h2>Prepare for the application</h2><ol class="rule-list"><li><h3>Review the fit</h3><p>Consider the current stage, sector and other criteria for the summit. Ask the team if your company’s circumstances need clarification.</p></li><li><h3>Prepare the requested information</h3><p>Follow the portal’s actual fields and material instructions. Build a clear company story rather than assuming that requirements from another programme apply.</p></li><li><h3>Understand the costs</h3><p>Check any charge to apply separately from the selected-company package, included tickets and other attendance costs.</p></li><li><h3>Review a selection offer</h3><p>If selected, review the presentation terms and confirm your participation. Follow the instructions for your presentation and included activities.</p></li></ol><p class="programme-link"><a class="text-link" href="/resources/company-introduction/">Prepare your company introduction</a></p></div></section>
             <section class="section"><div class="container"><h2>Questions about presenting</h2><FAQ items={currentFaqs.filter((_, index) => [1, 5, 6].includes(index))} /><p class="programme-link">Application or account help: <a href="mailto:topinnovators@youngstartup.com">topinnovators@youngstartup.com</a>.</p></div></section>
           </>
