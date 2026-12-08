@@ -4,6 +4,8 @@ Updated 8 December 2026, following Steve's request to correct the website itself
 
 ## Current navigation rule
 
+The main desktop navigation labels use `1rem` type (16px at the default browser font setting), including the Summits disclosure and the Startups, Investors, Partners, Resources and About links.
+
 Public navigation must not send visitors to `youngstartup.com`, `www.youngstartup.com` or `account.youngstartup.com` to continue the website experience. This supersedes earlier recommendations to use the old site for programme information, registration or account setup. Source URLs remain in editorial records, citation metadata and migration documentation. Production canonical and schema identities are distinct from clickable navigation.
 
 Company websites, venue maps, support email addresses and the requested social profiles remain explicit external destinations. They are not replacement destinations for the YSV interface.

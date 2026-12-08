@@ -52,8 +52,9 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
   <noscript><nav class="no-script-navigation" aria-label="Site navigation">{navigation.map(item => <a href={item.href}>{item.label}</a>)}</nav></noscript>
 </header>
 <style>
+  .desktop-nav > ul > li > a { font-size: 1rem; }
   .summit-menu-item { position: relative; }
-  .summit-menu summary { display: flex; align-items: center; gap: 9px; min-height: 44px; font-size: .875rem; font-weight: 500; color: var(--soft); cursor: pointer; list-style: none; }
+  .summit-menu summary { display: flex; align-items: center; gap: 9px; min-height: 44px; font-size: 1rem; font-weight: 500; color: var(--soft); cursor: pointer; list-style: none; }
   .summit-menu summary::-webkit-details-marker { display: none; }
   .nav-chevron { width: 7px; height: 7px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); }
   .summit-menu[open] .nav-chevron { transform: translateY(2px) rotate(225deg); }
