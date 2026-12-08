@@ -37,5 +37,5 @@ if (paths.length !== 6) throw new Error(`Unexpected source artwork for ${variant
 </svg>
 
 <style>
-  .vc-logo-svg { display: block; width: 180px; max-width: 100%; height: 60px; overflow: visible; }
+  .vc-logo-svg { display: block; width: var(--vc-logo-detail-width, 180px); max-width: 100%; height: var(--vc-logo-detail-height, 60px); overflow: visible; }
 </style>

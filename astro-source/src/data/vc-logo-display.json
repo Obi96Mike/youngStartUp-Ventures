@@ -1,0 +1,137 @@
+{
+  "note": "Mobile-only display bounds for unchanged PNG originals. Each rectangle includes every nontransparent pixel plus up to one source pixel of clear margin. Desktop keeps the original full canvas.",
+  "viewports": {
+    "bain-capital-ventures": [
+      10,
+      0,
+      280,
+      100
+    ],
+    "crv": [
+      93,
+      0,
+      103,
+      100
+    ],
+    "dcm": [
+      102,
+      0,
+      96,
+      100
+    ],
+    "dcvc": [
+      103,
+      0,
+      94,
+      100
+    ],
+    "emergence-capital": [
+      0,
+      11,
+      300,
+      77
+    ],
+    "felicis": [
+      0,
+      9,
+      300,
+      82
+    ],
+    "general-catalyst": [
+      0,
+      28,
+      300,
+      43
+    ],
+    "greylock": [
+      0,
+      11,
+      300,
+      77
+    ],
+    "index-ventures": [
+      0,
+      9,
+      300,
+      81
+    ],
+    "intel-capital": [
+      100,
+      0,
+      99,
+      100
+    ],
+    "khosla-ventures": [
+      0,
+      31,
+      300,
+      38
+    ],
+    "lightspeed": [
+      0,
+      24,
+      300,
+      51
+    ],
+    "nea": [
+      17,
+      0,
+      265,
+      100
+    ],
+    "norwest": [
+      0,
+      26,
+      300,
+      47
+    ],
+    "pear-vc": [
+      29,
+      0,
+      235,
+      100
+    ],
+    "qed-investors": [
+      54,
+      0,
+      192,
+      100
+    ],
+    "venrock": [
+      0,
+      1,
+      300,
+      98
+    ],
+    "arch-venture-partners": [
+      35,
+      0,
+      230,
+      100
+    ],
+    "nexus-venture-partners": [
+      0,
+      0,
+      750,
+      267
+    ],
+    "alumni-ventures": [
+      0,
+      0,
+      1599,
+      254
+    ],
+    "jump-capital": [
+      0,
+      0,
+      512,
+      90
+    ],
+    "draper-dragon": [
+      137,
+      137,
+      3726,
+      652
+    ]
+  }
+}

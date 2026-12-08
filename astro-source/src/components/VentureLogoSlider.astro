@@ -40,7 +40,7 @@ const rows = vcLogoRows;
         <div class="vc-logo-track">
           <ul class="vc-logo-group" role="list">
             {firms.map(firm => <li data-vc-firm={firm.id} class:list={{ 'vc-logo-name-lockup': firm.showName }}>
-              <span class:list={['vc-logo-artwork', { 'vc-logo-artwork-detail': firm.logo.whiteDetail }]}>
+              <span class:list={['vc-logo-artwork', { 'vc-logo-artwork-detail': firm.logo.whiteDetail, 'vc-logo-mobile-canvas': Boolean(firm.logo.mobileCanvasStyle) }]} style={firm.logo.mobileCanvasStyle}>
               {firm.logo.detailVariant ? <VentureLogoDetail variant={firm.logo.detailVariant} label={firm.name} /> : <img
                 class:list={{ 'vc-logo-monochrome': firm.logo.monochrome }}
                 src={firm.logo.src}
@@ -56,7 +56,7 @@ const rows = vcLogoRows;
           </ul>
           <ul class="vc-logo-group vc-logo-copy" aria-hidden="true">
             {firms.map(firm => <li class:list={{ 'vc-logo-name-lockup': firm.showName }}>
-              <span class:list={['vc-logo-artwork', { 'vc-logo-artwork-detail': firm.logo.whiteDetail }]}>
+              <span class:list={['vc-logo-artwork', { 'vc-logo-artwork-detail': firm.logo.whiteDetail, 'vc-logo-mobile-canvas': Boolean(firm.logo.mobileCanvasStyle) }]} style={firm.logo.mobileCanvasStyle}>
               {firm.logo.detailVariant ? <VentureLogoDetail variant={firm.logo.detailVariant} /> : <img
                 class:list={{ 'vc-logo-monochrome': firm.logo.monochrome }}
                 src={firm.logo.src}
@@ -242,14 +242,33 @@ const rows = vcLogoRows;
 
   @media (max-width: 600px) {
     .vc-logo-section {
-      --vc-logo-width: 160px;
-      --vc-logo-gap: 40px;
+      --vc-logo-width: 148px;
+      --vc-logo-gap: 32px;
+      --vc-logo-detail-width: 136px;
+      --vc-logo-detail-height: 36px;
       padding-block: var(--home-compact-space, 80px);
     }
     .vc-logo-inner { padding-inline: var(--page-gutter, 20px); }
     .vc-logo-header { margin-bottom: 40px; }
-    .vc-logo-viewport { gap: 36px; }
-    .vc-logo-group > li { height: 80px; padding-inline: 10px; }
+    .vc-logo-viewport { gap: 28px; }
+    .vc-logo-group > li { height: 64px; padding: 10px 6px; }
+    .vc-logo-artwork { width: 136px; height: 36px; }
+    .vc-logo-group img { width: 136px; height: 36px; }
+    /* Fit the visible mark, rather than the transparent source canvas. The
+       measured bounds include every nontransparent pixel; no artwork is cropped. */
+    .vc-logo-mobile-canvas { position: relative; overflow: hidden; }
+    .vc-logo-mobile-canvas img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--vc-mobile-image-width);
+      height: var(--vc-mobile-image-height);
+      max-width: none;
+      transform: translate(var(--vc-mobile-image-x), var(--vc-mobile-image-y));
+    }
+    .vc-logo-name-lockup .vc-logo-artwork,
+    .vc-logo-name-lockup img { width: 28px; height: 28px; flex-basis: 28px; }
+    .vc-logo-name { font-size: .9375rem; }
   }
 
   /* Also enforce the motion preference before or without JavaScript updates. */

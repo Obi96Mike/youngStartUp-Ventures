@@ -197,3 +197,11 @@ The Explore our Venture Summits cards now show the bold city name without a loca
 ## Testimonial portraits — 9 December 2026
 
 The three featured homepage testimonials now pair authentic portraits with short exact YSV quotations. Stephen McKay (CIRQ+), Scott Larson (Helios Wire Group) and Chenoa Farnsworth (Blue Startups) keep their published historical attributions. Photographs appear beside the quotation in the desktop carousel and above it on phones; unenhanced grids and other placements show compact photographs. Visible names, semantic blockquotes, local images with intrinsic dimensions and the existing user-controlled carousel remain. Image and quote provenance are documented in TESTIMONIALS.md and TESTIMONIAL-PORTRAIT-PROVENANCE.json.
+
+## Mobile-only VC logo sizing — 9 December 2026
+
+At widths up to 600px, the three Trusted By Top VCs rows now use 148px logo slots, 32px horizontal gaps, 64px row height and 28px row gaps. Visible artwork fits within 136×36px; the Revolution symbol is 28px with its existing name alongside. For 22 PNGs, CSS positions the unchanged source canvas using measured alpha bounds, centering the complete visible artwork instead of its transparent margins. No graphic is raster-edited or duplicated.
+
+Larger screens retain the previous 200px slots, 48px horizontal gaps, 80px row heights, 40px row gaps and 180×60px artwork boxes. The desktop stylesheet portion is identical to the prior release. All 36 firms, editorial order, three rows, white adaptations, Antler black detail, Woven geometry and interaction behavior remain. The heading-to-logos separation is unchanged.
+
+Validation: Astro check passed for 122 files with no errors, warnings or hints, followed by Astro/Worker builds and the 42-route in-process export. Both homepage responses retain 36 firms in three rows, the original 68 image elements, Antler/Woven details and keyboard region. Bounds checks confirmed every nontransparent pixel of the 22 measured PNGs remains within its mobile frame. Desktop CSS was compared directly with the previous commit and is unchanged. No new browser/device visual acceptance check was performed.
