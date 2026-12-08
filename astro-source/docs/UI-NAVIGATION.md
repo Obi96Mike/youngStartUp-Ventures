@@ -14,7 +14,9 @@ The top strip now uses the current summit's data to display: Join Venture Summit
 
 `SummitAnnouncement.astro` sits before the main header so the announcement scrolls away while the existing main/event sticky-navigation rules remain in place. The desktop summit wordmark opens the local overview; the message opens the local summit registration page.
 
-The strip follows TechBBQ's continuous right-to-left announcement pattern. Two equal groups create the seamless loop, with a slower 60-second cycle for the longer venue-inclusive message. It is static below 768px, with reduced motion, while explicitly paused, while the announcement link has keyboard focus, or when JavaScript is unavailable. Hover pauses the animated track. A visible Pause/Resume button controls animation; it is hidden when motion is unavailable. Decorative repetitions are hidden from assistive technology, leaving one complete accessible link name. No new browser storage or third-party scripts are added.
+The strip follows TechBBQ's continuous right-to-left announcement pattern. Two equal groups create the seamless loop, with a slower 60-second cycle for the longer venue-inclusive message. It is static below 768px, with reduced motion, while the announcement link has keyboard focus, or when JavaScript is unavailable. Hovering anywhere over the strip pauses the animated track; leaving the strip resumes it. There is no visible pause button. Decorative repetitions are hidden from assistive technology, leaving one complete accessible link name. No new browser storage or third-party scripts are added.
+
+Accessibility limitation: hover/focus pausing does not provide a persistent way to stop movement while using the rest of the page. This interaction alone does not satisfy WCAG 2.2.2 and must not be described as fully compliant.
 
 ## Programme
 
