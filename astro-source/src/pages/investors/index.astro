@@ -9,7 +9,7 @@ import { getFeaturedSummit } from '../../data/site';
 const featuredSummit = getFeaturedSummit();
 const summitHref = featuredSummit ? `/events/${featuredSummit.id}/` : '/summits/';
 const agendaHref = featuredSummit ? `/events/${featuredSummit.id}/agenda/` : '/summits/';
-const speakersHref = featuredSummit ? `/events/${featuredSummit.id}/speakers/` : '/summits/#past';
+const speakersHref = featuredSummit ? `/events/${featuredSummit.id}/speakers/` : '/summits/past/';
 ---
 
 <BaseLayout title="Investor Participation | youngStartup Ventures" description="Explore investor participation at youngStartup Venture Summits, including startup presentations, programme information and participation enquiries.">

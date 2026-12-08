@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import LegacyArchive from '../../components/LegacyArchive.astro';
+import assets from '../../data/verified-assets.json';
+---
+<BaseLayout title="Past Venture Summits" description="Explore previous youngStartup Venture Summits in Silicon Valley, New York and New England. Browse the archive by year and summit series.">
+  <PageHero title="Past Venture Summits." intro="Explore the events that have brought founders, investors and partners together across Silicon Valley, New York and New England." image={assets.photos.conversation.src} imageAlt={assets.photos.conversation.alt}>
+    <div class="button-group"><a class="button button-secondary" href="/summits/#upcoming">Explore upcoming summits</a></div>
+  </PageHero>
+  <LegacyArchive />
+</BaseLayout>

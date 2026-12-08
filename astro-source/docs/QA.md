@@ -1,5 +1,11 @@
 # Verification record
 
+## Homepage gateway to a dedicated past-summit archive — 8 December 2026
+
+The homepage retains its compact four-card grid and now links explicitly to `/summits/past/` through “View past summits”. The new archive combines NYVS26 and nine legacy editions under a single year-and-series filter. Exact dates, year-only records, local NYVS26 details and legacy fragment targets are preserved. The summit directory now contains an archive gateway, retaining `#past`, while header, footer and other past-event discovery links use the dedicated route. The archive has a three-level breadcrumb, a registered sitemap route, its own canonical URL, and the existing preview noindex guard.
+
+Astro diagnostics passed for 121 files with zero errors, warnings or hints. The production build, 51-entry export and Worker build passed with 87 assets and 177 verified inline-script CSP hashes. Seven focused in-process Worker requests confirmed both homepages still contain four cards and no full archive; the new page contains exactly ten past-edition records and excludes VSW27; all historical fragment targets exist; filter labels/options, active archive navigation, return links, metadata and sitemap inclusion are present; and card/detail destinations return 200. Initial check expressions were corrected to distinguish rendered elements from selectors inside inline scripts and to allow Astro's generated scope attributes. An independent source review found no blocking issue. Diff whitespace checks passed. Rendered-browser and device verification remains unavailable; no blocked preview infrastructure was retried.
+
 ## Shared summit grid and separate attendance benefits — 8 December 2026
 
 Replaced the main homepage's compact single-event panel and the preview's former current-feature/past-list variant with one shared responsive grid. The current selection is VSW27, NYVS26, VSW26 and NEVS25. All cards use the same structure, image framing, status/date/location placement and bottom action treatment, with four/two/one columns at the implemented breakpoints. Only the upcoming card offers tickets; past cards lead to historical information or exact local archive fragments. Both home routes render the same grid. Why attend retains the photo and native disclosures on a separate warm light surface with inherited dark indicator colors.

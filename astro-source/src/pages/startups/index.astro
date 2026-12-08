@@ -8,7 +8,7 @@ import { getFeaturedSummit, getTicketAction, getApplicationAction } from '../../
 
 const featuredSummit = getFeaturedSummit();
 const { href: ticketHref, label: ticketLabel } = getTicketAction();
-const speakersHref = featuredSummit ? `/events/${featuredSummit.id}/speakers/` : '/summits/#past';
+const speakersHref = featuredSummit ? `/events/${featuredSummit.id}/speakers/` : '/summits/past/';
 const applicationAction = getApplicationAction();
 
 const benefits = [

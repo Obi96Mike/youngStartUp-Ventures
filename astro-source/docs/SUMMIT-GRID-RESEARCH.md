@@ -33,8 +33,8 @@ YSV's official corporate homepage already distinguishes upcoming and past events
 | --- | --- | --- | --- | --- |
 | Venture Summit West 2027 | May 18–19, 2027 | Computer History Museum; Silicon Valley, CA | Upcoming summit | Buy tickets → `/events/vsw27/registration/` |
 | New York Venture Summit 2026 | November 18–19, 2026 | Javits Center; New York, New York | Past summit | View past summit → `/events/nyvs26/` |
-| Venture Summit West 2026 | June 16–17, 2026 | Silicon Valley, CA | Past summit | View in archive → `/summits/#summit-vsw26` |
-| New England Venture Summit 2025 | December 9–10, 2025 | Hilton Boston/Dedham; Boston / Dedham, MA | Past summit | View in archive → `/summits/#summit-nevs25` |
+| Venture Summit West 2026 | June 16–17, 2026 | Silicon Valley, CA | Past summit | View in archive → `/summits/past/#summit-vsw26` |
+| New England Venture Summit 2025 | December 9–10, 2025 | Hilton Boston/Dedham; Boston / Dedham, MA | Past summit | View in archive → `/summits/past/#summit-nevs25` |
 
 Primary edition sources:
 
@@ -76,3 +76,8 @@ The “Why attend?” section retains its conference photograph and native accor
 - `src/components/LegacyArchive.astro`: edition fragment targets and verified date display.
 - `src/data/organisation-history.ts`: verified historical dates and New England venue.
 - `docs/QA.md`: build and focused verification results.
+
+
+## Homepage preview and dedicated archive — 8 December 2026
+
+The homepage retains its short upcoming-and-recent-past summit grid. Its section link now says “View past summits” and opens `/summits/past/`. The dedicated archive combines the recent registered edition and nine legacy editions in one year-and-series filter, deduplicated by event ID. Verified dates are preserved; records with only a confirmed year continue to show a year. NYVS26 retains its local detail-page link, while other historical homepage cards target the appropriate archive entry. The archive links back to upcoming summits. Header, footer and other past-edition discovery links use the new route. `/summits/` remains the upcoming-event directory with a concise archive gateway and retains `#past` for earlier links. Breadcrumbs and the sitemap route registry include the new page.

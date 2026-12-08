@@ -3,7 +3,7 @@ import { resources } from './resources.ts';
 
 export interface Breadcrumb { label: string; href: string; }
 const pageNames: Record<string, string> = {
-  '/summits/': 'Venture Summits', '/startups/': 'For Startups', '/startups/apply/': 'Apply to Present',
+  '/summits/': 'Venture Summits', '/summits/past/': 'Past Venture Summits', '/startups/': 'For Startups', '/startups/apply/': 'Apply to Present',
   '/startups/venture-nurturing/': 'Venture Nurturing', '/investors/': 'For Investors',
   '/partners/': 'Partnerships', '/about-us/': 'About youngStartup', '/contact-us/': 'Contact',
   '/faq/': 'Frequently Asked Questions', '/alumni/': 'Startup Community', '/testimonials/': 'Testimonials',
@@ -32,5 +32,6 @@ export function getBreadcrumbs(path: string): Breadcrumb[] {
     return [home, { label: 'Startup Resources', href: '/resources/' }, { label: guide.title, href: path }];
   }
   if (!pageNames[path]) return [];
+  if (segments[0] === 'summits' && segments.length > 1) return [home, { label: 'Venture Summits', href: '/summits/' }, { label: pageNames[path], href: path }];
   return [home, ...(segments[0] === 'startups' && segments.length > 1 ? [{ label: 'For Startups', href: '/startups/' }] : []), { label: pageNames[path], href: path }];
 }

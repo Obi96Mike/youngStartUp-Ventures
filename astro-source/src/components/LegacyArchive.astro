@@ -1,24 +1,50 @@
 ---
 import { legacySummits } from '../data/organisation-history';
-const years = [...new Set(legacySummits.map(event => event.year))].sort((a,b) => b - a);
-const series = [...new Set(legacySummits.map(event => event.series))].sort();
+import { isUpcoming, summits } from '../data/site';
+
+interface ArchiveEdition {
+  id: string;
+  name: string;
+  year: number;
+  series: string;
+  region: string;
+  dates?: string;
+  startDate?: string;
+  venue?: string;
+  href?: string;
+}
+
+const now = new Date();
+const registered = summits.filter(event => event.status === 'past' || (event.status === 'upcoming' && !isUpcoming(event, now)));
+const registeredIds = new Set(summits.map(event => event.id));
+const editions: ArchiveEdition[] = [
+  ...registered.map(event => ({
+    id: event.id, name: event.name, year: event.year, series: event.shortName,
+    region: event.navigationLocation ?? event.city, dates: event.dates,
+    startDate: event.startDate, venue: event.venue, href: `/events/${event.id}/`,
+  })),
+  ...legacySummits.filter(event => !registeredIds.has(event.id)),
+].sort((a, b) => b.year - a.year || (a.startDate && b.startDate ? b.startDate.localeCompare(a.startDate) : 0));
+const years = [...new Set(editions.map(event => event.year))].sort((a,b) => b - a);
+const series = [...new Set(editions.map(event => event.series))].sort();
 ---
 <section class="section section-border" id="earlier-editions" aria-labelledby="archive-title" data-legacy-archive>
   <div class="container">
     <div class="section-head">
-      <h2 id="archive-title">Earlier editions</h2>
-      <p>A selection of past Venture Summits. Programmes, participants and offers belong to the named edition.</p>
+      <h2 id="archive-title">Explore previous editions</h2>
+      <p>A selection of past Venture Summits. Programmes and participants reflect the named edition.</p>
     </div>
     <div class="archive-controls" data-archive-controls hidden>
       <div><label for="archive-year">Year</label><select id="archive-year" data-archive-year><option value="">All years</option>{years.map(year => <option value={year}>{year}</option>)}</select></div>
       <div><label for="archive-series">Summit series</label><select id="archive-series" data-archive-series><option value="">All summits</option>{series.map(name => <option value={name}>{name}</option>)}</select></div>
       <button type="button" class="button button-secondary" data-archive-reset>Clear filters</button>
     </div>
-    <p class="archive-count" data-archive-count role="status" aria-live="polite" aria-atomic="true">{legacySummits.length} earlier editions</p>
+    <p class="archive-count" data-archive-count role="status" aria-live="polite" aria-atomic="true">{editions.length} past editions</p>
     <ul class="archive-list" role="list">
-      {legacySummits.map(event => <li id={`summit-${event.id}`} tabindex="-1" data-archive-item data-year={event.year} data-series={event.series}>
-        <div><h3>{event.name}</h3><p>{event.region}</p></div>
+      {editions.map(event => <li id={`summit-${event.id}`} tabindex="-1" data-archive-item data-year={event.year} data-series={event.series}>
+        <div><h3>{event.name}</h3><p>{event.venue ? `${event.venue} · ${event.region}` : event.region}</p></div>
         <span class="archive-edition">{event.startDate && event.dates ? <time datetime={event.startDate}>{event.dates}</time> : `${event.year} edition`}</span>
+        {event.href && <a class="text-link" href={event.href} aria-label={`View past summit: ${event.name}`}>View past summit</a>}
       </li>)}
     </ul>
     <p class="archive-empty" data-archive-empty hidden>No editions match those filters. Choose another year or summit series, or clear the filters.</p>
@@ -60,13 +86,24 @@ const series = [...new Set(legacySummits.map(event => event.series))].sort();
         item.hidden = Boolean((year.value && item.dataset.year !== year.value) || (series.value && item.dataset.series !== series.value));
         if (!item.hidden) visible++;
       }
-      count.textContent = `${visible} earlier ${visible === 1 ? 'edition' : 'editions'}`;
+      count.textContent = `${visible} past ${visible === 1 ? 'edition' : 'editions'}`;
       empty.hidden = visible !== 0;
     };
     year.addEventListener('change', update);
     series.addEventListener('change', update);
     reset.addEventListener('click', () => { year.value = ''; series.value = ''; update(); });
+    // A link from the homepage must reveal its edition even after filtering.
+    const revealLinkedEdition = () => {
+      const target = items.find(item => `#${item.id}` === window.location.hash);
+      if (!target?.hidden) return;
+      year.value = '';
+      series.value = '';
+      update();
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+    window.addEventListener('hashchange', revealLinkedEdition);
     controls.hidden = false;
     update();
+    revealLinkedEdition();
   });
 </script>
