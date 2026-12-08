@@ -1,0 +1,421 @@
+---
+import { getFeaturedSummit, getSummit, type Summit } from '../data/site';
+import { summitLinks } from '../data/navigation';
+import { legacySummits } from '../data/organisation-history';
+
+interface Props {
+  event?: Summit;
+}
+
+const { event = getFeaturedSummit() } = Astro.props;
+const links = event ? summitLinks(event) : undefined;
+
+// These are existing records. Older editions remain in the on-site archive
+// until individual local event pages are available.
+const previousNewYork = getSummit('nyvs26');
+const previousEditions = [
+  ...(previousNewYork?.status === 'past' ? [{
+    id: previousNewYork.id,
+    name: previousNewYork.name,
+    location: previousNewYork.city,
+    href: summitLinks(previousNewYork).overview,
+  }] : []),
+  ...['vsw26', 'nevs25'].flatMap(id => {
+    const edition = legacySummits.find(summit => summit.id === id);
+    return edition ? [{
+      id: edition.id,
+      name: edition.name,
+      location: edition.region,
+      href: '/summits/#earlier-editions',
+    }] : [];
+  }),
+];
+---
+
+<section class="summit-showcase" id="next-summit" aria-labelledby="next-summit-heading">
+  <div class="showcase-container">
+    <h2 id="next-summit-heading">Find your next Venture Summit.</h2>
+
+    {event && links ? (
+      <article class="current-summit" aria-labelledby="current-summit-heading">
+        <div class="current-summit-image">
+          <img
+            src={event.image}
+            alt="A speaker addressing the audience at a youngStartup Ventures event."
+            width="972"
+            height="589"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="current-summit-copy">
+          <h3 id="current-summit-heading">{event.name}</h3>
+          <p class="current-summit-date">{event.dates}</p>
+          <p class="current-summit-location">{event.venue}<br />{event.city}</p>
+          <p class="current-summit-intro">{event.intro}</p>
+          <div class="current-summit-actions">
+            <a class="showcase-text-link" href={links.overview}>Explore this summit</a>
+            <a class="showcase-ticket-link" href={links.tickets}>Get tickets</a>
+          </div>
+        </div>
+      </article>
+    ) : (
+      <div class="showcase-updates">
+        <p>Stay connected with upcoming summits and opportunities to take part.</p>
+        <a class="showcase-ticket-link" href="/summits/#updates">Get summit updates</a>
+      </div>
+    )}
+
+    <section class="past-summits" aria-labelledby="past-summits-heading">
+      <div class="past-summits-heading">
+        <h3 id="past-summits-heading">Past summits</h3>
+        <a class="showcase-text-link" href="/summits/#past">Explore past summits</a>
+      </div>
+      <ul class="past-summits-list" role="list">
+        {previousEditions.map(edition => (
+          <li>
+            <a class="past-summit-link" href={edition.href}>
+              <h4>{edition.name}</h4>
+              <span>{edition.location}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</section>
+
+<style>
+  .summit-showcase {
+    --showcase-text: #f3f1ec;
+    --showcase-muted: #c5c9cb;
+    --showcase-line: #535b61;
+    padding-block: clamp(56px, 7vw, 104px);
+    background: #111312;
+    color: var(--showcase-text);
+    scroll-margin-top: 140px;
+  }
+
+  .showcase-container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(24px, 4vw, 64px);
+  }
+
+  .summit-showcase h2,
+  .summit-showcase h3,
+  .summit-showcase h4,
+  .summit-showcase p {
+    margin: 0;
+  }
+
+  .summit-showcase h2 {
+    max-width: 870px;
+    margin-bottom: clamp(32px, 4vw, 52px);
+    color: var(--showcase-text);
+    font-size: clamp(2rem, 3.7vw, 3.25rem);
+    font-weight: 650;
+    line-height: 1.12;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+
+  .current-summit {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    align-items: stretch;
+    gap: clamp(32px, 4.5vw, 64px);
+  }
+
+  .current-summit-image {
+    position: relative;
+    min-width: 0;
+    min-height: 400px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: #1c2024;
+  }
+
+  .current-summit-image img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .current-summit-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-block: 10px;
+  }
+
+  .current-summit h3 {
+    margin-bottom: 24px;
+    color: var(--showcase-text);
+    font-size: clamp(1.9rem, 3vw, 2.75rem);
+    font-weight: 650;
+    line-height: 1.14;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+
+  .current-summit .current-summit-date {
+    margin-bottom: 12px;
+    color: var(--showcase-text);
+    font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .current-summit-location {
+    color: var(--showcase-text);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .current-summit .current-summit-intro {
+    max-width: 520px;
+    margin-top: 24px;
+    color: var(--showcase-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .current-summit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+    margin-top: 28px;
+  }
+
+  .showcase-text-link,
+  .showcase-ticket-link {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .showcase-text-link {
+    padding-block: 10px;
+    color: var(--showcase-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+
+  .showcase-text-link:hover {
+    color: #fff;
+    text-decoration-thickness: 2px;
+  }
+
+  .showcase-ticket-link {
+    min-height: 52px;
+    padding: 13px 26px;
+    border: 1px solid #d70026;
+    border-radius: 2px;
+    background: #d70026;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .showcase-ticket-link:hover {
+    border-color: #b80021;
+    background: #b80021;
+    color: #fff;
+  }
+
+  .summit-showcase a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 5px;
+  }
+
+  .past-summits {
+    display: grid;
+    grid-template-columns: minmax(180px, .4fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 32px clamp(32px, 5vw, 72px);
+    margin-top: clamp(40px, 5vw, 72px);
+    padding-top: 32px;
+    border-top: 1px solid var(--showcase-line);
+  }
+
+  .past-summits-heading h3 {
+    margin-bottom: 12px;
+    color: var(--showcase-text);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -.025em;
+  }
+
+  .past-summits-heading .showcase-text-link {
+    justify-content: flex-start;
+    color: var(--showcase-muted);
+  }
+
+  .past-summits-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .past-summits-list li {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--showcase-line);
+  }
+
+  .past-summit-link {
+    display: grid;
+    min-height: 76px;
+    grid-template-columns: minmax(0, 1fr) minmax(150px, auto);
+    align-items: center;
+    gap: 12px 28px;
+    padding-block: 20px;
+    color: var(--showcase-text);
+    text-decoration: none;
+  }
+
+  .past-summits-list li:first-child .past-summit-link {
+    padding-top: 2px;
+  }
+
+  .past-summit-link h4 {
+    color: var(--showcase-text);
+    font-size: 1.125rem;
+    font-weight: 550;
+    line-height: 1.45;
+    letter-spacing: -.012em;
+  }
+
+  .past-summit-link span {
+    color: var(--showcase-muted);
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: right;
+  }
+
+  .past-summit-link:hover h4 {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+
+  .showcase-updates {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px 40px;
+    padding-block: 12px;
+  }
+
+  .showcase-updates p {
+    max-width: 680px;
+    color: var(--showcase-muted);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 950px) {
+    .current-summit {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .current-summit-image {
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+    }
+
+    .current-summit-copy {
+      padding-block: 0;
+    }
+
+    .current-summit h3 {
+      max-width: 700px;
+    }
+
+    .current-summit .current-summit-intro {
+      max-width: 680px;
+    }
+
+    .past-summits {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .past-summits-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 24px;
+    }
+
+    .past-summits-heading h3 {
+      margin-bottom: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .showcase-container {
+      padding-inline: 20px;
+    }
+
+    .current-summit-image {
+      aspect-ratio: 4 / 3;
+    }
+
+    .current-summit h3 {
+      margin-bottom: 20px;
+    }
+
+    .current-summit-actions {
+      width: 100%;
+      gap: 12px 22px;
+    }
+
+    .past-summit-link {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+      padding-block: 20px;
+    }
+
+    .past-summit-link span {
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .current-summit-actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .current-summit-actions .showcase-text-link {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .showcase-ticket-link {
+      border-color: ButtonText;
+    }
+
+    .summit-showcase a:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+</style>

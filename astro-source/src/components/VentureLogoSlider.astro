@@ -1,0 +1,254 @@
+---
+import { vcLogoFirms } from '../data/homepage-proof';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'trusted-venture-firms' } = Astro.props;
+---
+
+{vcLogoFirms.length > 0 && <section
+  id={id}
+  class="vc-logo-section"
+  aria-labelledby={`${id}-heading`}
+  data-venture-logo-slider
+>
+  <div class="vc-logo-inner">
+    <div class="vc-logo-header">
+      <div>
+        <h2 id={`${id}-heading`}>Trusted by top VCs</h2>
+        <p>A selection of firms featured by youngStartup Ventures.</p>
+      </div>
+      <div class="vc-logo-controls" data-vc-logo-controls hidden>
+        <button
+          class="vc-logo-button"
+          type="button"
+          aria-label="Previous venture firms"
+          aria-controls={`${id}-viewport`}
+          aria-disabled="true"
+          data-vc-logo-previous
+        >Previous</button>
+        <button
+          class="vc-logo-button"
+          type="button"
+          aria-label="Next venture firms"
+          aria-controls={`${id}-viewport`}
+          aria-disabled="true"
+          data-vc-logo-next
+        >Next</button>
+      </div>
+    </div>
+
+    <p id={`${id}-instructions`} class="vc-visually-hidden">
+      Scroll horizontally to browse all {vcLogoFirms.length} firms. When this area has focus, use the Left and Right Arrow keys to scroll.
+    </p>
+    <div
+      id={`${id}-viewport`}
+      class="vc-logo-viewport"
+      tabindex="0"
+      role="group"
+      aria-label="Venture firm logos"
+      aria-describedby={`${id}-instructions`}
+      dir="ltr"
+      data-vc-logo-viewport
+    >
+      <ul class="vc-logo-list" role="list" data-vc-logo-list>
+        {vcLogoFirms.map(firm => <li data-vc-firm={firm.id}>
+          <img
+            src={firm.logo.src}
+            alt={firm.name}
+            width={firm.logo.width}
+            height={firm.logo.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </li>)}
+      </ul>
+    </div>
+  </div>
+</section>}
+
+<script>
+  import '../scripts/venture-logo-slider';
+</script>
+
+<style>
+  .vc-logo-section {
+    min-width: 0;
+    width: 100%;
+    padding-block: 72px;
+    background: #1c2024;
+    color: #f3f1ec;
+  }
+
+  .vc-logo-inner {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(24px, 4vw, 64px);
+  }
+
+  .vc-logo-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 40px;
+    margin-bottom: 32px;
+  }
+
+  .vc-logo-header h2 {
+    max-width: 780px;
+    margin: 0 0 16px;
+    color: #f3f1ec;
+    font-size: clamp(2rem, 3.7vw, 3.35rem);
+    font-weight: 560;
+    line-height: 1.12;
+    letter-spacing: -.045em;
+  }
+
+  .vc-logo-header p {
+    margin: 0;
+    color: #b9bdb6;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .vc-logo-controls {
+    display: flex;
+    flex-shrink: 0;
+    gap: 12px;
+  }
+
+  .vc-logo-controls[hidden] {
+    display: none;
+  }
+
+  .vc-logo-button {
+    box-sizing: border-box;
+    min-width: 96px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid #aeb5ab;
+    border-radius: 3px;
+    background: transparent;
+    color: #f3f1ec;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 550;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+
+  .vc-logo-button:hover:not([aria-disabled="true"]) {
+    border-color: #f3f1ec;
+    background: #222622;
+  }
+
+  .vc-logo-button[aria-disabled="true"] {
+    border-color: #626960;
+    color: #aeb5ab;
+    cursor: default;
+  }
+
+  .vc-logo-button:focus-visible,
+  .vc-logo-viewport:focus-visible {
+    outline: 3px solid #f4ce7d;
+    outline-offset: 5px;
+  }
+
+  .vc-logo-viewport {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scrollbar-color: #929a8f #292e29;
+  }
+
+  .vc-logo-list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(3, 108px);
+    grid-auto-columns: calc((100% - 72px) / 4);
+    gap: 16px 24px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 8px 0 24px;
+    list-style: none;
+  }
+
+  .vc-logo-list > li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    margin: 0;
+    padding: 12px;
+  }
+
+  .vc-logo-list img {
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    height: 60px;
+    object-fit: contain;
+  }
+
+  .vc-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 1000px) {
+    .vc-logo-header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .vc-logo-list {
+      grid-auto-columns: calc((100% - 48px) / 3);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .vc-logo-section {
+      padding-block: 56px;
+    }
+
+    .vc-logo-inner {
+      padding-inline: 20px;
+    }
+
+    .vc-logo-header {
+      margin-bottom: 24px;
+    }
+
+    .vc-logo-list {
+      grid-template-rows: repeat(3, 92px);
+      grid-auto-columns: minmax(176px, 54%);
+      gap: 12px 16px;
+    }
+
+    .vc-logo-list > li {
+      padding-inline: 8px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vc-logo-viewport {
+      scroll-behavior: auto;
+    }
+  }
+</style>

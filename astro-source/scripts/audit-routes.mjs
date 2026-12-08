@@ -147,7 +147,7 @@ function localReference(value, source) {
 async function run() {
   const { publicRoutes, indexableRoutes, canonicalRouteAliases } = await import(pathToFileURL(join(root, 'src/data/routes.ts')).href);
   const { brand, summits, isUpcoming } = await import(pathToFileURL(join(root, 'src/data/site.ts')).href);
-  check(publicRoutes.length === 40, `Expected 40 declared public routes; found ${publicRoutes.length}. Update the audit intentionally when scope changes.`);
+  check(publicRoutes.length === 41, `Expected 41 declared public routes, including the homepage layout preview; found ${publicRoutes.length}. Update the audit intentionally when scope changes.`);
   check(new Set(publicRoutes).size === publicRoutes.length, 'Declared route list contains duplicates');
   for (const [alias, canonical] of Object.entries(canonicalRouteAliases)) {
     check(publicRoutes.includes(alias) && publicRoutes.includes(canonical), `Canonical alias ${alias}: both routes must be declared`);
@@ -304,7 +304,7 @@ async function run() {
   const locations = [...sitemap.text.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(match => decode(match[1]));
   check(locations.length === indexableRoutes.length && new Set(locations).size === indexableRoutes.length, '/sitemap.xml: missing or duplicate route locations');
   for (const path of indexableRoutes) check(locations.includes(new URL(path, brand.site).href), `/sitemap.xml: missing ${path}`);
-  check(!locations.some(location => /\/api\/|\/404\/|\/signup\//u.test(location)), '/sitemap.xml: includes a private, preview-only or error route');
+  check(!locations.some(location => /\/api\/|\/404\/|\/signup\/|\/homepage-preview\//u.test(location)), '/sitemap.xml: includes a private, preview-only or error route');
   checkHeaders(sitemap, '/sitemap.xml');
 
   const signup = (await get('/signup/')).text;

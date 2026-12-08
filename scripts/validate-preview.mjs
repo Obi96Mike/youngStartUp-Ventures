@@ -33,7 +33,7 @@ async function post(input) {
 
 try {
   assert.equal(typeof worker.fetch,'function');
-  assert.equal(publicRoutes.length,40);
+  assert.equal(publicRoutes.length,41);
   assert.equal(manifest.publicRoutes,publicRoutes.length);
   assert.equal(Object.keys(assets).length,manifest.assetEntries);
   for (const path of publicRoutes) {
@@ -152,6 +152,7 @@ try {
     if (path==='/sitemap.xml') {
       assert.equal((text.match(/<loc>/g)||[]).length,indexableRoutes.length);
       assert.ok(!text.includes('youngstartup.com/signup/'),'The account design preview must stay out of the sitemap.');
+      assert.ok(!text.includes('youngstartup.com/homepage-preview/'),'The homepage layout preview must stay out of the sitemap.');
     }
     if (path.endsWith('.ics')) assert.match(text,/BEGIN:VCALENDAR/);
   }

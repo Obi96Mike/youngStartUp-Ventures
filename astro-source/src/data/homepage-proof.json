@@ -1,0 +1,371 @@
+{
+  "checkedOn": "2026-12-08",
+  "sourceUrl": "https://youngstartup.com/",
+  "sourceBundle": "https://youngstartup.com/static/js/main.0761bb41.js",
+  "sourceBundleSha256": "68a3ef4b4d0676f475a5ba82e84cc5caaf1a5cb652afb8b2a13485844f9e1050",
+  "context": "Official YSV corporate homepage past-keynote list and general trust-logo collection. Neither is a confirmed current-summit roster.",
+  "keynotes": [
+    {
+      "id": "peter-thiel",
+      "name": "Peter Thiel",
+      "sourceUrl": "https://youngstartup.com/",
+      "sourceRole": "Co-Founder",
+      "sourceCompany": "PayPal",
+      "role": "Co-Founder",
+      "company": "PayPal",
+      "companyLabel": "PayPal",
+      "portrait": {
+        "src": "/images/homepage-proof/peter-thiel-portrait.webp",
+        "width": 170,
+        "height": 170,
+        "sourceUrl": "https://youngstartup.com/static/media/peterThiel.c0bbbadd786feed32655.webp",
+        "sha256": "fb63a448474a87386012b023b8e5b5317b096634138171c25fc96672979369d7"
+      },
+      "logo": {
+        "src": "/images/homepage-proof/peter-thiel-company-logo.webp",
+        "width": 173,
+        "height": 46,
+        "sourceUrl": "https://youngstartup.com/static/media/logo-paypal.adc070e01e44be702e77.webp",
+        "sha256": "6d16131125f8e391b92f264671fef693a03cf80757bb55ad034d1ca96fe6f44c"
+      }
+    },
+    {
+      "id": "uri-levine",
+      "name": "Uri Levine",
+      "sourceUrl": "https://youngstartup.com/",
+      "sourceRole": "Co-Founder",
+      "sourceCompany": "Waze",
+      "role": "Co-Founder",
+      "company": "Waze",
+      "companyLabel": "Waze",
+      "portrait": {
+        "src": "/images/homepage-proof/uri-levine-portrait.webp",
+        "width": 171,
+        "height": 170,
+        "sourceUrl": "https://youngstartup.com/static/media/UriLevine.0a63e046d5892c559f3e.webp",
+        "sha256": "f94bf61680c8955afcf3eb1229efbca4be506496650bbe92d576585976912344"
+      },
+      "logo": {
+        "src": "/images/homepage-proof/uri-levine-company-logo.webp",
+        "width": 173,
+        "height": 50,
+        "sourceUrl": "https://youngstartup.com/static/media/logo-waze.ba9e8635c773093d17b7.webp",
+        "sha256": "d343fa7d4a5c18e51c84091fd95856c96a577893652493d0e0e6bb35ed687a88"
+      }
+    },
+    {
+      "id": "bob-metcalfe",
+      "name": "Bob Metcalfe",
+      "sourceUrl": "https://youngstartup.com/",
+      "sourceRole": "Inventor of Ethernet",
+      "sourceCompany": "Founder of 3com",
+      "role": "Inventor of Ethernet",
+      "company": "3Com",
+      "companyLabel": "Founder, 3Com",
+      "portrait": {
+        "src": "/images/homepage-proof/bob-metcalfe-portrait.webp",
+        "width": 250,
+        "height": 250,
+        "sourceUrl": "https://youngstartup.com/static/media/BobMetcalfe.9f0d6a691071705f83b6.webp",
+        "sha256": "22e3439b8feb2867c22a1182eb6584fbe188c971c2550382cf1e00211b34046c"
+      },
+      "logo": {
+        "src": "/images/homepage-proof/bob-metcalfe-company-logo.webp",
+        "width": 1200,
+        "height": 444,
+        "sourceUrl": "https://youngstartup.com/static/media/logo-3com.721894b62b6ec85d0948.webp",
+        "sha256": "998b18bfe1e6486abc8ed877c58285f2fa6ece52344643a2eb9286003780a0c6"
+      }
+    },
+    {
+      "id": "jeff-hoffman",
+      "name": "Jeff Hoffman",
+      "sourceUrl": "https://youngstartup.com/",
+      "sourceRole": "Co-Founder",
+      "sourceCompany": "Priceline",
+      "role": "Co-Founder",
+      "company": "Priceline",
+      "companyLabel": "Priceline",
+      "portrait": {
+        "src": "/images/homepage-proof/jeff-hoffman-portrait.webp",
+        "width": 250,
+        "height": 250,
+        "sourceUrl": "https://youngstartup.com/static/media/Jeff-Hoffman.cd897c5b2271f2c668c6.webp",
+        "sha256": "dea055b947c487186be60ed89081140fe3df4887ad46899015496226a0ef9fa4"
+      },
+      "logo": {
+        "src": "/images/homepage-proof/jeff-hoffman-company-logo.webp",
+        "width": 1906,
+        "height": 666,
+        "sourceUrl": "https://youngstartup.com/static/media/logo-Priceline.99edc64792af976e11a6.webp",
+        "sha256": "04e1f7f1838fe783ca85d0d2fecfbf352712f39f15db8e8b720b72b78f9f5d7f"
+      }
+    },
+    {
+      "id": "eric-ly",
+      "name": "Eric Ly",
+      "sourceUrl": "https://youngstartup.com/",
+      "sourceRole": "Co-Founder, CEO",
+      "sourceCompany": "LinkedIn",
+      "role": "Co-Founder",
+      "company": "LinkedIn",
+      "companyLabel": "LinkedIn",
+      "portrait": {
+        "src": "/images/homepage-proof/eric-ly-portrait.png",
+        "width": 300,
+        "height": 300,
+        "sourceUrl": "https://youngstartup.com/static/media/eric-ly.1fb681d0e13b5bb3059e.png",
+        "sha256": "3645a6c3a8c70b98974e1c9370dabdfdc7f41386a0b244c0d32caf07aa4f8c2f"
+      },
+      "logo": {
+        "src": "/images/homepage-proof/eric-ly-company-logo.webp",
+        "width": 3400,
+        "height": 2125,
+        "sourceUrl": "https://youngstartup.com/static/media/logo-Linkedin.94671734cd61b85893ae.webp",
+        "sha256": "af5b68ac550786528d7a19d9c6dafd5fd57ff39f2a43182748420883def1e487"
+      }
+    },
+    {
+      "id": "nick-sears",
+      "name": "Nick Sears",
+      "sourceUrl": "https://youngstartup.com/",
+      "sourceRole": "Co-Founder",
+      "sourceCompany": "Android",
+      "role": "Co-Founder",
+      "company": "Android",
+      "companyLabel": "Android",
+      "portrait": {
+        "src": "/images/homepage-proof/nick-sears-portrait.png",
+        "width": 300,
+        "height": 300,
+        "sourceUrl": "https://youngstartup.com/static/media/nick-sears.2f20225bab2e052cf35e.png",
+        "sha256": "59aa0ecbe92c3aa3be547b5f4bb9e6547d9e288f3e295e511fe29045b0fea88e"
+      },
+      "logo": {
+        "src": "/images/homepage-proof/nick-sears-company-logo.png",
+        "width": 1280,
+        "height": 195,
+        "sourceUrl": "https://youngstartup.com/static/media/logo-android.c9fca14b850dd05dbffa.png",
+        "sha256": "1c519802983366c243a9a2fa89ebe0792cabb6537a89084f6c3bfb28dcfabe5c"
+      }
+    }
+  ],
+  "vcFirms": [
+    {
+      "id": "bain-capital-ventures",
+      "name": "Bain Capital Ventures",
+      "logo": {
+        "src": "/images/homepage-proof/vc-bain-capital-ventures.png",
+        "width": 300,
+        "height": 100
+      },
+      "sourceSelector": "An.investors.bain",
+      "sourceUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "sha256": "f3ec30b1cd7d91eb443ab1a66e5bb40f21abb9926eb4361e9f20abd83959bfd3"
+    },
+    {
+      "id": "crv",
+      "name": "CRV",
+      "logo": {
+        "src": "/images/homepage-proof/vc-crv.png",
+        "width": 300,
+        "height": 100
+      },
+      "sourceSelector": "An.investors.crv",
+      "sourceUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "sha256": "7447ae297b7f70a07477f47139491a3fa46184846407a437419e738d2133be3f"
+    },
+    {
+      "id": "dcm",
+      "name": "DCM",
+      "logo": {
+        "src": "/images/homepage-proof/vc-dcm.png",
+        "width": 300,
+        "height": 100
+      },
+      "sourceSelector": "An.investors.dcm",
+      "sourceUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "sha256": "6334ca3548ca44c94efe1820040cbead698428a7929d754fa04200816130e55d"
+    },
+    {
+      "id": "dcvc",
+      "name": "DCVC",
+      "logo": {
+        "src": "/images/homepage-proof/vc-dcvc.png",
+        "width": 300,
+        "height": 100
+      },
+      "sourceSelector": "An.investors.dcvc",
+      "sourceUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "sha256": "8b56e6df97abd590232a1a9131dd898a32e0f6e4d0209e98fd24edd732bfb92a"
+    },
+    {
+      "id": "emergence-capital",
+      "name": "Emergence Capital",
+      "logo": {
+        "src": "/images/homepage-proof/vc-emergence-capital.png",
+        "width": 300,
+        "height": 100
+      },
+      "sourceSelector": "An.investors.emergence",
+      "sourceUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "sha256": "c643eb6e243131a2238b15ce580b05f5ef3a59e6f5f35f6bec114e226ced0423"
+    },
+    {
+      "id": "felicis",
+      "name": "Felicis",
+      "logo": {
+        "src": "/images/homepage-proof/vc-felicis.png",
+        "width": 300,
+        "height": 100
+      },
+      "sourceSelector": "An.investors.felicis",
+      "sourceUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "sha256": "f96911e3823e497cbe8fa0f4be7168e4e945bc068b3f6d02b27045c082094825"
+    },
+    {
+      "id": "general-catalyst",
+      "name": "General Catalyst",
+      "logo": {
+        "src": "/images/homepage-proof/vc-general-catalyst.png",
+        "width": 300,
+        "height": 100
+      },
+      "sourceSelector": "An.investors.generalC",
+      "sourceUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "sha256": "702d9d07b5925bff1e9cffb57c131f07306b30c5adcd129ed168536d7472d427"
+    },
+    {
+      "id": "greylock",
+      "name": "Greylock",
+      "logo": {
+        "src": "/images/homepage-proof/vc-greylock.png",
+        "width": 300,
+        "height": 100
+      },
+      "sourceSelector": "An.investors.greylock",
+      "sourceUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "sha256": "24966c4bede86e9e28aeee1eaa7add420e8ec92133445a36e97f4edebb9a06a1"
+    },
+    {
+      "id": "index-ventures",
+      "name": "Index Ventures",
+      "logo": {
+        "src": "/images/homepage-proof/vc-index-ventures.png",
+        "width": 300,
+        "height": 100
+      },
+      "sourceSelector": "An.investors.index",
+      "sourceUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "sha256": "3f8846dc7016233f46048cc3ff24b5bb3f9cb97370bf8a18595eda21f2fbc05c"
+    },
+    {
+      "id": "intel-capital",
+      "name": "Intel Capital",
+      "logo": {
+        "src": "/images/homepage-proof/vc-intel-capital.png",
+        "width": 300,
+        "height": 100
+      },
+      "sourceSelector": "An.investors.intel",
+      "sourceUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "sha256": "5479de3a48a4ae309ab839af631a5e1880d9ce4790926462d5cee125c362b38f"
+    },
+    {
+      "id": "khosla-ventures",
+      "name": "Khosla Ventures",
+      "logo": {
+        "src": "/images/homepage-proof/vc-khosla-ventures.png",
+        "width": 300,
+        "height": 100
+      },
+      "sourceSelector": "An.investors.khosla",
+      "sourceUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "sha256": "a01d204ff2a997d000b0bb34118488ec8de01d376f2f72a398c21b900d655e1e"
+    },
+    {
+      "id": "lightspeed",
+      "name": "Lightspeed Venture Partners",
+      "logo": {
+        "src": "/images/homepage-proof/vc-lightspeed.png",
+        "width": 300,
+        "height": 100
+      },
+      "sourceSelector": "An.investors.lightspeed",
+      "sourceUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "sha256": "23a96a5c7841528d4c01cdd8b97f622b9af2b40c93ad24c09b721e56109e0175"
+    },
+    {
+      "id": "nea",
+      "name": "NEA",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nea.png",
+        "width": 300,
+        "height": 100
+      },
+      "sourceSelector": "An.investors.nea",
+      "sourceUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "sha256": "c8acafe5bead609c0e2d2c661b591a97ba4d6d0bb376f907366eb9bb49b4f419"
+    },
+    {
+      "id": "norwest",
+      "name": "Norwest Venture Partners",
+      "logo": {
+        "src": "/images/homepage-proof/vc-norwest.png",
+        "width": 300,
+        "height": 100
+      },
+      "sourceSelector": "An.investors.norwest",
+      "sourceUrl": "https://youngstartup.com/static/media/investors-Norwest.928288fddf25be02b0c4.png",
+      "sha256": "dec4db41830e5eff83e9ab2398c6219ff1b841be946deb9cefbe84565a8c0d47"
+    },
+    {
+      "id": "pear-vc",
+      "name": "Pear VC",
+      "logo": {
+        "src": "/images/homepage-proof/vc-pear-vc.png",
+        "width": 300,
+        "height": 100
+      },
+      "sourceSelector": "An.investors.pear",
+      "sourceUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "sha256": "c4c4a2ddeb67b7983a35310260a661a0f245797ee141c2106bbcf2ad20a7011f"
+    },
+    {
+      "id": "qed-investors",
+      "name": "QED Investors",
+      "logo": {
+        "src": "/images/homepage-proof/vc-qed-investors.png",
+        "width": 300,
+        "height": 100
+      },
+      "sourceSelector": "An.investors.qed",
+      "sourceUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "sha256": "3dc7949c80fbf408a0b5f82fe7ccd1dde669eb818f2b0b26c1f3e94c7de89386"
+    },
+    {
+      "id": "venrock",
+      "name": "Venrock",
+      "logo": {
+        "src": "/images/homepage-proof/vc-venrock.png",
+        "width": 300,
+        "height": 100
+      },
+      "sourceSelector": "An.investors.venrock",
+      "sourceUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "sha256": "dc64a1ca59c6aae44f1a571a6c7e8d1d9b26ac283d1c9800636c24fcccea0826"
+    },
+    {
+      "id": "arch-venture-partners",
+      "name": "ARCH Venture Partners",
+      "logo": {
+        "src": "/images/homepage-proof/vc-arch-venture-partners.png",
+        "width": 300,
+        "height": 100
+      },
+      "sourceSelector": "An.investors.arch",
+      "sourceUrl": "https://youngstartup.com/static/media/investors-arch-venture.ea303ab7dab0f8379234.png",
+      "sha256": "79bec7ffbb26a6f6780f4a09b4185c11f24086dbcc674d01dc7169b1823f6b70"
+    }
+  ]
+}

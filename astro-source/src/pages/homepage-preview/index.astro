@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandLanding from '../../components/BrandLanding.astro';
+import { getFeaturedSummit } from '../../data/site';
+const featuredSummit = getFeaturedSummit();
+---
+<BaseLayout
+  title="Homepage layout preview | youngStartup Ventures"
+  description="Preview the youngStartup Ventures homepage with past keynote speakers, the current summit and previous editions, and a three-row VC logo slider."
+  canonicalPath="/homepage-preview/"
+  noindex
+  hideBreadcrumbs
+>
+  <BrandLanding event={featuredSummit} proofPreview />
+</BaseLayout>

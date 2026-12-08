@@ -2,7 +2,7 @@ export const publicRoutes = [
   '/', '/summits/', '/startups/', '/startups/apply/', '/startups/venture-nurturing/',
   '/investors/', '/partners/', '/about-us/', '/contact-us/', '/faq/', '/alumni/', '/testimonials/', '/media/',
   '/resources/', '/resources/company-introduction/', '/resources/summit-preparation/', '/resources/follow-up/',
-  '/privacy/', '/cookies/', '/terms/', '/accessibility/', '/signup/',
+  '/privacy/', '/cookies/', '/terms/', '/accessibility/', '/signup/', '/homepage-preview/',
   ...['vsw27','nyvs26'].flatMap(event => ['', 'speakers/', 'agenda/', 'registration/', 'venue/', 'faq/', 'partners/', 'startups/', 'apply/'].map(section => `/events/${event}/${section}`)),
 ];
 
@@ -11,10 +11,10 @@ export function getCanonicalRouteAliases(_now?: Date): Record<string, string> {
   return {};
 }
 
-/** Only canonical pages enter the sitemap. Account-design previews stay unindexed. */
+/** Only canonical pages enter the sitemap. Account and layout previews stay unindexed. */
 export function getIndexableRoutes(now?: Date) {
   const aliases = getCanonicalRouteAliases(now);
-  return publicRoutes.filter(route => route !== '/signup/' && !Object.hasOwn(aliases, route));
+  return publicRoutes.filter(route => route !== '/signup/' && route !== '/homepage-preview/' && !Object.hasOwn(aliases, route));
 }
 
 /** Build-time snapshots used by the exporter and route audit. */

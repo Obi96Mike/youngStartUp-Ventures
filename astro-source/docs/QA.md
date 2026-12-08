@@ -1,5 +1,22 @@
 # Verification record
 
+## Homepage proof and summit layout preview — 8 December 2026
+
+The owner requested a visual preview of past keynotes, a current-to-past-event arrangement, and a three-to-four-row VC slider. `/homepage-preview/` provides the full proposed homepage with a three-row manual logo slider, 18 original corporate-trust logos, six verified past-keynote portraits/company marks, a current-event people link, and three past editions below the current summit. The main homepage retains the completed hero cleanup. This separate preview is explicitly noindexed and excluded from the sitemap.
+
+| Check | Result |
+| --- | --- |
+| Astro diagnostics | 112 files; zero errors, warnings or hints |
+| Build | Passed with existing dependencies |
+| Route audit | 41 pages, 42 internal destinations, 280 anchors, 59 referenced assets, 12 forms, 164 footer social destinations and 118 handler requests; zero legacy-site navigation links |
+| Source assets | 18 original VC PNG logos and 12 original keynote portrait/company-logo images copied unchanged; source URLs, selectors and hashes retained |
+| Slider controller | Focused bounds, endpoint, focus, reduced-motion, resize and duplicate-initialization checks passed; integrated TypeScript check passed |
+| Export | 50 page/endpoint entries, 64 assets and 169 verified inline-script CSP hashes |
+| Worker validation | 137 requests passed, including seven video-range cases |
+| Exported content | Confirmed 18 logo items, six keynote cards, current-event speaker destination, three past editions, preview noindex/sitemap exclusion, and absence of the removed timer control/start-time line on both home layouts |
+
+The actual corporate homepage explicitly supplies the “Trusted by top VCs” and past-keynote sections. Neither collection is used as a confirmed 2027 roster. A fresh review of the West27 bundle still found the recent-summit investor heading and historical NYVS26 profile context. See HOMEPAGE-PREVIEW.md for source provenance and content boundaries. No rendered-browser, real-device or assistive-technology acceptance was performed; this is not a full WCAG conformance claim.
+
 ## Hero countdown cleanup — 8 December 2026
 
 The owner explicitly requested removal of both the visible planned-start line and the timer Pause/Resume control after restoring the previous layout. Both are removed from the shared hero countdown. The approved internal timestamp remains so the Days, Hours, Minutes and Seconds continue running; the event date range remains May 18–19, 2027. The hero video control is independent.

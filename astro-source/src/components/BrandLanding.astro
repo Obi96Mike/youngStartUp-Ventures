@@ -5,13 +5,16 @@ import Testimonials from './Testimonials.astro';
 import AudienceFAQs from './AudienceFAQs.astro';
 import AudiencePaths from './AudiencePaths.astro';
 import LeadForm from './LeadForm.astro';
+import VentureLogoSlider from './VentureLogoSlider.astro';
+import SummitShowcase from './SummitShowcase.astro';
+import PastKeynoteSpeakers from './PastKeynoteSpeakers.astro';
 import type { Summit } from '../data/site';
 import { audienceFaqs } from '../data/audience-faqs';
 import { summitLinks } from '../data/navigation';
 import { historicalInvestorProfiles } from '../data/investor-profiles';
 
-interface Props { event?: Summit; }
-const { event } = Astro.props;
+interface Props { event?: Summit; proofPreview?: boolean; }
+const { event, proofPreview = false } = Astro.props;
 const eventLinks = event ? summitLinks(event) : undefined;
 const benefits = [
   { title: 'Meet the investment community.', text: 'Meet members of the investment community and start conversations around your company, your market and your next stage of growth.', href: '/investors/', action: 'Explore the investor community' },
@@ -21,7 +24,7 @@ const benefits = [
 ];
 ---
 
-<div class="brand-landing" data-home-interactions>
+<div class="brand-landing" data-home-interactions data-homepage-preview={proofPreview ? '' : undefined}>
   <HomeHero featuredEvent={event} />
 
   <section class="brand-section brand-introduction brand-light" aria-labelledby="ysv-purpose-heading">
@@ -31,7 +34,9 @@ const benefits = [
     </div>
   </section>
 
-  {event && eventLinks && <section class="featured-summit" id="next-summit" aria-labelledby="featured-summit-heading">
+  {proofPreview && <VentureLogoSlider />}
+
+  {proofPreview ? <SummitShowcase event={event} /> : event && eventLinks && <section class="featured-summit" id="next-summit" aria-labelledby="featured-summit-heading">
     <div class="brand-container">
       <div class="featured-summit-inner" data-home-enter>
         <div class="featured-summit-copy">
@@ -75,13 +80,13 @@ const benefits = [
     </div>
   </section>
 
-  <section class="brand-section investors-section" id="community-investors" aria-labelledby="community-investors-heading">
+  {proofPreview ? <PastKeynoteSpeakers event={event} /> : <section class="brand-section investors-section" id="community-investors" aria-labelledby="community-investors-heading">
     <div class="brand-container">
       <div class="brand-section-head" data-home-enter><h2 id="community-investors-heading">Get to know the investment community.</h2><div><p>Explore people and firms featured across youngStartup Ventures. These profiles are drawn from the New York Venture Summit 2026 listings.</p><a class="text-link" href="/investors/">Meet the investor community</a></div></div>
       <PersonCards people={historicalInvestorProfiles} limit={4} columns={4} id="home-investor-profiles" />
       <p class="brand-note investor-proof-note">Names, firms and roles reflect the historical listings. Check the chosen summit’s investor and speaker information for that edition’s participants.</p>
     </div>
-  </section>
+  </section>}
 
   <div class="brand-testimonials"><Testimonials placement="home" limit={3} carousel={true} id="testimonials" title="Connections that stay with you." intro="Founders and investors share their experiences across the youngStartup Ventures community." /></div>
 
@@ -95,7 +100,7 @@ const benefits = [
   <section class="brand-section brand-updates" id="updates" aria-labelledby="home-closing-heading">
     <div class="brand-container closing-layout">
       <div class="closing-copy"><h2 id="home-closing-heading">Accelerate Your Capital Raise.</h2><p class="brand-intro">Meet the venture community, share what you are building and start your next conversation.</p><div class="brand-actions"><a class="button" href="/summits/">Explore Venture Summits</a><a class="button button-secondary" href="/startups/apply/">Apply to present</a></div><p class="closing-updates-copy">Stay connected with upcoming summits, presentation opportunities and the updates that matter to your company.</p></div>
-      <LeadForm kind="updates" heading="Stay connected to youngStartup." defaultEvent="general" defaultIntent="general" />
+      {proofPreview ? <div class="homepage-preview-updates"><h3>Stay connected to youngStartup.</h3><p>Hear about upcoming summits, presentation opportunities and ways to take part.</p><a class="button" href="/summits/#updates">Get summit updates</a></div> : <LeadForm kind="updates" heading="Stay connected to youngStartup." defaultEvent="general" defaultIntent="general" />}
     </div>
   </section>
 </div>
@@ -196,6 +201,9 @@ const benefits = [
   .brand-updates :global(.lead-panel h2) { font-size: clamp(1.65rem, 2.4vw, 2.1rem); line-height: 1.2; }
   .brand-updates :global(.lead-submit > span[aria-hidden]) { display: none; }
   .brand-updates :global(.lead-panel input), .brand-updates :global(.lead-panel select) { background: #111312; }
+  .homepage-preview-updates { background: #1c2024; border: 1px solid #4b535b; padding: clamp(28px, 4vw, 46px); }
+  .homepage-preview-updates h3 { font-size: clamp(1.65rem,2.4vw,2.1rem); line-height: 1.2; }
+  .homepage-preview-updates p { margin-bottom: 24px; }
 
   @media (max-width: 1050px) {
     .introduction-layout, .brand-section-head, .benefits-layout, .startup-layout, .faq-layout, .closing-layout { gap: 40px; }
