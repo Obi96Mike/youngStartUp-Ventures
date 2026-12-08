@@ -3,10 +3,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CTA from '../../components/CTA.astro';
 import HistoricalKeynotes from '../../components/HistoricalKeynotes.astro';
+import OrganisationImpactStats from '../../components/OrganisationImpactStats.astro';
 ---
 
 <BaseLayout title="About youngStartup Ventures" description="youngStartup Ventures brings emerging companies and active investors together through Venture Summits, startup presentations and relevant conversations.">
   <PageHero title="Bringing founders and investors together" intro="Our Venture Summits connect venture-backed, emerging and early-stage companies with the investment community. We create opportunities for founders to share what they are building and develop relationships for their next stage." image="/images/who-we-are.4f4e329cc967608320c1.webp" imageAlt="An audience listening to a presentation at a previous Venture Summit" />
+
+  <section class="section about-impact-summary" aria-labelledby="about-impact-heading">
+    <div class="container">
+      <h2 id="about-impact-heading">Connecting founders and investors since 1999.</h2>
+      <OrganisationImpactStats />
+      <p class="proof-note">youngStartup’s published impact figures. These describe the wider community, not attendance at a single summit.</p>
+    </div>
+  </section>
 
   <section class="section" aria-labelledby="about-purpose">
     <div class="container split">
@@ -56,3 +65,7 @@ import HistoricalKeynotes from '../../components/HistoricalKeynotes.astro';
 
   <CTA title="Find your next Venture Summit" description="Explore the programme, investor participation and opportunities for your startup." />
 </BaseLayout>
+
+<style>
+  .about-impact-summary h2 { max-width: 780px; margin-bottom: 48px; }
+</style>

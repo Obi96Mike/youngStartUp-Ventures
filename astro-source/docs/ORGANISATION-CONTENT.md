@@ -30,7 +30,7 @@ These are promotional taglines. Participation copy and FAQs describe selection, 
 | Route | Content and action |
 | --- | --- |
 | `/` | Startup proposition; featured summit; historically labelled New York 2026 investor profiles; separate attend/present options; testimonials beside that decision; meetings/networking/content; featured event; historical keynotes; preparation resources; organisation introduction and secondary investor/partner routes. |
-| `/about-us/` | YSV’s purpose, programme structure, startup/investor/partner roles, historical keynote module and explicit links to testimonials, company experiences and past editions. No unverified impact counters. |
+| `/about-us/` | YSV’s purpose, programme structure, startup/investor/partner roles, published organisation impact, historical keynote module and links to testimonials, company experiences and past editions. |
 | `/startups/` | Top Innovator proposition, separate presentation and attendance paths, company experiences, the approved benefits and tagline, suitability questions, preparation and FAQs. |
 | `/investors/` | Founder presentations, programme relevance, investment focus and participation enquiry. Venture capital, corporate venture, angels, family offices and private equity are audience categories; this text does not assign them to an event roster. Investor perspectives from historical testimonials precede the enquiry. |
 | `/partners/` | Business-development purpose: introduce products, services and expertise to startups and investors. Explain the audience, available formats and proposal conversation. No founder quote is relabelled as sponsor evidence. |
@@ -118,9 +118,9 @@ The testimonial data and source policy are owned by the shared testimonial modul
 
 ## 6. Internal claims requiring evidence
 
-These claims remain **unpublished** in the rebuilt organisation pages. Their presence on an earlier website does not settle their definition or reporting period.
+On 8 December, Steve requested the published About-page impact figures in a visual homepage section linking to About us. The four exact source labels and values now appear in both locations, recorded as published organisation claims in `src/data/organisation-impact.ts`. The official company profile independently supports “25+ years” and the 1999 founding year. This reuse does not establish a reporting period, unique-person count or funding outcome; those fields remain unknown. The 300K signup claim remains unused.
 
-| Source claim | What is missing before reuse | Required owner |
+| Source claim | Definition still requiring confirmation | Responsible team |
 | --- | --- | --- |
 | 9,000+ meetings | Period, included meeting types, whether requested or completed, deduplication and underlying record. | Event operations |
 | 60,000+ attendees | Period, registrations versus attendance, repeat attendance treatment and source report. | Event operations |
@@ -128,7 +128,7 @@ These claims remain **unpublished** in the rebuilt organisation pages. Their pre
 | 5,000+ startups | Unique companies versus presentations/attendance, period and supporting report. | Startup programme |
 | Over 300K investors and innovators | Current audience definition, subscribed/deliverable audience, overlap across lists and measurement date. | Marketing operations |
 
-After validation, record the definition, value, period, evidence location, approval owner and review date. A concise source note should accompany any published figure. Do not infer investment raised, a success rate or conversion lift from these counts.
+The shared data records source URLs and review date. The About page identifies the figures as youngStartup's published organisation impact rather than a single event's attendance. Record the measurement definitions and periods when supplied; do not infer investment raised, a success rate or conversion lift from these counts.
 
 ## 7. Media and handoff
 

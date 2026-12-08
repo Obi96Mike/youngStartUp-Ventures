@@ -23,6 +23,16 @@ Video, the moving VC logo rows and section backgrounds span the page. The VC hea
 
 ## Source evidence and assets
 
+### Visual About section
+
+The owner's 8 December refinement replaces the paragraph-heavy company introduction on both home routes with a visual About teaser. It contains one H2 composed of an oversized red “25+” and “years connecting founders and investors.” Four published impact figures follow: 2,300+ Investors, 9,000+ 1:1 Meetings, 5,000+ Startups and 60,000+ Attendees. The numbers remain static; the existing reduced-motion-aware entrance treatment adds only a small movement on entry.
+
+The history is supported by YSV's official company profile at https://www.linkedin.com/company/youngstartup-ventures, which states Founded 1999 and over 25 years. The impact labels and values are from https://youngstartup.com/about-us and are retained without claiming unique people, funding outcomes or a reporting period. Provenance and the deliberately unknown counting fields are recorded in `src/data/organisation-impact.ts`. The About page repeats the same shared statistics and explains their organisation-wide context.
+
+Four original conference photographs follow in one equal-sized horizontal strip, using 4:3 frames: networking hall, two attendees talking, audience/presentation and panelists. Their focal positions are 54%/50%, 50%/50%, 25%/50% and 20%/50%, respectively. Images keep their original files, natural colours, intrinsic dimensions and descriptive alternatives. Their exact photographed edition/year is not inferred. Desktop shows four photographs; tablet and mobile use native horizontal scrolling with a next-image preview. The gallery is keyboard focusable, has screen-reader instructions, and uses proximity scroll snapping. Fine-pointer image hover adds a 1.025 scale only when reduced motion is not requested.
+
+The sole teaser CTA is “About us”, linking internally to `/about-us/`. The section has no eyebrow, visible photograph captions or body paragraphs. It uses the approved shared homepage gutter, warm light background, dark numbers, restrained rules and the existing #d70026 accent. Type scales to the statistics container to protect the capped About-page layout at wider viewport sizes. Components: `VisualAbout.astro` and `OrganisationImpactStats.astro`.
+
 The official corporate homepage explicitly publishes both **TRUSTED BY TOP VCS** and **PAST KEYNOTE SPEAKERS**. Its public application bundle was read as text to locate the exact original asset references. Fetched JavaScript was never executed.
 
 - Corporate source: https://youngstartup.com/

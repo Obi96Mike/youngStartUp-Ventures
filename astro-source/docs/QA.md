@@ -1,5 +1,13 @@
 # Verification record
 
+## Visual About section and conference photographs — 8 December 2026
+
+Replaced the homepage's paragraph-heavy introduction with one editorial H2: a large red “25+” alongside “years connecting founders and investors.” Added the four exact published organisation statistics, thin dividers and four equally sized 4:3 conference photographs. The photo strip shows four frames on desktop and scrolls horizontally on smaller screens. Its focal crops were reviewed against the actual original photos. One internal About us CTA leads to the About page, which repeats the same shared data. The history/source metadata does not assert an unknown reporting period or unique-person methodology.
+
+Astro diagnostics passed for 116 files with zero errors, warnings or hints. The build, 50-entry export and Worker build passed; the export retains 83 assets and 170 verified inline-script CSP hashes. Focused requests confirmed HTTP 200 on both homepage routes and `/about-us/`, the exact four values and labels, a single accessible About-section heading, four descriptive lazy-loaded photographs, one internal CTA, loaded responsive gallery/container typography styles, keyboard instructions and reduced-motion rules. All four gallery images returned HTTP 200. Both homepage routes retain all 36 VC firms. Calculated contrast on the warm light surface is 4.75:1 for the red, 16.53:1 for primary text and 6.84:1 for supporting text.
+
+The numbers remain visible and static without JavaScript. Existing entrance movement is reused; hover image scaling is limited to fine pointers without reduced-motion preference. Native horizontal scrolling remains available without scripting. Source review found no blocking layout issue. Rendered-browser, device and assistive-technology acceptance remain pending; these checks are not a full WCAG conformance claim. No broader functional suite was rerun for this section-level presentation change.
+
 ## Black Antler A and restored Woven symbol — 8 December 2026
 
 Antler now displays a pure black A within its white square. The original press asset's six paths are preserved, with a black backing beneath the compound square/A path. Woven's full symbol is restored: all five original symbol paths use white fill with narrow dark seams, followed by the original white wordmark. Its former crop is removed. These two SVGs are excluded from the general image filter so that their dark detail remains visible. Original occurrences have firm-name image labels; repeated occurrences remain decorative within the hidden copy group. The other 34 firms and all spacing values are unchanged.

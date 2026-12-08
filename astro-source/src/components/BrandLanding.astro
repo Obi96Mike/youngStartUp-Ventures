@@ -8,6 +8,7 @@ import LeadForm from './LeadForm.astro';
 import VentureLogoSlider from './VentureLogoSlider.astro';
 import SummitShowcase from './SummitShowcase.astro';
 import PastKeynoteSpeakers from './PastKeynoteSpeakers.astro';
+import VisualAbout from './VisualAbout.astro';
 import type { Summit } from '../data/site';
 import { audienceFaqs } from '../data/audience-faqs';
 import { summitLinks } from '../data/navigation';
@@ -29,12 +30,7 @@ const benefits = [
 
   <VentureLogoSlider />
 
-  <section class="brand-section brand-introduction brand-light" aria-labelledby="ysv-purpose-heading">
-    <div class="brand-container introduction-layout" data-home-enter>
-      <h2 id="ysv-purpose-heading">We host Venture Summits that drive innovation and investment.</h2>
-      <div><p class="brand-intro">youngStartup Ventures brings founders, investors and strategic partners together around the companies shaping what comes next.</p><p>Our summits combine startup presentations, investor perspectives and opportunities to make meaningful connections. Whether you are building a business, exploring investments or supporting the startup community, there is a way to take part.</p><a class="text-link" href="/about-us/">Get to know youngStartup</a></div>
-    </div>
-  </section>
+  <VisualAbout />
 
   {proofPreview ? <SummitShowcase event={event} /> : event && eventLinks && <section class="featured-summit" id="next-summit" aria-labelledby="featured-summit-heading">
     <div class="brand-container">
@@ -137,11 +133,6 @@ const benefits = [
   .brand-section.brand-light .text-link:hover { color: #8e1726; }
   .brand-light :global(:focus-visible) { outline-color: #8e1726; }
 
-  .brand-introduction { padding-block: var(--home-compact-space, 80px); }
-  .introduction-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--home-column-gap, clamp(40px, 8vw, 120px)); align-items: start; }
-  .introduction-layout h2 { font-size: clamp(2.2rem, 3.6vw, 3.4rem); margin: 0; }
-  .introduction-layout p { max-width: 610px; }
-  .introduction-layout .text-link { margin-top: 4px; }
   .featured-summit { padding-block: var(--home-compact-space, 80px) 0; }
   .featured-summit-inner { display: grid; grid-template-columns: 1fr auto; gap: var(--home-content-gap, 32px) var(--home-heading-gap, 56px); align-items: center; padding: var(--home-content-gap, 40px); background-color: var(--brand-charcoal); background-image: var(--brand-feature-gradient); border: 1px solid var(--brand-line); }
   .featured-summit h2 { font-size: clamp(1.7rem, 2.7vw, 2.35rem); line-height: 1.2; letter-spacing: -.035em; margin: 0 0 12px; }
@@ -211,7 +202,7 @@ const benefits = [
   }
 
   @media (max-width: 1050px) {
-    .introduction-layout, .brand-section-head, .benefits-layout, .startup-layout, .faq-layout, .closing-layout { gap: var(--home-column-gap, 40px); }
+    .brand-section-head, .benefits-layout, .startup-layout, .faq-layout, .closing-layout { gap: var(--home-column-gap, 40px); }
     .featured-summit-inner { gap: var(--home-content-gap, 30px); padding: var(--home-content-gap, 30px); }
     .benefits-photo img { aspect-ratio: .75; }
     .brand-section .brand-actions { gap: var(--home-button-gap, 13px); }
@@ -221,8 +212,7 @@ const benefits = [
   @media (max-width: 800px) {
     .brand-section { padding-block: var(--home-section-space, 68px); }
     .brand-section h2 { font-size: clamp(2.25rem, 6vw, 3.4rem); }
-    .introduction-layout, .brand-section-head, .featured-summit-inner, .benefits-layout, .startup-layout, .faq-layout, .closing-layout { grid-template-columns: 1fr; gap: var(--home-content-gap, 30px); }
-    .brand-introduction { padding-bottom: var(--home-compact-space, 38px); }
+    .brand-section-head, .featured-summit-inner, .benefits-layout, .startup-layout, .faq-layout, .closing-layout { grid-template-columns: 1fr; gap: var(--home-content-gap, 30px); }
     .brand-section-head { margin-bottom: var(--home-heading-gap, 34px); }
     .brand-section-head p { max-width: 680px; }
     .featured-summit-actions { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px 24px; }
@@ -243,7 +233,6 @@ const benefits = [
     .brand-section h2 { font-size: 2.4rem; letter-spacing: -.05em; }
     .brand-section h3 { font-size: 1.35rem; }
     .brand-section p, .brand-section .brand-intro { font-size: 1rem; }
-    .brand-introduction { padding-bottom: var(--home-compact-space, 32px); }
     .featured-summit-inner { padding: var(--home-copy-gap, 24px); gap: var(--home-copy-gap, 22px); }
     .featured-summit h2 { font-size: 1.75rem; }
     .featured-summit .featured-summit-facts { display: grid; gap: 8px; }
