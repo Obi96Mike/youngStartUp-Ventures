@@ -14,7 +14,6 @@ const { photos, id = 'ysv-conference-photos' } = Astro.props;
   <p class="sr-only" id={`${id}-instructions`} data-photo-instructions>
     Explore {photos.length} youngStartup event photographs. Swipe or scroll horizontally. When this area has focus, use the Left and Right Arrow keys, Home or End to browse.
   </p>
-  <button class="photo-motion" type="button" data-photo-motion aria-controls={`${id}-viewport`} hidden>Pause photos</button>
   <div
     class="photo-viewport"
     id={`${id}-viewport`}
@@ -64,10 +63,6 @@ const { photos, id = 'ysv-conference-photos' } = Astro.props;
   [data-photo-running="true"] .photo-track { animation-play-state: running; }
   @keyframes conference-photo-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-  .photo-motion { grid-row: 2; grid-column: 1; justify-self: start; min-height: 44px; margin: 0; padding: 0; border: 0; border-radius: 2px; background: transparent; color: var(--impact-ink, #111312); font: inherit; font-size: 1rem; font-weight: 500; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; cursor: pointer; }
-  .photo-motion[hidden] { display: none; }
-  .photo-motion:hover { color: var(--impact-accent, #d70026); }
-  .photo-motion:focus-visible { outline: 3px solid var(--focus, #8e1726); outline-offset: 4px; }
   .photo-action { grid-row: 2; grid-column: 2; justify-self: end; min-width: 0; }
 
   @media (max-width: 991px) {
@@ -78,7 +73,7 @@ const { photos, id = 'ysv-conference-photos' } = Astro.props;
   }
   @media (prefers-reduced-motion: reduce) {
     [data-photo-mode="animated"] .photo-track { min-width: 0; animation: none; transform: none; will-change: auto; }
-    [data-photo-mode="animated"] .photo-copy, .photo-motion { display: none; }
+    [data-photo-mode="animated"] .photo-copy { display: none; }
     [data-photo-mode="animated"] .photo-viewport { scrollbar-width: thin; }
     [data-photo-mode="animated"] .photo-viewport::-webkit-scrollbar { display: block; }
   }

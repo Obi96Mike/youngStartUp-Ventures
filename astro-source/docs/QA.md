@@ -1,5 +1,11 @@
 # Verification record
 
+## Hover-to-pause photo strip — 8 December 2026
+
+Removed the visible Pause photos / Play photos control at the owner's explicit request. Pointer entry on a hover-capable device pauses the existing animation phase; pointer exit resumes it unless keyboard focus or a persistent Escape stop still holds playback. Focus pauses and focus departure resumes. Escape stops persistently, while Enter allows a later resume after leaving the region. The shortcuts are described for keyboard and assistive-technology users. Touch input does not create a hover state; manual horizontal browsing and reduced-motion support remain. Image assets, natural proportions, responsive heights, spacing and loop speed are unchanged.
+
+Astro diagnostics passed for 120 files with no errors, warnings or hints. The standalone build, 50-entry export and Worker build passed with 87 assets and 174 verified inline-script CSP hashes. Two focused in-process Worker requests verified the control and its text are absent on both home routes, the new 3,162-byte controller remains inline, hover/focus handlers are present, and nine photos, four impact metrics, 36 VC firms and the About link remain. Diff whitespace checks passed. Rendered-browser acceptance remains unavailable; no preview infrastructure was retried or bypassed and no full WCAG claim is made.
+
 ## Original photo proportions and continuous motion — 8 December 2026
 
 Replaced the fixed 4:3, four-column gallery and five-second scroll scheduler after the owner reported that photographs were too small and still stationary. The nine unchanged images now retain their natural aspect ratios at a shared responsive height: 320px desktop, 260px tablet and 220px mobile. Two equal groups, including their end gaps, create a continuous CSS loop; the duplicate is inert and excluded from assistive technology. Hover no longer suspends playback. The controller has no timer or intersection dependency, and it starts CSS movement immediately. Pause retains the current animated position; native horizontal browsing, keyboard control, reduced-motion fallback and hidden-document suspension remain available. Position bars and hover zoom were removed.
