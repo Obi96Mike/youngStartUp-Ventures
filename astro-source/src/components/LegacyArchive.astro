@@ -16,9 +16,9 @@ const series = [...new Set(legacySummits.map(event => event.series))].sort();
     </div>
     <p class="archive-count" data-archive-count role="status" aria-live="polite" aria-atomic="true">{legacySummits.length} earlier editions</p>
     <ul class="archive-list" role="list">
-      {legacySummits.map(event => <li data-archive-item data-year={event.year} data-series={event.series}>
+      {legacySummits.map(event => <li id={`summit-${event.id}`} tabindex="-1" data-archive-item data-year={event.year} data-series={event.series}>
         <div><h3>{event.name}</h3><p>{event.region}</p></div>
-        <span class="archive-edition">{event.year} edition</span>
+        <span class="archive-edition">{event.startDate && event.dates ? <time datetime={event.startDate}>{event.dates}</time> : `${event.year} edition`}</span>
       </li>)}
     </ul>
     <p class="archive-empty" data-archive-empty hidden>No editions match those filters. Choose another year or summit series, or clear the filters.</p>
@@ -32,8 +32,10 @@ const series = [...new Set(legacySummits.map(event => event.series))].sort();
   .archive-controls button{min-height:52px}
   .archive-count{color:var(--muted);font-size:.9375rem}
   .archive-list{list-style:none;padding:0;margin:0}
-  .archive-list li{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0;margin:0;border-top:1px solid var(--line)}
+  .archive-list li{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0;margin:0;border-top:1px solid var(--line);scroll-margin-top:24px}
   .archive-list li:last-child{border-bottom:1px solid var(--line)}
+  .archive-list li:target{background:var(--surface);outline:1px solid var(--line);outline-offset:8px}
+  .archive-list li:focus-visible{outline:3px solid var(--focus);outline-offset:8px}
   .archive-list h3{font-size:1.3rem;margin-bottom:6px}
   .archive-list p{margin:0;color:var(--muted)}
   .archive-list a{flex-shrink:0}

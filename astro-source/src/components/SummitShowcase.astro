@@ -1,425 +1,184 @@
 ---
-import { getFeaturedSummit, getSummit, type Summit } from '../data/site';
+import { getFeaturedSummit, isUpcoming, summits, type Summit } from '../data/site';
 import { summitLinks } from '../data/navigation';
 import { legacySummits } from '../data/organisation-history';
+import assets from '../data/verified-assets.json';
 
-interface Props {
-  event?: Summit;
+interface Props { event?: Summit; }
+interface SummitCard {
+  id: string;
+  name: string;
+  dateLabel: string;
+  startDate?: string;
+  city: string;
+  venue?: string;
+  kind: 'upcoming' | 'past';
+  description: string;
+  href: string;
+  actionHref: string;
+  action: string;
+  actionLabel: string;
+  photo: { src: string; alt: string; width: number; height: number; };
+  position: string;
 }
 
 const { event = getFeaturedSummit() } = Astro.props;
-const links = event ? summitLinks(event) : undefined;
+const now = new Date();
+const upcoming = summits.filter(summit => isUpcoming(summit, now)).sort((a, b) =>
+  Number(b.id === event?.id) - Number(a.id === event?.id) || b.priority - a.priority || a.startDate.localeCompare(b.startDate));
+const past = summits.filter(summit => summit.status === 'past' || (summit.status === 'upcoming' && !isUpcoming(summit, now)))
+  .sort((a, b) => b.startDate.localeCompare(a.startDate));
 
-// These are existing records. Older editions remain in the on-site archive
-// until individual local event pages are available.
-const previousNewYork = getSummit('nyvs26');
-const previousEditions = [
-  ...(previousNewYork?.status === 'past' ? [{
-    id: previousNewYork.id,
-    name: previousNewYork.name,
-    location: previousNewYork.city,
-    href: summitLinks(previousNewYork).overview,
-  }] : []),
-  ...['vsw26', 'nevs25'].flatMap(id => {
-    const edition = legacySummits.find(summit => summit.id === id);
-    return edition ? [{
-      id: edition.id,
-      name: edition.name,
-      location: edition.region,
-      href: '/summits/#earlier-editions',
-    }] : [];
-  }),
-];
+function registeredCard(summit: Summit, kind: SummitCard['kind']): SummitCard {
+  const links = summitLinks(summit);
+  const photo = Object.values(assets.photos).find(image => image.src === summit.image) ?? assets.photos.presenting;
+  return {
+    id: summit.id, name: summit.name, dateLabel: summit.dates, startDate: summit.startDate,
+    city: summit.navigationLocation ?? summit.city, venue: summit.venue, kind,
+    description: kind === 'past' && summit.status !== 'past' ? `Explore the ${summit.year} ${summit.shortName} edition and its published information.` : summit.intro,
+    href: links.overview,
+    actionHref: kind === 'upcoming' ? links.tickets : links.overview,
+    action: kind === 'upcoming' ? 'Buy tickets' : 'View past summit',
+    actionLabel: kind === 'upcoming' ? `Buy tickets for ${summit.name}` : `View past summit: ${summit.name}`,
+    photo, position: photo.src === assets.photos.presenting.src ? '25% 50%' : '54% 50%',
+  };
+}
+
+// Only publish exact historical dates and venues where separately verified.
+// Their links target the named entry in our local archive, never a guessed route.
+const registeredIds = new Set(summits.map(summit => summit.id));
+const archivedCards: SummitCard[] = legacySummits.filter(edition => !registeredIds.has(edition.id)).map(edition => {
+  const photo = edition.series === 'Venture Summit West' ? assets.photos.panel
+    : edition.series === 'New England Venture Summit' ? assets.photos.conversation : assets.photos.hero;
+  return {
+    id: edition.id, name: edition.name, dateLabel: edition.dates ?? `${edition.year} edition`, startDate: edition.startDate,
+    city: edition.region, venue: edition.venue,
+    kind: 'past', description: `Explore the ${edition.year} ${edition.series} edition in our summit archive.`,
+    href: `/summits/#summit-${edition.id}`, actionHref: `/summits/#summit-${edition.id}`,
+    action: 'View in archive', actionLabel: `View in archive: ${edition.name}`,
+    photo, position: edition.series === 'Venture Summit West' ? '20% 50%' : '50% 50%',
+  };
+});
+const previousEditions = [...past.map(summit => registeredCard(summit, 'past')), ...archivedCards].slice(0, 3);
+const cards = [...upcoming.map(summit => registeredCard(summit, 'upcoming')), ...previousEditions];
 ---
 
-<section class="summit-showcase" id="next-summit" aria-labelledby="next-summit-heading">
+<section class="summit-showcase" id="next-summit" aria-labelledby="next-summit-heading" data-summit-showcase>
   <div class="showcase-container">
-    <h2 id="next-summit-heading">Find your next Venture Summit.</h2>
+    <div class="showcase-heading">
+      <div>
+        <h2 id="next-summit-heading">Explore our Venture Summits.</h2>
+        <p>Find your next event or explore past editions across Silicon Valley, New York and New England.</p>
+      </div>
+      <a class="showcase-all-link" href="/summits/">View all summits <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
 
-    {event && links ? (
-      <article class="current-summit" aria-labelledby="current-summit-heading">
-        <div class="current-summit-image">
-          <img
-            src={event.image}
-            alt="A speaker addressing the audience at a youngStartup Ventures event."
-            width="972"
-            height="589"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class="current-summit-copy">
-          <h3 id="current-summit-heading">{event.name}</h3>
-          <p class="current-summit-date">{event.dates}</p>
-          <p class="current-summit-location">{event.venue}<br />{event.city}</p>
-          <p class="current-summit-intro">{event.intro}</p>
-          <div class="current-summit-actions">
-            <a class="showcase-text-link" href={links.overview}>Explore this summit</a>
-            <a class="showcase-ticket-link" href={links.tickets}>Get tickets</a>
+    {!upcoming.length && <div class="showcase-updates">
+      <p>Be first to hear when the next Venture Summit is announced.</p>
+      <a class="showcase-all-link" href="/summits/#updates">Get summit updates</a>
+    </div>}
+
+    <ul class="summit-grid" role="list" aria-label="Upcoming and recent past Venture Summits" data-summit-grid>
+      {cards.map(card => <li>
+        <article
+          class:list={['summit-card', { 'summit-card-upcoming': card.kind === 'upcoming' }]}
+          aria-labelledby={`home-summit-${card.id}`}
+          data-summit-id={card.id}
+          data-summit-kind={card.kind}
+        >
+          <div class="summit-card-image">
+            <img src={card.photo.src} alt={card.photo.alt} width={card.photo.width} height={card.photo.height}
+              loading="lazy" decoding="async" style={`object-position: ${card.position}`} />
           </div>
-        </div>
-      </article>
-    ) : (
-      <div class="showcase-updates">
-        <p>Stay connected with upcoming summits and opportunities to take part.</p>
-        <a class="showcase-ticket-link" href="/summits/#updates">Get summit updates</a>
-      </div>
-    )}
-
-    <section class="past-summits" aria-labelledby="past-summits-heading">
-      <div class="past-summits-heading">
-        <h3 id="past-summits-heading">Past summits</h3>
-        <a class="showcase-text-link" href="/summits/#past">Explore past summits</a>
-      </div>
-      <ul class="past-summits-list" role="list">
-        {previousEditions.map(edition => (
-          <li>
-            <a class="past-summit-link" href={edition.href}>
-              <h4>{edition.name}</h4>
-              <span>{edition.location}</span>
+          <div class="summit-card-body">
+            <h3 id={`home-summit-${card.id}`}><a href={card.href}>{card.name}</a></h3>
+            <div class="summit-card-date">
+              {card.startDate ? <time datetime={card.startDate}>{card.dateLabel}</time> : <span>{card.dateLabel}</span>}
+              <span class="summit-state">{card.kind === 'upcoming' ? 'Upcoming summit' : 'Past summit'}</span>
+            </div>
+            <p class="summit-card-location">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>{card.venue && <span class="summit-venue">{card.venue}</span>}<span>{card.city}</span></span>
+            </p>
+            <p class="summit-card-description">{card.description}</p>
+            <a class:list={['summit-card-action', { 'summit-ticket-action': card.kind === 'upcoming' }]}
+              href={card.actionHref} aria-label={card.actionLabel}>
+              <span>{card.action}</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-          </li>
-        ))}
-      </ul>
-    </section>
+          </div>
+        </article>
+      </li>)}
+    </ul>
   </div>
 </section>
 
 <style>
-  .summit-showcase {
-    --showcase-text: #f3f1ec;
-    --showcase-muted: #c5c9cb;
-    --showcase-line: #535b61;
-    padding-block: var(--home-section-space, clamp(56px, 7vw, 104px)) 0;
-    background: #111312;
-    color: var(--showcase-text);
-    scroll-margin-top: 140px;
+  .summit-showcase { --showcase-text: #f3f1ec; --showcase-muted: #c5c9cb; --showcase-line: #535b61; padding-block: var(--home-section-space, 112px); color: var(--showcase-text); background: #1c2024; scroll-margin-top: 24px; }
+  .showcase-container { box-sizing: border-box; width: 100%; min-width: 0; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
+  .showcase-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px 56px; margin-bottom: var(--home-heading-gap, 48px); }
+  .showcase-heading h2 { max-width: 780px; margin: 0; font-size: clamp(2.3rem, 4.15vw, 3.85rem); font-weight: 550; line-height: 1.09; letter-spacing: -.055em; text-wrap: balance; }
+  .showcase-heading p { max-width: 650px; margin: 24px 0 0; color: var(--showcase-muted); font-size: 1.0625rem; line-height: 1.7; }
+  .showcase-all-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; flex-shrink: 0; min-height: 48px; padding-block: 10px; color: var(--showcase-text); font-size: 1rem; font-weight: 550; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+  .showcase-all-link:hover { text-decoration-thickness: 2px; }
+  .showcase-all-link svg { flex-shrink: 0; }
+  .summit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: clamp(20px, 2.2vw, 32px); min-width: 0; margin: 0; padding: 0; list-style: none; }
+  .summit-grid > li { display: flex; min-width: 0; margin: 0; padding: 0; }
+  .summit-card { display: flex; flex-direction: column; width: 100%; min-width: 0; overflow: hidden; border: 1px solid var(--showcase-line); border-radius: 3px; background: #111312; }
+  .summit-card-upcoming { border-color: #8b9b9e; background-color: #19232f; background-image: var(--brand-feature-gradient, linear-gradient(125deg, #19232f, #1d3638)); }
+  .summit-card-image { flex-shrink: 0; aspect-ratio: 16 / 10; overflow: hidden; background: #282d33; }
+  .summit-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 350ms ease; }
+  .summit-card-body { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: clamp(20px, 2vw, 30px); }
+  .summit-card h3 { min-height: 2.5em; margin: 0; font-size: clamp(1.5rem, 1.85vw, 2rem); font-weight: 550; line-height: 1.25; letter-spacing: -.035em; text-wrap: balance; }
+  .summit-card h3 a { color: var(--showcase-text); text-decoration: none; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  .summit-card h3 a:hover { text-decoration: underline; }
+  .summit-card-date { display: grid; gap: 6px; margin-top: 22px; font-size: 1rem; font-weight: 550; line-height: 1.55; }
+  .summit-state { color: var(--showcase-muted); font-size: .9375rem; font-weight: 450; }
+  .summit-card-upcoming .summit-state { color: #ffb7b7; }
+  .summit-card-location { display: flex; align-items: flex-start; gap: 10px; min-height: 3.1em; margin: 20px 0 0; color: var(--showcase-text); font-size: .9375rem; line-height: 1.55; }
+  .summit-card-location > svg { flex-shrink: 0; margin-top: 2px; }
+  .summit-card-location > span > span { display: block; }
+  .summit-card-description { flex: 1; margin: 18px 0 26px; color: var(--showcase-muted); font-size: 1rem; line-height: 1.65; }
+  .summit-card-action { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 12px 16px; border: 1px solid #838b91; border-radius: 2px; color: #f3f1ec; font-size: .9375rem; font-weight: 550; line-height: 1.5; text-decoration: none; transition: background-color 180ms ease, border-color 180ms ease; }
+  .summit-card-action svg { flex-shrink: 0; }
+  .summit-card-action:hover { border-color: #c5c9cb; background: #282d33; }
+  .summit-ticket-action { border-color: #d70026; background: #d70026; color: #fff; }
+  .summit-ticket-action:hover { border-color: #b80021; background: #b80021; }
+  .summit-showcase a:focus-visible { outline: 3px solid #f4ce7d; outline-offset: 5px; }
+  .showcase-updates { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin-bottom: 32px; padding: 24px; border: 1px solid var(--showcase-line); }
+  .showcase-updates p { margin: 0; color: var(--showcase-muted); font-size: 1.0625rem; }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .summit-card:hover .summit-card-image img { transform: scale(1.025); }
   }
-
-  .showcase-container {
-    width: 100%;
-    max-width: var(--page-shell-max, 1440px);
-    margin-inline: auto;
-    padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px));
+  @media (max-width: 1200px) {
+    .summit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+    .summit-card h3 { min-height: 0; font-size: clamp(1.6rem, 2.8vw, 2rem); }
+    .summit-card-image { aspect-ratio: 16 / 9; }
   }
-
-  .summit-showcase h2,
-  .summit-showcase h3,
-  .summit-showcase h4,
-  .summit-showcase p {
-    margin: 0;
+  @media (max-width: 700px) {
+    .showcase-heading { align-items: flex-start; flex-direction: column; gap: 16px; }
+    .showcase-heading h2 { font-size: clamp(2.25rem, 6vw, 3.4rem); }
+    .showcase-heading p { margin-top: 20px; }
+    .summit-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .summit-card h3 { font-size: 1.75rem; }
+    .summit-card-body { padding: 24px; }
+    .summit-card-location { min-height: 0; }
   }
-
-  .summit-showcase h2 {
-    max-width: 870px;
-    margin-bottom: var(--home-heading-gap, clamp(32px, 4vw, 52px));
-    color: var(--showcase-text);
-    font-size: clamp(2rem, 3.7vw, 3.25rem);
-    font-weight: 650;
-    line-height: 1.12;
-    letter-spacing: -.04em;
-    text-wrap: balance;
+  @media (max-width: 520px) {
+    .showcase-container { padding-inline: var(--page-gutter, 20px); }
+    .showcase-heading h2 { font-size: 2.4rem; letter-spacing: -.05em; }
+    .showcase-heading p { font-size: 1rem; }
+    .summit-card-body { padding: 22px; }
   }
-
-  .current-summit {
-    display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
-    align-items: stretch;
-    gap: var(--home-column-gap, clamp(32px, 4.5vw, 64px));
+  @media (prefers-reduced-motion: reduce) {
+    .summit-card-image img, .summit-card-action { transition: none; }
   }
-
-  .current-summit-image {
-    position: relative;
-    min-width: 0;
-    min-height: 400px;
-    overflow: hidden;
-    border-radius: 2px;
-    background: #1c2024;
-  }
-
-  .current-summit-image img {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-  }
-
-  .current-summit-copy {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: clamp(24px, 3vw, 32px);
-    background-color: #1c2024;
-    background-image: var(--brand-feature-gradient, none);
-    border: 1px solid #3c4247;
-    border-radius: 2px;
-  }
-
-  .current-summit h3 {
-    margin-bottom: 24px;
-    color: var(--showcase-text);
-    font-size: clamp(1.9rem, 3vw, 2.75rem);
-    font-weight: 650;
-    line-height: 1.14;
-    letter-spacing: -.035em;
-    text-wrap: balance;
-  }
-
-  .current-summit .current-summit-date {
-    margin-bottom: 12px;
-    color: var(--showcase-text);
-    font-size: clamp(1.25rem, 1.6vw, 1.5rem);
-    font-weight: 600;
-    line-height: 1.4;
-  }
-
-  .current-summit-location {
-    color: var(--showcase-text);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-  }
-
-  .current-summit .current-summit-intro {
-    max-width: 520px;
-    margin-top: 24px;
-    color: var(--showcase-muted);
-    font-size: 1rem;
-    line-height: 1.7;
-  }
-
-  .current-summit-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 28px;
-    margin-top: var(--home-content-gap, 28px);
-  }
-
-  .showcase-text-link,
-  .showcase-ticket-link {
-    display: inline-flex;
-    min-height: 48px;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.5;
-  }
-
-  .showcase-text-link {
-    padding-block: 10px;
-    color: var(--showcase-text);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 6px;
-  }
-
-  .showcase-text-link:hover {
-    color: #fff;
-    text-decoration-thickness: 2px;
-  }
-
-  .showcase-ticket-link {
-    min-height: 52px;
-    padding: 13px 26px;
-    border: 1px solid #d70026;
-    border-radius: 2px;
-    background: #d70026;
-    color: #fff;
-    text-align: center;
-    text-decoration: none;
-  }
-
-  .showcase-ticket-link:hover {
-    border-color: #b80021;
-    background: #b80021;
-    color: #fff;
-  }
-
-  .summit-showcase a:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 5px;
-  }
-
-  .past-summits {
-    display: grid;
-    grid-template-columns: minmax(180px, .4fr) minmax(0, 1fr);
-    align-items: start;
-    gap: 32px clamp(32px, 5vw, 72px);
-    margin-top: var(--home-heading-gap, clamp(40px, 5vw, 72px));
-    padding-top: 32px;
-    border-top: 1px solid var(--showcase-line);
-  }
-
-  .past-summits-heading h3 {
-    margin-bottom: 12px;
-    color: var(--showcase-text);
-    font-size: 1.5rem;
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: -.025em;
-  }
-
-  .past-summits-heading .showcase-text-link {
-    justify-content: flex-start;
-    color: var(--showcase-muted);
-  }
-
-  .past-summits-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .past-summits-list li {
-    margin: 0;
-    padding: 0;
-    border-bottom: 1px solid var(--showcase-line);
-  }
-
-  .past-summit-link {
-    display: grid;
-    min-height: 76px;
-    grid-template-columns: minmax(0, 1fr) minmax(150px, auto);
-    align-items: center;
-    gap: 12px 28px;
-    padding-block: 20px;
-    color: var(--showcase-text);
-    text-decoration: none;
-  }
-
-  .past-summits-list li:first-child .past-summit-link {
-    padding-top: 2px;
-  }
-
-  .past-summit-link h4 {
-    color: var(--showcase-text);
-    font-size: 1.125rem;
-    font-weight: 550;
-    line-height: 1.45;
-    letter-spacing: -.012em;
-  }
-
-  .past-summit-link span {
-    color: var(--showcase-muted);
-    font-size: 1rem;
-    line-height: 1.5;
-    text-align: right;
-  }
-
-  .past-summit-link:hover h4 {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 5px;
-  }
-
-  .showcase-updates {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 24px 40px;
-    padding-block: 12px;
-  }
-
-  .showcase-updates p {
-    max-width: 680px;
-    color: var(--showcase-muted);
-    font-size: 1.125rem;
-    line-height: 1.65;
-  }
-
-  @media (max-width: 950px) {
-    .current-summit {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .current-summit-image {
-      min-height: 0;
-      aspect-ratio: 16 / 9;
-    }
-
-    .current-summit h3 {
-      max-width: 700px;
-    }
-
-    .current-summit .current-summit-intro {
-      max-width: 680px;
-    }
-
-    .past-summits {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 20px;
-    }
-
-    .past-summits-heading {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 24px;
-    }
-
-    .past-summits-heading h3 {
-      margin-bottom: 0;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .showcase-container {
-      padding-inline: var(--page-gutter, 20px);
-    }
-
-    .current-summit-image {
-      aspect-ratio: 4 / 3;
-    }
-
-    .current-summit h3 {
-      margin-bottom: var(--home-copy-gap, 20px);
-    }
-
-    .current-summit-actions {
-      width: 100%;
-      gap: var(--home-button-gap, 12px) var(--home-content-gap, 22px);
-    }
-
-    .past-summit-link {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 4px;
-      padding-block: 20px;
-    }
-
-    .past-summit-link span {
-      text-align: left;
-    }
-  }
-
-  @media (max-width: 360px) {
-    .current-summit-actions {
-      align-items: stretch;
-      flex-direction: column;
-    }
-
-    .current-summit-actions .showcase-text-link {
-      justify-content: flex-start;
-    }
-  }
-
   @media (prefers-contrast: more), (forced-colors: active) {
-    .current-summit-copy { background-image: none; }
+    .summit-card-upcoming { background-image: none; }
   }
-
   @media (forced-colors: active) {
-    .showcase-ticket-link {
-      border-color: ButtonText;
-    }
-
-    .summit-showcase a:focus-visible {
-      outline-color: Highlight;
-    }
+    .summit-card, .summit-card-action { border-color: ButtonText; }
+    .summit-showcase a:focus-visible { outline-color: Highlight; }
   }
 </style>

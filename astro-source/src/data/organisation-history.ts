@@ -33,6 +33,11 @@ export interface LegacySummit {
   year: number;
   series: LegacySummitSeries;
   region: string;
+  dates?: string;
+  startDate?: string;
+  endDate?: string;
+  venue?: string;
+  detailsCheckedOn?: string;
   originalUrl: string;
   evidenceUrl: string;
   status: 'past';
@@ -40,8 +45,8 @@ export interface LegacySummit {
 
 /** A selected, verified archive. These are external legacy pages, not local routes. */
 export const legacySummits: LegacySummit[] = [
-  { id: 'vsw26', name: 'Venture Summit West 2026', year: 2026, series: 'Venture Summit West', region: 'Silicon Valley, CA', originalUrl: 'https://www.youngstartup.com/events/vsw26/', evidenceUrl: 'https://www.youngstartup.com/events/vsw26/', status: 'past' },
-  { id: 'nevs25', name: 'New England Venture Summit 2025', year: 2025, series: 'New England Venture Summit', region: 'Boston / Dedham, MA', originalUrl: 'https://youngstartup.com/events/nevs25/', evidenceUrl: 'https://youngstartup.com/events/nevs25/', status: 'past' },
+  { id: 'vsw26', name: 'Venture Summit West 2026', year: 2026, series: 'Venture Summit West', region: 'Silicon Valley, CA', dates: 'June 16–17, 2026', startDate: '2026-06-16', endDate: '2026-06-17', detailsCheckedOn: '2026-12-08', originalUrl: 'https://www.youngstartup.com/events/vsw26/', evidenceUrl: 'https://www.youngstartup.com/events/vsw26/', status: 'past' },
+  { id: 'nevs25', name: 'New England Venture Summit 2025', year: 2025, series: 'New England Venture Summit', region: 'Boston / Dedham, MA', dates: 'December 9–10, 2025', startDate: '2025-12-09', endDate: '2025-12-10', venue: 'Hilton Boston/Dedham', detailsCheckedOn: '2026-12-08', originalUrl: 'https://youngstartup.com/events/nevs25/', evidenceUrl: 'https://youngstartup.com/events/nevs25/', status: 'past' },
   { id: 'nyvs25', name: 'New York Venture Summit 2025', year: 2025, series: 'New York Venture Summit', region: 'New York City', originalUrl: 'https://youngstartup.com/events/nyvs25/', evidenceUrl: 'https://youngstartup.com/events/nyvs25/', status: 'past' },
   { id: 'vsw25', name: 'Venture Summit West 2025', year: 2025, series: 'Venture Summit West', region: 'Silicon Valley, CA', originalUrl: 'https://youngstartup.com/events/vsw25/', evidenceUrl: 'https://youngstartup.com/events/vsw25/', status: 'past' },
   { id: 'nevs24', name: 'New England Venture Summit 2024', year: 2024, series: 'New England Venture Summit', region: 'Boston / Dedham, MA', originalUrl: 'https://www.youngstartup.com/events/nevs24/', evidenceUrl: 'https://www.youngstartup.com/events/nevs24/', status: 'past' },

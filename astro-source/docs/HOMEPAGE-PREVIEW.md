@@ -4,12 +4,12 @@ Prepared 8 December 2026 in response to the owner's request to see the proposed 
 
 ## Review route
 
-`/homepage-preview/` renders the proposed homepage using the same hero, brand copy, audience paths, benefits, testimonials and audience FAQs as the main homepage. It is explicitly noindexed and excluded from the sitemap. The three-row VC logo slider is now included on both `/` and `/homepage-preview/`, immediately below the hero. The main homepage retains the completed countdown cleanup; the additional keynote and summit layout remains available on the preview route for review.
+`/homepage-preview/` renders the proposed homepage using the same hero, brand copy, audience paths, benefits, testimonials and audience FAQs as the main homepage. It is explicitly noindexed and excluded from the sitemap. The three-row VC logo slider is now included on both `/` and `/homepage-preview/`, immediately below the hero. The main homepage retains the completed countdown cleanup. The shared upcoming/past summit grid is now applied to both home routes; the additional keynote variation remains on the preview route for review.
 
 The proposal introduces:
 
 1. A continuously moving three-row VC logo slider immediately below the hero, now also applied to the main homepage. Only the heading “Trusted By Top VCs” appears above the logos; there is no supporting sentence or Previous/Next control.
-2. A larger current-summit feature followed by three past-edition links.
+2. One responsive card grid for the upcoming summit and three recent past editions, now also applied to the main homepage.
 3. Six past keynote speakers with original portraits, historical role/company text and original company logos, replacing the four historical investor profiles in this preview.
 4. A clear internal link from those past keynotes to the selected current summit's speaker and investor information.
 
@@ -64,7 +64,7 @@ The original 18 VC logos come from the corporate homepage's general trust collec
 
 All 36 firms use a white presentation on the dark section. Downloaded source artwork remains unchanged. Antler and Woven are rendered as inline SVG using every original path from their local assets. Antler has a black backing precisely beneath its white square, making the existing A cutout solid black. Woven retains all five symbol segments and its complete wordmark; narrow dark seams distinguish the white symbol segments, and the previous symbol crop is removed. These are display adaptations, not new official brand assets. Draper Dragon and Two Bear Capital use a threshold and screen blend against an isolated matching backdrop, retaining their white symbols and lettering while removing the coloured fields. The Revolution monogram is accompanied by its white company-name label. The 18 downloaded files total 201,478 bytes.
 
-The current summit reads its dates, venue, location and destinations from the central event record. Past editions use existing records: New York 2026 has a local event page; West 2026 and New England 2025 link to the existing local archive. There are no old-site navigation handoffs in the preview.
+The current summit reads its dates, venue, location and destinations from the central event record. The shared four-card grid now shows VSW27 followed by New York 2026, West 2026 and New England 2025. Both home routes use four columns on wide screens, two at widths up to 1200px, and one at widths up to 700px. Status text follows each title/date rather than appearing as an eyebrow. The current title opens its overview and its primary action opens tickets; historical actions open the past event or its exact archive fragment. West 2026 (June 16–17) and New England 2025 (December 9–10, Hilton Boston/Dedham) were checked against official published content on 8 December. Stable archive targets include /summits/#summit-vsw26 and /summits/#summit-nevs25. There are no old-site navigation handoffs. The event section has a charcoal surface and complete section padding; the separate Why attend section below uses the warm light theme, retaining its photo and native accordion. Competitor research, sources and implementation decisions are in docs/SUMMIT-GRID-RESEARCH.md.
 
 The current-event speaker link leads to `/events/vsw27/speakers/` while that edition is featured. The currently approved per-edition participant collection is empty; that page distinguishes recent historical profiles from current-edition information. The prototype does not promote past keynotes or corporate trust logos into the 2027 roster.
 
@@ -82,7 +82,7 @@ Original image dimensions are set and assets are locally hosted. The small trust
 
 ## Selected corporate gradients
 
-Static charcoal, slate and muted teal gradients add depth to three existing homepage treatments: the current-summit feature, the investor-profile card bodies and the updates panel. They do not replace the light sections or the solid VC logo backdrop. The preview's current-summit copy panel uses the feature gradient with 24–32px internal padding.
+Static charcoal, slate and muted teal gradients add depth to three existing homepage treatments: the current-summit feature, the investor-profile card bodies and the updates panel. They do not replace the light sections or the solid VC logo backdrop. The shared grid’s upcoming-event card uses the feature gradient; all cards use consistent 20–30px body padding, adjusted to 22–24px on smaller screens.
 
 | Treatment | Gradient | Minimum calculated text contrast |
 | --- | --- | --- |
@@ -110,7 +110,7 @@ Adopted reference values: major editorial sections use 112px vertical padding; i
 
 Primary reference selectors are `#section-1149-12 > .ct-section-inner-wrap` (112/80px), `#section-1173-12 > .ct-section-inner-wrap` (80px plus 48px gap), `.cta-title--wrapper` (24px), `.cta--wrapper` (32px) and `#section-279-12` (footer). VA's logo sliders use one row with 104px cells, 24px cell padding and 23px horizontal gaps. YSV retains the owner's three rows; its 80px cells, 48px desktop / 40px mobile horizontal gaps and 40px desktop / 36px mobile row gaps reflect the owner's later spacing refinement, not measurements from VA.
 
-The logo rows now span the page while their heading retains the common left edge. Large benefit/startup photos are capped at 40rem. The preview summit block has no bottom padding, avoiding a doubled gap before the following dark section. Testimonial heading and divider gaps together total 48px.
+The logo rows now span the page while their heading retains the common left edge. Large benefit/startup photos are capped at 40rem. The summit grid now has full section padding before the contrasting light attendance-benefits section. Testimonial heading and divider gaps together total 48px.
 
 Hero heading: **Where Innovation Meets Capital**
 

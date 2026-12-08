@@ -1,5 +1,15 @@
 # Verification record
 
+## Shared summit grid and separate attendance benefits — 8 December 2026
+
+Replaced the main homepage's compact single-event panel and the preview's former current-feature/past-list variant with one shared responsive grid. The current selection is VSW27, NYVS26, VSW26 and NEVS25. All cards use the same structure, image framing, status/date/location placement and bottom action treatment, with four/two/one columns at the implemented breakpoints. Only the upcoming card offers tickets; past cards lead to historical information or exact local archive fragments. Both home routes render the same grid. Why attend retains the photo and native disclosures on a separate warm light surface with inherited dark indicator colors.
+
+Official YSV source research newly confirmed June 16–17, 2026 for West 2026 and December 9–10, 2025 at Hilton Boston/Dedham for New England 2025. These fields are recorded in the historical registry with source URLs and a check date. Stable fragment targets were added to all nine legacy entries, with tabindex=-1 and target/focus treatment. General YSV image alternatives retain their unspecified edition context. Research across eight official competitor sites, the rationale and source links are recorded in SUMMIT-GRID-RESEARCH.md. Published page content was examined, not competitor rendered CSS or conversion analytics.
+
+Astro diagnostics passed for 120 files without errors, warnings or hints. The final production build, 50-entry export and Worker build passed with 87 assets and 174 verified inline-script CSP hashes. Twelve focused in-process requests verified the four-card order/status/dates on both home routes, valid local detail/ticket/archive destinations, real archive fragment targets, no ticket action on past cards, accessible action names preserving their visible labels, responsive grid rules, separate light benefits, four benefit disclosures, 36 VC firms and nine photo-slider items. An independent source review identified a past-action accessible-name mismatch, corrected before final build. Diff whitespace checks passed.
+
+Calculated contrast checks: benefits supporting text 6.84:1 on the light surface; light-section heading 16.53:1; ticket text 5.36:1; card supporting text 11.18:1 on its solid surface; current-card status 7.76:1 against the tested gradient endpoint; light focus outline 8.09:1. These are source-color calculations, not a complete rendered contrast or WCAG audit. Browser/device/assistive-technology acceptance remains unavailable, and the blocked preview infrastructure was not retried or bypassed. No conversion-rate improvement is asserted without measurement.
+
 ## More space between VC logos and rows — 8 December 2026
 
 Increased horizontal logo gaps by 8px to 48px on desktop and 40px on mobile. Increased the gaps between the three rows by 8px to 40px on desktop and 36px on mobile. Logo sizes, ordering, title spacing, artwork, loop behavior and the photo gallery remain unchanged. Both repeated logo groups use the same gap variable for inter-item spacing and trailing padding, preserving the loop seam.
