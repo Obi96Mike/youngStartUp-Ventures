@@ -1,10 +1,10 @@
 {
   "source": "YSV Astro rebuild 1.0.0",
-  "exportedAt": "2026-12-08T14:06:41.469Z",
+  "exportedAt": "2026-12-08T14:09:02.604Z",
   "publicRoutes": 41,
   "pageEntries": 50,
   "assetEntries": 64,
-  "inlineScriptsVerified": 169,
+  "inlineScriptsVerified": 170,
   "handlerRequests": 50,
   "networkRequests": 0,
   "listeningServers": 0,
@@ -28,6 +28,6 @@
     "Form submissions are saved on the server, not in browser storage.": 1,
     "The preview explains when a request is only saved locally. In that mode, no enquiry is sent to youngStartup Ventures and no email subscription is created. In connected mode, a successful receipt means the configured submission receiver accepted the request; it does not approve investor eligibility or a presentation place.": 1
   },
-  "pagesBytes": 2152363,
+  "pagesBytes": 2159194,
   "assetsBytes": 5330357
 }

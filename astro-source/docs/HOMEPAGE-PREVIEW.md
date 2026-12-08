@@ -4,11 +4,11 @@ Prepared 8 December 2026 in response to the owner's request to see the proposed 
 
 ## Review route
 
-`/homepage-preview/` renders the proposed homepage using the same hero, brand copy, audience paths, benefits, testimonials and audience FAQs as the main homepage. It is explicitly noindexed and excluded from the sitemap. The main homepage retains its current layout with the completed countdown cleanup.
+`/homepage-preview/` renders the proposed homepage using the same hero, brand copy, audience paths, benefits, testimonials and audience FAQs as the main homepage. It is explicitly noindexed and excluded from the sitemap. The three-row VC logo slider is now included on both `/` and `/homepage-preview/`, immediately below the hero. The main homepage retains the completed countdown cleanup; the additional keynote and summit layout remains available on the preview route for review.
 
 The proposal introduces:
 
-1. A three-row VC logo slider immediately below the hero.
+1. A three-row VC logo slider immediately below the hero, now also applied to the main homepage.
 2. A larger current-summit feature followed by three past-edition links.
 3. Six past keynote speakers with original portraits, historical role/company text and original company logos, replacing the four historical investor profiles in this preview.
 4. A clear internal link from those past keynotes to the selected current summit's speaker and investor information.
@@ -41,7 +41,7 @@ Original image dimensions are set, off-screen images load lazily and the assets 
 
 ## Maintenance and next step
 
-- `BrandLanding.astro` exposes `proofPreview` for this layout variation.
+- `BrandLanding.astro` always renders the VC logo slider after the hero; `proofPreview` controls the additional keynote and summit layout variation.
 - `VentureLogoSlider.astro` and `venture-logo-slider.ts` implement the trust section.
 - `SummitShowcase.astro` implements current and past events.
 - `PastKeynoteSpeakers.astro` implements historical keynote cards and the event-specific CTA.

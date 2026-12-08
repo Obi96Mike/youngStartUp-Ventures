@@ -1,5 +1,11 @@
 # Verification record
 
+## VC trust section on the main homepage — 8 December 2026
+
+The VC logo section previously appeared only on `/homepage-preview/`. Removed that layout condition so both home layouts render the three-row slider directly after the hero. The remaining keynote and event-layout proposal stays on its review route.
+
+Astro build and the existing 137-request Worker validation passed. Direct in-process requests to both `/` and `/homepage-preview/` returned HTTP 200 and verified one trust section, immediately after the hero, with all 18 logo items present. Export contains 50 page/endpoint entries, 64 assets and 170 verified inline-script CSP hashes. No browser or device rendering check was performed.
+
 ## Homepage proof and summit layout preview — 8 December 2026
 
 The owner requested a visual preview of past keynotes, a current-to-past-event arrangement, and a three-to-four-row VC slider. `/homepage-preview/` provides the full proposed homepage with a three-row manual logo slider, 18 original corporate-trust logos, six verified past-keynote portraits/company marks, a current-event people link, and three past editions below the current summit. The main homepage retains the completed hero cleanup. This separate preview is explicitly noindexed and excluded from the sitemap.
