@@ -39,6 +39,7 @@ const rows = vcLogoRows;
         <div class="vc-logo-track">
           <ul class="vc-logo-group" role="list">
             {firms.map(firm => <li data-vc-firm={firm.id} class:list={{ 'vc-logo-name-lockup': firm.showName }}>
+              <span class:list={['vc-logo-artwork', { 'vc-logo-artwork-detail': firm.logo.whiteDetail, 'vc-logo-wordmark-crop': firm.logo.wordmarkOnly }]}>
               <img
                 class:list={{ 'vc-logo-monochrome': firm.logo.monochrome }}
                 src={firm.logo.src}
@@ -48,11 +49,13 @@ const rows = vcLogoRows;
                 loading="eager"
                 decoding="async"
               />
+              </span>
               {firm.showName && <span class="vc-logo-name">{firm.name}</span>}
             </li>)}
           </ul>
           <ul class="vc-logo-group vc-logo-copy" aria-hidden="true">
             {firms.map(firm => <li class:list={{ 'vc-logo-name-lockup': firm.showName }}>
+              <span class:list={['vc-logo-artwork', { 'vc-logo-artwork-detail': firm.logo.whiteDetail, 'vc-logo-wordmark-crop': firm.logo.wordmarkOnly }]}>
               <img
                 class:list={{ 'vc-logo-monochrome': firm.logo.monochrome }}
                 src={firm.logo.src}
@@ -62,6 +65,7 @@ const rows = vcLogoRows;
                 loading="eager"
                 decoding="async"
               />
+              </span>
               {firm.showName && <span class="vc-logo-name">{firm.name}</span>}
             </li>)}
           </ul>
@@ -77,11 +81,12 @@ const rows = vcLogoRows;
 <style>
   .vc-logo-section {
     --vc-logo-width: 200px;
-    --vc-logo-gap: 32px;
+    --vc-logo-gap: 40px;
+    --vc-logo-surface: #1c2024;
     min-width: 0;
     width: 100%;
     padding-block: var(--home-compact-space, 80px);
-    background: #1c2024;
+    background: var(--vc-logo-surface);
     color: #f3f1ec;
   }
 
@@ -94,7 +99,7 @@ const rows = vcLogoRows;
     padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px));
   }
 
-  .vc-logo-header { margin-bottom: var(--home-content-gap, 32px); }
+  .vc-logo-header { margin-bottom: 56px; }
 
   .vc-logo-header h2 {
     max-width: 780px;
@@ -109,7 +114,7 @@ const rows = vcLogoRows;
   .vc-logo-viewport {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: 32px;
     width: 100%;
     max-width: 100%;
     min-width: 0;
@@ -151,6 +156,14 @@ const rows = vcLogoRows;
     padding: 10px 12px;
   }
 
+  .vc-logo-artwork {
+    display: grid;
+    place-items: center;
+    width: 180px;
+    max-width: 100%;
+    height: 60px;
+  }
+
   .vc-logo-group img {
     display: block;
     width: 180px;
@@ -160,9 +173,16 @@ const rows = vcLogoRows;
   }
 
   .vc-logo-monochrome { filter: brightness(0) invert(1); }
+  /* Retain white detail over coloured fields instead of turning them into blocks. */
+  .vc-logo-artwork-detail { background: var(--vc-logo-surface); isolation: isolate; }
+  .vc-logo-artwork-detail img { filter: grayscale(1) brightness(.72) contrast(20); mix-blend-mode: screen; }
+  /* The official Woven artwork includes a multicolour symbol; show its white wordmark. */
+  .vc-logo-wordmark-crop { position: relative; overflow: hidden; }
+  .vc-logo-wordmark-crop img { position: absolute; left: -22%; width: 122%; max-width: none; height: 100%; }
   .vc-logo-group > li.vc-logo-name-lockup { gap: 8px; }
+  .vc-logo-name-lockup .vc-logo-artwork { width: 36px; height: 36px; flex: 0 0 36px; }
   .vc-logo-name-lockup img { width: 36px; height: 36px; flex: 0 0 36px; }
-  .vc-logo-name { color: #f3f1ec; font-size: 1rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+  .vc-logo-name { color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
 
   /* Equal groups include their trailing gap and each fills at least one viewport. */
   .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-viewport {
@@ -225,12 +245,12 @@ const rows = vcLogoRows;
   @media (max-width: 600px) {
     .vc-logo-section {
       --vc-logo-width: 160px;
-      --vc-logo-gap: 24px;
+      --vc-logo-gap: 32px;
       padding-block: var(--home-compact-space, 80px);
     }
     .vc-logo-inner { padding-inline: var(--page-gutter, 20px); }
-    .vc-logo-header { margin-bottom: var(--home-content-gap, 32px); }
-    .vc-logo-viewport { gap: 20px; }
+    .vc-logo-header { margin-bottom: 40px; }
+    .vc-logo-viewport { gap: 28px; }
     .vc-logo-group > li { height: 80px; padding-inline: 10px; }
   }
 

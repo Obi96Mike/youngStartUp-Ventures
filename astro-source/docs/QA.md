@@ -1,5 +1,13 @@
 # Verification record
 
+## Clear VC heading separation, white logos and corporate gradients — 8 December 2026
+
+Separated “Trusted By Top VCs” from its logo rows with 56px desktop / 40px mobile spacing. Horizontal gaps are now 40px / 32px and row gaps are 32px / 28px, respectively. All 36 logos use white presentation. Antler now uses an official single-colour press asset; Draper Dragon and Two Bear Capital preserve their white detail through local threshold/screen treatment; Woven displays its original white wordmark without the multicolour symbol. Selected current-summit, investor-card and updates panels receive static charcoal/slate/teal gradients, disabled under high-contrast preferences and forced colours.
+
+Astro diagnostics passed for 112 files with zero errors, warnings or hints. The standalone build, 50-entry in-process export and Worker build passed. Export verified 170 inline-script CSP hashes. Worker integration passed 156 requests across 41 pages, 83 assets, 12 forms and seven media-range cases. Focused requests on both homepage routes confirmed HTTP 200, the exact heading, 36 original firm entries in three rows of 12, three hidden repeat groups, all 72 white image presentations, four detail-preserving wrappers, two wordmark-only wrappers and no slider buttons. Both routes load the stylesheet containing all six responsive gap values, three gradient tokens and the contrast-preference fallbacks. The served Antler asset matches its updated manifest hash.
+
+Calculated gradient contrast remains at least 6.73:1 for supporting text and 11.36:1 for primary text across the selected panels; the updates input border remains at least 3.04:1 against its panel. Existing motion behaviour and roster order are unchanged. Source and asset review supplement these automated checks; rendered-browser/device and assistive-technology acceptance remain pending. These checks do not constitute full WCAG conformance.
+
 ## Increased spacing in the three VC rows — 8 December 2026
 
 Increased horizontal logo gaps from 12px to 32px on desktop and 24px on mobile. Increased vertical row gaps from 8px to 24px on desktop and 20px on mobile. This focused spacing change retains all 36 firms, their editorial order, cell/image sizes, heading spacing and motion controls. The separate 8px gap joining the Revolution icon and company name remains intact. Before publication, the owner clarified the exact heading capitalisation; it now reads “Trusted By Top VCs”.

@@ -3,7 +3,7 @@
   "sourceUrl": "https://youngstartup.com/events/nyvs26/",
   "sourceBundle": "https://youngstartup.com/events/nyvs26/assets/index-U1Zzs1-g.js",
   "sourceBundleSha256": "a547678fa54b8523826b20601887d241f0e09aaa438212cf909cc9dc3cd85074",
-  "context": "Historical firms represented in the published NYVS26 investor roster. This is not a check-in record or a confirmation for any future edition. Logo assets are original company-site assets; selected dark transparent marks use a CSS monochrome presentation on the dark homepage.",
+  "context": "Historical firms represented in the published NYVS26 investor roster. This is not a check-in record or a confirmation for any future edition. Logo assets are original company-site assets; the homepage renders every mark in white, preserving internal symbol detail through the selected presentation mode.",
   "vcFirms": [
     {
       "id": "notable-capital",
@@ -38,9 +38,9 @@
       "name": "Antler",
       "logo": {
         "src": "/images/homepage-proof/vc-nyvs26-antler.svg",
-        "width": 117,
-        "height": 28,
-        "monochrome": false
+        "width": 199,
+        "height": 48,
+        "monochrome": true
       },
       "showName": false,
       "historicalRepresentatives": [
@@ -53,12 +53,12 @@
       ],
       "sourceUrl": "https://youngstartup.com/events/nyvs26/",
       "logoSource": {
-        "companyPage": "https://www.antler.co",
-        "url": "https://www.antler.co",
-        "selector": "inline SVG index 2; original preceding markup: ogo\" href=\"/\" aria-label=\"Antler\"><span class=\"sitenav_logo_lockup\"><span class=\"sitenav_logo_mark\">",
-        "sha256": "f4d79aa1da069bb3ec6a4f125460a4ffa9c4d5258f7a0a7781165d5e7a4c19d3",
-        "bytes": 1298,
-        "note": "Original inline SVG extracted without changing paths or fills. Added standalone SVG namespace only."
+        "companyPage": "https://www.antler.co/newsroom",
+        "url": "https://www.antler.co/_astro/antler-logo-lockup-display.BviRNg0O.svg?dpl=dpl_Reovet8yJGaxNRN69ieeEH2474Dv",
+        "selector": "Official newsroom single-colour display lockup",
+        "sha256": "c2138319cea55d578b9a5dbd4eded84c0f5081723391f26dc2ebed60f1eb6d98",
+        "bytes": 1618,
+        "note": "Original official press SVG used unchanged; transparent cutouts preserve the symbol in white presentation."
       }
     },
     {

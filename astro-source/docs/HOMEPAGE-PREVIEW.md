@@ -40,7 +40,7 @@ The original 18 VC logos come from the corporate homepage's general trust collec
 - NY bundle SHA-256: `a547678fa54b8523826b20601887d241f0e09aaa438212cf909cc9dc3cd85074`
 - Integrated firm evidence, representative names, original logo sources and asset hashes: `src/data/nyvs26-vc-firms.json`
 
-Original asset bytes are preserved. Eight transparent dark marks use a CSS white monochrome presentation for readability on the dark section; the remaining assets retain their original appearance. The Revolution monogram is accompanied by its plain company name. The 18 added files total 201,158 bytes.
+All 36 firms now use a white presentation on the dark section. Downloaded artwork is retained unchanged for each selected source asset, with CSS controlling its presentation. Antler uses its official single-colour newsroom lockup, whose transparent cutouts remain clear when displayed in white. Draper Dragon and Two Bear Capital use a detail-preserving threshold and screen blend against an isolated matching backdrop, retaining their white symbols and lettering. Woven Capital displays the original white wordmark with its multicolour symbol cropped out; this is a presentation choice, not a new official monochrome logo. The Revolution monogram is accompanied by its white company-name label. The 18 added files total 201,478 bytes.
 
 The current summit reads its dates, venue, location and destinations from the central event record. Past editions use existing records: New York 2026 has a local event page; West 2026 and New England 2025 link to the existing local archive. There are no old-site navigation handoffs in the preview.
 
@@ -52,11 +52,23 @@ The 36 logos are server-rendered in three explicitly ordered lists of 12. Row or
 
 Each list has an equal-width visual copy, hidden from assistive technology, to create a continuous loop without a reset jump. Each animated track is at least twice its viewport width; its two groups and their logo cells grow equally, so wider screens do not expose an empty segment. Reduced-motion mode resets that sizing along with animation. The middle row moves in the opposite direction; row loops take 80, 88 and 84 seconds. Original lists remain the only accessible copies, with firm-name alternatives or the equivalent visible text. The section has no Previous/Next buttons or visible pause control.
 
-Logo cells are 200 × 80px on desktop and 160 × 80px on mobile. Following the owner's spacing refinement, horizontal gaps are 32px on desktop and 24px on mobile, with 24px between rows on desktop and 20px on mobile. The heading-to-logo gap is 32px. Logo canvases retain their own internal whitespace, so optical gaps naturally differ between marks.
+Logo cells are 200 × 80px on desktop and 160 × 80px on mobile. Following the owner's further spacing refinement, horizontal gaps are 40px on desktop and 32px on mobile, with 32px between rows on desktop and 28px on mobile. The heading-to-logo gap is 56px on desktop and 40px at widths up to 600px. This larger, separate heading gap distinguishes the title from the logo collection. Logo canvases retain their own internal whitespace, so optical gaps naturally differ between marks.
 
 Movement pauses on hover or keyboard focus, when the section is offscreen, or while the page is hidden. Touch gives the logo area focus and pauses it. Escape stops motion persistently and exposes native horizontal scrolling; Enter resumes automatic movement after focus leaves the area. Reduced-motion preferences and no-JavaScript mode expose all original logos through native horizontal scrolling, with duplicates hidden. Screen-reader instructions reflect the current mode. Browser/device and assistive-technology review remain pending, so these measures are not a full WCAG conformance claim.
 
 Original image dimensions are set and assets are locally hosted. The small trust-logo collection loads eagerly to avoid blank slots during movement; keynote portraits still load lazily. Portrait alternatives are empty because the adjacent text names the person. The site retains the existing video control separately from the removed timer control.
+
+## Selected corporate gradients
+
+Static charcoal, slate and muted teal gradients add depth to three existing homepage treatments: the current-summit feature, the investor-profile card bodies and the updates panel. They do not replace the light sections or the solid VC logo backdrop. The preview's current-summit copy panel uses the feature gradient with 24–32px internal padding.
+
+| Treatment | Gradient | Minimum calculated text contrast |
+| --- | --- | --- |
+| Current summit | `linear-gradient(125deg, #19232f 0%, #243139 58%, #1d3638 100%)` | Primary 11.36:1; supporting 6.73:1 |
+| Investor cards | `linear-gradient(145deg, #202831 0%, #26343a 100%)` | Primary 11.38:1; supporting 6.74:1 |
+| Updates panel | `linear-gradient(130deg, #1d252d 0%, #1f3235 100%)` | Primary 11.88:1; supporting 7.04:1 |
+
+These values use the existing primary `#f3f1ec` and supporting `#b9bdb6` colours, sampled across the gradient segments. The updates field border retains at least 3.04:1 against the panel; input fills remain solid. Gradients are disabled for `prefers-contrast: more` and `forced-colors: active`. These are calculated colour checks, not a full accessibility or rendered-device acceptance result.
 
 ## Maintenance and next step
 
@@ -72,9 +84,9 @@ Use this route for visual review before applying the variation to `/`. Full brow
 
 Spacing reference: https://www.ventureatlanta.org/, checked 8 December 2026. Its delivered homepage defines the relevant rules in the inline `#wpr-usedcss` stylesheet. Source HTML SHA-256: `4cec7bb3e20f6acacc0e311ab1e98e3dd34bab4408e08f1743c68ff227c4eaca`. The CSS was inspected as text, not executed or measured in a rendered browser.
 
-Adopted reference values: major editorial sections use 112px vertical padding; intro/logo bands use 80px; title-to-copy spacing is 24px; content-to-actions spacing is 32px; button gaps are 16px. YSV uses 80px major-section padding at widths up to 991px. Footer vertical spacing follows 75px desktop / 45px smaller screens. The approved fluid horizontal grid remains. The owner's subsequent request for a denser VC collection reduces this section's heading gap from 48px to 32px.
+Adopted reference values: major editorial sections use 112px vertical padding; intro/logo bands use 80px; title-to-copy spacing is 24px; content-to-actions spacing is 32px; button gaps are 16px. YSV uses 80px major-section padding at widths up to 991px. Footer vertical spacing follows 75px desktop / 45px smaller screens. The approved fluid horizontal grid remains. The owner's latest refinement separates the VC heading from its logo rows with a 56px desktop / 40px mobile gap.
 
-Primary reference selectors are `#section-1149-12 > .ct-section-inner-wrap` (112/80px), `#section-1173-12 > .ct-section-inner-wrap` (80px plus 48px gap), `.cta-title--wrapper` (24px), `.cta--wrapper` (32px) and `#section-279-12` (footer). VA's logo sliders use one row with 104px cells, 24px cell padding and 23px horizontal gaps. YSV retains the owner's three rows; its 80px cells, 32px desktop / 24px mobile horizontal gaps and 24px desktop / 20px mobile row gaps reflect the owner's later spacing refinement, not measurements from VA.
+Primary reference selectors are `#section-1149-12 > .ct-section-inner-wrap` (112/80px), `#section-1173-12 > .ct-section-inner-wrap` (80px plus 48px gap), `.cta-title--wrapper` (24px), `.cta--wrapper` (32px) and `#section-279-12` (footer). VA's logo sliders use one row with 104px cells, 24px cell padding and 23px horizontal gaps. YSV retains the owner's three rows; its 80px cells, 40px desktop / 32px mobile horizontal gaps and 32px desktop / 28px mobile row gaps reflect the owner's later spacing refinement, not measurements from VA.
 
 The logo rows now span the page while their heading retains the common left edge. Large benefit/startup photos are capped at 40rem. The preview summit block has no bottom padding, avoiding a doubled gap before the following dark section. Testimonial heading and divider gaps together total 48px.
 

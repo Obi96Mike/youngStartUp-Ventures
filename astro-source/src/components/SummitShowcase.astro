@@ -153,7 +153,11 @@ const previousEditions = [
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
-    padding-block: 10px;
+    padding: clamp(24px, 3vw, 32px);
+    background-color: #1c2024;
+    background-image: var(--brand-feature-gradient, none);
+    border: 1px solid #3c4247;
+    border-radius: 2px;
   }
 
   .current-summit h3 {
@@ -339,10 +343,6 @@ const previousEditions = [
       aspect-ratio: 16 / 9;
     }
 
-    .current-summit-copy {
-      padding-block: 0;
-    }
-
     .current-summit h3 {
       max-width: 700px;
     }
@@ -407,6 +407,10 @@ const previousEditions = [
     .current-summit-actions .showcase-text-link {
       justify-content: flex-start;
     }
+  }
+
+  @media (prefers-contrast: more), (forced-colors: active) {
+    .current-summit-copy { background-image: none; }
   }
 
   @media (forced-colors: active) {

@@ -110,7 +110,7 @@ const benefits = [
 </script>
 
 <style>
-  .brand-landing { --brand-muted: #c5c9cb; --brand-line: #3c4247; --brand-charcoal: #1c2024; --brand-graphite: #282d33; background: #111312; }
+  .brand-landing { --brand-muted: #c5c9cb; --brand-line: #3c4247; --brand-charcoal: #1c2024; --brand-graphite: #282d33; --brand-feature-gradient: linear-gradient(125deg, #19232f 0%, #243139 58%, #1d3638 100%); --brand-card-gradient: linear-gradient(145deg, #202831 0%, #26343a 100%); --brand-panel-gradient: linear-gradient(130deg, #1d252d 0%, #1f3235 100%); background: #111312; }
   .brand-container { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
   .brand-section { padding-block: var(--home-section-space, clamp(68px, 7.3vw, 112px)); }
   .brand-section h2 { max-width: 760px; margin: 0 0 var(--home-copy-gap, 26px); font-size: clamp(2.3rem, 4.15vw, 3.85rem); line-height: 1.09; font-weight: 550; letter-spacing: -.055em; text-wrap: balance; }
@@ -143,7 +143,7 @@ const benefits = [
   .introduction-layout p { max-width: 610px; }
   .introduction-layout .text-link { margin-top: 4px; }
   .featured-summit { padding-block: var(--home-compact-space, 80px) 0; }
-  .featured-summit-inner { display: grid; grid-template-columns: 1fr auto; gap: var(--home-content-gap, 32px) var(--home-heading-gap, 56px); align-items: center; padding: var(--home-content-gap, 40px); background: var(--brand-charcoal); border: 1px solid var(--brand-line); }
+  .featured-summit-inner { display: grid; grid-template-columns: 1fr auto; gap: var(--home-content-gap, 32px) var(--home-heading-gap, 56px); align-items: center; padding: var(--home-content-gap, 40px); background-color: var(--brand-charcoal); background-image: var(--brand-feature-gradient); border: 1px solid var(--brand-line); }
   .featured-summit h2 { font-size: clamp(1.7rem, 2.7vw, 2.35rem); line-height: 1.2; letter-spacing: -.035em; margin: 0 0 12px; }
   .featured-summit p { max-width: 770px; margin: 0; color: var(--brand-muted); font-size: 1rem; line-height: 1.65; }
   .featured-summit .featured-summit-facts { display: flex; flex-wrap: wrap; gap: 5px 22px; color: #f3f1ec; margin-bottom: 12px; }
@@ -172,7 +172,7 @@ const benefits = [
   .startup-copy > p { max-width: 630px; }
   .startup-photo img { aspect-ratio: 1.08; max-height: 40rem; object-position: 45% center; }
   .investors-section { padding-top: 0; padding-bottom: var(--home-section-space, 84px); }
-  .investors-section :global(.person-profile-card) { background: #1c2024; border-color: #3c4247; border-radius: 2px; }
+  .investors-section :global(.person-profile-card) { background-color: #1c2024; background-image: var(--brand-card-gradient); border-color: #3c4247; border-radius: 2px; }
   .investors-section :global(.person-portrait) { background: #282d33; border-color: #3c4247; border-radius: 1px 1px 0 0; }
   .investor-proof-note { max-width: 920px; margin: 24px 0 0; }
   .brand-testimonials { --testimonial-inline-margin: 0 auto; --testimonial-top-space: var(--home-copy-gap, 24px); background: var(--brand-graphite); }
@@ -198,13 +198,17 @@ const benefits = [
   .closing-copy > p { max-width: 640px; }
   .closing-copy h2 { max-width: 600px; font-size: clamp(2.8rem, 4.8vw, 4.6rem); }
   .closing-copy .closing-updates-copy { margin: var(--home-content-gap, 34px) 0 0; max-width: 490px; font-size: 1rem; }
-  .brand-updates :global(.lead-panel) { background: #1c2024; border-color: #4b535b; margin: 0; }
+  .brand-updates :global(.lead-panel) { background-color: #1c2024; background-image: var(--brand-panel-gradient); border-color: #4b535b; margin: 0; }
   .brand-updates :global(.lead-panel h2) { font-size: clamp(1.65rem, 2.4vw, 2.1rem); line-height: 1.2; }
   .brand-updates :global(.lead-submit > span[aria-hidden]) { display: none; }
   .brand-updates :global(.lead-panel input), .brand-updates :global(.lead-panel select) { background: #111312; }
-  .homepage-preview-updates { background: #1c2024; border: 1px solid #4b535b; padding: var(--home-content-gap, clamp(28px, 4vw, 46px)); }
+  .homepage-preview-updates { background-color: #1c2024; background-image: var(--brand-panel-gradient); border: 1px solid #4b535b; padding: var(--home-content-gap, clamp(28px, 4vw, 46px)); }
   .homepage-preview-updates h3 { font-size: clamp(1.65rem,2.4vw,2.1rem); line-height: 1.2; }
   .homepage-preview-updates p { margin-bottom: 24px; }
+
+  @media (prefers-contrast: more), (forced-colors: active) {
+    .featured-summit-inner, .investors-section :global(.person-profile-card), .brand-updates :global(.lead-panel), .homepage-preview-updates { background-image: none; }
+  }
 
   @media (max-width: 1050px) {
     .introduction-layout, .brand-section-head, .benefits-layout, .startup-layout, .faq-layout, .closing-layout { gap: var(--home-column-gap, 40px); }

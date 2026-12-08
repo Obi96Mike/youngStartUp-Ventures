@@ -7,11 +7,19 @@ export const pastKeynoteSpeakers = published.keynotes;
 export interface VcLogoFirm {
   id: string;
   name: string;
-  logo: { src: string; width: number; height: number; monochrome?: boolean };
+  logo: { src: string; width: number; height: number; monochrome?: boolean; whiteDetail?: boolean; wordmarkOnly?: boolean };
   showName?: boolean;
 }
 
-const availableVcFirms: VcLogoFirm[] = [...published.vcFirms, ...newYork.vcFirms];
+const availableVcFirms: VcLogoFirm[] = [...published.vcFirms, ...newYork.vcFirms].map(firm => ({
+  ...firm,
+  logo: {
+    ...firm.logo,
+    monochrome: true,
+    whiteDetail: ['draper-dragon', 'two-bear-capital'].includes(firm.id),
+    wordmarkOnly: firm.id === 'woven-capital',
+  },
+}));
 const firmsById = new Map(availableVcFirms.map(firm => [firm.id, firm]));
 
 /** Editorial recognition order for founders; not a ranking of investment quality. */
