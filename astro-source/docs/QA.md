@@ -2,9 +2,9 @@
 
 ## Increased spacing in the three VC rows — 8 December 2026
 
-Increased horizontal logo gaps from 12px to 32px on desktop and 24px on mobile. Increased vertical row gaps from 8px to 24px on desktop and 20px on mobile. This focused CSS change retains all 36 firms, their editorial order, cell/image sizes, heading spacing and motion controls. The separate 8px gap joining the Revolution icon and company name remains intact.
+Increased horizontal logo gaps from 12px to 32px on desktop and 24px on mobile. Increased vertical row gaps from 8px to 24px on desktop and 20px on mobile. This focused spacing change retains all 36 firms, their editorial order, cell/image sizes, heading spacing and motion controls. The separate 8px gap joining the Revolution icon and company name remains intact. Before publication, the owner clarified the exact heading capitalisation; it now reads “Trusted By Top VCs”.
 
-Astro build and the in-process export passed. Focused Worker requests confirmed both homepage routes return HTTP 200, load the updated stylesheet with all four responsive gap values and retain 36 firm entries and the uppercase heading. Source review confirmed the repeat groups use the same gap variable for internal spacing and trailing padding, preserving loop geometry. No new tests were added or broad suite rerun for this CSS-only change. Rendered browser/device verification remains pending.
+Astro build and the in-process export passed. Focused Worker requests confirmed both homepage routes return HTTP 200, load the updated stylesheet with all four responsive gap values and retain 36 firm entries. Source review confirmed the repeat groups use the same gap variable for internal spacing and trailing padding, preserving loop geometry. No new tests were added or broad suite rerun for this spacing/capitalisation change. Rendered browser/device verification remains pending.
 
 ## Expanded and ordered VC logo rows — 8 December 2026
 

@@ -8,7 +8,7 @@ Prepared 8 December 2026 in response to the owner's request to see the proposed 
 
 The proposal introduces:
 
-1. A continuously moving three-row VC logo slider immediately below the hero, now also applied to the main homepage. Only the heading “TRUSTED BY TOP VCS” appears above the logos; there is no supporting sentence or Previous/Next control.
+1. A continuously moving three-row VC logo slider immediately below the hero, now also applied to the main homepage. Only the heading “Trusted By Top VCs” appears above the logos; there is no supporting sentence or Previous/Next control.
 2. A larger current-summit feature followed by three past-edition links.
 3. Six past keynote speakers with original portraits, historical role/company text and original company logos, replacing the four historical investor profiles in this preview.
 4. A clear internal link from those past keynotes to the selected current summit's speaker and investor information.
