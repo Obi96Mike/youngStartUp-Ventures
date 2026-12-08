@@ -41,7 +41,7 @@ const sections = [
       <div class="meetings-layout">
         <figure class="landing-photo meetings-photo">
           <img src="/images/matchmaking-D3nMfirn.webp" alt="Two Venture Summit participants having a focused conversation beside a window" width="1716" height="1144" loading="lazy" decoding="async" />
-          <figcaption>Conversations from the youngStartup Ventures community.</figcaption>
+
         </figure>
         <div class="meetings-process">
           <ol role="list">
@@ -97,7 +97,7 @@ const sections = [
       </div>
       <figure class="landing-photo programme-photo">
         <img src="/images/speakers-banner-desktop-DuADPB5Y.webp" alt="Panelists sharing perspectives on stage at a youngStartup Ventures event" width="1800" height="691" loading="lazy" decoding="async" />
-        <figcaption>Perspectives from the Venture Summit community.</figcaption>
+
       </figure>
       <div class="programme-formats">
         {content.programme.formats.map(format => <article><h3>{format.title}</h3><p>{format.text}</p></article>)}
@@ -195,7 +195,6 @@ const sections = [
   .landing-section .text-link { color: #f3f1ec; min-height: 44px; display: inline-flex; align-items: center; font-size: 1rem; }
   .landing-photo { margin: 0; }
   .landing-photo img { width: 100%; object-fit: cover; }
-  .landing-photo figcaption { color: #adb4b8; font-size: .875rem; line-height: 1.6; margin-top: 12px; }
 
   .landing-section-nav { border-bottom: 1px solid var(--landing-line); background: #111312; }
   .landing-section-nav ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 28px; list-style: none; padding: 0; margin: 0; }

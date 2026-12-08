@@ -1,36 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CurrentSummitLanding from '../components/CurrentSummitLanding.astro';
-import PageHero from '../components/PageHero.astro';
-import LeadForm from '../components/LeadForm.astro';
-import { brand, getFeaturedSummit } from '../data/site';
+import BrandLanding from '../components/BrandLanding.astro';
+import { getFeaturedSummit } from '../data/site';
 const featuredSummit = getFeaturedSummit();
-const pageTitle = featuredSummit ? `${featuredSummit.name} | youngStartup Ventures` : 'youngStartup Ventures | Where Innovation Meets Capital';
-const description = featuredSummit
-  ? `Bring your startup to ${featuredSummit.name}, ${featuredSummit.dates} in ${featuredSummit.navigationLocation ?? featuredSummit.city}. Explore investor matchmaking, Top Innovator presentations and startup participation.`
-  : 'We host Venture Summits that drive innovation and investment. Explore startup participation, past editions and updates about upcoming events.';
-const schema = featuredSummit ? {
-  '@context': 'https://schema.org', '@type': 'Event',
-  name: featuredSummit.name, description: featuredSummit.intro,
-  startDate: featuredSummit.startDate, endDate: featuredSummit.endDate,
-  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-  eventStatus: 'https://schema.org/EventScheduled', url: `${brand.site}/`,
-  image: new URL(featuredSummit.image, brand.site).href,
-  location: { '@type': 'Place', name: featuredSummit.venue, address: featuredSummit.address || featuredSummit.city },
-  organizer: { '@type': 'Organization', name: brand.name, url: brand.site },
-} : undefined;
 ---
 <BaseLayout
-  title={pageTitle}
-  description={description}
+  title="youngStartup Ventures | Where Innovation Meets Capital"
+  description="Venture Summits bring startups, investors and strategic partners together. Explore company presentations, investor insights and opportunities to connect."
   canonicalPath="/"
   hideBreadcrumbs
-  schema={schema}
 >
-  {featuredSummit ? <CurrentSummitLanding event={featuredSummit} /> : <>
-    <PageHero title="Where Innovation Meets Capital" intro="We host Venture Summits that drive innovation and investment. Explore the community and be first to hear about the next edition.">
-      <div class="button-group"><a class="button" href="/summits/">Explore Venture Summits</a><a class="button button-secondary" href="#updates">Get Summit Updates</a></div>
-    </PageHero>
-    <section id="updates" class="section section-border"><div class="container newsletter-section"><div><h2>Stay close to what’s next.</h2><p>Get updates about upcoming summits, presentation opportunities and startup participation.</p></div><LeadForm kind="updates" heading="Get summit updates" defaultEvent="general" defaultIntent="general" /></div></section>
-  </>}
+  <BrandLanding event={featuredSummit} />
 </BaseLayout>

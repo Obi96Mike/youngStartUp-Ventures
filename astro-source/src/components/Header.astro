@@ -11,17 +11,17 @@ const eventLinks = featuredSummit ? summitLinks(featuredSummit) : undefined;
 const summitHref = eventLinks?.overview;
 const applicationAction = getApplicationAction();
 const viewedEvent = getSummit(path.match(/^\/events\/([^/]+)(?:\/|$)/)?.[1]);
-const isCurrentLanding = path === '/' || Boolean(featuredSummit && path === `/events/${featuredSummit.id}/`);
-const navState = (href: string) => path === href ? 'page' : (href === '/summits/' && viewedEvent && !isCurrentLanding) || path.startsWith(href) ? 'location' : undefined;
+const isCurrentEventOverview = Boolean(featuredSummit && path === `/events/${featuredSummit.id}/`);
+const navState = (href: string) => path === href ? 'page' : (href === '/summits/' && viewedEvent) || path.startsWith(href) ? 'location' : undefined;
 ---
 {featuredSummit && <SummitAnnouncement event={featuredSummit} />}
-<header class:list={['site-header', { 'site-header-event': Boolean(viewedEvent) && !isCurrentLanding }]}>
+<header class:list={['site-header', { 'site-header-event': Boolean(viewedEvent) && !isCurrentEventOverview }]}>
   <div class="header-inner">
     <a href="/" class="wordmark" aria-label="youngStartup Ventures home"><img src="/images/ysv-wordmark.webp" alt="youngStartup Ventures" width="190" height="51" /></a>
     <nav class="desktop-nav" aria-label="Main navigation">
       <ul>
         <li class="summit-menu-item"><details class="summit-menu" data-header-menu>
-          <summary aria-current={!isCurrentLanding && (path.startsWith('/events/') || path === '/summits/') ? 'location' : undefined}>Summits<span class="nav-chevron" aria-hidden="true"></span></summary>
+          <summary aria-current={path.startsWith('/events/') || path === '/summits/' ? 'location' : undefined}>Summits<span class="nav-chevron" aria-hidden="true"></span></summary>
           <div class="summit-menu-panel">
             {featuredSummit && eventLinks && <>
               <a href={eventLinks.overview} class="summit-menu-feature"><strong>{featuredSummit.name}</strong><span>{featuredSummit.dates} · {featuredSummit.navigationLocation ?? featuredSummit.city}</span></a>

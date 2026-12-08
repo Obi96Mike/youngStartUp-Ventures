@@ -1,5 +1,22 @@
 # Verification record
 
+## General YSV homepage, light sections and countdown — 8 December 2026
+
+This update supersedes the previous shared-home/current-event canonical model. The homepage is now general YSV content, with a compact West feature in the hero and one body feature. The West overview retains its detailed event content and its own canonical URL. General FAQs lead with who should attend and why.
+
+| Check | Result and scope |
+| --- | --- |
+| Astro diagnostics | 98 files; zero errors, warnings or hints |
+| Standalone build | Passed; no dependency or media additions |
+| Route audit | 40 pages, 41 internal destinations, 246 anchors, 29 referenced assets, 12 lead forms, 160 footer social destinations and 87 requests |
+| Canonicals | Distinct homepage and event URLs; 39 sitemap-eligible pages |
+| Countdown | 14 pure date/state checks passed, including Pacific midnight, DST, current/ended and postponed/cancelled states |
+| Review export | 49 entries, 34 assets and 148 inline-script CSP hashes verified |
+| Worker validation | 106 requests passed, including seven video byte-range cases |
+| Light-section colour checks | Calculated text contrast 16.53:1 primary and 6.84:1 supporting on #F3F1EC; focus colour 8.09:1 |
+
+No rendered-browser, device or screen-reader acceptance was completed in this pass. Existing test-only form boundaries and announcement motion review remain. See [LANDING-REBUILD.md](LANDING-REBUILD.md) for the current content and design specification.
+
 ## Shared current-summit landing — 8 December 2026
 
 | Check | Result and scope |

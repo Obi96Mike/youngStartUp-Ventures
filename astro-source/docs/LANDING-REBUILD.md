@@ -1,73 +1,78 @@
-# Current-summit landing rebuild
+# YSV homepage and event landing
 
-Implemented 8 December 2026 for the YSV review site.
+Updated 8 December 2026. This direction supersedes the earlier shared homepage/current-event overview.
 
-## Visitor journey
+## Homepage purpose
 
-The homepage is the current Venture Summit campaign. The existing `/events/vsw27/` URL renders the same component, stays directly accessible and points its canonical URL to `/`. The sitemap includes the homepage and excludes this duplicate overview. Supporting event routes retain their own content and navigation. No visitor link routes back to the old YSV website or account portal.
+The homepage explains what youngStartup Ventures does across its Venture Summit series: connecting startups, investors and strategic partners through company presentations, investor perspectives and networking. Startups remain the primary audience. Investors and partners have clear participation paths.
 
-| Section | Purpose and content |
-| --- | --- |
-| Hero | Full-width YSV footage, “Where Innovation Meets Capital”, Venture Summit West 2027, May 18–19, Computer History Museum, Silicon Valley, and ticket/application actions |
-| Summit highlights | Two event days; more than 100 Top Innovators sought through selection; one-to-one matchmaking opportunities with Gold/Platinum access |
-| Section navigation | Direct links to founder benefits, presenting, investor community, programme, passes and venue |
-| Matchmaking | Profile, suggested connections and accepted meeting requests, with access requirements stated |
-| Startup presentations | Application invitation and the event’s technology sectors |
-| Investor community | Four real historical New York 2026 portraits, company names and profile dialogs; historical scope stated explicitly |
-| Testimonials | The shared site-wide collection, with existing attributions and context |
-| Programme | Company presentations, investor perspectives and networking, linking to the event programme |
-| Participation | Attend versus apply; qualitative Silver, Gold and Platinum access descriptions |
-| Venue | Actual museum, address and event dates; local travel page and calendar download |
-| Community and partners | YSV’s purpose and opportunities for organisations reaching founders and investors |
-| Questions | Practical participation, matchmaking, roster and accessibility answers |
-| Closing action | “Accelerate Your Capital Raise.”, passes, presentation application and one summit-updates form |
-| Footer | Existing contact, social, privacy, cookie, accessibility and consent-settings destinations |
+The video hero retains “Where Innovation Meets Capital” and general YSV introductory copy. Its main actions are “Explore Venture Summits” and “Present your startup”. Venture Summit West 2027 remains in a compact hero feature with dates, venue, ticket link and a days-to-summit counter, as well as in the top announcement and one contained current-event feature further down the page.
 
-## Visual system
+The remaining homepage sections cover YSV’s purpose, why to attend, who attends, presenting a startup, historical investor profiles, shared testimonials, general FAQs and general updates. The homepage no longer repeats West-specific audience targets, pass tiers, full programme or a standalone venue section.
 
-A dark editorial design uses `#111312` as the base, `#1C2024` for section bands, `#282D33` for testimonial/closing features and `#D70026` for primary actions. Sections vary through photography, typography, space and layout. No decorative eyebrows, gradients, glow effects or ornamental arrows were added. Headline/copy reading widths remain controlled while the hero media spans the browser. Mobile layouts stack and allow the hero to grow with its content.
+## General FAQs
 
-The hero overlay guarantees a sufficiently dark background for the light copy even over a white video frame. Calculated contrast is 6.40:1 for `#F3F1EC` on the worst-case `#575757` overlay result; white on the crimson primary action is 5.36:1. These calculations do not replace rendered-browser review.
+The homepage answers:
+1. Who should attend Venture Summits?
+2. Why should I attend a Venture Summit?
+3. Can I attend without presenting my company?
+4. How can my startup apply to present?
+5. What types of investors take part?
+6. How can I connect with investors and other attendees?
+7. Can sponsors, partners and service providers participate?
+8. Where can I find upcoming summits and ticket information?
 
-## Media and motion
+The general FAQ page also leads with audience and benefits. Copy is adapted from official YSV descriptions and FAQ topics; dates, ticket entitlements, refund terms, prices and individual-edition counts are not generalized across the series.
 
-See [LANDING-MEDIA.md](LANDING-MEDIA.md) for official source provenance and dimensions. Desktop and mobile clips total 2.35 MB; a device selects one variant. The poster loads first and every essential message remains in HTML. Reduced motion and Save-Data suppress automatic video loading. A compact native play/pause control permits explicit playback; user Pause persists through viewport and tab-visibility changes. Background playback pauses out of view. Errors retain the still image.
-
-The review Worker serves local MP4 files with their correct content type and supports single byte ranges for loading/seek behaviour. No third-party video player is embedded.
-
-The previously approved scrolling announcement retains its hover/focus/reduced-motion behaviour. Its lack of a persistent explicit pause mechanism remains a WCAG 2.2.2 review item; this landing work does not claim complete WCAG conformance.
-
-## Content boundaries
-
-Primary sources:
-- https://youngstartup.com/
+Sources reviewed:
+- https://youngstartup.com/about-us
+- https://youngstartup.com/events/nyvs26/faq
+- https://www.youngstartup.com/upcoming/startups
 - https://youngstartup.com/events/vsw27/
-- https://youngstartup.com/events/vsw27/registration
 
-Design references:
-- https://techbbq.dk/
-- https://www.bitsandpretzels.com/
-- https://websummit.com/
+## Light and dark section rhythm
 
-The references inform event-first hierarchy, founder participation paths, human imagery and readable practical information. No measured conversion improvement is claimed.
+| Area | Treatment |
+| --- | --- |
+| Header and full-width video hero | Dark with light text and crimson actions |
+| YSV introduction | Warm white #F3F1EC |
+| Current summit feature and benefits | Dark / charcoal |
+| Who should attend | Warm white #F3F1EC |
+| Startup and investor community | Dark |
+| Shared testimonials | Graphite #282D33 |
+| General FAQs | Warm white #F3F1EC |
+| Closing action and footer | Graphite / dark |
 
-The 100+ value is a selection target, not a confirmed roster. Audience totals, meetings totals, AUM claims, exact countdowns and conflicting pass quantities/prices are not repeated on this landing. Matchmaking depends on acceptance and availability. Investor listings and footage are historical community proof. A ticket does not promise a presentation slot, meeting or investment.
+Light sections scope their text and focus colours: #111312 primary text, #4D5456 supporting text, #C7CBC7 separators and #8E1726 focus/hover. Calculated contrast on warm white is 16.53:1 for primary text, 6.84:1 for supporting text and 8.09:1 for focus colour. These calculations do not establish complete rendered accessibility conformance.
 
-The West recent-investor collection currently has no portraits. This landing therefore uses verified historical New York 2026 portraits with explicit context. Standalone company-logo files are still needed; the profile component retains its existing firm-initial fallback where unavailable. Replace historical selections only when current participant details and approved assets are supplied.
+No decorative eyebrows or generic photograph captions appear on the landing pages. “Scenes from past Venture Summits” was removed from the hero. Testimonial attributions and historical investor context remain because they identify the evidence being shown.
 
-## Content maintenance
+## Countdown and media
 
-- Event facts: `src/data/site.ts`
-- Current-edition landing copy: `src/data/landing-content.ts`
-- Shared testimonial feed: `src/data/testimonials.json`
-- Profile details and optional logos: `src/data/investor-profile-details.json`
-- Page body: `src/components/CurrentSummitLanding.astro`
-- Video hero and behaviour: `src/components/HomeHero.astro`, `src/scripts/hero-video.ts`
+The countdown measures calendar days in the event’s timezone. It does not assume an unverified opening hour. It renders on the server and updates in the browser without animated ticking or live-region announcements. Opening-day, in-progress, ended, postponed and cancelled states are handled explicitly.
 
-Each future featured edition needs reviewed landing copy before it is made current. SSR sitemap helpers resolve the current campaign per request; the exported review remains a dated snapshot and requires a new build for a campaign rollover.
+The existing locally hosted desktop/mobile clips and motion controls remain; see LANDING-MEDIA.md. Reduced motion and Save-Data avoid automatic video loading. User Pause persists through viewport and visibility changes. The video falls back to the still image on error. No third-party player is embedded.
 
-## Verification and remaining acceptance
+The announcement strip retains its user-requested hover/focus/reduced-motion behaviour. Its missing persistent pause mechanism remains a WCAG 2.2.2 review item. This update is not a full WCAG conformance claim.
 
-Astro diagnostics passed for 95 files with no errors, warnings or hints. The standalone build and 40-page route audit passed: 252 anchors, 12 forms, 160 footer social links and zero old-site navigation anchors. The export includes 49 page/endpoint entries, 33 assets and 146 verified inline-script CSP hashes. The Worker check passed 105 requests, including seven media-range cases. Fifteen focused motion-behaviour assertions passed against the actual script using mocked DOM/media events. Active/ended campaign canonical and sitemap checks passed.
+## Routes and SEO
 
-No rendered-browser, real-device playback or assistive-technology acceptance was completed in this pass. The preview validates fictional form entries without saving, sending or creating subscriptions, accounts, purchased passes or applications. Final production work includes confirmed pass prices/quantities, the West 2027 roster and logos, approved media, real commercial connections and device/accessibility acceptance.
+The homepage and Venture Summit West overview have separate content, titles and self-referencing canonical URLs. The homepage carries YSV organisation metadata; the event overview carries Event metadata with its own URL. Summit overview links resolve to `/events/{id}/` throughout the rebuilt UI. There are 40 declared public routes and 39 sitemap-eligible routes; the signup design preview remains excluded. The review site remains noindexed.
+
+## Maintenance
+
+- Brand homepage body: `src/components/BrandLanding.astro`
+- General FAQs and event facts: `src/data/site.ts`
+- Shared video hero: `src/components/HomeHero.astro`
+- Countdown: `src/components/SummitCountdown.astro` and `src/lib/summit-countdown.ts`
+- Detailed current-event landing: `src/components/CurrentSummitLanding.astro` and `src/data/landing-content.ts`
+- Testimonials: `src/data/testimonials.json`
+- Investor details/assets: `src/data/investor-profile-details.json`
+
+Historical investor profiles remain explicitly identified. Confirmed current-edition portraits, company logos and participation details can replace them when supplied. Forms remain validation-only in the review, without purchases, account creation, message delivery or subscriptions.
+
+## Verification
+
+Astro diagnostics: 98 files, zero errors/warnings/hints. Standalone build passed. Route audit: 40 pages, 246 anchors, 12 forms, 160 footer social destinations and zero old-site navigation links. Review export: 49 page/endpoint entries, 34 assets, 148 verified inline-script CSP hashes. Worker validation: 106 requests passed, including seven video-range cases. Fourteen pure countdown date/state checks passed, including Pacific midnight, DST and event lifecycle states.
+
+Source review found no light-on-light text conflicts in the new white sections. Rendered-browser, real-device playback and assistive-technology acceptance remain pending.

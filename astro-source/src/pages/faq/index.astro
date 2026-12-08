@@ -1,10 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import FAQ from '../../components/FAQ.astro';
+import { generalFaqs } from '../../data/site';
 ---
 
 <BaseLayout title="Venture Summit FAQs | youngStartup Ventures" description="Answers about attending a Venture Summit, applying to present, meeting access, passes, travel, investor participation and partnerships.">
-  <PageHero title="Find the right next step" intro="Get answers about attending, presenting, investor participation, partnerships and practical event planning." />
+  <PageHero title="Your questions about Venture Summits" intro="Find out who attends, why to join and how to take part in the youngStartup Ventures community." />
+
+  <section class="container section-tight" id="about-summits" aria-label="About the Venture Summit experience"><FAQ items={generalFaqs.slice(0,2)} /></section>
 
   <nav class="container section-tight" aria-label="Frequently asked question topics">
     <p><a href="#startup-attendance">Startup attendance</a> · <a href="#presenting">Presenting</a> · <a href="#investor-meetings">Investor meetings</a> · <a href="#passes">Passes and policies</a> · <a href="#travel">Travel and accessibility</a> · <a href="#other-participation">Other participation</a></p>

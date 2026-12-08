@@ -1,0 +1,54 @@
+---
+import type { Summit } from '../data/site';
+import { getSummitCountdown } from '../lib/summit-countdown';
+interface Props { event: Summit; }
+const { event } = Astro.props;
+const state = getSummitCountdown(event);
+---
+
+<div class="summit-countdown" data-summit-countdown data-start-date={event.startDate} data-end-date={event.endDate} data-event-timezone={event.timezone} data-event-status={event.status} data-countdown-phase={state.phase}>
+  <p class="countdown-value" aria-live="off"><strong data-countdown-days hidden={state.days === null}>{state.days ?? ''}</strong>{' '}<span data-countdown-label>{state.label}</span></p>
+  <a class="countdown-next" href="/summits/" data-countdown-next hidden={state.phase !== 'ended'}>Explore upcoming summits</a>
+</div>
+
+<script>
+  import { getSummitCountdown, type CountdownEvent } from '../lib/summit-countdown';
+
+  const counters = [...document.querySelectorAll<HTMLElement>('[data-summit-countdown]')].flatMap(element => {
+    const { startDate, endDate, eventTimezone: timezone, eventStatus: status } = element.dataset;
+    const days = element.querySelector<HTMLElement>('[data-countdown-days]');
+    const label = element.querySelector<HTMLElement>('[data-countdown-label]');
+    const next = element.querySelector<HTMLAnchorElement>('[data-countdown-next]');
+    if (!startDate || !endDate || !timezone || !status || !days || !label || !next) return [];
+    if (!['upcoming', 'past', 'postponed', 'cancelled'].includes(status)) return [];
+    const event: CountdownEvent = { startDate, endDate, timezone, status: status as CountdownEvent['status'] };
+    return [{ element, event, days, label, next }];
+  });
+
+  const updateCountdowns = () => {
+    const now = new Date();
+    for (const { element, event, days, label, next } of counters) {
+      const state = getSummitCountdown(event, now);
+      const value = state.days === null ? '' : String(state.days);
+      if (days.textContent !== value) days.textContent = value;
+      days.hidden = state.days === null;
+      if (label.textContent !== state.label) label.textContent = state.label;
+      next.hidden = state.phase !== 'ended';
+      element.dataset.countdownPhase = state.phase;
+    }
+  };
+  if (counters.length) {
+    updateCountdowns();
+    window.addEventListener('pageshow', updateCountdowns);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) updateCountdowns(); });
+    window.setInterval(() => { if (!document.hidden) updateCountdowns(); }, 60_000);
+  }
+</script>
+
+<style>
+  .summit-countdown { color: #f3f1ec; }
+  .countdown-value { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45em; margin: 0; color: #f3f1ec; font-size: 1rem; line-height: 1.4; }
+  .countdown-value strong { font-size: 2rem; font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .countdown-next { display: inline-flex; align-items: center; min-height: 44px; color: #f3f1ec; font-size: .9375rem; text-underline-offset: 5px; }
+  .countdown-next:hover { text-decoration-thickness: 2px; }
+</style>

@@ -1,10 +1,10 @@
-import { getFeaturedSummit, type Summit } from './site';
+import type { Summit } from './site';
 
 /** One edition-specific destination map for the header, event navigation and journey. */
 export function summitLinks(event: Summit) {
   const base = `/events/${event.id}/`;
   return {
-    overview: event.id === getFeaturedSummit()?.id ? '/' : base,
+    overview: base,
     startups: `${base}startups/`,
     people: `${base}speakers/`,
     agenda: `${base}agenda/`,

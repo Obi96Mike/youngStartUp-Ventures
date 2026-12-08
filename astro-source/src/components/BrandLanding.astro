@@ -1,0 +1,251 @@
+---
+import HomeHero from './HomeHero.astro';
+import PersonCards from './PersonCards.astro';
+import Testimonials from './Testimonials.astro';
+import FAQ from './FAQ.astro';
+import LeadForm from './LeadForm.astro';
+import { generalFaqs, type Summit } from '../data/site';
+import { summitLinks } from '../data/navigation';
+import { historicalInvestorProfiles } from '../data/investor-profiles';
+
+interface Props { event?: Summit; }
+const { event } = Astro.props;
+const eventLinks = event ? summitLinks(event) : undefined;
+const benefits = [
+  { title: 'Meet the investment community.', text: 'Meet members of the investment community and start conversations around your company, your market and your next stage of growth.' },
+  { title: 'Bring your company into focus.', text: 'Introduce your company to founders, investors and potential partners. Selected startups can also share their story through company presentations.' },
+  { title: 'Learn from investor perspectives.', text: 'Explore perspectives on emerging technology, investment opportunities and the questions shaping the venture market.' },
+  { title: 'Build relationships beyond the stage.', text: 'Get to know emerging companies, exchange ideas with other founders and explore opportunities for collaboration.' },
+];
+---
+
+<div class="brand-landing">
+  <HomeHero featuredEvent={event} />
+
+  <section class="brand-section brand-introduction brand-light" aria-labelledby="ysv-purpose-heading">
+    <div class="brand-container introduction-layout">
+      <h2 id="ysv-purpose-heading">We host Venture Summits that drive innovation and investment.</h2>
+      <div><p class="brand-intro">youngStartup Ventures brings founders, investors and strategic partners together around the companies shaping what comes next.</p><p>Our summits combine startup presentations, investor perspectives and opportunities to make meaningful connections. Whether you are building a business, exploring investments or supporting the startup community, there is a way to take part.</p><a class="text-link" href="/about-us/">Get to know youngStartup</a></div>
+    </div>
+  </section>
+
+  {event && eventLinks && <section class="featured-summit" id="next-summit" aria-labelledby="featured-summit-heading">
+    <div class="brand-container">
+      <div class="featured-summit-inner">
+        <div class="featured-summit-copy">
+          <h2 id="featured-summit-heading">{event.name}</h2>
+          <p class="featured-summit-facts"><span>{event.dates}</span><span>{event.venue} · {event.navigationLocation ?? event.city}</span></p>
+          <p>Join the community at our next summit. Explore the programme, participation options and practical details for this edition.</p>
+        </div>
+        <div class="featured-summit-actions"><a class="button" href={eventLinks.overview}>Explore this summit</a><a class="text-link" href={eventLinks.tickets}>Get tickets</a><a class="text-link" href="/summits/">View all summits</a></div>
+      </div>
+    </div>
+  </section>}
+
+  <section class="brand-section why-attend-section" id="why-attend" aria-labelledby="why-attend-heading">
+    <div class="brand-container">
+      <div class="brand-section-head"><h2 id="why-attend-heading">Why attend a Venture Summit?</h2><p>Make time for the people, ideas and conversations that can help move your business forward.</p></div>
+      <div class="benefits-layout" id="meetings">
+        <figure class="brand-photo benefits-photo"><img src="/images/matchmaking-D3nMfirn.webp" alt="Two Venture Summit participants having a conversation beside a window" width="1716" height="1144" loading="lazy" decoding="async" /></figure>
+        <div class="benefits-list">
+          {benefits.map(benefit => <article><h3>{benefit.title}</h3><p>{benefit.text}</p></article>)}
+          <p class="brand-note">Networking formats and meeting tools vary by summit and participation option. Explore the details of the edition you plan to attend.</p>
+          <a class="text-link" href="/summits/">Find your next summit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="brand-section audience-section brand-light" id="who-attends" aria-labelledby="who-attends-heading">
+    <div class="brand-container">
+      <div class="brand-section-head"><h2 id="who-attends-heading">A community built around startups.</h2><p>Different perspectives come together with a shared interest in innovation, investment and business growth.</p></div>
+      <div class="audience-grid">
+        <article class="founder-audience"><h3>Founders &amp; startups</h3><p>Build your network, learn from investor perspectives and explore opportunities to introduce your company. Attend the summit or apply to be considered for a presentation.</p><a class="text-link" href="/startups/">Explore startup participation</a></article>
+        <article><h3>Investors</h3><p>Discover emerging businesses and connect with founders and fellow investors. The venture community includes VCs, corporate VCs, angel investors and family offices.</p><a class="text-link" href="/investors/">Explore investor participation</a></article>
+        <article><h3>Partners &amp; sponsors</h3><p>Introduce your services, expertise and opportunities to founders and investors. Explore ways to build relationships with the people your organisation supports.</p><a class="text-link" href="/partners/">Explore partnerships</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="brand-section startup-section" id="startup-presentations" aria-labelledby="startup-heading">
+    <div class="brand-container startup-layout">
+      <div class="startup-copy"><h2 id="startup-heading">Put your startup in the conversation.</h2><p class="brand-intro">Bring the business you are building to an audience of investors and the wider venture community.</p><p>Explore our startup programmes and apply to be considered for a Top Innovator presentation. Share your company’s story, introduce your technology and help others understand the opportunity you see.</p><p class="brand-note">Presentation opportunities are subject to the selected summit’s application and review process.</p><div class="brand-actions"><a class="button" href="/startups/apply/">Apply to present</a><a class="text-link" href="/startups/">Explore the startup experience</a></div></div>
+      <figure class="brand-photo startup-photo"><img src="/images/who-we-are.4f4e329cc967608320c1.webp" alt="A speaker addressing a seated audience at a youngStartup Ventures event" width="972" height="589" loading="lazy" decoding="async" /></figure>
+    </div>
+  </section>
+
+  <section class="brand-section investors-section" id="community-investors" aria-labelledby="community-investors-heading">
+    <div class="brand-container">
+      <div class="brand-section-head"><h2 id="community-investors-heading">Get to know the investment community.</h2><div><p>Explore people and firms featured across youngStartup Ventures. These profiles are drawn from the New York Venture Summit 2026 listings.</p><a class="text-link" href="/investors/">Meet the investor community</a></div></div>
+      <PersonCards people={historicalInvestorProfiles} limit={4} columns={4} id="home-investor-profiles" />
+      <p class="brand-note investor-proof-note">Names, firms and roles reflect the historical listings. Check the chosen summit’s investor and speaker information for that edition’s participants.</p>
+    </div>
+  </section>
+
+  <div class="brand-testimonials"><Testimonials placement="home" limit={3} id="testimonials" title="Connections that stay with you." intro="Founders and investors share their experiences across the youngStartup Ventures community." /></div>
+
+  <section class="brand-section brand-faq brand-light" id="questions" aria-labelledby="home-faq-heading">
+    <div class="brand-container faq-layout">
+      <div><h2 id="home-faq-heading">Your questions about Venture Summits.</h2><p>Who you will meet, what you can take part in and how to make the most of the experience.</p><div class="faq-links"><a class="text-link" href="/faq/">Explore all FAQs</a><a class="text-link" href="/contact-us/">Contact the team</a></div></div>
+      <FAQ items={generalFaqs} />
+    </div>
+  </section>
+
+  <section class="brand-section brand-updates" id="updates" aria-labelledby="home-closing-heading">
+    <div class="brand-container closing-layout">
+      <div class="closing-copy"><h2 id="home-closing-heading">Accelerate Your Capital Raise.</h2><p class="brand-intro">Meet the venture community, share what you are building and start your next conversation.</p><div class="brand-actions"><a class="button" href="/summits/">Explore Venture Summits</a><a class="button button-secondary" href="/startups/apply/">Apply to present</a></div><p class="closing-updates-copy">Stay connected with upcoming summits, presentation opportunities and the updates that matter to your company.</p></div>
+      <LeadForm kind="updates" heading="Stay connected to youngStartup." defaultEvent="general" defaultIntent="general" />
+    </div>
+  </section>
+</div>
+
+<style>
+  .brand-landing { --brand-muted: #c5c9cb; --brand-line: #3c4247; --brand-charcoal: #1c2024; --brand-graphite: #282d33; background: #111312; }
+  .brand-container { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: clamp(24px, 4vw, 64px); }
+  .brand-section { padding-block: clamp(68px, 7.3vw, 112px); }
+  .brand-section h2 { max-width: 760px; margin: 0 0 26px; font-size: clamp(2.3rem, 4.15vw, 3.85rem); line-height: 1.09; font-weight: 550; letter-spacing: -.055em; text-wrap: balance; }
+  .brand-section h3 { margin: 0 0 12px; font-size: 1.5rem; line-height: 1.22; letter-spacing: -.025em; font-weight: 550; }
+  .brand-section p { font-size: 1.0625rem; color: var(--brand-muted); line-height: 1.75; }
+  .brand-section .brand-intro { font-size: 1.1875rem; line-height: 1.7; color: #e3e4e1; }
+  .brand-section .brand-note { font-size: .9375rem; line-height: 1.65; }
+  .brand-section-head { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(36px, 7vw, 110px); align-items: end; margin-bottom: 48px; }
+  .brand-section-head h2, .brand-section-head p { margin-bottom: 0; }
+  .brand-section-head p { max-width: 530px; }
+  .brand-section-head > div > .text-link { margin-top: 16px; }
+  .brand-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 25px; margin-top: 28px; }
+  .brand-section .button, .featured-summit .button { min-height: 52px; padding: 14px 23px; border-radius: 3px; font-size: 1rem; }
+  .brand-section .button:not(.button-secondary), .featured-summit .button, .brand-updates :global(.lead-submit) { border-color: #d70026; background: #d70026; color: #fff; }
+  .brand-section .button:not(.button-secondary):hover, .featured-summit .button:hover, .brand-updates :global(.lead-submit:hover) { background: #b80021; border-color: #b80021; }
+  .brand-section .button-secondary { border-color: #858b90; background: transparent; }
+  .brand-section .button-secondary:hover { background: #282d33; border-color: #c5c9cb; }
+  .brand-section .text-link, .featured-summit .text-link { color: #f3f1ec; min-height: 44px; display: inline-flex; align-items: center; font-size: 1rem; }
+  .brand-photo { margin: 0; }
+  .brand-photo img { width: 100%; object-fit: cover; }
+
+  .brand-section.brand-light { --bg: #f3f1ec; --surface: #e8e6e0; --surface-2: #dedfd9; --text: #111312; --muted: #4d5456; --soft: #4d5456; --line: #c7cbc7; --focus: #8e1726; --accent: #8e1726; --brand-muted: #4d5456; --brand-line: #c7cbc7; color-scheme: light; color: var(--text); background: var(--bg); }
+  .brand-section.brand-light h2, .brand-section.brand-light h3, .brand-section.brand-light .brand-intro, .brand-section.brand-light .text-link { color: #111312; }
+  .brand-section.brand-light .text-link:hover { color: #8e1726; }
+  .brand-light :global(:focus-visible) { outline-color: #8e1726; }
+
+  .brand-introduction { padding-bottom: 64px; }
+  .introduction-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(40px, 8vw, 120px); align-items: start; }
+  .introduction-layout h2 { font-size: clamp(2.2rem, 3.6vw, 3.4rem); margin: 0; }
+  .introduction-layout p { max-width: 610px; }
+  .introduction-layout .text-link { margin-top: 4px; }
+  .featured-summit { padding-bottom: 12px; }
+  .featured-summit-inner { display: grid; grid-template-columns: 1fr auto; gap: 32px 56px; align-items: center; padding: 34px 40px; background: var(--brand-charcoal); border: 1px solid var(--brand-line); }
+  .featured-summit h2 { font-size: clamp(1.7rem, 2.7vw, 2.35rem); line-height: 1.2; letter-spacing: -.035em; margin: 0 0 12px; }
+  .featured-summit p { max-width: 770px; margin: 0; color: var(--brand-muted); font-size: 1rem; line-height: 1.65; }
+  .featured-summit .featured-summit-facts { display: flex; flex-wrap: wrap; gap: 5px 22px; color: #f3f1ec; margin-bottom: 12px; }
+  .featured-summit-actions { display: flex; flex-direction: column; align-items: stretch; min-width: 192px; gap: 4px; }
+  .featured-summit-actions .text-link { align-self: center; }
+
+  .benefits-layout { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(36px, 7vw, 110px); align-items: start; }
+  .benefits-photo img { aspect-ratio: .92; object-position: 54% center; }
+  .benefits-list article { padding: 22px 0; border-bottom: 1px solid var(--brand-line); }
+  .benefits-list article:first-child { padding-top: 0; }
+  .benefits-list h3 { font-size: 1.375rem; }
+  .benefits-list article p { margin: 0; }
+  .benefits-list .brand-note { margin: 22px 0 10px; }
+  .audience-section { border-block: 1px solid var(--brand-line); }
+  .audience-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 34px; border-top: 1px solid var(--brand-line); padding-top: 32px; }
+  .audience-grid article { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .audience-grid article + article { padding-left: 34px; border-left: 1px solid var(--brand-line); }
+  .audience-grid h3 { font-size: 1.5rem; }
+  .audience-grid p { margin-bottom: 16px; }
+  .audience-grid .text-link { margin-top: auto; }
+
+  .startup-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(36px, 7vw, 110px); align-items: center; }
+  .startup-copy > p { max-width: 630px; }
+  .startup-photo img { aspect-ratio: 1.08; object-position: 45% center; }
+  .investors-section { padding-top: 0; padding-bottom: 84px; }
+  .investors-section :global(.person-profile-card) { background: #1c2024; border-color: #3c4247; border-radius: 2px; }
+  .investors-section :global(.person-portrait) { background: #282d33; border-color: #3c4247; border-radius: 1px 1px 0 0; }
+  .investor-proof-note { max-width: 920px; margin: 24px 0 0; }
+  .brand-testimonials { background: var(--brand-graphite); }
+  .brand-testimonials :global(.testimonials-section) { border-color: #48505a; padding-block: 88px; }
+  .brand-testimonials :global(.container) { max-width: 1440px; padding-inline: clamp(24px, 4vw, 64px); }
+  .brand-testimonials :global(.section-head) { align-items: start; gap: 52px; margin-bottom: 42px; }
+  .brand-testimonials :global(.section-head h2) { max-width: 650px; font-size: clamp(2.3rem, 3.8vw, 3.5rem); line-height: 1.1; letter-spacing: -.05em; }
+  .brand-testimonials :global(.section-head p) { color: #cbd0d3; font-size: 1.0625rem; }
+  .brand-testimonials :global(.testimonials-list > li) { border-color: #5a626b; }
+  .brand-testimonials :global(.testimonial blockquote p), .brand-testimonials :global(.testimonial-summary) { font-size: 1.375rem; line-height: 1.55; }
+  .brand-testimonials :global(.proof-note), .brand-testimonials :global(.testimonial-source), .brand-testimonials :global(.testimonial-attribution span) { color: #c5c9cb; }
+
+  .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 7vw, 100px); }
+  .faq-layout > div > p { max-width: 370px; }
+  .faq-links { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 24px; }
+  .brand-faq :global(.faq-list), .brand-faq :global(.faq-list details) { border-color: var(--brand-line); }
+  .brand-faq :global(.faq-list summary) { font-size: 1.0625rem; padding-block: 24px; color: var(--text); }
+  .brand-faq :global(.faq-answer), .brand-faq :global(.faq-answer p) { font-size: 1rem; color: var(--brand-muted); }
+  .brand-faq :global(.faq-symbol::before), .brand-faq :global(.faq-symbol::after) { background: var(--text); }
+  .brand-updates { background: var(--brand-graphite); border-top: 1px solid #48505a; }
+  .closing-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 100px); align-items: start; }
+  .closing-copy h2 { max-width: 600px; font-size: clamp(2.8rem, 4.8vw, 4.6rem); }
+  .closing-copy .closing-updates-copy { margin: 34px 0 0; max-width: 490px; font-size: 1rem; }
+  .brand-updates :global(.lead-panel) { background: #1c2024; border-color: #4b535b; margin: 0; }
+  .brand-updates :global(.lead-panel h2) { font-size: clamp(1.65rem, 2.4vw, 2.1rem); line-height: 1.2; }
+  .brand-updates :global(.lead-submit > span[aria-hidden]) { display: none; }
+  .brand-updates :global(.lead-panel input), .brand-updates :global(.lead-panel select) { background: #111312; }
+
+  @media (max-width: 1050px) {
+    .introduction-layout, .brand-section-head, .benefits-layout, .startup-layout, .faq-layout, .closing-layout { gap: 40px; }
+    .audience-grid { gap: 24px; }
+    .audience-grid article + article { padding-left: 24px; }
+    .audience-grid h3 { font-size: 1.35rem; }
+    .featured-summit-inner { gap: 30px; padding: 30px; }
+    .benefits-photo img { aspect-ratio: .75; }
+    .brand-section .brand-actions { gap: 13px; }
+    .brand-section .button { padding-inline: 18px; }
+    .investors-section :global(.person-cards-list.person-cards-four) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 800px) {
+    .brand-section { padding-block: 68px; }
+    .brand-section h2 { font-size: clamp(2.25rem, 6vw, 3.4rem); }
+    .introduction-layout, .brand-section-head, .featured-summit-inner, .benefits-layout, .startup-layout, .faq-layout, .closing-layout { grid-template-columns: 1fr; gap: 30px; }
+    .brand-introduction { padding-bottom: 38px; }
+    .brand-section-head { margin-bottom: 34px; }
+    .brand-section-head p { max-width: 680px; }
+    .featured-summit-actions { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px 24px; }
+    .featured-summit-actions .text-link { align-self: auto; }
+    .benefits-photo img { aspect-ratio: 1.5; }
+    .audience-grid { grid-template-columns: 1fr; gap: 0; padding-top: 0; }
+    .audience-grid article { padding-block: 28px; }
+    .audience-grid article + article { padding-left: 0; border-left: 0; border-top: 1px solid var(--brand-line); }
+    .audience-grid article:last-child { padding-bottom: 0; }
+    .audience-grid h3 { font-size: 1.5rem; }
+    .startup-photo img { aspect-ratio: 1.7; }
+    .investors-section { padding-top: 0; }
+    .brand-testimonials :global(.testimonials-section) { padding-block: 68px; }
+    .brand-testimonials :global(.section-head) { gap: 22px; }
+    .brand-testimonials :global(.testimonial blockquote p), .brand-testimonials :global(.testimonial-summary) { font-size: 1.25rem; }
+    .faq-links { flex-direction: row; flex-wrap: wrap; gap: 4px 22px; margin-top: 10px; }
+    .closing-copy h2 { font-size: clamp(2.65rem, 7vw, 4rem); }
+    .closing-layout { gap: 38px; }
+  }
+  @media (max-width: 520px) {
+    .brand-container { padding-inline: 20px; }
+    .brand-section { padding-block: 56px; }
+    .brand-section h2 { font-size: 2.4rem; letter-spacing: -.05em; }
+    .brand-section h3 { font-size: 1.35rem; }
+    .brand-section p, .brand-section .brand-intro { font-size: 1rem; }
+    .brand-introduction { padding-bottom: 32px; }
+    .featured-summit-inner { padding: 24px; gap: 22px; }
+    .featured-summit h2 { font-size: 1.75rem; }
+    .featured-summit .featured-summit-facts { display: grid; gap: 8px; }
+    .featured-summit-actions { gap: 8px 22px; }
+    .featured-summit-actions .button { width: 100%; }
+    .brand-section .brand-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+    .brand-section .brand-actions .text-link { align-self: flex-start; }
+    .benefits-photo img { aspect-ratio: 1.2; }
+    .startup-photo img { aspect-ratio: 1.3; }
+    .investors-section { padding-top: 0; }
+    .investors-section :global(.person-cards-list.person-cards-four) { grid-template-columns: 1fr; }
+    .brand-testimonials :global(.container) { padding-inline: 20px; }
+    .brand-testimonials :global(.testimonials-section) { padding-block: 56px; }
+    .brand-testimonials :global(.section-head h2) { font-size: 2.4rem; }
+    .brand-faq :global(.faq-list summary) { font-size: 1rem; }
+    .closing-copy h2 { font-size: 2.75rem; }
+    .closing-copy .closing-updates-copy { margin-top: 26px; }
+  }
+</style>
