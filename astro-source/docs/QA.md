@@ -1,5 +1,11 @@
 # Verification record
 
+## More visible scroll trigger for the impact metrics — 8 December 2026
+
+Following the owner's clarification, the observer now watches each numeral directly and starts at 75% visibility. This replaces the earlier 40% threshold on the surrounding metric box. The one-second count-up, once-per-page-load behavior, static final-value fallback, reduced-motion handling and individual mobile entries are retained. No extra scroll gate, timer control or layout change was introduced.
+
+Astro diagnostics passed for 117 files without errors, warnings or hints. Six focused controller scenarios passed, including observing the actual numeral, waiting at 74% and starting at 75%, finalizing and unobserving the correct target, independent mobile entries, viewport exit/no replay, hidden-tab/blur behavior, reduced-motion changes and duplicate initialization. The build, 50-entry export and Worker build passed with 172 verified inline-script CSP hashes. Three focused Worker requests confirmed the updated controller on both home routes, four exact targets, four photos, no added buttons and 36 VC firms; About-page figures remain static. Source review endorsed the narrower trigger. Rendered browser and mobile-device acceptance remain pending.
+
 ## Scroll-triggered impact statistics — 8 December 2026
 
 The four homepage impact metrics now count from zero to their published totals over one second, once per page load. Each statistic starts independently at 40% visibility, preserving the second row's entrance on mobile. The large 25+ history figure stays static. Final totals are present in initial HTML and remain the single accessible value; changing numerals and width reserves are hidden from assistive technology. Plus signs retain their position. Reduced-motion preferences bypass the effect. Leaving the viewport, page visibility changes, blur and pagehide settle active counters without consuming unseen metrics. The About page retains static numbers.

@@ -6,7 +6,6 @@ function initialiseImpactCountup() {
   if (motion.matches) return;
 
   interface Counter {
-    element: HTMLElement;
     number: HTMLElement;
     target: number;
     final: string;
@@ -19,6 +18,7 @@ function initialiseImpactCountup() {
   const counters = new Map<Element, Counter>();
   const formatter = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
   const duration = 1000;
+  const visibilityThreshold = .75;
   let observer: IntersectionObserver | null = null;
 
   document.querySelectorAll<HTMLElement>('[data-impact-countup]').forEach(group => {
@@ -31,8 +31,8 @@ function initialiseImpactCountup() {
       if (!/^\d+$/.test(rawTarget)) return;
       const target = Number(rawTarget);
       if (!Number.isSafeInteger(target) || target < 0) return;
-      counters.set(element, {
-        element, number, target,
+      counters.set(number, {
+        number, target,
         final: number.dataset.impactFinal ?? formatter.format(target),
         inView: false, started: false, finished: false, frame: null,
       });
@@ -45,7 +45,7 @@ function initialiseImpactCountup() {
     counter.frame = null;
     counter.number.textContent = counter.final;
     counter.finished = true;
-    observer?.unobserve(counter.element);
+    observer?.unobserve(counter.number);
   }
 
   function start(counter: Counter) {
@@ -75,12 +75,14 @@ function initialiseImpactCountup() {
     for (const entry of entries) {
       const counter = counters.get(entry.target);
       if (!counter || counter.finished) continue;
-      counter.inView = entry.isIntersecting && entry.intersectionRatio >= .4;
+      counter.inView = entry.isIntersecting && entry.intersectionRatio >= visibilityThreshold;
       if (!entry.isIntersecting && counter.started) finish(counter);
       else if (counter.inView) start(counter);
     }
-  }, { threshold: [0, .4] });
-  counters.forEach(counter => observer?.observe(counter.element));
+  }, { threshold: [0, visibilityThreshold] });
+  // Watch the numerals themselves, so the count starts when they are clearly
+  // visible during scrolling rather than when their surrounding box enters.
+  counters.forEach(counter => observer?.observe(counter.number));
 
   function finishStarted() {
     counters.forEach(counter => { if (counter.started && !counter.finished) finish(counter); });
