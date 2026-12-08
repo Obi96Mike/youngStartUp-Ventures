@@ -1,0 +1,17 @@
+---
+interface Props { name: 'linkedin' | 'youtube' | 'facebook' | 'instagram'; }
+const { name } = Astro.props;
+---
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+  {name === 'linkedin' && <>
+    <circle cx="5.2" cy="5.2" r="1.8" fill="currentColor" />
+    <path d="M3.6 8.4h3.2V21H3.6zM9.4 8.4h3.1v1.7c.7-1.1 1.8-2 3.7-2 3.4 0 4.8 2.2 4.8 5.5V21h-3.3v-6.5c0-2-.6-3.2-2.3-3.2-1.9 0-2.7 1.4-2.7 3.2V21H9.4V8.4Z" fill="currentColor" />
+  </>}
+  {name === 'youtube' && <path fill-rule="evenodd" clip-rule="evenodd" d="M20.8 5.4c.8.2 1.4.8 1.6 1.6.5 1.6.5 5 .5 5s0 3.4-.5 5c-.2.8-.8 1.4-1.6 1.6C19.2 19 12 19 12 19s-7.2 0-8.8-.4c-.8-.2-1.4-.8-1.6-1.6-.5-1.6-.5-5-.5-5s0-3.4.5-5c.2-.8.8-1.4 1.6-1.6C4.8 5 12 5 12 5s7.2 0 8.8.4ZM9.8 15.6l6-3.6-6-3.6v7.2Z" fill="currentColor" />}
+  {name === 'facebook' && <path d="M14.2 22v-9.1h3.1l.5-3.6h-3.6V7c0-1 .3-1.7 1.8-1.7h2V2.1A25 25 0 0 0 15.1 2c-2.9 0-4.9 1.7-4.9 4.9v2.4H7v3.6h3.2V22h4Z" fill="currentColor" />}
+  {name === 'instagram' && <>
+    <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2" />
+    <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2" />
+    <circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" />
+  </>}
+</svg>

@@ -1,5 +1,26 @@
 # Verification record
 
+## Audience FAQs, social icons, timed countdown and homepage interaction — 8 December 2026
+
+This pass follows the owner's request for audience-specific FAQs, four icon-only social links, a four-unit hero countdown and more homepage interactivity inspired by TechBBQ and Slush. The approved working countdown target is 18 May 2027 at 4:00 p.m. Pacific, visibly labelled planned. Event schema and calendar reminders remain date-only.
+
+| Check | Result and scope |
+| --- | --- |
+| Astro diagnostics | 106 files; zero errors, warnings or hints |
+| Standalone build | Passed; no dependency or media additions |
+| Built-handler route audit | 40 pages, 41 internal destinations, 258 anchors, 29 referenced assets, 12 forms, 160 footer social destinations and 87 requests; zero navigation anchors to the legacy YSV site |
+| Countdown | 26 pure date/state checks and four extracted-controller checks passed, including explicit offset, before/after opening, pause, resume, page visibility and focus on expiry |
+| Audience FAQs | 18 focused actual-script mock-DOM checks passed, including tab keyboard interaction, deep links, disclosure opening, query preservation and focus recovery |
+| Audience paths | 16 focused mock-DOM checks passed, including responsive orientation, selection, deep links and initialization safeguards |
+| Testimonials | Focused controller checks passed for quiet initialization, manual navigation, wraparound, focus retention, hidden-media pausing and incomplete-markup fallback |
+| Review export | 49 page/endpoint entries, 34 assets and 159 verified inline-script CSP hashes |
+| Worker integration | 106 requests passed, including seven video-range cases; no listening server or network calls |
+| Source review | Native benefit disclosures, reduced-motion handling, always-visible content, keyboard focus and edition-specific FAQ qualifications reviewed |
+
+All four audience groups and all testimonial accounts remain server-rendered and readable without JavaScript. Homepage enhancements selectively expose panels; the complete FAQ page retains 28 answers. The new footer destinations are LinkedIn, YouTube, Facebook and the owner's confirmed Instagram URL. No new third-party embed or tracking code was added. The 12 forms remain validation-only.
+
+These checks do not constitute rendered-browser, real-device, screen-reader or full WCAG acceptance. Those checks remain pending. The announcement strip retains the previously requested hover/focus pause behavior and its existing persistent-pause review item. See [LANDING-REBUILD.md](LANDING-REBUILD.md) for the content, competitor evidence and section review sequence.
+
 ## General YSV homepage, light sections and countdown — 8 December 2026
 
 This update supersedes the previous shared-home/current-event canonical model. The homepage is now general YSV content, with a compact West feature in the hero and one body feature. The West overview retains its detailed event content and its own canonical URL. General FAQs lead with who should attend and why.

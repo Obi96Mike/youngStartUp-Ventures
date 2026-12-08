@@ -6,29 +6,56 @@ Updated 8 December 2026. This direction supersedes the earlier shared homepage/c
 
 The homepage explains what youngStartup Ventures does across its Venture Summit series: connecting startups, investors and strategic partners through company presentations, investor perspectives and networking. Startups remain the primary audience. Investors and partners have clear participation paths.
 
-The video hero retains “Where Innovation Meets Capital” and general YSV introductory copy. Its main actions are “Explore Venture Summits” and “Present your startup”. Venture Summit West 2027 remains in a compact hero feature with dates, venue, ticket link and a days-to-summit counter, as well as in the top announcement and one contained current-event feature further down the page.
+The video hero retains “Where Innovation Meets Capital” and general YSV introductory copy. Its main actions are “Explore Venture Summits” and “Present your startup”. Venture Summit West 2027 remains in a compact hero feature with dates, venue, ticket link and a days/hours/minutes/seconds countdown, as well as in the top announcement and one contained current-event feature further down the page.
 
 The remaining homepage sections cover YSV’s purpose, why to attend, who attends, presenting a startup, historical investor profiles, shared testimonials, general FAQs and general updates. The homepage no longer repeats West-specific audience targets, pass tiers, full programme or a standalone venue section.
 
-## General FAQs
+## FAQs by audience
 
-The homepage answers:
-1. Who should attend Venture Summits?
-2. Why should I attend a Venture Summit?
-3. Can I attend without presenting my company?
-4. How can my startup apply to present?
-5. What types of investors take part?
-6. How can I connect with investors and other attendees?
-7. Can sponsors, partners and service providers participate?
-8. Where can I find upcoming summits and ticket information?
+The homepage presents four audience selectors with three key questions per group. Native disclosures expand the answers. The complete `/faq/` page keeps all four groups visible with audience jump navigation and 28 answers:
 
-The general FAQ page also leads with audience and benefits. Copy is adapted from official YSV descriptions and FAQ topics; dates, ticket entitlements, refund terms, prices and individual-edition counts are not generalized across the series.
+| Audience | Full answers | Key topics |
+| --- | --- | --- |
+| Attendees | 8 | Who attends, value, experience, passes, networking, venue, accessibility and booking changes |
+| Startup founders | 8 | Attend or present, application, value, company fit, preparation, fees and attendance support |
+| Investors | 6 | Eligibility, value, connections, company fit, current participants and programme contributions |
+| Partners & sponsors | 6 | Audience fit, value, enquiries, formats, package terms and the distinct startup route |
+
+Copy is adapted from official YSV descriptions and FAQ topics; dates, ticket entitlements, refund terms, prices and individual-edition counts are not generalized across the series. TechBBQ and Slush inform audience grouping; Bits & Pretzels informs placing practical startup questions within the startup journey. Competitor policies are not used as YSV policies. The two homepage selector widgets enhance ordinary links and server-rendered content; all groups remain readable without JavaScript.
 
 Sources reviewed:
 - https://youngstartup.com/about-us
 - https://youngstartup.com/events/nyvs26/faq
 - https://www.youngstartup.com/upcoming/startups
 - https://youngstartup.com/events/vsw27/
+- https://www.youngstartup.com/events/nevs25/partners
+- https://techbbq.dk/faq/
+- https://slush.org/faq/
+- https://www.bitsandpretzels.com/startups
+
+## Homepage interaction direction
+
+The user requested more interactivity inspired by TechBBQ and Slush, followed by a section-by-section review. This pass adds a focused layer to the existing structure:
+
+| Section | Interaction | Purpose |
+| --- | --- | --- |
+| Hero | Four-part countdown with a quiet pause/resume control | Make the current event approachable and time-specific |
+| Why attend | Native benefit disclosures with relevant internal next steps | Let visitors explore the value that matters to them |
+| Community | Three audience selectors with role-specific copy and actions | Help founders, investors and partners choose their route |
+| Investor profiles | Existing accessible profile dialogs and no-JS disclosures | Explore people and firms without leaving the rebuilt UI |
+| Testimonials | Manual Previous/Next browsing on the homepage; no automatic rotation | Read each attributed account at the visitor's pace |
+| FAQs | Four audience selectors plus native question disclosures | Find relevant answers quickly |
+| Section entrances | One-time 12px movement for selected off-screen headings/content | Add gentle pacing without concealing content or controlling scroll |
+| Footer | LinkedIn, YouTube, Facebook and Instagram SVG links | Provide direct, recognisable social destinations |
+
+Reduced-motion preferences disable entrance movement. Content is visible before scripts run; native controls and all server-rendered routes remain available. The hero and announcement retain their established motion behavior. Keyboard focus, touch targets and selected-state underlining support the new controls without relying on red/green distinctions.
+
+Current official competitor homepage evidence: TechBBQ exposes event/audience navigation, a Play Reel entry, speaker previews and ticket-category choices. Slush links opening benefits to investors, speakers, meetings and event information, and exposes expandable homepage FAQs. These observations justify useful interactions; text retrieval does not establish their precise animation behavior or measured conversion impact.
+
+- https://techbbq.dk/
+- https://slush.org/
+
+The original YSV adaptation does not copy competitor claims, numbers, event entitlements or visual branding. Review order: hero/current-event panel, introduction, current summit feature, benefits, audience paths, startup section, investor profiles, testimonials, FAQs, updates, footer. Work through one section at a time after this baseline.
 
 ## Light and dark section rhythm
 
@@ -49,7 +76,9 @@ No decorative eyebrows or generic photograph captions appear on the landing page
 
 ## Countdown and media
 
-The countdown measures calendar days in the event’s timezone. It does not assume an unverified opening hour. It renders on the server and updates in the browser without animated ticking or live-region announcements. Opening-day, in-progress, ended, postponed and cancelled states are handled explicitly.
+Venture Summit West's countdown uses the owner-approved working target of **18 May 2027 at 4:00 p.m. Pacific**, encoded as `2027-05-18T16:00:00-07:00`. The label explicitly says **planned** because the owner's “4PM ish” guidance is not a confirmed agenda time. Calendar reminders and Event metadata retain date-only values. Change the two countdown fields together when the final opening time is confirmed.
+
+The countdown renders four units on the server and recalculates against the fixed instant every second while the page is visible. It does not flash or announce each update to screen readers. Pause freezes the display; Resume recalculates the true remaining time. Opening, ended, postponed, cancelled and unavailable states are handled. Other editions without an explicit target retain the date-only calendar-day fallback.
 
 The existing locally hosted desktop/mobile clips and motion controls remain; see LANDING-MEDIA.md. Reduced motion and Save-Data avoid automatic video loading. User Pause persists through viewport and visibility changes. The video falls back to the still image on error. No third-party player is embedded.
 
@@ -62,7 +91,12 @@ The homepage and Venture Summit West overview have separate content, titles and 
 ## Maintenance
 
 - Brand homepage body: `src/components/BrandLanding.astro`
-- General FAQs and event facts: `src/data/site.ts`
+- Audience FAQs: `src/data/audience-faqs.ts`
+- Event facts and countdown target: `src/data/site.ts`
+- Audience paths: `src/components/AudiencePaths.astro` and `src/scripts/audience-paths.ts`
+- Homepage motion: `src/scripts/home-interactions.ts`
+- Testimonial browsing: `src/components/Testimonials.astro` and `src/scripts/testimonial-carousel.ts`
+- Footer icons: `src/components/SocialIcon.astro` and `src/data/social.ts`
 - Shared video hero: `src/components/HomeHero.astro`
 - Countdown: `src/components/SummitCountdown.astro` and `src/lib/summit-countdown.ts`
 - Detailed current-event landing: `src/components/CurrentSummitLanding.astro` and `src/data/landing-content.ts`
@@ -73,6 +107,4 @@ Historical investor profiles remain explicitly identified. Confirmed current-edi
 
 ## Verification
 
-Astro diagnostics: 98 files, zero errors/warnings/hints. Standalone build passed. Route audit: 40 pages, 246 anchors, 12 forms, 160 footer social destinations and zero old-site navigation links. Review export: 49 page/endpoint entries, 34 assets, 148 verified inline-script CSP hashes. Worker validation: 106 requests passed, including seven video-range cases. Fourteen pure countdown date/state checks passed, including Pacific midnight, DST and event lifecycle states.
-
-Source review found no light-on-light text conflicts in the new white sections. Rendered-browser, real-device playback and assistive-technology acceptance remain pending.
+See the latest entry in QA.md for build and behavioral results. Source checks and automated handler/controller checks do not establish rendered-browser, real-device or assistive-technology acceptance. Those reviews remain pending. The review has not been assessed as a complete WCAG conformance audit.

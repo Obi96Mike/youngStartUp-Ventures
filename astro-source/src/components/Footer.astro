@@ -1,6 +1,7 @@
 ---
 import { brand, getTicketAction, getApplicationAction, getFeaturedSummit } from '../data/site';
 import { socialProfiles } from '../data/social';
+import SocialIcon from './SocialIcon.astro';
 const { href: ticketHref, label: ticketLabel } = getTicketAction();
 const applicationAction = getApplicationAction();
 const featuredSummit = getFeaturedSummit();
@@ -10,7 +11,7 @@ const featuredSummit = getFeaturedSummit();
     <div class="footer-brand"><a class="wordmark" href="/" aria-label="youngStartup Ventures home"><img src="/images/ysv-wordmark.webp" alt="youngStartup Ventures" width="190" height="51" loading="lazy" /></a><p>{brand.tagline}</p></div>
     <nav class="footer-social" aria-labelledby="footer-social-heading">
       <h2 id="footer-social-heading">Follow youngStartup</h2>
-      <ul role="list">{socialProfiles.map(profile => <li><a href={profile.href} target="_blank" rel="noopener noreferrer" aria-label={`${profile.name} — opens in a new tab`}>{profile.name}</a></li>)}</ul>
+      <ul role="list">{socialProfiles.map(profile => <li><a href={profile.href} target="_blank" rel="noopener noreferrer" aria-label={`${profile.name} — opens in a new tab`} title={profile.name}><SocialIcon name={profile.icon} /></a></li>)}</ul>
     </nav>
   </div>
   <div class="container footer-links">
@@ -28,7 +29,8 @@ const featuredSummit = getFeaturedSummit();
   .footer-social h2 { margin: 0 0 14px; font-size: 1rem; font-weight: 550; letter-spacing: 0; }
   .footer-social ul { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
   .footer-social li { margin: 0; }
-  .footer-social a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--line); color: var(--soft); font-size: .9375rem; line-height: 1.4; text-decoration: none; }
+  .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 11px; border: 1px solid #737a72; border-radius: 2px; color: var(--soft); line-height: 1; text-decoration: none; }
   .footer-social a:hover { border-color: var(--soft); color: var(--text); background: var(--surface); }
+  .footer-social a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
   @media(max-width: 740px) { .footer-top { flex-direction: column; gap: 30px; } .footer-social { max-width: none; } }
 </style>

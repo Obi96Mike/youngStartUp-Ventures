@@ -211,7 +211,7 @@ async function run() {
       if (target.hash) anchorReferences.push({ source: path, target });
     }
     const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/iu)?.[1] ?? '';
-    for (const destination of ['https://www.linkedin.com/company/youngstartup-ventures', 'https://twitter.com/youngstartupven', 'https://www.youtube.com/user/youngStartup', 'https://www.facebook.com/pages/youngStartUp-Ventures/600332763334585']) {
+    for (const destination of ['https://www.linkedin.com/company/youngstartup-ventures', 'https://www.youtube.com/user/youngStartup', 'https://www.facebook.com/pages/youngStartUp-Ventures/600332763334585', 'https://www.instagram.com/youngstartupventures/']) {
       const social = tags(footer, 'a').find(link => link.href === destination);
       check(Boolean(social), `${path}: missing footer social destination ${destination}`);
       if (social) {

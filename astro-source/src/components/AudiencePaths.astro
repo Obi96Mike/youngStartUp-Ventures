@@ -1,0 +1,100 @@
+---
+interface Props { id?: string; }
+const { id = 'community' } = Astro.props;
+const paths = [
+  {
+    id: 'founders',
+    label: 'Founders & startups',
+    title: 'Get noticed by the venture community.',
+    intro: 'Build relationships with investors, learn from their perspectives and connect with other founders. Attend a Venture Summit or apply to be considered for a Top Innovator presentation.',
+    benefits: [
+      'Start conversations around your business and its next stage.',
+      'Learn from investor perspectives and the startup community.',
+      'Explore presentation opportunities for your chosen summit.',
+    ],
+    primary: { label: 'Apply to present', href: '/startups/apply/' },
+    secondary: { label: 'Explore startup participation', href: '/startups/' },
+  },
+  {
+    id: 'investors-path',
+    label: 'Investors',
+    title: 'Discover emerging companies.',
+    intro: 'Meet founders building new businesses and connect with fellow investors. The Venture Summit community includes venture capital firms, corporate venture teams, angel investors and family offices.',
+    benefits: [
+      'Explore companies across the summit programme.',
+      'Hear founder presentations and investor perspectives.',
+      'Build relationships with founders and fellow investors.',
+    ],
+    primary: { label: 'Explore investor participation', href: '/investors/' },
+    secondary: { label: 'Find your next summit', href: '/summits/' },
+  },
+  {
+    id: 'partners',
+    label: 'Partners & sponsors',
+    title: 'Reach the venture community.',
+    intro: 'Introduce your services and expertise to founders and investors. Explore partnership opportunities that connect your organisation with the people and businesses you support.',
+    benefits: [
+      'Share what your organisation brings to the startup community.',
+      'Start conversations with founders and investment teams.',
+      'Discuss available partnership formats with the YSV team.',
+    ],
+    primary: { label: 'Explore partnerships', href: '/partners/' },
+    secondary: { label: 'Discuss your goals', href: '/partners/#partnership-enquiry' },
+  },
+];
+---
+
+<div class="audience-paths" data-audience-paths>
+  <nav class="audience-path-navigation" data-audience-path-nav aria-label="Explore participation by role">
+    {paths.map(path => <a class="audience-path-tab" id={`${id}-tab-${path.id}`} href={`#${id}-${path.id}`} data-audience-path-tab>{path.label}</a>)}
+  </nav>
+  <div class="audience-path-panels">
+    {paths.map(path => <section class="audience-path-panel" id={`${id}-${path.id}`} data-audience-path-panel aria-labelledby={`${id}-${path.id}-heading`}>
+      <h3 id={`${id}-${path.id}-heading`}>{path.title}</h3>
+      <p class="audience-path-intro">{path.intro}</p>
+      <ul class="audience-path-benefits" role="list">{path.benefits.map(benefit => <li>{benefit}</li>)}</ul>
+      <div class="audience-path-actions"><a class="button audience-path-primary" href={path.primary.href}>{path.primary.label}</a><a class="audience-path-secondary" href={path.secondary.href}>{path.secondary.label}</a></div>
+    </section>)}
+  </div>
+</div>
+
+<script>
+  import '../scripts/audience-paths';
+</script>
+
+<style>
+  .audience-paths { display: grid; grid-template-columns: minmax(210px, .7fr) minmax(0, 1.7fr); gap: clamp(40px, 6vw, 92px); align-items: start; color: #111312; background: #f3f1ec; }
+  .audience-path-navigation { display: flex; flex-direction: column; align-items: stretch; border-top: 1px solid #c7cbc7; }
+  .audience-path-tab { display: flex; align-items: center; min-height: 76px; min-width: 0; padding: 20px 0 18px; border-bottom: 1px solid #c7cbc7; color: #111312; font-size: clamp(1.125rem, 1.7vw, 1.5rem); font-weight: 500; line-height: 1.35; letter-spacing: -.025em; text-decoration: none; }
+  .audience-path-tab:hover { text-decoration: underline; text-underline-offset: 7px; }
+  .audience-path-tab[aria-selected="true"] { font-weight: 650; border-bottom-color: #111312; text-decoration: underline; text-underline-offset: 7px; }
+  .audience-path-tab:focus-visible, .audience-path-panel:focus-visible, .audience-path-actions a:focus-visible { outline: 3px solid #8e1726; outline-offset: 5px; }
+  .audience-path-panels { min-width: 0; }
+  .audience-paths[data-audience-paths-ready] .audience-path-panels { min-height: 490px; }
+  .audience-path-panel { min-width: 0; scroll-margin-top: var(--site-header-offset); }
+  .audience-path-panel + .audience-path-panel { margin-top: 48px; padding-top: 44px; border-top: 1px solid #c7cbc7; }
+  .audience-paths[data-audience-paths-ready] .audience-path-panel { margin-top: 0; padding-top: 0; border-top: 0; }
+  .audience-path-panel h3 { max-width: 740px; margin: 0 0 22px; font-size: clamp(2rem, 3.25vw, 3rem); font-weight: 550; line-height: 1.12; letter-spacing: -.045em; color: #111312; }
+  .audience-path-intro { max-width: 730px; margin: 0 0 26px; color: #4d5456; font-size: 1.125rem; line-height: 1.7; }
+  .audience-path-benefits { list-style: none; padding: 0; margin: 0; border-top: 1px solid #c7cbc7; }
+  .audience-path-benefits li { margin: 0; padding: 14px 0; border-bottom: 1px solid #c7cbc7; color: #111312; font-size: 1rem; line-height: 1.6; }
+  .audience-path-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 28px; }
+  .audience-path-primary.button { min-height: 52px; padding: 14px 24px; border: 1px solid #d70026; border-radius: 2px; background: #d70026; color: #fff; font-size: 1rem; font-weight: 600; }
+  .audience-path-primary.button:hover { background: #b80021; border-color: #b80021; }
+  .audience-path-secondary { display: inline-flex; align-items: center; min-height: 44px; color: #111312; font-size: 1rem; font-weight: 550; line-height: 1.5; text-underline-offset: 6px; }
+  .audience-path-secondary:hover { color: #8e1726; }
+  @media(max-width: 900px) {
+    .audience-paths { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+    .audience-path-navigation { flex-direction: row; flex-wrap: wrap; gap: 0 20px; border-top: 0; }
+    .audience-path-tab { flex: 1 1 130px; min-height: 64px; padding-block: 15px; font-size: 1.125rem; }
+    .audience-paths[data-audience-paths-ready] .audience-path-panels { min-height: 0; }
+    .audience-path-panel h3 { font-size: clamp(1.9rem, 4.5vw, 2.6rem); }
+  }
+  @media(max-width: 520px) {
+    .audience-path-navigation { gap: 0 14px; }
+    .audience-path-tab { font-size: 1rem; min-height: 60px; }
+    .audience-path-intro { font-size: 1rem; }
+    .audience-path-actions { align-items: stretch; flex-direction: column; gap: 12px; }
+    .audience-path-secondary { align-self: flex-start; }
+  }
+</style>

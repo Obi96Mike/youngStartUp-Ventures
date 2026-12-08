@@ -2,11 +2,11 @@
  * https://www.flickr.com/people/youngstartup/
  * LinkedIn also identifies youngstartup.com as its company website.
  * Facebook's published destination was recovered; its live availability needs manual review.
- * No Instagram destination is included without first-party confirmation.
+ * Instagram's exact destination was supplied by the user on 8 December 2026.
  */
 export const socialProfiles = [
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/youngstartup-ventures' },
-  { name: 'X / Twitter', href: 'https://twitter.com/youngstartupven' },
-  { name: 'YouTube', href: 'https://www.youtube.com/user/youngStartup' },
-  { name: 'Facebook', href: 'https://www.facebook.com/pages/youngStartUp-Ventures/600332763334585' },
+  { name: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/company/youngstartup-ventures' },
+  { name: 'YouTube', icon: 'youtube', href: 'https://www.youtube.com/user/youngStartup' },
+  { name: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/pages/youngStartUp-Ventures/600332763334585' },
+  { name: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/youngstartupventures/' },
 ] as const;

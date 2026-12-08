@@ -75,13 +75,14 @@ const intro = event
   .summit-hero-bottom { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
   .hero-video-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; min-height: 44px; border: 1px solid #8e958f; border-radius: 2px; color: #f3f1ec; background: rgb(17 19 18 / 70%); font-size: .875rem; white-space: nowrap; }
   .hero-video-toggle:hover { background: #282d33; border-color: #f3f1ec; }
-  .event-hero-countdown { margin-top: 12px; }
-  .hero-featured-summit { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px 40px; max-width: 1050px; border-top: 1px solid #a6aaa5; padding-top: 22px; margin-top: 36px; }
+  .event-hero-countdown { margin-top: 12px; max-width: 360px; }
+  .hero-featured-summit { display: grid; grid-template-columns: minmax(0,1fr) minmax(280px,360px); align-items: center; gap: 24px 40px; max-width: 1050px; border-top: 1px solid #a6aaa5; padding-top: 22px; margin-top: 36px; }
   .hero-featured-name { margin: 0 0 7px; font-size: 1.25rem; font-weight: 580; line-height: 1.4; letter-spacing: -.02em; }
   .hero-featured-name a { text-decoration: none; }
   .hero-featured-name a:hover { text-decoration: underline; }
   .hero-featured-facts { display: flex; flex-wrap: wrap; gap: 3px 20px; font-size: 1rem; line-height: 1.6; margin: 0; }
-  .hero-featured-action { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+  .hero-featured-action { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+  .hero-featured-action :global(.summit-countdown) { width: 100%; max-width: 360px; }
   .hero-featured-action > a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; font-weight: 600; }
   @media(max-width: 760px) { .hero-featured-summit { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; padding-top: 20px; } .hero-featured-action { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; } .hero-featured-facts { flex-direction: column; } }
   @media(min-width: 1700px) { .summit-hero-content { max-width: none; padding-inline: 7vw; } }

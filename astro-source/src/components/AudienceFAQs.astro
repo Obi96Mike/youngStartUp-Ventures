@@ -1,0 +1,56 @@
+---
+import type { FaqAudience } from '../data/audience-faqs';
+
+interface Props { groups: FaqAudience[]; id?: string; limit?: number; }
+const { groups, id = 'home-faq', limit = 3 } = Astro.props;
+const audiences = groups.filter(group => group.questions.length > 0);
+---
+
+<div class="audience-faq" data-audience-faq>
+  <nav class="audience-faq-navigation" data-audience-faq-nav aria-label="FAQ audiences">
+    {audiences.map(group => <a class="audience-faq-tab" id={`${id}-tab-${group.id}`} href={`#${id}-${group.id}`} data-audience-faq-tab>{group.label}</a>)}
+  </nav>
+  <div class="audience-faq-panels">
+    {audiences.map(group => <section class="audience-faq-group" id={`${id}-${group.id}`} data-audience-faq-panel aria-labelledby={`${id}-${group.id}-heading`}>
+      <h3 id={`${id}-${group.id}-heading`}>{group.label}</h3>
+      <p class="audience-faq-intro">{group.intro}</p>
+      <div class="faq-list">
+        {group.questions.slice(0, limit).map(item => <details id={`${id}-${group.id}-${item.id}`}>
+          <summary>{item.question}<span class="faq-symbol" aria-hidden="true"></span></summary>
+          <div class="faq-answer">
+            <p>{item.answer}</p>
+            {item.link && <p class="audience-faq-answer-link"><a href={item.link.href}>{item.link.label}</a></p>}
+          </div>
+        </details>)}
+      </div>
+      <a class="audience-faq-more" href={`/faq/#${group.id}`}>More questions for {group.label.toLowerCase()}</a>
+    </section>)}
+  </div>
+</div>
+
+<script>
+  import '../scripts/audience-faq';
+</script>
+
+<style>
+  .audience-faq { min-width: 0; color: var(--text); }
+  .audience-faq-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 32px; }
+  .audience-faq-tab { display: flex; align-items: center; justify-content: flex-start; min-height: 56px; min-width: 0; padding: 12px 16px; border: 1px solid var(--line); border-bottom-width: 3px; color: var(--text); background: transparent; font-size: 1rem; font-weight: 500; line-height: 1.4; text-decoration: none; overflow-wrap: break-word; }
+  .audience-faq-tab:hover { background: var(--surface); border-color: var(--text); }
+  .audience-faq-tab[aria-selected="true"] { border-bottom-color: var(--text); background: var(--surface); font-weight: 650; text-decoration: underline; text-underline-offset: 6px; }
+  .audience-faq-tab:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+  .audience-faq-group { min-width: 0; scroll-margin-top: var(--site-header-offset); }
+  .audience-faq-group + .audience-faq-group { margin-top: 44px; }
+  .audience-faq[data-audience-faq-ready] .audience-faq-group { margin-top: 0; }
+  .audience-faq-group h3 { margin: 0 0 12px; color: var(--text); font-size: 1.5rem; font-weight: 550; line-height: 1.25; letter-spacing: -.025em; }
+  .audience-faq-intro { margin: 0 0 24px; color: var(--muted); font-size: 1rem; line-height: 1.65; }
+  .audience-faq-group details { scroll-margin-top: var(--site-header-offset); }
+  .audience-faq-group summary { min-height: 56px; color: var(--text); font-size: 1rem; }
+  .audience-faq-group .faq-answer { color: var(--muted); font-size: 1rem; line-height: 1.65; }
+  .audience-faq-group .faq-answer p { font-size: 1rem; line-height: 1.65; }
+  .audience-faq-group .faq-answer .audience-faq-answer-link { margin-top: 10px; }
+  .audience-faq-answer-link a, .audience-faq-more { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-size: 1rem; font-weight: 550; line-height: 1.5; text-underline-offset: 6px; }
+  .audience-faq-answer-link a:hover, .audience-faq-more:hover { color: var(--accent); }
+  .audience-faq-more { margin-top: 20px; }
+  @media(max-width: 520px) { .audience-faq-navigation { gap: 8px; margin-bottom: 28px; } .audience-faq-tab { padding: 12px; } .audience-faq-group h3 { font-size: 1.375rem; } }
+</style>

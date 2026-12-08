@@ -24,6 +24,8 @@ export interface Summit {
   startDate: string;
   endDate: string;
   timezone: string;
+  countdownStart?: string;
+  countdownStartLabel?: string;
   city: string;
   navigationLocation?: string;
   logo?: { src: string; width: number; height: number };
@@ -42,6 +44,8 @@ export const summits: Summit[] = [
   {
     id: 'vsw27', name: 'Venture Summit West 2027', shortName: 'Venture Summit West', year: 2027,
     dates: 'May 18–19, 2027', startDate: '2027-05-18', endDate: '2027-05-19', timezone: 'America/Los_Angeles',
+    // Planning estimate supplied by the organiser; not a confirmed agenda start time.
+    countdownStart: '2027-05-18T16:00:00-07:00', countdownStartLabel: 'May 18 at 4:00 p.m. Pacific (planned)',
     city: 'Mountain View, California', navigationLocation: 'Silicon Valley, CA', venue: 'Computer History Museum', address: '1401 N Shoreline Blvd, Mountain View, CA',
     wordmark: { lineOne: 'Venture', lineTwo: 'Summit', region: 'West' },
     status: 'upcoming', priority: 100, source: 'https://youngstartup.com/events/vsw27/', image: '/images/who-we-are.4f4e329cc967608320c1.webp',
