@@ -1,0 +1,63 @@
+{
+  "checkedOn": "2026-12-09",
+  "items": [
+    {
+      "sourceUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/VSW24.png",
+      "sourcePageUrl": "https://youngstartup.com/",
+      "dataSourceUrl": "https://youngstartup.io/api/cwebsite/get_events",
+      "sourceBundleUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "eventIds": [
+        "vsw27",
+        "vsw26"
+      ],
+      "picturedLocation": "San Francisco Bay Area",
+      "alt": "The Golden Gate Bridge over San Francisco Bay.",
+      "bytes": 211370,
+      "sha256": "b7dabeb6dee6c82dc653864b3901b6b48d58bd1bcce64b9325af01ccd0a66414",
+      "notes": "Unmodified original homepage regional image; not a photograph of the specific conference venue or event date.",
+      "src": "/images/summit-locations/san-francisco-bay.png",
+      "series": "Venture Summit West",
+      "width": 701,
+      "height": 881,
+      "position": "45% 50%"
+    },
+    {
+      "sourceUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_4.png",
+      "sourcePageUrl": "https://youngstartup.com/",
+      "dataSourceUrl": "https://youngstartup.io/api/cwebsite/get_events",
+      "sourceBundleUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "eventIds": [
+        "nyvs26"
+      ],
+      "picturedLocation": "New York City",
+      "alt": "The Manhattan skyline and Empire State Building across the water.",
+      "bytes": 217776,
+      "sha256": "5fb7d6f6d48396240763f888926ce64c78aad57f0b9b46b9084f81f71adb8861",
+      "notes": "Unmodified original homepage regional image; not a photograph of the specific conference venue or event date.",
+      "src": "/images/summit-locations/new-york-city.png",
+      "series": "New York Venture Summit",
+      "width": 700,
+      "height": 881,
+      "position": "50% 50%"
+    },
+    {
+      "sourceUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NEVS23.png",
+      "sourcePageUrl": "https://youngstartup.com/",
+      "dataSourceUrl": "https://youngstartup.io/api/cwebsite/get_events",
+      "sourceBundleUrl": "https://youngstartup.com/static/js/main.0761bb41.js",
+      "eventIds": [
+        "nevs25"
+      ],
+      "picturedLocation": "Boston",
+      "alt": "Boston waterfront buildings and the Custom House tower.",
+      "bytes": 201052,
+      "sha256": "c3cf626430f3bf81e8260da1f1251bf0d6f3ce91cbe8786f4607fc6ad6bd095b",
+      "notes": "Unmodified original homepage regional image; not a photograph of the specific conference venue or event date.",
+      "src": "/images/summit-locations/boston-waterfront.png",
+      "series": "New England Venture Summit",
+      "width": 701,
+      "height": 881,
+      "position": "64% 50%"
+    }
+  ]
+}
