@@ -23,7 +23,9 @@
         "position": "50% 50%",
         "bytes": 181711,
         "sha256": "8707520dc54a9f349ac351fd766868f1d6dcf8ca128a3656eda3f3bd5aa21ce0",
-        "usageNote": "Authentic profile photograph, downloaded unchanged. Not labelled as an event photograph or a current-summit appearance."
+        "usageNote": "Authentic profile photograph, downloaded unchanged. Not labelled as an event photograph or a current-summit appearance.",
+        "scale": 1,
+        "origin": "50% 50%"
       },
       "logo": {
         "src": "/images/homepage-proof/peter-thiel-company-logo.webp",
@@ -65,7 +67,9 @@
         "position": "50% 50%",
         "bytes": 333078,
         "sha256": "6cc4c65e375445df97dfee0c9d1a783f616538009600a0a0b7616606faee0a0c",
-        "usageNote": "Authentic profile photograph, downloaded unchanged. Not labelled as an event photograph or a current-summit appearance."
+        "usageNote": "Authentic profile photograph, downloaded unchanged. Not labelled as an event photograph or a current-summit appearance.",
+        "scale": 1,
+        "origin": "50% 50%"
       },
       "logo": {
         "src": "/images/homepage-proof/uri-levine-company-logo.webp",
@@ -99,12 +103,18 @@
       "company": "3Com",
       "companyLabel": "3Com",
       "portrait": {
-        "src": "/images/homepage-proof/bob-metcalfe-portrait.webp",
-        "width": 250,
-        "height": 250,
-        "sourceUrl": "https://youngstartup.com/static/media/BobMetcalfe.9f0d6a691071705f83b6.webp",
-        "sha256": "22e3439b8feb2867c22a1182eb6584fbe188c971c2550382cf1e00211b34046c",
-        "position": "50% 50%"
+        "src": "/images/homepage-proof/bob-metcalfe-hires.jpg",
+        "width": 879,
+        "height": 800,
+        "sourceUrl": "https://www.uspto.gov/sites/default/files/Metcalfe_MetcalfeBlue%20%282%29.jpg",
+        "sourcePageUrl": "https://www.uspto.gov/learning-and-resources/journeys-innovation/audio-stories/defying-doubters",
+        "position": "50% 50%",
+        "bytes": 122798,
+        "sha256": "daca4323063901a9f33a26f0d8e517f0c2fb475c90e236f80bc1e3d7acb8deaf",
+        "usageNote": "Authentic published photograph. Source-served bytes downloaded unchanged and hosted locally; framing is set in CSS. This is not evidence of a current-summit appearance.",
+        "credit": "USPTO credits the cover photo and portrait at the top of the article as courtesy of Bob Metcalfe.",
+        "scale": 1,
+        "origin": "50% 50%"
       },
       "logo": {
         "src": "/images/homepage-proof/bob-metcalfe-company-logo.webp",
@@ -119,6 +129,14 @@
           422
         ],
         "viewportNote": "Display viewport removes transparent canvas only. Original graphic bytes, proportions, symbols and lettering are preserved."
+      },
+      "originalPortrait": {
+        "src": "/images/homepage-proof/bob-metcalfe-portrait.webp",
+        "width": 250,
+        "height": 250,
+        "sourceUrl": "https://youngstartup.com/static/media/BobMetcalfe.9f0d6a691071705f83b6.webp",
+        "sha256": "22e3439b8feb2867c22a1182eb6584fbe188c971c2550382cf1e00211b34046c",
+        "position": "50% 50%"
       }
     },
     {
@@ -131,12 +149,20 @@
       "company": "Priceline",
       "companyLabel": "Priceline",
       "portrait": {
-        "src": "/images/homepage-proof/jeff-hoffman-portrait.webp",
-        "width": 250,
-        "height": 250,
-        "sourceUrl": "https://youngstartup.com/static/media/Jeff-Hoffman.cd897c5b2271f2c668c6.webp",
-        "sha256": "dea055b947c487186be60ed89081140fe3df4887ad46899015496226a0ef9fa4",
-        "position": "50% 50%"
+        "src": "/images/homepage-proof/jeff-hoffman-hires.webp",
+        "width": 1920,
+        "height": 1920,
+        "sourceUrl": "https://irp.cdn-website.com/c248ce74/dms3rep/multi/opt/Untitled-82-1920w.png",
+        "sourcePageUrl": "https://www.jeffhoffman.com/about",
+        "position": "50% 0%",
+        "bytes": 361842,
+        "sha256": "03244673cac89e4a2be384245eeea882048a4114d61a338aced04adae412e3ee",
+        "usageNote": "Authentic published photograph. Source-served bytes downloaded unchanged and hosted locally; framing is set in CSS. This is not evidence of a current-summit appearance.",
+        "sourcePublishedImgSrc": "https://irp.cdn-website.com//c248ce74/dms3rep/multi/opt/Untitled-82-458w.png",
+        "sourceOriginalUrl": "https://irp-cdn.multiscreensite.com/c248ce74/dms3rep/multi/Untitled-82.png",
+        "sourceVariantNote": "1280w and 1920w variants inferred from published 458w URL. Official CDN returned this optimized WebP at the full original 1920px dimensions. Source page has no srcset for this image.",
+        "scale": 1.75,
+        "origin": "60% 0%"
       },
       "logo": {
         "src": "/images/homepage-proof/jeff-hoffman-company-logo.webp",
@@ -154,7 +180,15 @@
       },
       "roleVerificationUrl": "https://solutionnation.info/podcasts/business-lessons-from-jeff-hoffman/",
       "editorialNote": "YSV labels him Co-Founder. The display uses Founding team member, supported by his first-person account that he was part of the original team assembled by Jay Walker. His own about page also describes his participation in Priceline.",
-      "additionalVerificationUrl": "https://www.jeffhoffman.com/about"
+      "additionalVerificationUrl": "https://www.jeffhoffman.com/about",
+      "originalPortrait": {
+        "src": "/images/homepage-proof/jeff-hoffman-portrait.webp",
+        "width": 250,
+        "height": 250,
+        "sourceUrl": "https://youngstartup.com/static/media/Jeff-Hoffman.cd897c5b2271f2c668c6.webp",
+        "sha256": "dea055b947c487186be60ed89081140fe3df4887ad46899015496226a0ef9fa4",
+        "position": "50% 50%"
+      }
     },
     {
       "id": "ram-shriram",
@@ -177,7 +211,9 @@
         "position": "50% 0%",
         "bytes": 311215,
         "sha256": "27b4019c725433e2e12829400100e4ef43d204c573f0a5276b7544cc1ce70d8a",
-        "usageNote": "Authentic profile photograph, downloaded unchanged. Not labelled as an event photograph or a current-summit appearance."
+        "usageNote": "Authentic profile photograph, downloaded unchanged. Not labelled as an event photograph or a current-summit appearance.",
+        "scale": 1,
+        "origin": "50% 50%"
       },
       "logo": {
         "src": "/images/homepage-proof/google-wordmark-current-official.png",
@@ -206,12 +242,24 @@
       "company": "LinkedIn",
       "companyLabel": "LinkedIn",
       "portrait": {
-        "src": "/images/homepage-proof/eric-ly-portrait.png",
-        "width": 300,
-        "height": 300,
-        "sourceUrl": "https://youngstartup.com/static/media/eric-ly.1fb681d0e13b5bb3059e.png",
-        "sha256": "3645a6c3a8c70b98974e1c9370dabdfdc7f41386a0b244c0d32caf07aa4f8c2f",
-        "position": "50% 50%"
+        "src": "/images/homepage-proof/eric-ly-hires.jpg",
+        "width": 1280,
+        "height": 1171,
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Eric_Ly_AIMG_1602.jpg/1280px-Eric_Ly_AIMG_1602.jpg",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Eric_Ly_AIMG_1602.jpg",
+        "position": "50% 50%",
+        "bytes": 203275,
+        "sha256": "ca7483b8a92724ec1d95d1b1212ba723aa9d6a6f200508ab76f215bfd9caf5c0",
+        "usageNote": "Authentic published photograph. Source-served bytes downloaded unchanged and hosted locally; framing is set in CSS. This is not evidence of a current-summit appearance.",
+        "sourceOriginalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Eric_Ly_AIMG_1602.jpg",
+        "sourceOriginalWidth": 4199,
+        "sourceOriginalHeight": 3840,
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "credit": "Christophe Testi / CreativeShot Photography; uploaded by Betterworld887, via Wikimedia Commons",
+        "attributionNote": "The Commons summary lists Betterworld887 as author; original EXIF identifies Christophe Testi / CreativeShot Photography. Credit both. Display source and CC BY-SA 4.0 links. Original image bytes unchanged; square framing is by CSS.",
+        "scale": 1,
+        "origin": "50% 50%"
       },
       "logo": {
         "src": "/images/homepage-proof/eric-ly-company-logo.webp",
@@ -226,6 +274,14 @@
           831
         ],
         "viewportNote": "Display viewport removes transparent canvas only. Original graphic bytes, proportions, symbols and lettering are preserved."
+      },
+      "originalPortrait": {
+        "src": "/images/homepage-proof/eric-ly-portrait.png",
+        "width": 300,
+        "height": 300,
+        "sourceUrl": "https://youngstartup.com/static/media/eric-ly.1fb681d0e13b5bb3059e.png",
+        "sha256": "3645a6c3a8c70b98974e1c9370dabdfdc7f41386a0b244c0d32caf07aa4f8c2f",
+        "position": "50% 50%"
       }
     },
     {
@@ -238,12 +294,19 @@
       "company": "Android",
       "companyLabel": "Android",
       "portrait": {
-        "src": "/images/homepage-proof/nick-sears-portrait.png",
-        "width": 300,
-        "height": 300,
-        "sourceUrl": "https://youngstartup.com/static/media/nick-sears.2f20225bab2e052cf35e.png",
-        "sha256": "59aa0ecbe92c3aa3be547b5f4bb9e6547d9e288f3e295e511fe29045b0fea88e",
-        "position": "50% 50%"
+        "src": "/images/homepage-proof/nick-sears-hires.jpg",
+        "width": 1800,
+        "height": 750,
+        "sourceUrl": "https://www.plu.edu/resolute/spring-2016/wp-content/uploads/sites/14/2016/05/nick-sears-header.jpg",
+        "sourcePageUrl": "https://www.plu.edu/resolute/spring-2016/nick-sears/",
+        "position": "84% 50%",
+        "bytes": 139408,
+        "sha256": "2910a249e6ca04b29f951951728bf047cecbb1f0cefa928ea579ebd9e379bf15",
+        "usageNote": "Authentic published photograph. Source-served bytes downloaded unchanged and hosted locally; framing is set in CSS. This is not evidence of a current-summit appearance.",
+        "credit": "Pacific Lutheran University, Resolute Online: Spring 2016",
+        "attributionNote": "Official university publication identifies the speaker. No permissive image licence was stated in the retrieved page; retain provenance, do not label as Creative Commons.",
+        "scale": 1,
+        "origin": "50% 50%"
       },
       "logo": {
         "src": "/images/homepage-proof/nick-sears-company-logo.png",
@@ -258,6 +321,14 @@
           195
         ],
         "viewportNote": "Display viewport removes transparent canvas only. Original graphic bytes, proportions, symbols and lettering are preserved."
+      },
+      "originalPortrait": {
+        "src": "/images/homepage-proof/nick-sears-portrait.png",
+        "width": 300,
+        "height": 300,
+        "sourceUrl": "https://youngstartup.com/static/media/nick-sears.2f20225bab2e052cf35e.png",
+        "sha256": "59aa0ecbe92c3aa3be547b5f4bb9e6547d9e288f3e295e511fe29045b0fea88e",
+        "position": "50% 50%"
       }
     }
   ],
@@ -479,5 +550,17 @@
       "sha256": "79bec7ffbb26a6f6780f4a09b4185c11f24086dbcc674d01dc7169b1823f6b70"
     }
   ],
-  "keynotesCheckedOn": "2026-12-09"
+  "keynotesCheckedOn": "2026-12-09",
+  "keynotePortraitCredits": [
+    {
+      "speakerId": "eric-ly",
+      "src": "/images/homepage-proof/eric-ly-hires.jpg",
+      "label": "Eric Ly",
+      "credit": "Christophe Testi / CreativeShot Photography; uploaded by Betterworld887, via Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eric_Ly_AIMG_1602.jpg",
+      "licenseLabel": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Displayed with square framing; the photograph and its display crop are available under the same license."
+    }
+  ]
 }

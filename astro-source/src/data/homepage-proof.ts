@@ -3,6 +3,7 @@ import newYork from './nyvs26-vc-firms.json';
 
 /** Corporate homepage evidence; not a roster for a particular event. */
 export const pastKeynoteSpeakers = published.keynotes;
+export const keynotePortraitCredits = published.keynotePortraitCredits;
 
 export interface VcLogoFirm {
   id: string;

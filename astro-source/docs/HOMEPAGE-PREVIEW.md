@@ -137,8 +137,25 @@ The section's “View past summits” link and the historical card fragments ret
 
 ## Keynotes, testimonials and mobile summit selection — 9 December 2026
 
-Past Keynote Speakers now immediately follows the event grid on both home routes. Its seven cards use a four/three/two/one-column responsive grid, large square photograph frames, name/role/company text and a separate aligned logo area beneath. Frames are capped at 340px. Authentic higher-resolution official photographs replace the small originals for Peter, Uri and Ram. The remaining four YSV headshots are retained. All files are hosted locally and unchanged; the CSS sets focal positions. SVG viewports remove only transparent canvas from the original company artwork so logos have legible optical sizes without removing symbols or lettering. The section uses a white surface, with a divider before the warm-light attendance section. The separate current-event action leads to that event's speaker/VC directory.
+Past Keynote Speakers now immediately follows the event grid on both home routes. Its seven cards use a four/three/two/one-column responsive grid, large square photograph frames, name/role/company text and a separate aligned logo area beneath. Cards fill their grid tracks, avoiding empty space inside the columns. Larger-source photographs are used for all seven speakers; the latest compact-card and portrait update is documented below. All files are hosted locally and unchanged; the CSS sets focal positions. SVG viewports remove only transparent canvas from the original company artwork so logos have legible optical sizes without removing symbols or lettering. The section uses a white surface, with a divider before the warm-light attendance section. The separate current-event action leads to that event's speaker/VC directory.
 
 On mobile at widths up to 700px, only the first two summit cards are visible: VSW27 and NYVS26. The third and fourth cards are removed from layout and keyboard access with display:none; the archive link remains. Larger screens retain all four. No data record is deleted.
 
 The homepage's three featured testimonials now follow Why attend, ahead of audience participation paths, under “What founders and investors say.” The dark surface distinguishes this evidence section. Exact excerpts, labelled summaries, published names and organisations remain intact; the short homepage footnote replaces the long directory explanation. The existing /testimonials/ page retains the full context and all 13 records. An optional validated feed prop separates the renderer from the local JSON source for a future server-loaded YSV/CMS feed. Provider-native reviews remain separate from that schema; the Trustpilot activation plan and disabled integration contract are documented in TESTIMONIAL-INTEGRATIONS.md.
+
+## Compact speaker details and sharper portraits — 9 December 2026
+
+Each speaker now has one inline role/company paragraph, for example “Co-Founder, PayPal” and “Co-Founder, Waze”. The company is slightly heavier within that same line. Longer affiliations can wrap naturally at narrow widths or enlarged text sizes; there is no truncation, nowrap overflow or smaller-font workaround. Photo-to-details spacing is 14px, name-to-affiliation spacing is 4px, and the text/logo separator has 12px spacing on each side. Desktop column gaps are capped at 28px and rows use 36px; narrower breakpoints use 24/20px columns and 32/28px rows. Cards now fill their tracks rather than stopping at a 340px cap. Shared page gutters and section headings remain aligned.
+
+Four remaining small portraits were replaced with authentic, higher-resolution source files:
+
+| Speaker | Previous file | Replacement dimensions | Replacement bytes | Source |
+| --- | --- | --- | --- | --- |
+| Bob Metcalfe | 250×250 | 879×800 | 122,798 | USPTO, portrait credited courtesy of Bob Metcalfe |
+| Jeff Hoffman | 250×250 | 1920×1920 | 361,842 | His official personal website CDN, optimized WebP |
+| Eric Ly | 300×300 | 1280×1171 | 203,275 | Wikimedia-served thumbnail of a 4199×3840 original |
+| Nick Sears | 300×300 | 1800×750 | 139,408 | Pacific Lutheran University, Resolute |
+
+The active Peter, Uri and Ram portraits remain. A published 1000px square Uri candidate was checked but was visibly softer than the existing 1200×630 photograph, so a larger file dimension alone was not treated as an improvement. New portrait bytes are hosted locally and unchanged. Jeff uses a static 1.75× CSS crop from his 1920px source, leaving approximately 1097 native pixels across the visible square; Nick uses 84% horizontal object-position, preserving his face and torso in a 750px square crop. There is no image generation or local raster resampling. Lazy loading and intrinsic dimensions remain.
+
+The original small-image records remain in `originalPortrait` metadata. Source URLs, checksums, dimensions, source variant details and credit information are recorded alongside each active portrait. Eric's source and CC BY-SA 4.0 links are exposed through a native Photo credits disclosure, with both the Commons contributor and embedded photographer credit retained. That credit is tied to the active image path so a later asset replacement does not automatically inherit the old attribution.
