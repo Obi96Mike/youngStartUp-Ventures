@@ -16,7 +16,8 @@ test('seed preserves 13 distinct published attributions without inventing an exp
   assert.equal(feed.records.filter(record => record.sourcePageEventId === 'nyvs25').length, 4);
   assert.ok(feed.records.every(record => record.experienceEventId === null && record.experienceDate === null));
   assert.ok(feed.records.every(record => record.roleAsPublished === null && record.permissionRecord === null));
-  assert.ok(feed.records.every(record => record.media.portrait === null && record.media.video === null));
+  assert.ok(feed.records.every(record => record.media.video === null));
+  assert.ok(selectTestimonials(feed, { placement: 'home', limit: 3 }).every(record => record.media.portrait !== null));
 });
 
 test('quoted source text remains within the curated word allowance per source', () => {

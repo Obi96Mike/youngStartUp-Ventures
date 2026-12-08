@@ -24,11 +24,11 @@
       "roleAsPublished": null,
       "text": {
         "kind": "excerpt",
-        "body": "I highly recommend this event."
+        "body": "We got to meet several potential investors."
       },
       "sourcePageEventId": "vsw27",
       "sourceLocator": "Testimonial attributed to Stephen McKay",
-      "sourceCheckedAt": "2026-12-07",
+      "sourceCheckedAt": "2026-12-09",
       "experienceEventId": null,
       "experienceDate": null,
       "contextNote": null,
@@ -47,9 +47,14 @@
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "media": {
-        "portrait": null,
+        "portrait": {
+          "src": "/images/testimonials/stephen-mckay.jpg",
+          "alt": "",
+          "width": 750,
+          "height": 750
+        },
         "video": null
       }
     },
@@ -83,9 +88,14 @@
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "media": {
-        "portrait": null,
+        "portrait": {
+          "src": "/images/testimonials/scott-larson.jpg",
+          "alt": "",
+          "width": 400,
+          "height": 400
+        },
         "video": null
       }
     },
@@ -121,9 +131,14 @@
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "media": {
-        "portrait": null,
+        "portrait": {
+          "src": "/images/testimonials/chenoa-farnsworth.gif",
+          "alt": "",
+          "width": 640,
+          "height": 427
+        },
         "video": null
       }
     },

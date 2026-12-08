@@ -97,23 +97,23 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
           data-testimonials-themes={directory ? search.themes.join(' ') : undefined}
           data-testimonials-source={directory ? search.collection : undefined}
         >
-          <figure class="testimonial">
+          <figure class:list={['testimonial', { 'testimonial-has-portrait': !!record.media.portrait }]}>
+            {record.media.portrait && <img class="testimonial-portrait" src={record.media.portrait.src} alt={record.media.portrait.alt} width={record.media.portrait.width} height={record.media.portrait.height} loading="lazy" decoding="async" />}
             {record.text.kind === 'excerpt'
               ? <blockquote cite={source.url}><p>“{record.text.body}”</p></blockquote>
               : <p class="testimonial-summary">{record.text.body}</p>}
             <figcaption>
               <div class="testimonial-attribution">
-                {record.media.portrait && <img src={record.media.portrait.src} alt={record.media.portrait.alt} width={record.media.portrait.width} height={record.media.portrait.height} loading="lazy" decoding="async" />}
                 <div>
                   <strong>{record.displayName}</strong>
                   <span>{record.organisationAsPublished}</span>
                   {record.roleAsPublished && <span>{record.roleAsPublished} (as published)</span>}
                 </div>
               </div>
-              <p class="testimonial-source">
+              {(directory || placement !== 'home' || record.text.kind === 'summary') && <p class="testimonial-source">
                 {record.text.kind === 'summary' ? 'Summary of the account in ' : 'Excerpt from '}
                 <span>{source.label}</span>.
-              </p>
+              </p>}
               {directory && record.contextNote && <p class="testimonial-context">{record.contextNote}</p>}
             </figcaption>
           </figure>
@@ -158,14 +158,14 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
 <style>
   .testimonials-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; padding: 0; margin: 0; list-style: none; }
   .testimonials-list > li { display: flex; flex-direction: column; min-width: 0; padding: 1.75rem 0 0; margin: 0; border-top: 1px solid var(--line); }
-  .testimonial { display: flex; flex-direction: column; flex: 1; }
-  .testimonial blockquote { margin: 0; }
+  .testimonial { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .testimonial-portrait { display: block; width: 88px; height: 88px; max-width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center; margin-bottom: 24px; background: var(--surface-2); border-radius: 2px; }
+  .testimonial blockquote { min-width: 0; margin: 0; }
   .testimonial blockquote p, .testimonial-summary { font-size: 1.25rem; line-height: 1.55; color: var(--text); letter-spacing: -.015em; margin-bottom: 1.75rem; }
-  .testimonial figcaption { font-size: .875rem; margin-top: auto; }
+  .testimonial figcaption { min-width: 0; font-size: 1rem; margin-top: auto; }
   .testimonial-attribution { display: flex; align-items: center; gap: 1rem; }
   .testimonial-attribution strong { display: block; color: var(--text); font-size: 1rem; font-weight: 600; }
   .testimonial-attribution span { display: block; overflow-wrap: anywhere; }
-  .testimonial-attribution img { width: 56px; height: 56px; flex-shrink: 0; object-fit: cover; }
   .testimonial-source { margin: 1rem 0 0; line-height: 1.65; }
   .testimonial-source a { text-underline-offset: 3px; }
   .testimonial-context { margin: .75rem 0 0; }
@@ -188,6 +188,11 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
   .testimonial-transcript { white-space: pre-line; color: var(--soft); font-size: .9375rem; }
   .testimonials-carousel-ready .testimonials-list { display: block; }
   .testimonials-carousel-ready .testimonials-list > li { max-width: 1080px; min-height: 270px; margin-inline: var(--testimonial-inline-margin, auto); padding-top: var(--testimonial-top-space, 32px); }
+  .testimonials-carousel-ready .testimonial-has-portrait { display: grid; grid-template-columns: clamp(148px, 18vw, 224px) minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: start; column-gap: clamp(24px, 4vw, 56px); }
+  .testimonials-carousel-ready .testimonial-has-portrait .testimonial-portrait { grid-column: 1; grid-row: 1 / 3; width: 100%; height: auto; margin: 0; }
+  .testimonials-carousel-ready .testimonial-has-portrait blockquote { grid-column: 2; grid-row: 1; }
+  .testimonials-carousel-ready .testimonial-has-portrait .testimonial-summary { grid-column: 2; grid-row: 1; }
+  .testimonials-carousel-ready .testimonial-has-portrait figcaption { grid-column: 2; grid-row: 2; margin-top: 0; }
   .testimonials-carousel-ready .testimonial blockquote p,
   .testimonials-carousel-ready .testimonial-summary { max-width: 960px; font-size: clamp(1.75rem, 3.4vw, 3rem); line-height: 1.35; letter-spacing: -.035em; margin-bottom: 32px; }
   .testimonials-carousel-ready .testimonial-attribution strong { font-size: 1.125rem; }
@@ -207,6 +212,12 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
     .testimonials-filters > * { grid-column: 1; }
     .testimonial blockquote p, .testimonial-summary { font-size: 1.1875rem; }
     .testimonials-carousel-ready .testimonials-list > li { min-height: 300px; padding-top: var(--testimonial-top-space, 24px); }
+    .testimonials-carousel-ready .testimonial-has-portrait { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; row-gap: 24px; }
+    .testimonials-carousel-ready .testimonial-has-portrait .testimonial-portrait { grid-column: 1; grid-row: 1; width: min(144px, 44vw); }
+    .testimonials-carousel-ready .testimonial-has-portrait blockquote,
+    .testimonials-carousel-ready .testimonial-has-portrait .testimonial-summary { grid-column: 1; grid-row: 2; margin-bottom: 0; }
+    .testimonials-carousel-ready .testimonial-has-portrait blockquote p { margin-bottom: 0; }
+    .testimonials-carousel-ready .testimonial-has-portrait figcaption { grid-column: 1; grid-row: 3; }
     .testimonials-carousel-ready .testimonial blockquote p,
     .testimonials-carousel-ready .testimonial-summary { font-size: 1.75rem; }
     .testimonial-carousel-controls { gap: 10px; margin-top: 24px; }

@@ -4,13 +4,13 @@
 
 One versioned collection at `src/data/testimonials.json` supplies the public directory and contextual blocks. The first release contains **13 distinct attributed accounts**: nine published on the [Venture Summit West 2027 overview](https://www.youngstartup.com/events/vsw27/) and four selected from the [New York Venture Summit 2025 testimonial collection](https://www.youngstartup.com/events/nyvs25/testimonials). These sources were checked on 7 December 2026.
 
-Six records contain short exact excerpts. Seven contain original editorial summaries, visibly identified as summaries and rendered without quotation marks or blockquote semantics. Combined exact excerpts stay within 25 words per source page. The selection includes direct recommendations from Stephen McKay and Mary Lincoln Campbell; no recommendation service or rating is implied.
+Six records contain short exact excerpts. Seven contain original editorial summaries, visibly identified as summaries and rendered without quotation marks or blockquote semantics. Combined exact excerpts stay within 25 words per source page. The published source accounts include direct recommendation wording from Stephen McKay and Mary Lincoln Campbell; no recommendation service or rating is implied.
 
 This is a local content feed, not a live scraper or connected CMS. Content is rendered into HTML, so all published accounts and original source links remain available when JavaScript is unavailable. JavaScript progressively adds labelled search and audience, topic and publication-collection filters, a polite result count, reset and an empty state. Filters classify relevance, not the author's current occupation.
 
 ## Truthful attribution
 
-The user's instruction authorises reusing existing published YSV content for this YSV rebuild. Seed records therefore use `reuseBasis: "existing-ysv-publication"`. Their `permissionRecord` is **null**: the rebuild has no newly collected consent form or signed permission evidence to claim. No headshots, job titles, star ratings or new outcomes were added.
+The user's instruction authorises reusing existing published YSV content for this YSV rebuild. Seed records therefore use `reuseBasis: "existing-ysv-publication"`. Their `permissionRecord` is **null**: the rebuild has no newly collected consent form or signed permission evidence to claim. The initial seed import added no headshots, job titles, star ratings or new outcomes. Later portrait additions require a documented name-to-image source match and a verified local file; they do not establish a new role or event attendance.
 
 `sourcePageEventId` records where the account is published. It must never populate `experienceEventId` or `experienceDate` automatically. All 13 original experience editions and dates remain null. A West 2027 publication does not turn an older account into a West 2027 result, an upcoming attendee endorsement or a confirmed investor meeting. Dave Kirkpatrick's longer historical account refers to a New York summit; its edition remains unverified and the directory states this context.
 
@@ -53,7 +53,7 @@ The homepage defaults to Stephen McKay, Scott Larson and Chenoa Farnsworth. The 
 
 ## Add local photographs or videos later
 
-No existing asset was changed. Every seed has `media.portrait: null` and `media.video: null`, so the current layout has no missing-photo blocks or broken video controls. Leave these fields null until you have the approved asset; do not invent remote URLs.
+The initial seed import left every `media.portrait` and `media.video` null. These are seed defaults, not a statement that later releases cannot contain verified portraits. Leave an individual field null until its asset is available and checked; do not invent remote URLs or add unavailable image paths. A null field renders no missing-photo block or broken video control.
 
 For an optional portrait, put the file in `public/images/testimonials/` and update only the relevant record:
 
@@ -109,3 +109,17 @@ The homepage block is placed immediately after Why attend, with the heading “W
 `Testimonials.astro` accepts an optional `feed?: unknown` prop. It always passes that input through `validateTestimonialFeed`, and defaults to the existing local collection when omitted. This is a seam for a server-loaded feed from the organiser's testimonial application or CMS. It does not fetch a remote service and does not loosen provenance, permission or media validation.
 
 Trustpilot and other native review-provider records must not be forced into YSV's testimonial schema by inventing organisations or event affiliations. The separate contract and explicitly disabled provider configuration are in `src/lib/testimonial-integrations.ts`; activation requirements are recorded in [TESTIMONIAL-INTEGRATIONS.md](TESTIMONIAL-INTEGRATIONS.md). No Trustpilot connection, score, review count, widget, API key or background sync is active in this preview.
+
+## Portrait cards — 9 December 2026
+
+The homepage treatment places the person's portrait beside the testimonial on larger screens and above it on mobile. The layout allows a portrait up to 224 pixels on desktop and 144 pixels on mobile; other testimonial placements use a compact 88-pixel portrait above the text. Stephen McKay, Scott Larson and Chenoa Farnsworth now have local portraits. The other ten records retain null portrait fields; no placeholder or unrelated face is rendered.
+
+Only exact excerpts receive visible opening and closing quotation marks and semantic `blockquote` markup. Editorial summaries remain visibly identified and unquoted. The person's published name and organisation stay adjacent to the text. Portrait alt text may be empty where that visible attribution supplies the same identity.
+
+The saved official VSW27 application records associate Stephen McKay (record 52), Scott Larson (91) and Chenoa Farnsworth (51) with named portrait URLs. Those YSV image URLs returned Cloudflare 403 responses and were not bypassed. Instead, the active photographs come from separately published professional profiles: The Org's CIRQ+ profile for Stephen, University of Hawaiʻi PACE for Chenoa, and Geointelligence Indo-Pacific 2023 for Scott. The historical YSV name/company labels and YSV testimonial sources are retained; new job titles or current-event participation are not inferred from those image sources.
+
+The local originals are Stephen 750×750 JPEG (70,478 bytes), Scott 400×400 JPEG (24,301 bytes), and Chenoa 640×427 single-frame GIF (182,451 bytes). All three were decoded and visually inspected; source bytes are unchanged and square framing is CSS only. The exporter now serves the static GIF as image/gif. Exact URLs, hashes, dimensions and identity associations are recorded in TESTIMONIAL-PORTRAIT-PROVENANCE.json. This provenance does not assert copyright-free or independently licensed status.
+
+Stephen's homepage excerpt now uses the source sentence about meeting potential investors. VSW27 and NYVS25 retain 23 quoted words each across the collection. The three featured cards have visible opening/closing quotation marks, names and companies. Per-card source labels for exact homepage excerpts are consolidated into the existing section-level publication note; the directory retains the detailed source context, and summaries remain visibly labelled and unquoted.
+
+Validation: all six existing testimonial tests passed after updating the initial no-media assertion for the three featured portraits. Astro check reported no errors, warnings or hints across 122 files. Astro build, in-process export and Worker build passed. Focused Worker requests verified both home routes, three quote/portrait cards, original image checksums and JPEG/GIF MIME types, all 13 directory accounts and the distinction between six excerpts and seven labelled summaries. The same checks confirmed four text-only city labels without location pins, with current-summit emphasis retained. No new browser/device visual or screen-reader acceptance check was performed.

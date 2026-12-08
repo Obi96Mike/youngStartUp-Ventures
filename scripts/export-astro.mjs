@@ -135,7 +135,7 @@ function transformHtml(body, headers, path) {
 const mime = {
   '.mp4':'video/mp4', '.webm':'video/webm', '.vtt':'text/vtt; charset=utf-8',
   '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.mjs':'text/javascript; charset=utf-8',
-  '.woff2':'font/woff2', '.woff':'font/woff', '.png':'image/png', '.webp':'image/webp', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.svg':'image/svg+xml', '.ico':'image/x-icon', '.json':'application/json; charset=utf-8', '.txt':'text/plain; charset=utf-8',
+  '.woff2':'font/woff2', '.woff':'font/woff', '.png':'image/png', '.gif':'image/gif', '.webp':'image/webp', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.svg':'image/svg+xml', '.ico':'image/x-icon', '.json':'application/json; charset=utf-8', '.txt':'text/plain; charset=utf-8',
 };
 function walk(dir) {
   return readdirSync(dir,{withFileTypes:true}).flatMap(item => item.isDirectory() ? walk(join(dir,item.name)) : item.isFile() ? [join(dir,item.name)] : []);

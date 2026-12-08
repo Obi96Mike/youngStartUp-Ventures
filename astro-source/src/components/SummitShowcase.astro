@@ -102,10 +102,7 @@ const cards = [...upcoming.map(summit => registeredCard(summit, 'upcoming')), ..
           </div>
           <div class="summit-card-body">
             <h3 id={`home-summit-${card.id}`}><a href={card.href}>
-              <span class="summit-card-location">
-                <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
-                <span>{card.city}</span>
-              </span>{' '}
+              <span class="summit-card-location">{card.city}</span>{' '}
               <span class="summit-card-name">{card.name}</span>
             </a></h3>
             <div class="summit-card-date">
@@ -145,8 +142,7 @@ const cards = [...upcoming.map(summit => registeredCard(summit, 'upcoming')), ..
   .summit-card h3 { margin: 0; line-height: 1.2; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
   .summit-card h3 a { display: block; color: #fff; text-decoration: none; text-underline-offset: 5px; text-decoration-thickness: 1px; }
   .summit-card h3 a:hover { text-decoration: underline; }
-  .summit-card-location { display: flex; align-items: flex-start; gap: 10px; color: #fff; font-size: clamp(2.35rem, 2.9vw, 3rem); font-weight: 750; line-height: 1.08; letter-spacing: -.04em; }
-  .summit-card-location > svg { flex-shrink: 0; width: 22px; height: 22px; margin-top: .16em; }
+  .summit-card-location { display: block; color: #fff; font-size: clamp(2.35rem, 2.9vw, 3rem); font-weight: 750; line-height: 1.08; letter-spacing: -.04em; }
   .summit-card-name { display: block; margin-top: 10px; font-size: clamp(1.8rem, 2vw, 2.2rem); font-weight: 550; line-height: 1.2; }
   .summit-card-current .summit-card-name { font-weight: 650; }
   .summit-card-date { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; min-height: 32px; margin-top: 18px; color: var(--showcase-muted); font-size: 1.1875rem; line-height: 1.5; }

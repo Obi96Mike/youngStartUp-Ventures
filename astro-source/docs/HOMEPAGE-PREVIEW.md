@@ -189,3 +189,11 @@ At the owner's request to use Eric Ly's LinkedIn photo, his active card now uses
 The Commons image is no longer displayed in the homepage keynote section. Removing its former disclosure does not remove or alter that photograph's CC BY-SA 4.0 requirements. The replacement's recorded LinkedIn provenance reflects the owner's chosen source and does not claim independent rights clearance or that public profile photographs are copyright-free.
 
 Validation for this cleanup: Astro check passed across 122 files with no errors, warnings or hints. The Astro build, in-process export (42 public routes, 51 page entries, 97 assets) and Worker build passed. Focused Worker requests verified both home routes, all seven cards, the accessible scroll region and company logos, removal of both requested UI elements, the exact LinkedIn image checksum, and 404 responses for both retired Eric image paths. No new browser or device visual check was performed.
+
+## Summit location label cleanup — 9 December 2026
+
+The Explore our Venture Summits cards now show the bold city name without a location pin. City names, summit titles, dates, ticket and archive links, current-event emphasis and the two-card mobile selection remain. The decorative pin markup and its dedicated sizing rule were removed from the shared SummitShowcase component.
+
+## Testimonial portraits — 9 December 2026
+
+The three featured homepage testimonials now pair authentic portraits with short exact YSV quotations. Stephen McKay (CIRQ+), Scott Larson (Helios Wire Group) and Chenoa Farnsworth (Blue Startups) keep their published historical attributions. Photographs appear beside the quotation in the desktop carousel and above it on phones; unenhanced grids and other placements show compact photographs. Visible names, semantic blockquotes, local images with intrinsic dimensions and the existing user-controlled carousel remain. Image and quote provenance are documented in TESTIMONIALS.md and TESTIMONIAL-PORTRAIT-PROVENANCE.json.

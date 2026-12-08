@@ -1,0 +1,63 @@
+{
+  "checkedOn": "2026-12-09",
+  "note": "Authentic publicly published portrait provenance. Reuse of these sources is not asserted to be copyright-free or independently licensed. YSV testimonial text and historical published company labels remain separate. No login, fingerprint changes, access-control workaround, generation, upscaling, or image editing used.",
+  "portraits": [
+    {
+      "personId": "stephen-mckay",
+      "displayName": "Stephen McKay",
+      "sourceUrl": "https://cdn.theorg.com/28edf953-9e70-435e-bd49-01adf2570282_medium.jpg",
+      "sourcePageUrl": "https://theorg.com/org/cirqplus/org-chart/stephen-mckay",
+      "evidence": "Web image search maps this exact portrait to Stephen McKay, Executive Vice President of Sales at CIRQ+, on The Org. CIRQ+ own crowdfunding page https://wefunder.com/cirq corroborates his name and affiliation; the named historical profile now redirects to the organisation page. Image-search ref turn659873653image1.",
+      "framingNote": "Square head-and-shoulders portrait; object-position 50% 50%. Neutral gray background, silver hair, dark jacket, blue striped shirt.",
+      "width": 750,
+      "height": 750,
+      "bytes": 70478,
+      "sha256": "72635898a12d9e4c2f1dd70226f9c0ed0b4b6edba1ad9e711fdf99b55dc5bcb0",
+      "format": "JPEG",
+      "frames": 1,
+      "checkedOn": "2026-12-09",
+      "sourceBytesUnchanged": true,
+      "visuallyInspected": true,
+      "publicPath": "/images/testimonials/stephen-mckay.jpg",
+      "rootVisuallyInspected": true
+    },
+    {
+      "personId": "chenoa-farnsworth",
+      "displayName": "Chenoa Farnsworth",
+      "sourceUrl": "https://i0.wp.com/pace.shidler.hawaii.edu/wp-content/uploads/2020/10/vpir-chenoa-farnsworth.gif?fit=640%2C427&ssl=1",
+      "sourcePageUrl": "https://pace.shidler.hawaii.edu/vpir/meet-the-vpir/chenoa-farnsworth/",
+      "evidence": "University of Hawaii PACE professional profile identifies Chenoa Farnsworth and directly links this exact named photograph. Web refs turn783826313view0 link43 and turn194252005view0. One static GIF frame.",
+      "framingNote": "Landscape 640x427 portrait; face centrally placed. CSS square object-fit cover with object-position 50% 50% retains face and flower. No raster cropping performed.",
+      "width": 640,
+      "height": 427,
+      "bytes": 182451,
+      "sha256": "1616106ccca17568058663fe919ef01f279feb3f382a6eedec1a1f7a2f7227b8",
+      "format": "GIF",
+      "frames": 1,
+      "checkedOn": "2026-12-09",
+      "sourceBytesUnchanged": true,
+      "visuallyInspected": true,
+      "publicPath": "/images/testimonials/chenoa-farnsworth.gif",
+      "rootVisuallyInspected": true
+    },
+    {
+      "personId": "scott-larson",
+      "displayName": "Scott Larson",
+      "sourceUrl": "https://registration.geospatialworld.net/index/media/2023/geoint/speaker_20230323030936_Scott-Larson.jpg",
+      "sourcePageUrl": "https://geospatialworld.net/geointelligence/2023/awareness-space-maritime-land.php",
+      "evidence": "Official Geointelligence Indo-Pacific 2023 conference page labels the portrait Scott Larson, CEO and Co-founder, SpaceAlpha Insights. Page directly links this exact asset at link8. Web refs turn129381260view0 and turn304030024view0. Independent official Draganfly biography connects SpaceAlpha Scott Larson to former Helios Wire co-founder; retain historical YSV affiliation, not new role.",
+      "framingNote": "Square published headshot; object-position 50% 50% and object-fit cover.",
+      "width": 400,
+      "height": 400,
+      "bytes": 24301,
+      "sha256": "30b923beb897aa2a7c31ab987a8235530adaf072345e02adcbf1c078b6ae259f",
+      "format": "JPEG",
+      "frames": 1,
+      "checkedOn": "2026-12-09",
+      "sourceBytesUnchanged": true,
+      "visuallyInspected": true,
+      "publicPath": "/images/testimonials/scott-larson.jpg",
+      "rootVisuallyInspected": true
+    }
+  ]
+}

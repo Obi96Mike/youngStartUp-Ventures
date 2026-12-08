@@ -185,7 +185,7 @@ export function validateTestimonialFeed(value: unknown): TestimonialFeed {
     const media = object(item.media, `${id}: media`);
     if (media.portrait !== null) {
       const portrait = object(media.portrait, `${id}: portrait`);
-      requireValue(isLocalMediaPath(portrait.src) && /\.(avif|webp|png|jpe?g)$/i.test(portrait.src), `${id}: portrait requires a local image`);
+      requireValue(isLocalMediaPath(portrait.src) && /\.(avif|webp|png|jpe?g|gif)$/i.test(portrait.src), `${id}: portrait requires a local image`);
       requireValue(typeof portrait.alt === 'string', `${id}: portrait alt must be explicit (empty is allowed)`);
       requireValue(Number.isInteger(portrait.width) && Number(portrait.width) > 0 && Number.isInteger(portrait.height) && Number(portrait.height) > 0, `${id}: portrait dimensions are required`);
     }
