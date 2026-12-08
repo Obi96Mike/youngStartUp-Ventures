@@ -1,5 +1,15 @@
 # Landing page media
 
+## Venture Summit West logo
+
+The authentic transparent PNG is hosted locally at `/images/venture-summit-west-logo.png` and appears directly above the event name in the hero. Its dimensions are 1036 × 348 pixels, its size is 12,660 bytes, and its SHA-256 is `a1c91ab6a5b44ddfba63efb58c4d884bae1880070ebc58998c7842e9ddb53d6f`.
+
+Original image: https://youngstartup.io/storage/uploads/models/Events/event_logo_67c0441c8535a.png
+
+Verified 8 December 2026: the official VSW27 HTML references `/events/vsw27/assets/index-DOfdqOWm.js`. That bundle exposes this exact URL through its event logo data and renders it as the event mark. The original asset was downloaded and inspected; no screenshot, redrawing, recolouring or format conversion was needed. It contains only the white and teal/green Venture Summit West artwork on transparency. Its intrinsic dimensions and proportional CSS sizing preserve the artwork on desktop and mobile. The adjacent visible event name supplies the accessible text, so the repeated logo image uses an empty alternative.
+
+## Hero video
+
 Prepared 8 December 2026 for the YSV review site. The clips are derived from the video already published on the official Venture Summit West 2027 overview:
 
 https://youngstartup.com/events/vsw27/assets/backgroundvideo4-BWgSeKMm.mp4

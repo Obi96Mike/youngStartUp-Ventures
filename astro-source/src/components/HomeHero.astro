@@ -20,6 +20,7 @@ const intro = event
     <div class="summit-hero-copy">
       <h1 id="hero-title"><span>Where Innovation</span>{' '}<span>Meets Capital</span></h1>
       {event && <div class="summit-hero-event">
+        {event.heroLogo && <img class="hero-event-logo" src={event.heroLogo.src} alt="" width={event.heroLogo.width} height={event.heroLogo.height} decoding="async" />}
         <p class="summit-hero-name">{event.name}</p>
         <p class="summit-hero-facts"><span>{event.dates}</span><span>{event.venue} · {event.navigationLocation ?? event.city}</span></p>
         <div class="event-hero-countdown"><SummitCountdown event={event} /></div>
@@ -31,6 +32,7 @@ const intro = event
       </div>
       {featuredEvent && featuredLinks && <div class="hero-featured-summit">
         <div class="hero-featured-details">
+          {featuredEvent.heroLogo && <img class="hero-event-logo" src={featuredEvent.heroLogo.src} alt="" width={featuredEvent.heroLogo.width} height={featuredEvent.heroLogo.height} decoding="async" />}
           <p class="hero-featured-name"><a href={featuredLinks.overview}>{featuredEvent.name}</a></p>
           <p class="hero-featured-facts"><span>{featuredEvent.dates}</span><span>{featuredEvent.venue} · {featuredEvent.navigationLocation ?? featuredEvent.city}</span></p>
         </div>
@@ -63,6 +65,7 @@ const intro = event
   .summit-hero h1 { font-size: clamp(3.5rem, 7.7vw, 7.5rem); line-height: 1; letter-spacing: -.065em; font-weight: 570; margin: 0 0 32px; max-width: 1160px; text-wrap: initial; }
   .summit-hero h1 span { display: block; }
   .summit-hero-event { margin-bottom: 22px; }
+  .hero-event-logo { display: block; width: clamp(184px, 19vw, 240px); max-width: 100%; height: auto; margin-bottom: 16px; }
   .summit-hero-name { font-size: clamp(1.375rem, 2.1vw, 1.8rem); font-weight: 580; line-height: 1.35; letter-spacing: -.025em; margin: 0 0 10px; }
   .summit-hero-facts { display: flex; flex-wrap: wrap; gap: 7px 24px; margin: 0; font-size: 1rem; color: #f3f1ec; line-height: 1.6; }
   .summit-hero-facts span + span { padding-left: 24px; border-left: 1px solid #a6aaa5; }

@@ -1,5 +1,13 @@
 # Verification record
 
+## Hero event logo and timer control — 8 December 2026
+
+The owner requested removal of the countdown Pause/Resume control and placement of the official Venture Summit West PNG directly above the event name inside the hero. The original 1036 × 348 transparent PNG was found in the official event's published asset data, downloaded without modification and visually inspected. Its provenance and hash are recorded in LANDING-MEDIA.md.
+
+Astro diagnostics covered 106 files with zero errors, warnings or hints. The build passed. The route audit covered 40 pages, 258 anchors, 30 referenced assets and 12 forms. The export contains 49 entries, 35 assets and 159 verified inline-script CSP hashes. Worker integration passed 107 requests, including the existing seven media-range cases. Source and exported-markup checks confirm that the logo directly precedes the West event name inside each hero, the header uses no new image, the timer button is absent and all four countdown units remain. PNG dimensions and transparency were checked. No rendered-browser acceptance was performed.
+
+This removes the countdown pause control verified in the earlier record below. Automatically updating seconds without a stop control remain an accessibility review item; the owner explicitly chose this visible treatment. No full WCAG conformance claim is made.
+
 ## Audience FAQs, social icons, timed countdown and homepage interaction — 8 December 2026
 
 This pass follows the owner's request for audience-specific FAQs, four icon-only social links, a four-unit hero countdown and more homepage interactivity inspired by TechBBQ and Slush. The approved working countdown target is 18 May 2027 at 4:00 p.m. Pacific, visibly labelled planned. Event schema and calendar reminders remain date-only.

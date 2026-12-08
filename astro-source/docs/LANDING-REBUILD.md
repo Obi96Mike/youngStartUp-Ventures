@@ -10,6 +10,8 @@ The video hero retains “Where Innovation Meets Capital” and general YSV intr
 
 The remaining homepage sections cover YSV’s purpose, why to attend, who attends, presenting a startup, historical investor profiles, shared testimonials, general FAQs and general updates. The homepage no longer repeats West-specific audience targets, pass tiers, full programme or a standalone venue section.
 
+The original transparent Venture Summit West PNG appears directly above “Venture Summit West 2027” inside the hero's event block, including its compact homepage feature. `heroLogo` is a separate event field so this placement does not alter the navigation mark. The same locally hosted asset is used in the West event hero. See LANDING-MEDIA.md for provenance.
+
 ## FAQs by audience
 
 The homepage presents four audience selectors with three key questions per group. Native disclosures expand the answers. The complete `/faq/` page keeps all four groups visible with audience jump navigation and 28 answers:
@@ -39,7 +41,7 @@ The user requested more interactivity inspired by TechBBQ and Slush, followed by
 
 | Section | Interaction | Purpose |
 | --- | --- | --- |
-| Hero | Four-part countdown with a quiet pause/resume control | Make the current event approachable and time-specific |
+| Hero | Four-part countdown | Make the current event approachable and time-specific |
 | Why attend | Native benefit disclosures with relevant internal next steps | Let visitors explore the value that matters to them |
 | Community | Three audience selectors with role-specific copy and actions | Help founders, investors and partners choose their route |
 | Investor profiles | Existing accessible profile dialogs and no-JS disclosures | Explore people and firms without leaving the rebuilt UI |
@@ -78,11 +80,11 @@ No decorative eyebrows or generic photograph captions appear on the landing page
 
 Venture Summit West's countdown uses the owner-approved working target of **18 May 2027 at 4:00 p.m. Pacific**, encoded as `2027-05-18T16:00:00-07:00`. The label explicitly says **planned** because the owner's “4PM ish” guidance is not a confirmed agenda time. Calendar reminders and Event metadata retain date-only values. Change the two countdown fields together when the final opening time is confirmed.
 
-The countdown renders four units on the server and recalculates against the fixed instant every second while the page is visible. It does not flash or announce each update to screen readers. Pause freezes the display; Resume recalculates the true remaining time. Opening, ended, postponed, cancelled and unavailable states are handled. Other editions without an explicit target retain the date-only calendar-day fallback.
+The countdown renders four units on the server and recalculates against the fixed instant every second while the page is visible. It does not flash or announce each update to screen readers. Its visible Pause/Resume control was removed at the owner's explicit request on 8 December 2026. Opening, ended, postponed, cancelled and unavailable states are handled. Other editions without an explicit target retain the date-only calendar-day fallback.
 
 The existing locally hosted desktop/mobile clips and motion controls remain; see LANDING-MEDIA.md. Reduced motion and Save-Data avoid automatic video loading. User Pause persists through viewport and visibility changes. The video falls back to the still image on error. No third-party player is embedded.
 
-The announcement strip retains its user-requested hover/focus/reduced-motion behaviour. Its missing persistent pause mechanism remains a WCAG 2.2.2 review item. This update is not a full WCAG conformance claim.
+The announcement strip retains its user-requested hover/focus/reduced-motion behaviour. Its missing persistent pause mechanism, and the countdown's automatically updating seconds without a user stop control, remain WCAG 2.2.2 review items. This update is not a full WCAG conformance claim.
 
 ## Routes and SEO
 
