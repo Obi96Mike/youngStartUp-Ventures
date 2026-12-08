@@ -20,20 +20,13 @@ label{font-size:.9375rem;font-weight:500}input:not([type=checkbox]):not([type=ra
 
 .link-spaced{margin-top:28px}
 
-.header-summit-band{background:var(--surface);border-bottom:1px solid var(--line)}
-.header-summit{max-width:1440px;margin-inline:auto;padding:8px 36px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px 26px;min-height:68px}
-.header-summit-link{display:flex;align-items:center;min-height:44px;color:var(--soft);font-size:.875rem;line-height:1.5;text-decoration:none}
 .header-summit-identity{display:inline-flex;align-items:center;gap:12px;min-width:0}.header-summit-year{font-size:.875rem;color:var(--muted);font-weight:500}
-.header-summit-details{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px;color:var(--muted);min-width:0;font-size:.875rem;line-height:1.5}
-.header-summit-action,.mobile-summit-action{text-decoration:underline;text-underline-offset:5px;color:var(--text);font-weight:500}
-.header-summit-action{display:inline-flex;align-items:center;justify-content:flex-end;min-height:44px;font-size:.875rem;line-height:1.4;text-align:right;max-width:160px}.header-summit-action:hover,.mobile-summit:hover .mobile-summit-action{color:var(--accent)}
+.mobile-summit-action{text-decoration:underline;text-underline-offset:5px;color:var(--text);font-weight:500}
 .mobile-menu{overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:var(--mobile-menu-top-offset,100px)}
 .mobile-menu-top{position:sticky;top:0;z-index:2;background:var(--bg);padding-block:10px;margin-bottom:22px}
 .mobile-summit{display:grid;gap:7px;padding:0 0 24px;margin-bottom:12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.875rem;line-height:1.55;text-decoration:none}
 .mobile-summit strong{font-size:1rem;font-weight:600;color:var(--text)}
 .mobile-summit-action{margin-top:5px}
-@media(max-width:800px){.header-summit{padding-inline:24px;grid-template-columns:minmax(0,1fr) auto;gap:0 16px}.header-summit-link{grid-column:1;grid-row:1}.header-summit-action{grid-column:2;grid-row:1;max-width:120px}.header-summit-details{grid-column:1/-1;grid-row:2;gap:3px 8px;padding-bottom:4px}.header-summit-venue{display:none}}
-@media(max-width:520px){.header-summit{padding-inline:16px}}
 @media(max-height:500px){:root{--site-header-offset:20px}.site-header,.article-aside{position:static}}
 
 .summit-wordmark{display:inline-flex;align-items:center;gap:10px;color:var(--text);max-width:100%;vertical-align:middle}

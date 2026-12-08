@@ -2,6 +2,7 @@
 import { navigation, getFeaturedSummit, getApplicationAction, getSummit } from '../data/site';
 import { summitLinks } from '../data/navigation';
 import SummitWordmark from './SummitWordmark.astro';
+import SummitAnnouncement from './SummitAnnouncement.astro';
 const path = Astro.url.pathname;
 const featuredSummit = getFeaturedSummit();
 const ticketHref = featuredSummit ? `/events/${featuredSummit.id}/registration/` : '/summits/#updates';
@@ -10,26 +11,10 @@ const summitHref = featuredSummit ? `/events/${featuredSummit.id}/` : undefined;
 const eventLinks = featuredSummit ? summitLinks(featuredSummit) : undefined;
 const applicationAction = getApplicationAction();
 const viewedEvent = getSummit(path.match(/^\/events\/([^/]+)(?:\/|$)/)?.[1]);
-const onFeaturedSummit = Boolean(summitHref && path.startsWith(summitHref));
-const onFeaturedPasses = Boolean(eventLinks && path === eventLinks.tickets);
-const promotionHref = onFeaturedPasses ? eventLinks?.apply : onFeaturedSummit ? eventLinks?.tickets : summitHref;
-const promotionLabel = onFeaturedPasses ? 'Apply to Present' : onFeaturedSummit ? 'View Startup Passes' : 'Explore Summit';
 const navState = (href: string) => path === href ? 'page' : (href === '/summits/' && viewedEvent) || path.startsWith(href) ? 'location' : undefined;
 ---
+{featuredSummit && <SummitAnnouncement event={featuredSummit} />}
 <header class:list={['site-header', { 'site-header-event': Boolean(viewedEvent) }]}>
-  {featuredSummit && <div class="header-summit-band">
-    <nav class="header-summit" aria-label={onFeaturedSummit ? 'Current summit' : 'Upcoming summit'}>
-      <a class="header-summit-link" href={summitHref} aria-label={`${featuredSummit.name} overview`}>
-        <span class="header-summit-identity"><SummitWordmark event={featuredSummit} /><span class="header-summit-year" aria-hidden="true">{featuredSummit.year}</span></span>
-      </a>
-      <span class="header-summit-details">
-          <span>{featuredSummit.dates}</span>
-          <span class="header-summit-divider" aria-hidden="true">·</span>
-          <span><span class="header-summit-venue">{featuredSummit.venue}<span aria-hidden="true"> · </span></span>{featuredSummit.navigationLocation ?? featuredSummit.city}</span>
-      </span>
-      <a class="header-summit-action" href={promotionHref}>{promotionLabel}</a>
-    </nav>
-  </div>}
   <div class="header-inner">
     <a href="/" class="wordmark" aria-label="youngStartup Ventures home"><img src="/images/ysv-wordmark.webp" alt="youngStartup Ventures" width="190" height="51" /></a>
     <nav class="desktop-nav" aria-label="Main navigation">

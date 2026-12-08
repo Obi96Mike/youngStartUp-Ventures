@@ -1,0 +1,184 @@
+---
+import type { Summit } from '../data/site';
+import SummitWordmark from './SummitWordmark.astro';
+
+interface Props { event: Summit; }
+const { event } = Astro.props;
+const location = `${event.venue}, ${event.navigationLocation ?? event.city}`;
+const message = `Join ${event.name} · ${event.dates} · ${location} · Tickets available now`;
+---
+
+<nav class="summit-announcement" aria-label="Upcoming summit announcement" data-summit-announcement data-motion="static">
+  <div class="announcement-inner">
+    <a class="announcement-wordmark" href={`/events/${event.id}/`} aria-label={`${event.name} overview`}>
+      <SummitWordmark event={event} />
+    </a>
+    <a class="announcement-message" href={`/events/${event.id}/registration/`}>
+      <span class="sr-only">{message}</span>
+      <span class="announcement-track" id="summit-announcement-track" aria-hidden="true">
+        {[0, 1].map(() => <span class="announcement-group">
+          {[0, 1].map(() => <span class="announcement-copy">
+            <strong>Join {event.name}</strong>
+            <span class="announcement-separator">·</span>
+            <span>{event.dates}</span>
+            <span class="announcement-separator">·</span>
+            <span>{location}</span>
+            <span class="announcement-separator">·</span>
+            <span class="announcement-tickets">Tickets available now</span>
+          </span>)}
+        </span>)}
+      </span>
+    </a>
+    <button class="announcement-toggle" type="button" aria-label="Pause summit announcement" aria-controls="summit-announcement-track" data-announcement-toggle hidden>
+      <svg class="announcement-pause-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2v10M10 2v10" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+      <svg class="announcement-play-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m4 2 8 5-8 5Z" fill="currentColor" /></svg>
+      <span data-announcement-toggle-label>Pause</span>
+    </button>
+  </div>
+</nav>
+
+<script>
+  const announcement = document.querySelector<HTMLElement>('[data-summit-announcement]');
+  const control = announcement?.querySelector<HTMLButtonElement>('[data-announcement-toggle]');
+  const label = control?.querySelector<HTMLElement>('[data-announcement-toggle-label]');
+  const wordmark = announcement?.querySelector<HTMLAnchorElement>('.announcement-wordmark');
+
+  if (announcement && control && label) {
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = false;
+
+    const update = () => {
+      const canAnimate = desktop.matches && !reducedMotion.matches;
+      if ((!canAnimate && document.activeElement === control) || (!desktop.matches && document.activeElement === wordmark)) {
+        announcement.querySelector<HTMLAnchorElement>('.announcement-message')?.focus();
+      }
+      control.hidden = !canAnimate;
+      announcement.dataset.motion = !canAnimate ? 'static' : paused ? 'paused' : 'running';
+      label.textContent = paused ? 'Resume' : 'Pause';
+      control.setAttribute('aria-label', `${paused ? 'Resume' : 'Pause'} summit announcement`);
+    };
+
+    control.addEventListener('click', () => {
+      paused = !paused;
+      update();
+    });
+    desktop.addEventListener('change', update);
+    reducedMotion.addEventListener('change', update);
+    update();
+  }
+</script>
+
+<style>
+  .summit-announcement {
+    background: #221719;
+    border-bottom: 1px solid #533035;
+    color: var(--text);
+  }
+  .announcement-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+    max-width: 1440px;
+    min-height: 56px;
+    margin-inline: auto;
+    padding: 4px 28px;
+  }
+  .announcement-wordmark {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-right: 20px;
+    border-right: 1px solid #68474b;
+    text-decoration: none;
+  }
+  .announcement-message {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 44px;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+  }
+  .announcement-message:focus-visible { outline-offset: -3px; }
+  .announcement-track, .announcement-group { display: block; width: 100%; }
+  .announcement-copy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 12px;
+    padding-block: 8px;
+    font-size: .875rem;
+    line-height: 1.5;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .announcement-copy strong { font-weight: 600; }
+  .announcement-separator { color: #d5aaa9; }
+  .announcement-tickets { color: #ffc1bc; text-decoration: underline; text-underline-offset: 4px; }
+  .announcement-group + .announcement-group, .announcement-copy + .announcement-copy { display: none; }
+  .announcement-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 96px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #88666a;
+    border-radius: 3px;
+    color: var(--text);
+    font-size: .875rem;
+    line-height: 1.4;
+  }
+  .announcement-toggle:hover { background: #382528; border-color: #c6a5a8; }
+  .announcement-play-icon { display: none; }
+  [data-motion="paused"] .announcement-pause-icon { display: none; }
+  [data-motion="paused"] .announcement-play-icon { display: block; }
+
+  /* Static is the default: all information stays readable if scripts fail,
+     on phones, when paused, and while the announcement link has focus. */
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    [data-motion="running"]:not(:has(.announcement-message:focus)) .announcement-track {
+      display: flex;
+      flex: 0 0 auto;
+      width: max-content;
+      animation: summit-announcement-scroll 60s linear infinite;
+    }
+    [data-motion="running"]:not(:has(.announcement-message:focus)) .announcement-group {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      width: auto;
+      gap: 64px;
+      padding-right: 64px;
+    }
+    [data-motion="running"]:not(:has(.announcement-message:focus)) .announcement-copy {
+      display: inline-flex;
+      flex: 0 0 auto;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      gap: 16px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    [data-motion="running"] .announcement-message:hover .announcement-track { animation-play-state: paused; }
+  }
+  @keyframes summit-announcement-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @media (max-width: 767px) {
+    .announcement-inner { display: block; padding: 4px 16px; }
+    .announcement-wordmark, .announcement-toggle { display: none; }
+    .announcement-copy { gap: 3px 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .announcement-track { animation: none !important; transform: none !important; }
+    .announcement-toggle { display: none; }
+  }
+  @media print { .summit-announcement { display: none; } }
+</style>

@@ -8,6 +8,14 @@ Public navigation must not send visitors to `youngstartup.com`, `www.youngstartu
 
 Company websites, venue maps, support email addresses and the requested social profiles remain explicit external destinations. They are not replacement destinations for the YSV interface.
 
+## Current summit announcement
+
+The top strip now uses the current summit's data to display: Join Venture Summit West 2027 · May 18–19, 2027 · Computer History Museum, Silicon Valley, CA · Tickets available now.
+
+`SummitAnnouncement.astro` sits before the main header so the announcement scrolls away while the existing main/event sticky-navigation rules remain in place. The desktop summit wordmark opens the local overview; the message opens the local summit registration page.
+
+The strip follows TechBBQ's continuous right-to-left announcement pattern. Two equal groups create the seamless loop, with a slower 60-second cycle for the longer venue-inclusive message. It is static below 768px, with reduced motion, while explicitly paused, while the announcement link has keyboard focus, or when JavaScript is unavailable. Hover pauses the animated track. A visible Pause/Resume button controls animation; it is hidden when motion is unavailable. Decorative repetitions are hidden from assistive technology, leaving one complete accessible link name. No new browser storage or third-party scripts are added.
+
 ## Programme
 
 `EventProgramme.astro` supplies the agenda page with an event-information panel, dates, venue, address, timezone, calendar download, programme formats and local participation/preparation links. Approved timed sessions render through `EventAgenda.astro` when added to the edition's data. Empty session data is described as this page's programme overview, without fabricated time slots or claims that the organiser has not published a schedule elsewhere.
