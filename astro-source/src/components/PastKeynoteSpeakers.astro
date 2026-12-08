@@ -15,6 +15,8 @@ const photoCredits = keynotePortraitCredits.filter(credit => pastKeynoteSpeakers
       <h2 id="past-keynote-heading">Past Keynote Speakers</h2>
       <a class="keynote-history-link" href="/about-us/#past-keynotes-title">View keynote history <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
+    <p id="past-keynote-scroll-instructions" class="sr-only">On smaller screens, scroll horizontally to see all speakers. With a keyboard, use the Left and Right Arrow keys when this area is focused.</p>
+    <div class="past-keynote-scroller" role="region" aria-labelledby="past-keynote-heading" aria-describedby="past-keynote-scroll-instructions" tabindex="0">
     <ul class="past-keynote-grid" role="list" aria-label="Past Venture Summit keynote speakers">
       {pastKeynoteSpeakers.map(person => <li>
         <article class="past-keynote-card" aria-labelledby={`keynote-${person.id}`} data-keynote-id={person.id}>
@@ -36,6 +38,7 @@ const photoCredits = keynotePortraitCredits.filter(credit => pastKeynoteSpeakers
         </article>
       </li>)}
     </ul>
+    </div>
     {currentEvent && links && <div class="current-speakers-bridge">
       <div><h3>{currentEvent.name}</h3><p>Explore this summit’s speaker and investor information.</p></div>
       <a class="current-speakers-link" href={links.people} aria-label={`View speakers & VCs for ${currentEvent.name}`}>View speakers &amp; VCs <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -55,19 +58,21 @@ const photoCredits = keynotePortraitCredits.filter(credit => pastKeynoteSpeakers
   .keynote-history-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; flex-shrink: 0; min-height: 48px; padding-block: 10px; color: #111312; font-size: 1rem; font-weight: 550; text-underline-offset: 6px; text-decoration-thickness: 1px; }
   .keynote-history-link:hover { text-decoration-thickness: 2px; }
   .keynote-history-link svg { flex-shrink: 0; }
-  .past-keynote-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(20px, 2vw, 28px); row-gap: 36px; list-style: none; margin: 0; padding: 0; }
+  .past-keynote-scroller { min-width: 0; }
+  .past-keynote-scroller:focus-visible { outline: 3px solid #8e1726; outline-offset: 6px; }
+  .past-keynote-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: clamp(14px, 1.35vw, 20px); list-style: none; margin: 0; padding: 0; }
   .past-keynote-grid > li { display: flex; margin: 0; padding: 0; min-width: 0; }
   .past-keynote-card { width: 100%; display: flex; flex-direction: column; min-width: 0; }
   .past-keynote-portrait { width: 100%; background: #e8e8e4; aspect-ratio: 1; overflow: hidden; }
   .past-keynote-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(var(--portrait-scale, 1)); transform-origin: var(--portrait-origin, 50% 50%); }
-  .past-keynote-details { display: flex; flex: 1; flex-direction: column; padding-top: 14px; }
-  .past-keynote-description { padding-bottom: 12px; }
-  .past-keynote-card h3 { color: #111312; font-size: clamp(1.4rem, 1.7vw, 1.75rem); line-height: 1.25; letter-spacing: -.03em; font-weight: 600; margin: 0 0 4px; }
+  .past-keynote-details { display: flex; flex: 1; flex-direction: column; padding-top: 12px; }
+  .past-keynote-description { padding-bottom: 10px; }
+  .past-keynote-card h3 { color: #111312; font-size: clamp(1.25rem, 1.5vw, 1.4rem); line-height: 1.25; letter-spacing: -.03em; font-weight: 600; margin: 0 0 4px; overflow-wrap: anywhere; }
   .past-keynote-card p { font-size: 1rem; line-height: 1.5; margin: 0; }
   .past-keynote-affiliation { color: #4d5456; }
   .past-keynote-company { color: #111312; font-weight: 600; }
-  .past-keynote-logo { display: flex; align-items: center; min-height: 65px; padding-top: 12px; margin-top: auto; border-top: 1px solid #d3d6d2; }
-  .past-keynote-logo svg { display: block; width: 170px; height: 52px; max-width: 100%; }
+  .past-keynote-logo { display: flex; align-items: center; min-height: 55px; padding-top: 10px; margin-top: auto; border-top: 1px solid #d3d6d2; }
+  .past-keynote-logo svg { display: block; width: 144px; height: 44px; max-width: 100%; }
   .current-speakers-bridge { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 24px 40px; align-items: center; border-top: 1px solid #b5b9b4; margin-top: 52px; padding-top: 32px; }
   .current-speakers-bridge h3 { color: #111312; font-size: clamp(1.5rem,2vw,1.85rem); margin: 0 0 8px; font-weight: 550; }
   .current-speakers-bridge p { color: #4d5456; font-size: 1rem; margin: 0; line-height: 1.7; }
@@ -79,8 +84,16 @@ const photoCredits = keynotePortraitCredits.filter(credit => pastKeynoteSpeakers
   .keynote-photo-credits summary { width: fit-content; min-height: 44px; padding-block: 10px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
   .keynote-photo-credits p { max-width: 900px; margin: 4px 0 0; line-height: 1.6; }
   .keynote-photo-credits summary:focus-visible { outline: 3px solid #8e1726; outline-offset: 5px; }
-  @media(max-width: 1100px) { .past-keynote-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px 24px; } .current-speakers-bridge { grid-template-columns: minmax(0,1fr); } .current-speakers-link { justify-self: start; } }
-  @media(max-width: 800px) { .past-keynote-heading { align-items: flex-start; flex-direction: column; gap: 16px; } .past-keynote-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 20px; } .past-keynote-card h3 { font-size: 1.4rem; } }
-  @media(max-width: 420px) { .past-keynote-grid { grid-template-columns: minmax(0,1fr); row-gap: 28px; } .past-keynote-card h3 { font-size: 1.6rem; } .current-speakers-link { width: 100%; padding-inline: 16px; } }
-  @media(forced-colors: active) { .past-keynote-section, .past-keynote-logo, .current-speakers-bridge { border-color: CanvasText; } .past-keynote-section a:focus-visible { outline-color: Highlight; } }
+  @media(width < 1280px) {
+    .past-keynote-scroller { overflow-x: auto; padding-bottom: 14px; scroll-snap-type: x proximity; scroll-behavior: auto; scrollbar-width: thin; scrollbar-color: #818780 #e8e8e4; }
+    .past-keynote-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: clamp(240px, 24vw, 280px); column-gap: 20px; }
+    .past-keynote-grid > li { scroll-snap-align: start; }
+    .past-keynote-card h3 { font-size: 1.4rem; }
+  }
+  @media(max-width: 1100px) { .current-speakers-bridge { grid-template-columns: minmax(0,1fr); } .current-speakers-link { justify-self: start; } }
+  @media(max-width: 800px) { .past-keynote-heading { align-items: flex-start; flex-direction: column; gap: 16px; } }
+  @media(width < 600px) { .past-keynote-grid { grid-auto-columns: 80%; column-gap: 16px; } }
+  @media(max-width: 420px) { .current-speakers-link { width: 100%; padding-inline: 16px; } }
+  @media(prefers-reduced-motion: reduce) { .past-keynote-scroller { scroll-snap-type: none; scroll-behavior: auto; } }
+  @media(forced-colors: active) { .past-keynote-section, .past-keynote-logo, .current-speakers-bridge { border-color: CanvasText; } .past-keynote-section a:focus-visible, .past-keynote-scroller:focus-visible { outline-color: Highlight; } .past-keynote-scroller { scrollbar-color: auto; } }
 </style>

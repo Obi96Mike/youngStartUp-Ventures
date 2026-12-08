@@ -137,7 +137,7 @@ The section's “View past summits” link and the historical card fragments ret
 
 ## Keynotes, testimonials and mobile summit selection — 9 December 2026
 
-Past Keynote Speakers now immediately follows the event grid on both home routes. Its seven cards use a four/three/two/one-column responsive grid, large square photograph frames, name/role/company text and a separate aligned logo area beneath. Cards fill their grid tracks, avoiding empty space inside the columns. Larger-source photographs are used for all seven speakers; the latest compact-card and portrait update is documented below. All files are hosted locally and unchanged; the CSS sets focal positions. SVG viewports remove only transparent canvas from the original company artwork so logos have legible optical sizes without removing symbols or lettering. The section uses a white surface, with a divider before the warm-light attendance section. The separate current-event action leads to that event's speaker/VC directory.
+Past Keynote Speakers now immediately follows the event grid on both home routes. Its seven cards use one row on large screens and a horizontal swipe/scroll row on smaller screens, with square photograph frames, name/role/company text and a separate aligned logo area beneath. Cards fill their grid tracks, avoiding empty space inside the columns. Larger-source photographs are used for all seven speakers; the latest compact-card and portrait update is documented below. All files are hosted locally and unchanged; the CSS sets focal positions. SVG viewports remove only transparent canvas from the original company artwork so logos have legible optical sizes without removing symbols or lettering. The section uses a white surface, with a divider before the warm-light attendance section. The separate current-event action leads to that event's speaker/VC directory.
 
 On mobile at widths up to 700px, only the first two summit cards are visible: VSW27 and NYVS26. The third and fourth cards are removed from layout and keyboard access with display:none; the archive link remains. Larger screens retain all four. No data record is deleted.
 
@@ -145,7 +145,7 @@ The homepage's three featured testimonials now follow Why attend, ahead of audie
 
 ## Compact speaker details and sharper portraits — 9 December 2026
 
-Each speaker now has one inline role/company paragraph, for example “Co-Founder, PayPal” and “Co-Founder, Waze”. The company is slightly heavier within that same line. Longer affiliations can wrap naturally at narrow widths or enlarged text sizes; there is no truncation, nowrap overflow or smaller-font workaround. Photo-to-details spacing is 14px, name-to-affiliation spacing is 4px, and the text/logo separator has 12px spacing on each side. Desktop column gaps are capped at 28px and rows use 36px; narrower breakpoints use 24/20px columns and 32/28px rows. Cards now fill their tracks rather than stopping at a 340px cap. Shared page gutters and section headings remain aligned.
+Each speaker now has one inline role/company paragraph, for example “Co-Founder, PayPal” and “Co-Founder, Waze”. The company is slightly heavier within that same line. Longer affiliations can wrap naturally at narrow widths or enlarged text sizes; there is no truncation, nowrap overflow or smaller-font workaround. Photo-to-details spacing is 12px, name-to-affiliation spacing is 4px, and the text/logo separator has 10px spacing on each side. The latest single-row layout uses desktop gaps of 14–20px, 20px gaps on smaller screens and 16px gaps on phones. Cards now fill their tracks rather than stopping at a 340px cap. Shared page gutters and section headings remain aligned.
 
 Four remaining small portraits were replaced with authentic, higher-resolution source files:
 
@@ -159,3 +159,20 @@ Four remaining small portraits were replaced with authentic, higher-resolution s
 The active Peter, Uri and Ram portraits remain. A published 1000px square Uri candidate was checked but was visibly softer than the existing 1200×630 photograph, so a larger file dimension alone was not treated as an improvement. New portrait bytes are hosted locally and unchanged. Jeff uses a static 1.75× CSS crop from his 1920px source, leaving approximately 1097 native pixels across the visible square; Nick uses 84% horizontal object-position, preserving his face and torso in a 750px square crop. There is no image generation or local raster resampling. Lazy loading and intrinsic dimensions remain.
 
 The original small-image records remain in `originalPortrait` metadata. Source URLs, checksums, dimensions, source variant details and credit information are recorded alongside each active portrait. Eric's source and CC BY-SA 4.0 links are exposed through a native Photo credits disclosure, with both the Commons contributor and embedded photographer credit retained. That credit is tied to the active image path so a later asset replacement does not automatically inherit the old attribution.
+
+## City-first summit cards and a single keynote row — 9 December 2026
+
+The homepage summit cards now lead with the city/region in bold, followed by the full event name and year, then the dates. Both city and event name remain inside one linked H3 so the two Silicon Valley editions are distinct in heading navigation. Location-pin icons are retained beside the city. Compact labels come from the existing location records; full city/state and venue information remains on detail pages.
+
+| Card | Leading location | Name beneath |
+| --- | --- | --- |
+| VSW27 | Silicon Valley | Venture Summit West 2027 |
+| NYVS26 | New York City | New York Venture Summit 2026 |
+| VSW26 | Silicon Valley | Venture Summit West 2026 |
+| NEVS25 | Boston / Dedham | New England Venture Summit 2025 |
+
+City type is approximately 38–48px at a default 16px root size; summit names are approximately 29–36px, dates 19px, statuses 15px and actions 17px. Rem-based values respect text settings. The location, summit name and date can wrap; card height is content-driven with a minimum instead of a fixed aspect constraint. The gradient grows with the content body. Dates, source photos, next/past labels, local destinations and current-summit red emphasis remain. Mobile at 700px or below continues to show only VSW27 and NYVS26.
+
+All seven keynote cards form one equal-column row from 1280px upward. Below that, the focusable, named overflow region provides native horizontal touch, trackpad and keyboard scrolling. Tablet cards range from 240–280px; below 600px, cards use 80% of the available row width, exposing the next card. The row has a thin native scrollbar, clear focus and screen-reader instructions. There is no autoplay or previous/next/pause control. Scroll snapping is proximity-based and disabled for reduced-motion preferences. No wheel/touch event handler intercepts vertical page scrolling.
+
+Speaker names are 20–22.4px on wide screens and 22.4px in the scroll row; affiliations remain 16px and may wrap naturally. Original portraits, focal settings, company artwork, inline affiliations, required source/license credit and current-summit links are retained. No image data was changed for this layout update.

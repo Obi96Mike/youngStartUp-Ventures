@@ -1,5 +1,15 @@
 # Verification record
 
+## City-first summit cards and one-row keynote layout — 9 December 2026
+
+Summit cards now lead with a bold city/region inside the linked H3, followed by the full event name/year and then dates. The displayed locations are Silicon Valley, New York City, Silicon Valley and Boston / Dedham. Location icons remain; dates, next/past status, local actions and the current-summit red treatment are preserved. Type is larger throughout the card hierarchy. Names and dates may wrap, and a content-driven card with a minimum height replaces the fixed aspect constraint. The existing gradient remains anchored to the growing content body. Mobile still shows only the first two summits at 700px or below.
+
+Keynotes now occupy seven equal columns from 1280px upward. Below 1280px, a native horizontal overflow row uses 240–280px cards; below 600px, cards are 80% of the available width, with part of the next card visible. Media range syntax includes fractional viewport widths. The named, focusable region has a clear focus outline and screen-reader keyboard instructions. Proximity snapping is disabled for reduced-motion preferences. No new JavaScript, autoplay, controls or event interception was added. All seven source portraits, crop positions, affiliations, company logos, source/license credit and destination links remain.
+
+Astro diagnostics passed for 122 files with zero errors, warnings or hints. The production build, 51-entry export and Worker build passed with 98 assets and 177 verified inline-script CSP hashes. Three focused in-process requests verified both home routes and their delivered shared CSS: all four city-first unique headings, date order/values, icons/statuses, one current marker, seven keynote records, the named keyboard region and instruction target, source/license disclosure, current-speaker link, wide seven-column rule, smaller-screen horizontal/card-width rules, reduced-motion handling, enlarged type and preserved two-card mobile selector. Independent source reviews found no blockers. Diff whitespace checks passed.
+
+This release changes layout and text presentation only; existing form and interaction suites were not repeated. Native swipe/keyboard scrolling and rendered device layouts still require browser/device review. The unavailable browser/preview infrastructure was not retried, and no listening server was started.
+
 ## Compact keynote affiliations and higher-resolution portraits — 9 December 2026
 
 Role and company now share one paragraph, including “Co-Founder, PayPal” and “Co-Founder, Waze”. The company remains visually emphasised inline. Photo/details spacing is 14px, name/affiliation spacing 4px, and logo separator spacing 12px on each side. The desktop grid uses a maximum 28px column gap and 36px row gap, with tighter responsive values. Cards fill their tracks instead of leaving spare width after a 340px cap. Longer affiliations may wrap naturally without truncation or nowrap overflow.
