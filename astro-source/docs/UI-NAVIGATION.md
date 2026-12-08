@@ -6,6 +6,8 @@ Updated 8 December 2026, following Steve's request to correct the website itself
 
 The main desktop navigation labels use `1rem` type (16px at the default browser font setting), including the Summits disclosure and the Startups, Investors, Partners, Resources and About links.
 
+The header's Get Tickets action uses the existing coral accent with dark text, bold 16px type, a 52px minimum height and a 144px minimum width. A lighter coral hover state and the existing keyboard focus outline make its interactive states clear. Small screens use the compact Tickets label, 15px type and a 44px minimum height to fit alongside the brand and menu control.
+
 Public navigation must not send visitors to `youngstartup.com`, `www.youngstartup.com` or `account.youngstartup.com` to continue the website experience. This supersedes earlier recommendations to use the old site for programme information, registration or account setup. Source URLs remain in editorial records, citation metadata and migration documentation. Production canonical and schema identities are distinct from clickable navigation.
 
 Company websites, venue maps, support email addresses and the requested social profiles remain explicit external destinations. They are not replacement destinations for the YSV interface.
