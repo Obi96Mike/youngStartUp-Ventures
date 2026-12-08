@@ -15,18 +15,36 @@
       "company": "PayPal",
       "companyLabel": "PayPal",
       "portrait": {
-        "src": "/images/homepage-proof/peter-thiel-portrait.webp",
-        "width": 170,
-        "height": 170,
-        "sourceUrl": "https://youngstartup.com/static/media/peterThiel.c0bbbadd786feed32655.webp",
-        "sha256": "fb63a448474a87386012b023b8e5b5317b096634138171c25fc96672979369d7"
+        "src": "/images/homepage-proof/peter-thiel-official.jpg",
+        "width": 1000,
+        "height": 1000,
+        "sourceUrl": "https://foundersfund.com/wp-content/uploads/2014/03/Peter.jpg",
+        "sourcePageUrl": "https://foundersfund.com/team/peter-thiel/",
+        "position": "50% 50%",
+        "bytes": 181711,
+        "sha256": "8707520dc54a9f349ac351fd766868f1d6dcf8ca128a3656eda3f3bd5aa21ce0",
+        "usageNote": "Authentic profile photograph, downloaded unchanged. Not labelled as an event photograph or a current-summit appearance."
       },
       "logo": {
         "src": "/images/homepage-proof/peter-thiel-company-logo.webp",
         "width": 173,
         "height": 46,
         "sourceUrl": "https://youngstartup.com/static/media/logo-paypal.adc070e01e44be702e77.webp",
-        "sha256": "6d16131125f8e391b92f264671fef693a03cf80757bb55ad034d1ca96fe6f44c"
+        "sha256": "6d16131125f8e391b92f264671fef693a03cf80757bb55ad034d1ca96fe6f44c",
+        "viewport": [
+          0,
+          0,
+          173,
+          46
+        ],
+        "viewportNote": "Display viewport removes transparent canvas only. Original graphic bytes, proportions, symbols and lettering are preserved."
+      },
+      "originalPortrait": {
+        "src": "/images/homepage-proof/peter-thiel-portrait.webp",
+        "width": 170,
+        "height": 170,
+        "sourceUrl": "https://youngstartup.com/static/media/peterThiel.c0bbbadd786feed32655.webp",
+        "sha256": "fb63a448474a87386012b023b8e5b5317b096634138171c25fc96672979369d7"
       }
     },
     {
@@ -39,18 +57,36 @@
       "company": "Waze",
       "companyLabel": "Waze",
       "portrait": {
-        "src": "/images/homepage-proof/uri-levine-portrait.webp",
-        "width": 171,
-        "height": 170,
-        "sourceUrl": "https://youngstartup.com/static/media/UriLevine.0a63e046d5892c559f3e.webp",
-        "sha256": "f94bf61680c8955afcf3eb1229efbca4be506496650bbe92d576585976912344"
+        "src": "/images/homepage-proof/uri-levine-og.jpg",
+        "width": 1200,
+        "height": 630,
+        "sourceUrl": "https://urilevine.com/wp-content/uploads/2022/11/uri-thumbnail-1200x630-1.jpg",
+        "sourcePageUrl": "https://urilevine.com/",
+        "position": "50% 50%",
+        "bytes": 333078,
+        "sha256": "6cc4c65e375445df97dfee0c9d1a783f616538009600a0a0b7616606faee0a0c",
+        "usageNote": "Authentic profile photograph, downloaded unchanged. Not labelled as an event photograph or a current-summit appearance."
       },
       "logo": {
         "src": "/images/homepage-proof/uri-levine-company-logo.webp",
         "width": 173,
         "height": 50,
         "sourceUrl": "https://youngstartup.com/static/media/logo-waze.ba9e8635c773093d17b7.webp",
-        "sha256": "d343fa7d4a5c18e51c84091fd95856c96a577893652493d0e0e6bb35ed687a88"
+        "sha256": "d343fa7d4a5c18e51c84091fd95856c96a577893652493d0e0e6bb35ed687a88",
+        "viewport": [
+          0,
+          0,
+          173,
+          50
+        ],
+        "viewportNote": "Display viewport removes transparent canvas only. Original graphic bytes, proportions, symbols and lettering are preserved."
+      },
+      "originalPortrait": {
+        "src": "/images/homepage-proof/uri-levine-portrait.webp",
+        "width": 171,
+        "height": 170,
+        "sourceUrl": "https://youngstartup.com/static/media/UriLevine.0a63e046d5892c559f3e.webp",
+        "sha256": "f94bf61680c8955afcf3eb1229efbca4be506496650bbe92d576585976912344"
       }
     },
     {
@@ -59,22 +95,30 @@
       "sourceUrl": "https://youngstartup.com/",
       "sourceRole": "Inventor of Ethernet",
       "sourceCompany": "Founder of 3com",
-      "role": "Inventor of Ethernet",
+      "role": "Inventor of Ethernet · Founder",
       "company": "3Com",
-      "companyLabel": "Founder, 3Com",
+      "companyLabel": "3Com",
       "portrait": {
         "src": "/images/homepage-proof/bob-metcalfe-portrait.webp",
         "width": 250,
         "height": 250,
         "sourceUrl": "https://youngstartup.com/static/media/BobMetcalfe.9f0d6a691071705f83b6.webp",
-        "sha256": "22e3439b8feb2867c22a1182eb6584fbe188c971c2550382cf1e00211b34046c"
+        "sha256": "22e3439b8feb2867c22a1182eb6584fbe188c971c2550382cf1e00211b34046c",
+        "position": "50% 50%"
       },
       "logo": {
         "src": "/images/homepage-proof/bob-metcalfe-company-logo.webp",
         "width": 1200,
         "height": 444,
         "sourceUrl": "https://youngstartup.com/static/media/logo-3com.721894b62b6ec85d0948.webp",
-        "sha256": "998b18bfe1e6486abc8ed877c58285f2fa6ece52344643a2eb9286003780a0c6"
+        "sha256": "998b18bfe1e6486abc8ed877c58285f2fa6ece52344643a2eb9286003780a0c6",
+        "viewport": [
+          29,
+          0,
+          1142,
+          422
+        ],
+        "viewportNote": "Display viewport removes transparent canvas only. Original graphic bytes, proportions, symbols and lettering are preserved."
       }
     },
     {
@@ -83,7 +127,7 @@
       "sourceUrl": "https://youngstartup.com/",
       "sourceRole": "Co-Founder",
       "sourceCompany": "Priceline",
-      "role": "Co-Founder",
+      "role": "Founding team member",
       "company": "Priceline",
       "companyLabel": "Priceline",
       "portrait": {
@@ -91,14 +135,65 @@
         "width": 250,
         "height": 250,
         "sourceUrl": "https://youngstartup.com/static/media/Jeff-Hoffman.cd897c5b2271f2c668c6.webp",
-        "sha256": "dea055b947c487186be60ed89081140fe3df4887ad46899015496226a0ef9fa4"
+        "sha256": "dea055b947c487186be60ed89081140fe3df4887ad46899015496226a0ef9fa4",
+        "position": "50% 50%"
       },
       "logo": {
         "src": "/images/homepage-proof/jeff-hoffman-company-logo.webp",
         "width": 1906,
         "height": 666,
         "sourceUrl": "https://youngstartup.com/static/media/logo-Priceline.99edc64792af976e11a6.webp",
-        "sha256": "04e1f7f1838fe783ca85d0d2fecfbf352712f39f15db8e8b720b72b78f9f5d7f"
+        "sha256": "04e1f7f1838fe783ca85d0d2fecfbf352712f39f15db8e8b720b72b78f9f5d7f",
+        "viewport": [
+          179,
+          134,
+          1591,
+          381
+        ],
+        "viewportNote": "Display viewport removes transparent canvas only. Original graphic bytes, proportions, symbols and lettering are preserved."
+      },
+      "roleVerificationUrl": "https://solutionnation.info/podcasts/business-lessons-from-jeff-hoffman/",
+      "editorialNote": "YSV labels him Co-Founder. The display uses Founding team member, supported by his first-person account that he was part of the original team assembled by Jay Walker. His own about page also describes his participation in Priceline.",
+      "additionalVerificationUrl": "https://www.jeffhoffman.com/about"
+    },
+    {
+      "id": "ram-shriram",
+      "name": "Ram Shriram",
+      "sourceName": "Ram Shiram",
+      "sourceUrl": "https://youngstartup.com/",
+      "sourceRole": "Founding Board Member",
+      "sourceCompany": "Google",
+      "role": "Founding Board Member",
+      "company": "Google",
+      "companyLabel": "Google",
+      "roleVerificationUrl": "https://www.sherpalo.com/meet-ram-shriram/",
+      "editorialNote": "Corrected Shiram to Shriram. The original YSV card paired Google text with a Sherpalo graphic; this card uses the genuine Google wordmark instead.",
+      "portrait": {
+        "src": "/images/homepage-proof/ram-shriram-official.jpg",
+        "width": 1536,
+        "height": 2048,
+        "sourceUrl": "https://images.prismic.io/sherpalo/Zs_Q4EaF0TcGJfpr_RamShriram.jpg?auto=format,compress",
+        "sourcePageUrl": "https://www.sherpalo.com/meet-ram-shriram/",
+        "position": "50% 0%",
+        "bytes": 311215,
+        "sha256": "27b4019c725433e2e12829400100e4ef43d204c573f0a5276b7544cc1ce70d8a",
+        "usageNote": "Authentic profile photograph, downloaded unchanged. Not labelled as an event photograph or a current-summit appearance."
+      },
+      "logo": {
+        "src": "/images/homepage-proof/google-wordmark-current-official.png",
+        "width": 272,
+        "height": 92,
+        "sourceUrl": "https://www.google.com/images/branding/google_wordmark/v1/1x/googlelogo_color_white_background_272x92dp.png",
+        "sourcePageUrl": "https://www.google.com/",
+        "bytes": 2478,
+        "sha256": "7700adbd25c8c9775c660116b7447384e6f676209739b8a303a9c4852ff6436e",
+        "viewport": [
+          0,
+          0,
+          272,
+          92
+        ],
+        "viewportNote": "Display viewport removes transparent canvas only. Original graphic bytes, proportions, symbols and lettering are preserved."
       }
     },
     {
@@ -115,14 +210,22 @@
         "width": 300,
         "height": 300,
         "sourceUrl": "https://youngstartup.com/static/media/eric-ly.1fb681d0e13b5bb3059e.png",
-        "sha256": "3645a6c3a8c70b98974e1c9370dabdfdc7f41386a0b244c0d32caf07aa4f8c2f"
+        "sha256": "3645a6c3a8c70b98974e1c9370dabdfdc7f41386a0b244c0d32caf07aa4f8c2f",
+        "position": "50% 50%"
       },
       "logo": {
         "src": "/images/homepage-proof/eric-ly-company-logo.webp",
         "width": 3400,
         "height": 2125,
         "sourceUrl": "https://youngstartup.com/static/media/logo-Linkedin.94671734cd61b85893ae.webp",
-        "sha256": "af5b68ac550786528d7a19d9c6dafd5fd57ff39f2a43182748420883def1e487"
+        "sha256": "af5b68ac550786528d7a19d9c6dafd5fd57ff39f2a43182748420883def1e487",
+        "viewport": [
+          0,
+          654,
+          3397,
+          831
+        ],
+        "viewportNote": "Display viewport removes transparent canvas only. Original graphic bytes, proportions, symbols and lettering are preserved."
       }
     },
     {
@@ -139,14 +242,22 @@
         "width": 300,
         "height": 300,
         "sourceUrl": "https://youngstartup.com/static/media/nick-sears.2f20225bab2e052cf35e.png",
-        "sha256": "59aa0ecbe92c3aa3be547b5f4bb9e6547d9e288f3e295e511fe29045b0fea88e"
+        "sha256": "59aa0ecbe92c3aa3be547b5f4bb9e6547d9e288f3e295e511fe29045b0fea88e",
+        "position": "50% 50%"
       },
       "logo": {
         "src": "/images/homepage-proof/nick-sears-company-logo.png",
         "width": 1280,
         "height": 195,
         "sourceUrl": "https://youngstartup.com/static/media/logo-android.c9fca14b850dd05dbffa.png",
-        "sha256": "1c519802983366c243a9a2fa89ebe0792cabb6537a89084f6c3bfb28dcfabe5c"
+        "sha256": "1c519802983366c243a9a2fa89ebe0792cabb6537a89084f6c3bfb28dcfabe5c",
+        "viewport": [
+          0,
+          0,
+          1280,
+          195
+        ],
+        "viewportNote": "Display viewport removes transparent canvas only. Original graphic bytes, proportions, symbols and lettering are preserved."
       }
     }
   ],
@@ -367,5 +478,6 @@
       "sourceUrl": "https://youngstartup.com/static/media/investors-arch-venture.ea303ab7dab0f8379234.png",
       "sha256": "79bec7ffbb26a6f6780f4a09b4185c11f24086dbcc674d01dc7169b1823f6b70"
     }
-  ]
+  ],
+  "keynotesCheckedOn": "2026-12-09"
 }

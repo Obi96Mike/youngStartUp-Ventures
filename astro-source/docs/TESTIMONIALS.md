@@ -100,3 +100,12 @@ Testimonial visibility and progression to participation, application and registr
 ## Verification boundary
 
 The focused automated suite checks record provenance structure, seed count, excerpt allowance, publication/placement selection, combined filters and local-media rules. Manual screen-reader, browser, caption-quality and local-asset review remain release checks. The implementation does not certify WCAG conformance by itself.
+
+
+## Homepage placement and future providers — 9 December 2026
+
+The homepage block is placed immediately after Why attend, with the heading “What founders and investors say.” It still selects the same three sourced records and keeps summary/excerpt distinctions. The full directory and its richer context remain at /testimonials/.
+
+`Testimonials.astro` accepts an optional `feed?: unknown` prop. It always passes that input through `validateTestimonialFeed`, and defaults to the existing local collection when omitted. This is a seam for a server-loaded feed from the organiser's testimonial application or CMS. It does not fetch a remote service and does not loosen provenance, permission or media validation.
+
+Trustpilot and other native review-provider records must not be forced into YSV's testimonial schema by inventing organisations or event affiliations. The separate contract and explicitly disabled provider configuration are in `src/lib/testimonial-integrations.ts`; activation requirements are recorded in [TESTIMONIAL-INTEGRATIONS.md](TESTIMONIAL-INTEGRATIONS.md). No Trustpilot connection, score, review count, widget, API key or background sync is active in this preview.

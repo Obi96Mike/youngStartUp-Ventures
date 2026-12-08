@@ -166,6 +166,7 @@ const cards = [...upcoming.map(summit => registeredCard(summit, 'upcoming')), ..
     .showcase-heading { align-items: flex-start; flex-direction: column; gap: 16px; }
     .showcase-heading h2 { font-size: clamp(2.25rem, 6vw, 3.4rem); }
     .summit-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .summit-grid > li:nth-child(n + 3) { display: none; }
     .summit-card h3 { font-size: clamp(1.75rem, 5.4vw, 2.1rem); }
     .summit-card-body { padding: 26px; }
   }

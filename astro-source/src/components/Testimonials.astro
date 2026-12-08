@@ -7,6 +7,8 @@ import {
 } from '../lib/testimonials';
 
 interface Props {
+  /** A server-loaded YSV/CMS feed. Provider-native reviews use a separate adapter. */
+  feed?: unknown;
   placement?: TestimonialPlacement;
   limit?: number;
   /** Publication collection only; this does not select a verified attendance year. */
@@ -19,12 +21,13 @@ interface Props {
 }
 
 const {
+  feed: suppliedFeed = rawFeed,
   placement = 'home', limit = 3, collection, id = 'testimonials',
   title = 'Experiences from the Venture Summit community',
   intro = 'Perspectives on investor conversations, company discovery and the connections made through youngStartup Ventures.',
   directory = false, carousel = false,
 } = Astro.props;
-const feed = validateTestimonialFeed(rawFeed);
+const feed = validateTestimonialFeed(suppliedFeed);
 const records = directory ? publishedTestimonials(feed) : selectTestimonials(feed, { placement, collection, limit });
 const canCarousel = carousel && !directory && records.length > 1;
 const sources = feed.sourceCollections.filter(source => records.some(record => record.sourcePageEventId === source.id));
@@ -139,7 +142,9 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
     {directory && <p class="testimonials-empty" data-testimonials-empty hidden>No accounts match these filters. Try another name or topic, or use Clear filters to see every account.</p>}
 
     <div class="testimonials-foot">
-      <p class="proof-note">Historical accounts published by YSV; names and affiliations are as published. The source pages do not establish each person’s attendance date or confirm participation in an upcoming summit. Individual experiences do not guarantee investment outcomes.</p>
+      <p class="proof-note">{!directory && placement === 'home'
+        ? 'Experiences and company affiliations are shown as published by youngStartup Ventures.'
+        : 'Historical accounts published by YSV; names and affiliations are as published. The source pages do not establish each person’s attendance date or confirm participation in an upcoming summit. Individual experiences do not guarantee investment outcomes.'}</p>
       {!directory && <a class="text-link" href={directoryLink}>Explore all testimonials</a>}
     </div>
     {directory && <p class="testimonials-reviewed">Source checks recorded <time datetime={reviewDates[0]}>{formatDate(reviewDates[0])}</time>{reviewDates.length > 1 && <>–<time datetime={reviewDates.at(-1)}>{formatDate(reviewDates.at(-1)!)}</time></>}. Short excerpts and labelled summaries keep the original attribution visible.</p>}

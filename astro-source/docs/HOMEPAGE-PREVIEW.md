@@ -4,20 +4,20 @@ Prepared 8 December 2026 in response to the owner's request to see the proposed 
 
 ## Review route
 
-`/homepage-preview/` renders the proposed homepage using the same hero, brand copy, audience paths, benefits, testimonials and audience FAQs as the main homepage. It is explicitly noindexed and excluded from the sitemap. The three-row VC logo slider is now included on both `/` and `/homepage-preview/`, immediately below the hero. The main homepage retains the completed countdown cleanup. The shared upcoming/past summit grid is now applied to both home routes; the additional keynote variation remains on the preview route for review.
+`/homepage-preview/` renders the proposed homepage using the same hero, brand copy, audience paths, benefits, testimonials and audience FAQs as the main homepage. It is explicitly noindexed and excluded from the sitemap. The three-row VC logo slider is now included on both `/` and `/homepage-preview/`, immediately below the hero. The main homepage retains the completed countdown cleanup. The shared upcoming/past summit grid is now applied to both home routes; the seven-speaker keynote section now appears on both home routes directly after the summit grid.
 
 The proposal introduces:
 
 1. A continuously moving three-row VC logo slider immediately below the hero, now also applied to the main homepage. Only the heading “Trusted By Top VCs” appears above the logos; there is no supporting sentence or Previous/Next control.
 2. One responsive card grid for the upcoming summit and three recent past editions, now also applied to the main homepage.
-3. Six past keynote speakers with original portraits, historical role/company text and original company logos, replacing the four historical investor profiles in this preview.
+3. Seven past keynote speakers on both home routes, immediately after the summit grid, with individual portraits, historical role/company text and company logos. The main homepage also retains its four historical investor profiles further down.
 4. A clear internal link from those past keynotes to the selected current summit's speaker and investor information.
 
-The proposed order is hero, VC trust section, YSV introduction, current and past summits, benefits, audience paths, startup participation, past keynotes and current-speaker link, testimonials, FAQs, updates, footer. The preview's update action links to the existing summit update form; it does not create another form instance.
+The homepage order is hero, VC trust section, YSV introduction, current and past summits, past keynote speakers with a current-speaker link, attendance benefits, testimonials, audience paths, startup participation, historical investor profiles on the main route, FAQs, updates and footer. The preview's update action links to the existing summit update form; it does not create another form instance.
 
 ## Shared homepage alignment
 
-Both home routes opt into `wideHomepage` in BaseLayout. This sets one inherited outer width and side gutter for the header logo, hero content, VC heading, main content containers, testimonial heading, preview-only summit/keynote sections and footer. The outer containers use the available page width. The gutter is `clamp(1.5rem, 4vw, 6rem)`, with `1.25rem` at viewport widths up to 600px. At standard font settings, this is 20px at 390px, about 31px at 768px, 58px at 1440px, 77px at 1920px and 96px at 2560px.
+Both home routes opt into `wideHomepage` in BaseLayout. This sets one inherited outer width and side gutter for the header logo, hero content, VC heading, main content containers, testimonial heading, summit/keynote sections and footer. The outer containers use the available page width. The gutter is `clamp(1.5rem, 4vw, 6rem)`, with `1.25rem` at viewport widths up to 600px. At standard font settings, this is 20px at 390px, about 31px at 768px, 58px at 1440px, 77px at 1920px and 96px at 2560px.
 
 Video, the moving VC logo rows and section backgrounds span the page. The VC heading follows the shared text gutter. Paragraphs keep readable maximum widths, including explicit 640px caps on benefit answers and closing copy. The testimonial quote and its controls align to the shared left edge while retaining their narrower reading widths. Internal card padding remains part of each card's layout. Other page types retain their existing container defaults through CSS variable fallbacks.
 
@@ -53,7 +53,7 @@ The official corporate homepage explicitly publishes both **TRUSTED BY TOP VCS**
 - Integrated records and per-asset hashes: `src/data/homepage-proof.json`
 - Original local assets: `public/images/homepage-proof/`
 
-The six keynote cards are Peter Thiel (PayPal), Uri Levine (Waze), Bob Metcalfe (3Com), Jeff Hoffman (Priceline), Eric Ly (LinkedIn) and Nick Sears (Android). No keynote edition/year is invented. Eric Ly is presented as a historical co-founder, without repeating the ambiguous source's “CEO” label beside LinkedIn. Bob Metcalfe's company capitalisation is normalized to 3Com. Ram Shriram remains in the complete existing keynote history; his source has a Google/Sherpalo logo mismatch, so he is not included among the six image cards.
+The seven keynote cards are Peter Thiel (PayPal), Uri Levine (Waze), Bob Metcalfe (3Com), Jeff Hoffman (Priceline), Ram Shriram (Google), Eric Ly (LinkedIn) and Nick Sears (Android). No keynote edition/year is invented. Eric remains a historical co-founder, without the ambiguous LinkedIn CEO label. Bob's company spelling is normalized to 3Com. Jeff is labelled Founding team member, supported by his first-person interview. Ram's corrected surname and historical founding-board association are retained; his card now uses Google's genuine wordmark instead of the original mismatched Sherpalo graphic.
 
 The original 18 VC logos come from the corporate homepage's general trust collection. Eighteen additional firms are represented in the published New York Venture Summit 2026 investor roster, bringing the collection to 36. Each addition was matched to its named representative in the fresh official NYVS26 bundle; logo assets come directly from the firm's own website. The collection does not identify confirmed current-summit attendees or event-specific sponsorship. A published roster is not a check-in record.
 
@@ -78,7 +78,7 @@ Logo cells are 200 × 80px on desktop and 160 × 80px on mobile. Following the o
 
 Movement pauses on hover or keyboard focus, when the section is offscreen, or while the page is hidden. Touch gives the logo area focus and pauses it. Escape stops motion persistently and exposes native horizontal scrolling; Enter resumes automatic movement after focus leaves the area. Reduced-motion preferences and no-JavaScript mode expose all original logos through native horizontal scrolling, with duplicates hidden. Screen-reader instructions reflect the current mode. Browser/device and assistive-technology review remain pending, so these measures are not a full WCAG conformance claim.
 
-Original image dimensions are set and assets are locally hosted. The small trust-logo collection loads eagerly to avoid blank slots during movement; keynote portraits still load lazily. Portrait alternatives are empty because the adjacent text names the person. The site retains the existing video control separately from the removed timer control.
+Original image dimensions are set and assets are locally hosted. The small trust-logo collection loads eagerly to avoid blank slots during movement; keynote portraits still load lazily. Portrait alternatives identify each named person. Company graphics are decorative beside the visible company name. The site retains the existing video control separately from the removed timer control.
 
 ## Selected corporate gradients
 
@@ -94,13 +94,13 @@ These values use the existing primary `#f3f1ec` and supporting `#b9bdb6` colours
 
 ## Maintenance and next step
 
-- `BrandLanding.astro` always renders the VC logo slider after the hero; `proofPreview` controls the additional keynote and summit layout variation.
+- `BrandLanding.astro` always renders the VC logo slider after the hero; `proofPreview` now controls the lower investor-profile and update-form variation; summit and keynote sections are shared.
 - `VentureLogoSlider.astro` and `venture-logo-slider.ts` implement the trust section. `VentureLogoDetail.astro` preserves the original Antler and Woven geometry in their monochrome display adaptations.
 - `homepage-proof.ts` holds the explicit three-row editorial order; `nyvs26-vc-firms.json` records the additions' historical evidence and asset provenance.
 - `SummitShowcase.astro` implements current and past events.
 - `PastKeynoteSpeakers.astro` implements historical keynote cards and the event-specific CTA.
 
-Use this route for visual review before applying the variation to `/`. Full browser/device and assistive-technology acceptance remain pending; source and automated checks are recorded in QA.md.
+Both home routes now share the approved summit, keynote, and testimonial arrangement. The preview retains the documented lower investor-section and update-form variations. Full browser/device and assistive-technology acceptance remain pending; source and automated checks are recorded in QA.md.
 
 ## Venture Atlanta spacing and final hero copy
 
@@ -133,3 +133,12 @@ The homepage summit preview now uses the three original YSV event-portrait photo
 The shared four/two/one-column grid remains. Each card shows its full event name including year, a short date, regional location and a single primary action, with the title still opening the overview/archive entry. Descriptions and venue details have been removed from this homepage preview. The text sits over a bottom gradient whose fade begins 90px above the content, reaching at least 80% dark opacity at the content container's top. The next summit is first and has the explicit “Next summit” status, a three-pixel brand-red border and a filled red ticket action; historical cards say “Past summit”. The next designation is based on the first featured upcoming record, so it cannot simultaneously label multiple events as next. Full dates remain in time attributes/accessible labels, and each title retains its year.
 
 The section's “View past summits” link and the historical card fragments retain the dedicated `/summits/past/` destination. No carousel, decorative eyebrow or external-site handoff has been added.
+
+
+## Keynotes, testimonials and mobile summit selection — 9 December 2026
+
+Past Keynote Speakers now immediately follows the event grid on both home routes. Its seven cards use a four/three/two/one-column responsive grid, large square photograph frames, name/role/company text and a separate aligned logo area beneath. Frames are capped at 340px. Authentic higher-resolution official photographs replace the small originals for Peter, Uri and Ram. The remaining four YSV headshots are retained. All files are hosted locally and unchanged; the CSS sets focal positions. SVG viewports remove only transparent canvas from the original company artwork so logos have legible optical sizes without removing symbols or lettering. The section uses a white surface, with a divider before the warm-light attendance section. The separate current-event action leads to that event's speaker/VC directory.
+
+On mobile at widths up to 700px, only the first two summit cards are visible: VSW27 and NYVS26. The third and fourth cards are removed from layout and keyboard access with display:none; the archive link remains. Larger screens retain all four. No data record is deleted.
+
+The homepage's three featured testimonials now follow Why attend, ahead of audience participation paths, under “What founders and investors say.” The dark surface distinguishes this evidence section. Exact excerpts, labelled summaries, published names and organisations remain intact; the short homepage footnote replaces the long directory explanation. The existing /testimonials/ page retains the full context and all 13 records. An optional validated feed prop separates the renderer from the local JSON source for a future server-loaded YSV/CMS feed. Provider-native reviews remain separate from that schema; the Trustpilot activation plan and disabled integration contract are documented in TESTIMONIAL-INTEGRATIONS.md.
