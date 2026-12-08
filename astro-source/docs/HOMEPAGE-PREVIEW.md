@@ -8,7 +8,7 @@ Prepared 8 December 2026 in response to the owner's request to see the proposed 
 
 The proposal introduces:
 
-1. A three-row VC logo slider immediately below the hero, now also applied to the main homepage.
+1. A continuously moving three-row VC logo slider immediately below the hero, now also applied to the main homepage. Only the heading “Trusted by top VCs” appears above the logos; there is no supporting sentence or Previous/Next control.
 2. A larger current-summit feature followed by three past-edition links.
 3. Six past keynote speakers with original portraits, historical role/company text and original company logos, replacing the four historical investor profiles in this preview.
 4. A clear internal link from those past keynotes to the selected current summit's speaker and investor information.
@@ -35,9 +35,11 @@ The current-event speaker link leads to `/events/vsw27/speakers/` while that edi
 
 ## Slider and accessibility behavior
 
-All logos are server-rendered in one list arranged in three rows. Desktop shows four columns; touch screens expose part of the next column. Native horizontal scrolling and a visible scrollbar work without JavaScript. Previous/Next controls move the viewport and use guarded `aria-disabled` states at either end so focused buttons remain focusable. Reduced motion uses immediate scrolling. There is no automatic logo movement and no pause control.
+The 18 original logos are server-rendered in three lists of six. Each list has an equal-width visual copy, hidden from assistive technology, to create a continuous loop without a reset jump. The middle row moves in the opposite direction; row loops take 48, 54 and 50 seconds. Original lists remain the only accessible copies, with firm-name image alternatives. The section has no Previous/Next buttons or visible pause control.
 
-Original image dimensions are set, off-screen images load lazily and the assets are locally hosted. Portraits repeat the adjacent person's name, so their alternative is empty; logos in the trust collection have firm-name alternatives. The site retains the existing video control separately from the removed timer control.
+Movement pauses on hover or keyboard focus, when the section is offscreen, or while the page is hidden. Touch gives the logo area focus and pauses it. Escape stops motion persistently and exposes native horizontal scrolling; Enter resumes automatic movement after focus leaves the area. Reduced-motion preferences and no-JavaScript mode expose all original logos through native horizontal scrolling, with duplicates hidden. Screen-reader instructions reflect the current mode. Browser/device and assistive-technology review remain pending, so these measures are not a full WCAG conformance claim.
+
+Original image dimensions are set and assets are locally hosted. The small trust-logo collection loads eagerly to avoid blank slots during movement; keynote portraits still load lazily. Portrait alternatives are empty because the adjacent text names the person. The site retains the existing video control separately from the removed timer control.
 
 ## Maintenance and next step
 

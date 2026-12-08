@@ -1,5 +1,11 @@
 # Verification record
 
+## Automatic VC logo rows and heading-only copy — 8 December 2026
+
+Replaced the manual Previous/Next slider with three continuous CSS loops on both home routes. Removed the supporting sentence so the only visible descriptive copy is “Trusted by top VCs”. All 18 source logos are preserved; repeated groups are hidden from assistive technology. Hover/focus, visibility and reduced-motion states control animation, with a persistent Escape stop and native horizontal browsing fallback.
+
+Astro diagnostics passed for 112 files with zero errors, warnings or hints, and the build passed. The 137-request Worker validation passed. Direct in-process checks confirmed the section remains immediately after the hero on both routes, with three rows, 18 original logo items, three inaccessible repeat groups, and no Previous/Next buttons or supporting sentence. A focused in-memory controller check passed for visibility, page lifecycle, reduced motion, Escape/Enter, scroll reset, touch focus and duplicate initialization. Source-level loop geometry and CSS pause precedence were reviewed. Rendered-browser/device validation remains pending.
+
 ## VC trust section on the main homepage — 8 December 2026
 
 The VC logo section previously appeared only on `/homepage-preview/`. Removed that layout condition so both home layouts render the three-row slider directly after the hero. The remaining keynote and event-layout proposal stays on its review route.

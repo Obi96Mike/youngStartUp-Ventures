@@ -6,6 +6,9 @@ interface Props {
 }
 
 const { id = 'trusted-venture-firms' } = Astro.props;
+const rows = Array.from({ length: 3 }, (_, row) =>
+  vcLogoFirms.filter((_, index) => index % 3 === row)
+);
 ---
 
 {vcLogoFirms.length > 0 && <section
@@ -16,31 +19,10 @@ const { id = 'trusted-venture-firms' } = Astro.props;
 >
   <div class="vc-logo-inner">
     <div class="vc-logo-header">
-      <div>
-        <h2 id={`${id}-heading`}>Trusted by top VCs</h2>
-        <p>A selection of firms featured by youngStartup Ventures.</p>
-      </div>
-      <div class="vc-logo-controls" data-vc-logo-controls hidden>
-        <button
-          class="vc-logo-button"
-          type="button"
-          aria-label="Previous venture firms"
-          aria-controls={`${id}-viewport`}
-          aria-disabled="true"
-          data-vc-logo-previous
-        >Previous</button>
-        <button
-          class="vc-logo-button"
-          type="button"
-          aria-label="Next venture firms"
-          aria-controls={`${id}-viewport`}
-          aria-disabled="true"
-          data-vc-logo-next
-        >Next</button>
-      </div>
+      <h2 id={`${id}-heading`}>Trusted by top VCs</h2>
     </div>
 
-    <p id={`${id}-instructions`} class="vc-visually-hidden">
+    <p id={`${id}-instructions`} class="vc-visually-hidden" data-vc-logo-instructions>
       Scroll horizontally to browse all {vcLogoFirms.length} firms. When this area has focus, use the Left and Right Arrow keys to scroll.
     </p>
     <div
@@ -50,21 +32,38 @@ const { id = 'trusted-venture-firms' } = Astro.props;
       role="group"
       aria-label="Venture firm logos"
       aria-describedby={`${id}-instructions`}
+      aria-live="off"
       dir="ltr"
       data-vc-logo-viewport
     >
-      <ul class="vc-logo-list" role="list" data-vc-logo-list>
-        {vcLogoFirms.map(firm => <li data-vc-firm={firm.id}>
-          <img
-            src={firm.logo.src}
-            alt={firm.name}
-            width={firm.logo.width}
-            height={firm.logo.height}
-            loading="lazy"
-            decoding="async"
-          />
-        </li>)}
-      </ul>
+      {rows.map(firms => <div class="vc-logo-row" data-vc-logo-row>
+        <div class="vc-logo-track">
+          <ul class="vc-logo-group" role="list">
+            {firms.map(firm => <li data-vc-firm={firm.id}>
+              <img
+                src={firm.logo.src}
+                alt={firm.name}
+                width={firm.logo.width}
+                height={firm.logo.height}
+                loading="eager"
+                decoding="async"
+              />
+            </li>)}
+          </ul>
+          <ul class="vc-logo-group vc-logo-copy" aria-hidden="true">
+            {firms.map(firm => <li>
+              <img
+                src={firm.logo.src}
+                alt=""
+                width={firm.logo.width}
+                height={firm.logo.height}
+                loading="eager"
+                decoding="async"
+              />
+            </li>)}
+          </ul>
+        </div>
+      </div>)}
     </div>
   </div>
 </section>}
@@ -75,6 +74,8 @@ const { id = 'trusted-venture-firms' } = Astro.props;
 
 <style>
   .vc-logo-section {
+    --vc-logo-width: clamp(176px, 20vw, 232px);
+    --vc-logo-gap: 24px;
     min-width: 0;
     width: 100%;
     padding-block: 72px;
@@ -91,17 +92,11 @@ const { id = 'trusted-venture-firms' } = Astro.props;
     padding-inline: clamp(24px, 4vw, 64px);
   }
 
-  .vc-logo-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px 40px;
-    margin-bottom: 32px;
-  }
+  .vc-logo-header { margin-bottom: 32px; }
 
   .vc-logo-header h2 {
     max-width: 780px;
-    margin: 0 0 16px;
+    margin: 0;
     color: #f3f1ec;
     font-size: clamp(2rem, 3.7vw, 3.35rem);
     font-weight: 560;
@@ -109,57 +104,10 @@ const { id = 'trusted-venture-firms' } = Astro.props;
     letter-spacing: -.045em;
   }
 
-  .vc-logo-header p {
-    margin: 0;
-    color: #b9bdb6;
-    font-size: 1rem;
-    line-height: 1.65;
-  }
-
-  .vc-logo-controls {
-    display: flex;
-    flex-shrink: 0;
-    gap: 12px;
-  }
-
-  .vc-logo-controls[hidden] {
-    display: none;
-  }
-
-  .vc-logo-button {
-    box-sizing: border-box;
-    min-width: 96px;
-    min-height: 44px;
-    padding: 10px 18px;
-    border: 1px solid #aeb5ab;
-    border-radius: 3px;
-    background: transparent;
-    color: #f3f1ec;
-    font: inherit;
-    font-size: 1rem;
-    font-weight: 550;
-    line-height: 1.4;
-    cursor: pointer;
-  }
-
-  .vc-logo-button:hover:not([aria-disabled="true"]) {
-    border-color: #f3f1ec;
-    background: #222622;
-  }
-
-  .vc-logo-button[aria-disabled="true"] {
-    border-color: #626960;
-    color: #aeb5ab;
-    cursor: default;
-  }
-
-  .vc-logo-button:focus-visible,
-  .vc-logo-viewport:focus-visible {
-    outline: 3px solid #f4ce7d;
-    outline-offset: 5px;
-  }
-
   .vc-logo-viewport {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
     width: 100%;
     max-width: 100%;
     min-width: 0;
@@ -169,34 +117,86 @@ const { id = 'trusted-venture-firms' } = Astro.props;
     scrollbar-color: #929a8f #292e29;
   }
 
-  .vc-logo-list {
-    display: grid;
-    grid-auto-flow: column;
-    grid-template-rows: repeat(3, 108px);
-    grid-auto-columns: calc((100% - 72px) / 4);
-    gap: 16px 24px;
-    width: 100%;
-    min-width: 0;
+  .vc-logo-viewport:focus-visible {
+    outline: 3px solid #f4ce7d;
+    outline-offset: 5px;
+  }
+
+  .vc-logo-row { width: max-content; min-width: 100%; }
+  .vc-logo-track { display: flex; width: max-content; gap: 0; }
+
+  .vc-logo-group {
+    display: flex;
+    flex: 0 0 auto;
+    gap: var(--vc-logo-gap);
+    width: max-content;
     margin: 0;
-    padding: 8px 0 24px;
+    padding: 0 var(--vc-logo-gap) 0 0;
     list-style: none;
   }
 
-  .vc-logo-list > li {
+  .vc-logo-copy { display: none; }
+
+  .vc-logo-group > li {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 0;
+    flex: 0 0 var(--vc-logo-width);
+    width: var(--vc-logo-width);
+    height: 108px;
     margin: 0;
     padding: 12px;
   }
 
-  .vc-logo-list img {
+  .vc-logo-group img {
     display: block;
     width: 180px;
     max-width: 100%;
     height: 60px;
     object-fit: contain;
+  }
+
+  /* Two equal groups include their own trailing gap, so each loop is exact. */
+  .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-viewport {
+    overflow: hidden;
+  }
+
+  .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-row {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-copy { display: flex; }
+
+  .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-track {
+    animation: vc-logo-drift 48s linear infinite;
+    animation-play-state: paused;
+    will-change: transform;
+  }
+
+  .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-row:nth-child(2) .vc-logo-track {
+    animation-duration: 54s;
+    animation-direction: reverse;
+  }
+
+  .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-row:nth-child(3) .vc-logo-track {
+    animation-duration: 50s;
+  }
+
+  .vc-logo-section[data-vc-logo-active="true"] .vc-logo-track {
+    animation-play-state: running;
+  }
+
+  .vc-logo-section:hover .vc-logo-track,
+  .vc-logo-section:focus-within .vc-logo-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes vc-logo-drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
 
   .vc-visually-hidden {
@@ -211,44 +211,31 @@ const { id = 'trusted-venture-firms' } = Astro.props;
     border: 0;
   }
 
-  @media (max-width: 1000px) {
-    .vc-logo-header {
-      align-items: flex-start;
-      flex-direction: column;
-    }
-
-    .vc-logo-list {
-      grid-auto-columns: calc((100% - 48px) / 3);
-    }
-  }
-
   @media (max-width: 600px) {
     .vc-logo-section {
+      --vc-logo-width: 176px;
+      --vc-logo-gap: 16px;
       padding-block: 56px;
     }
-
-    .vc-logo-inner {
-      padding-inline: 20px;
-    }
-
-    .vc-logo-header {
-      margin-bottom: 24px;
-    }
-
-    .vc-logo-list {
-      grid-template-rows: repeat(3, 92px);
-      grid-auto-columns: minmax(176px, 54%);
-      gap: 12px 16px;
-    }
-
-    .vc-logo-list > li {
-      padding-inline: 8px;
-    }
+    .vc-logo-inner { padding-inline: 20px; }
+    .vc-logo-header { margin-bottom: 24px; }
+    .vc-logo-viewport { gap: 12px; }
+    .vc-logo-group > li { height: 92px; padding-inline: 8px; }
   }
 
+  /* Also enforce the motion preference before or without JavaScript updates. */
   @media (prefers-reduced-motion: reduce) {
-    .vc-logo-viewport {
-      scroll-behavior: auto;
+    .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-viewport { overflow-x: auto; }
+    .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-row {
+      width: max-content;
+      min-width: 100%;
+      overflow: visible;
     }
+    .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-track {
+      animation: none;
+      transform: none;
+      will-change: auto;
+    }
+    .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-copy { display: none; }
   }
 </style>

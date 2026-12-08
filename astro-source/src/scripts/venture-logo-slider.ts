@@ -1,54 +1,70 @@
-/** Enhance a fully rendered, natively scrollable logo list with manual controls. */
+/** Progressively enhance three complete logo rows with quiet, continuous motion. */
 document.querySelectorAll<HTMLElement>('[data-venture-logo-slider]').forEach(section => {
   if (section.dataset.vcLogoReady === 'true') return;
 
   const viewport = section.querySelector<HTMLElement>('[data-vc-logo-viewport]');
-  const list = section.querySelector<HTMLElement>('[data-vc-logo-list]');
-  const controls = section.querySelector<HTMLElement>('[data-vc-logo-controls]');
-  const previous = section.querySelector<HTMLButtonElement>('[data-vc-logo-previous]');
-  const next = section.querySelector<HTMLButtonElement>('[data-vc-logo-next]');
-  if (!viewport || !list || !controls || !previous || !next) return;
+  const instructions = section.querySelector<HTMLElement>('[data-vc-logo-instructions]');
+  if (!viewport || !instructions) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const endTolerance = 2;
-  const maximumScroll = () => Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+  const staticInstructions = instructions.textContent?.trim() ?? '';
+  let stopped = false;
+  let pageActive = true;
+  let inView = typeof IntersectionObserver === 'undefined';
 
-  const updateControls = () => {
-    const maximum = maximumScroll();
-    const current = Math.min(maximum, Math.max(0, viewport.scrollLeft));
-    // aria-disabled keeps a focused control in the tab order at either end.
-    previous.setAttribute('aria-disabled', String(current <= endTolerance));
-    next.setAttribute('aria-disabled', String(maximum - current <= endTolerance));
+  const update = () => {
+    const animated = !reducedMotion.matches && !stopped;
+    const previousMode = section.dataset.vcLogoAnimated;
+    section.dataset.vcLogoAnimated = String(animated);
+    section.dataset.vcLogoActive = String(animated && inView && pageActive && !document.hidden);
+
+    if (previousMode !== String(animated)) {
+      // A manual scroll offset must not shift the seamless animated viewport.
+      viewport.scrollLeft = 0;
+    }
+
+    if (animated) {
+      instructions.textContent = 'The logos move automatically. Hover or focus this area to pause them. Press Escape to stop movement and browse horizontally.';
+      viewport.setAttribute('aria-keyshortcuts', 'Escape');
+    } else {
+      instructions.textContent = staticInstructions + (!reducedMotion.matches && stopped
+        ? ' Press Enter to resume automatic movement when you leave this area.'
+        : '');
+      if (stopped && !reducedMotion.matches) viewport.setAttribute('aria-keyshortcuts', 'Enter');
+      else viewport.removeAttribute('aria-keyshortcuts');
+    }
   };
 
-  const move = (direction: -1 | 1, button: HTMLButtonElement) => {
-    updateControls();
-    if (button.getAttribute('aria-disabled') === 'true') return;
+  viewport.addEventListener('keydown', event => {
+    if (event.target !== viewport) return;
+    if (event.key === 'Escape' && !reducedMotion.matches) {
+      stopped = true;
+      update();
+    } else if (event.key === 'Enter' && stopped && !reducedMotion.matches) {
+      event.preventDefault();
+      stopped = false;
+      update();
+    }
+  });
 
-    const maximum = maximumScroll();
-    const current = Math.min(maximum, Math.max(0, viewport.scrollLeft));
-    const target = Math.min(maximum, Math.max(0, current + direction * viewport.clientWidth));
-    viewport.scrollTo({
-      left: target,
-      behavior: reducedMotion.matches ? 'auto' : 'smooth',
+  // Touching the rows gives the same pause-on-focus behavior as keyboard use.
+  viewport.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch') viewport.focus({ preventScroll: true });
+  }, { passive: true });
+
+  reducedMotion.addEventListener('change', update);
+  document.addEventListener('visibilitychange', update);
+  window.addEventListener('pagehide', () => { pageActive = false; update(); });
+  window.addEventListener('pageshow', () => { pageActive = true; update(); });
+
+  if (typeof IntersectionObserver !== 'undefined') {
+    const observer = new IntersectionObserver(entries => {
+      inView = entries.some(entry => entry.isIntersecting);
+      update();
     });
-    // The buttons retain focus; the scrollable list remains available to keyboard users.
-    updateControls();
-  };
-
-  previous.addEventListener('click', () => move(-1, previous));
-  next.addEventListener('click', () => move(1, next));
-  viewport.addEventListener('scroll', updateControls, { passive: true });
-
-  if (typeof ResizeObserver !== 'undefined') {
-    const observer = new ResizeObserver(updateControls);
     observer.observe(viewport);
-    observer.observe(list);
-  } else {
-    window.addEventListener('resize', updateControls, { passive: true });
   }
 
-  updateControls();
-  controls.hidden = false;
+  update();
   section.dataset.vcLogoReady = 'true';
 });
