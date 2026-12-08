@@ -8,7 +8,7 @@ Prepared 8 December 2026 in response to the owner's request to see the proposed 
 
 The proposal introduces:
 
-1. A continuously moving three-row VC logo slider immediately below the hero, now also applied to the main homepage. Only the heading “Trusted by top VCs” appears above the logos; there is no supporting sentence or Previous/Next control.
+1. A continuously moving three-row VC logo slider immediately below the hero, now also applied to the main homepage. Only the heading “TRUSTED BY TOP VCS” appears above the logos; there is no supporting sentence or Previous/Next control.
 2. A larger current-summit feature followed by three past-edition links.
 3. Six past keynote speakers with original portraits, historical role/company text and original company logos, replacing the four historical investor profiles in this preview.
 4. A clear internal link from those past keynotes to the selected current summit's speaker and investor information.
@@ -33,7 +33,14 @@ The official corporate homepage explicitly publishes both **TRUSTED BY TOP VCS**
 
 The six keynote cards are Peter Thiel (PayPal), Uri Levine (Waze), Bob Metcalfe (3Com), Jeff Hoffman (Priceline), Eric Ly (LinkedIn) and Nick Sears (Android). No keynote edition/year is invented. Eric Ly is presented as a historical co-founder, without repeating the ambiguous source's “CEO” label beside LinkedIn. Bob Metcalfe's company capitalisation is normalized to 3Com. Ram Shriram remains in the complete existing keynote history; his source has a Google/Sherpalo logo mismatch, so he is not included among the six image cards.
 
-All 18 VC logos come from the corporate homepage's general trust collection. The collection does not identify confirmed current-summit attendees, event-specific sponsorship or particular attendance years. The original light wordmarks are retained on a dark background, without redrawing or recolouring.
+The original 18 VC logos come from the corporate homepage's general trust collection. Eighteen additional firms are represented in the published New York Venture Summit 2026 investor roster, bringing the collection to 36. Each addition was matched to its named representative in the fresh official NYVS26 bundle; logo assets come directly from the firm's own website. The collection does not identify confirmed current-summit attendees or event-specific sponsorship. A published roster is not a check-in record.
+
+- New York source: https://youngstartup.com/events/nyvs26/
+- Published NY bundle: https://youngstartup.com/events/nyvs26/assets/index-U1Zzs1-g.js
+- NY bundle SHA-256: `a547678fa54b8523826b20601887d241f0e09aaa438212cf909cc9dc3cd85074`
+- Integrated firm evidence, representative names, original logo sources and asset hashes: `src/data/nyvs26-vc-firms.json`
+
+Original asset bytes are preserved. Eight transparent dark marks use a CSS white monochrome presentation for readability on the dark section; the remaining assets retain their original appearance. The Revolution monogram is accompanied by its plain company name. The 18 added files total 201,158 bytes.
 
 The current summit reads its dates, venue, location and destinations from the central event record. Past editions use existing records: New York 2026 has a local event page; West 2026 and New England 2025 link to the existing local archive. There are no old-site navigation handoffs in the preview.
 
@@ -41,7 +48,11 @@ The current-event speaker link leads to `/events/vsw27/speakers/` while that edi
 
 ## Slider and accessibility behavior
 
-The 18 original logos are server-rendered in three lists of six. Each list has an equal-width visual copy, hidden from assistive technology, to create a continuous loop without a reset jump. Each animated track is at least twice its viewport width; its two groups and their logo cells grow equally, so wider screens do not expose an empty segment. Reduced-motion mode resets that sizing along with animation. The middle row moves in the opposite direction; row loops take 48, 54 and 50 seconds. Original lists remain the only accessible copies, with firm-name image alternatives. The section has no Previous/Next buttons or visible pause control.
+The 36 logos are server-rendered in three explicitly ordered lists of 12. Row order prioritises recognisable broad technology investors, followed by established platforms and corporate venture groups, then specialist firms. This is an editorial homepage hierarchy based on brand recognition and industry profile, not an objective ranking of returns, investment quality or suitability. There are no visible rank numbers or row labels.
+
+Each list has an equal-width visual copy, hidden from assistive technology, to create a continuous loop without a reset jump. Each animated track is at least twice its viewport width; its two groups and their logo cells grow equally, so wider screens do not expose an empty segment. Reduced-motion mode resets that sizing along with animation. The middle row moves in the opposite direction; row loops take 80, 88 and 84 seconds. Original lists remain the only accessible copies, with firm-name alternatives or the equivalent visible text. The section has no Previous/Next buttons or visible pause control.
+
+Compact cells are 200 × 80px on desktop and 160 × 80px on mobile, with 12px horizontal gaps and 8px between rows. The heading-to-logo gap is 32px. Logo canvases retain their own internal whitespace, so optical gaps naturally differ between marks.
 
 Movement pauses on hover or keyboard focus, when the section is offscreen, or while the page is hidden. Touch gives the logo area focus and pauses it. Escape stops motion persistently and exposes native horizontal scrolling; Enter resumes automatic movement after focus leaves the area. Reduced-motion preferences and no-JavaScript mode expose all original logos through native horizontal scrolling, with duplicates hidden. Screen-reader instructions reflect the current mode. Browser/device and assistive-technology review remain pending, so these measures are not a full WCAG conformance claim.
 
@@ -51,6 +62,7 @@ Original image dimensions are set and assets are locally hosted. The small trust
 
 - `BrandLanding.astro` always renders the VC logo slider after the hero; `proofPreview` controls the additional keynote and summit layout variation.
 - `VentureLogoSlider.astro` and `venture-logo-slider.ts` implement the trust section.
+- `homepage-proof.ts` holds the explicit three-row editorial order; `nyvs26-vc-firms.json` records the additions' historical evidence and asset provenance.
 - `SummitShowcase.astro` implements current and past events.
 - `PastKeynoteSpeakers.astro` implements historical keynote cards and the event-specific CTA.
 
@@ -60,9 +72,9 @@ Use this route for visual review before applying the variation to `/`. Full brow
 
 Spacing reference: https://www.ventureatlanta.org/, checked 8 December 2026. Its delivered homepage defines the relevant rules in the inline `#wpr-usedcss` stylesheet. Source HTML SHA-256: `4cec7bb3e20f6acacc0e311ab1e98e3dd34bab4408e08f1743c68ff227c4eaca`. The CSS was inspected as text, not executed or measured in a rendered browser.
 
-Adopted reference values: major editorial sections use 112px vertical padding; intro/logo bands use 80px; heading-to-logo spacing is 48px; title-to-copy spacing is 24px; content-to-actions spacing is 32px; button gaps are 16px. YSV uses 80px major-section padding at widths up to 991px. Footer vertical spacing follows 75px desktop / 45px smaller screens. The approved fluid horizontal grid remains.
+Adopted reference values: major editorial sections use 112px vertical padding; intro/logo bands use 80px; title-to-copy spacing is 24px; content-to-actions spacing is 32px; button gaps are 16px. YSV uses 80px major-section padding at widths up to 991px. Footer vertical spacing follows 75px desktop / 45px smaller screens. The approved fluid horizontal grid remains. The owner's subsequent request for a denser VC collection reduces this section's heading gap from 48px to 32px.
 
-Primary reference selectors are `#section-1149-12 > .ct-section-inner-wrap` (112/80px), `#section-1173-12 > .ct-section-inner-wrap` (80px plus 48px gap), `.cta-title--wrapper` (24px), `.cta--wrapper` (32px) and `#section-279-12` (footer). VA's logo sliders use one row with 104px cells, 24px cell padding and 23px horizontal gaps. YSV retains the owner's three rows; 24px row gaps on desktop and 16px on mobile are adaptations, not measurements from VA.
+Primary reference selectors are `#section-1149-12 > .ct-section-inner-wrap` (112/80px), `#section-1173-12 > .ct-section-inner-wrap` (80px plus 48px gap), `.cta-title--wrapper` (24px), `.cta--wrapper` (32px) and `#section-279-12` (footer). VA's logo sliders use one row with 104px cells, 24px cell padding and 23px horizontal gaps. YSV retains the owner's three rows; the compact 80px cells, 12px horizontal gaps and 8px row gaps are the owner's later density adaptation, not measurements from VA.
 
 The logo rows now span the page while their heading retains the common left edge. Large benefit/startup photos are capped at 40rem. The preview summit block has no bottom padding, avoiding a doubled gap before the following dark section. Testimonial heading and divider gaps together total 48px.
 

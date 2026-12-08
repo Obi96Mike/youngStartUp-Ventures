@@ -1,0 +1,531 @@
+{
+  "checkedOn": "2026-12-08",
+  "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+  "sourceBundle": "https://youngstartup.com/events/nyvs26/assets/index-U1Zzs1-g.js",
+  "sourceBundleSha256": "a547678fa54b8523826b20601887d241f0e09aaa438212cf909cc9dc3cd85074",
+  "context": "Historical firms represented in the published NYVS26 investor roster. This is not a check-in record or a confirmation for any future edition. Logo assets are original company-site assets; selected dark transparent marks use a CSS monochrome presentation on the dark homepage.",
+  "vcFirms": [
+    {
+      "id": "notable-capital",
+      "name": "Notable Capital",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nyvs26-notable-capital.svg",
+        "width": 200,
+        "height": 46,
+        "monochrome": true
+      },
+      "showName": false,
+      "historicalRepresentatives": [
+        {
+          "name": "Rares Crisan",
+          "firm": "Notable Capital",
+          "role": "Investor",
+          "eventId": "nyvs26"
+        }
+      ],
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+      "logoSource": {
+        "companyPage": "https://www.notablecap.com/",
+        "url": "https://www.notablecap.com/",
+        "selector": "inline SVG index 3; original preceding markup: current=\"page\" class=\"c-nav_logo-wrap w-inline-block w--current\"><div class=\"c-navbar_logo w-embed\">",
+        "sha256": "21ce9b1480615d51be2ad24c4fcf0c2fd7621dbac5b9b67ba3ead6e7976e2834",
+        "bytes": 4417,
+        "note": "Original inline SVG extracted without changing paths or fills."
+      }
+    },
+    {
+      "id": "antler",
+      "name": "Antler",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nyvs26-antler.svg",
+        "width": 117,
+        "height": 28,
+        "monochrome": false
+      },
+      "showName": false,
+      "historicalRepresentatives": [
+        {
+          "name": "Peter Schmidt",
+          "firm": "Antler",
+          "role": "Director",
+          "eventId": "nyvs26"
+        }
+      ],
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+      "logoSource": {
+        "companyPage": "https://www.antler.co",
+        "url": "https://www.antler.co",
+        "selector": "inline SVG index 2; original preceding markup: ogo\" href=\"/\" aria-label=\"Antler\"><span class=\"sitenav_logo_lockup\"><span class=\"sitenav_logo_mark\">",
+        "sha256": "f4d79aa1da069bb3ec6a4f125460a4ffa9c4d5258f7a0a7781165d5e7a4c19d3",
+        "bytes": 1298,
+        "note": "Original inline SVG extracted without changing paths or fills. Added standalone SVG namespace only."
+      }
+    },
+    {
+      "id": "novo-holdings",
+      "name": "Novo Holdings",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nyvs26-novo-holdings.svg",
+        "width": 75,
+        "height": 35,
+        "monochrome": true
+      },
+      "showName": false,
+      "historicalRepresentatives": [
+        {
+          "name": "Jessica Li",
+          "firm": "Novo Holdings",
+          "role": "Investor",
+          "eventId": "nyvs26"
+        }
+      ],
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+      "logoSource": {
+        "companyPage": "https://novoholdings.com/",
+        "url": "https://novoholdings.com/",
+        "selector": "inline SVG index 0; original preceding markup: #021A65\"><div class=\"grid w-full grid-cols-12 gap-lg\"><a class=\"flex items-center\" href=\"/\"><figure>",
+        "sha256": "99d5aceee563ddeaefaf8e01b8985b967cb21feb6845ea7ef6525019514f6a93",
+        "bytes": 2481,
+        "note": "Original inline SVG extracted without changing paths or fills."
+      }
+    },
+    {
+      "id": "draper-associates",
+      "name": "Draper Associates",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nyvs26-draper-associates.svg",
+        "width": 337,
+        "height": 50,
+        "monochrome": true
+      },
+      "showName": false,
+      "historicalRepresentatives": [
+        {
+          "name": "Maxime Bucaille",
+          "firm": "Draper Associates",
+          "role": "Principal",
+          "eventId": "nyvs26"
+        }
+      ],
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+      "logoSource": {
+        "companyPage": "https://www.draper.vc",
+        "url": "https://www.draper.vc",
+        "selector": "inline SVG index 1; original preceding markup: ria-current=\"page\" class=\"navbar_logo-link w-nav-brand w--current\"><div class=\"navbar_logo w-embed\">",
+        "sha256": "fd5c2fbbcc0122dcda447d478108cc7ecccf95625638fc9279e50b87d6a6cb61",
+        "bytes": 4028,
+        "note": "Original inline SVG extracted without changing paths or fills."
+      }
+    },
+    {
+      "id": "bosch-ventures",
+      "name": "Bosch Ventures",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nyvs26-bosch-ventures.svg",
+        "width": 433,
+        "height": 155,
+        "monochrome": true
+      },
+      "showName": false,
+      "historicalRepresentatives": [
+        {
+          "name": "Corey Christian",
+          "firm": "Bosch Ventures",
+          "role": "Investment Director",
+          "eventId": "nyvs26"
+        }
+      ],
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+      "logoSource": {
+        "companyPage": "https://bosch.ventures",
+        "url": "https://bosch.ventures",
+        "selector": "inline SVG index 0; original preceding markup: inks\">\n\t\t\t\t\t<a itemprop=\"url\" class=\"O-Header__brandLogo\" target=\"_self\" aria-label=\"Home\" href=\"/\">",
+        "sha256": "f67d19b559a3f1a6af2e2565705e72f1c81484aef909f70a412e6e4320213621",
+        "bytes": 20764,
+        "note": "Original inline SVG extracted without changing paths or fills."
+      }
+    },
+    {
+      "id": "inspired-capital",
+      "name": "Inspired Capital",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nyvs26-inspired-capital.svg",
+        "width": 386,
+        "height": 53,
+        "monochrome": true
+      },
+      "showName": false,
+      "historicalRepresentatives": [
+        {
+          "name": "Luke Bender",
+          "firm": "Inspired Capital",
+          "role": "Investor",
+          "eventId": "nyvs26"
+        }
+      ],
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+      "logoSource": {
+        "companyPage": "https://www.inspiredcapital.com/",
+        "url": "https://www.inspiredcapital.com/",
+        "selector": "inline SVG index 3; original preceding markup: lass=\"nav_link_components\"><div class=\"nav_links\"><div STYLE=\"width: 27.72638rem\" class=\"hero_logo\">",
+        "sha256": "44bd7bb28f4b507bb7bab1518847731db0642d6b24589b8ebd415fe1092fe6df",
+        "bytes": 3996,
+        "note": "Original inline SVG extracted without changing paths or fills."
+      }
+    },
+    {
+      "id": "bold-capital",
+      "name": "BOLD Capital Partners",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nyvs26-bold-capital.svg",
+        "width": 102,
+        "height": 28,
+        "monochrome": false
+      },
+      "showName": false,
+      "historicalRepresentatives": [
+        {
+          "name": "Will Borthwick",
+          "firm": "BOLD Capital Partners",
+          "role": "Partner",
+          "eventId": "nyvs26"
+        }
+      ],
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+      "logoSource": {
+        "companyPage": "https://boldcapitalpartners.com",
+        "url": "https://boldcapitalpartners.com",
+        "selector": "inline SVG index 1; original preceding markup: le=\"Go to top of page\"\n        target=\"_self\"\n        data-cursor=\"1\"><div class=\"logo_src -simple\">",
+        "sha256": "f77733937a712fd3eb1fd346b13c3f0703bb329c127eb5a8942e32aece30d461",
+        "bytes": 1428,
+        "note": "Original inline SVG extracted without changing paths or fills."
+      }
+    },
+    {
+      "id": "nexus-venture-partners",
+      "name": "Nexus Venture Partners",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nyvs26-nexus-venture-partners.png",
+        "width": 750,
+        "height": 267,
+        "monochrome": false
+      },
+      "showName": false,
+      "historicalRepresentatives": [
+        {
+          "name": "Arjun Gandhi",
+          "firm": "Nexus Venture Partners",
+          "role": "Principal - Investments",
+          "eventId": "nyvs26"
+        }
+      ],
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+      "logoSource": {
+        "companyPage": "https://www.nexusvp.com",
+        "url": "https://cdn.prod.website-files.com/69b7e2485bdb4eab421d6536/6a2008a24a2a45dcefe2124c_e1cc755bc497407d993c72b6fda9f525_Group%205487.png",
+        "selector": null,
+        "sha256": "e70636b740eca61ded87d96fc2d0d725e72ace8fae975ca37b30e58f0f2cac0b",
+        "bytes": 18358,
+        "note": "Original asset bytes downloaded without modification."
+      }
+    },
+    {
+      "id": "plug-and-play",
+      "name": "Plug and Play Ventures",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nyvs26-plug-and-play.svg",
+        "width": 144,
+        "height": 40,
+        "monochrome": true
+      },
+      "showName": false,
+      "historicalRepresentatives": [
+        {
+          "name": "Suyash Mohan",
+          "firm": "Plug and Play Ventures",
+          "role": "Senior Ventures Associate",
+          "eventId": "nyvs26"
+        }
+      ],
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+      "logoSource": {
+        "companyPage": "https://www.plugandplaytechcenter.com",
+        "url": "https://www.plugandplaytechcenter.com/rendition/global/pnp-logo.svg",
+        "selector": null,
+        "sha256": "9e9ed5d91ae75cea4bca0405338d5e6d550ed19dfe9cb528e9a310451d0c263a",
+        "bytes": 1626,
+        "note": "Original asset bytes downloaded without modification."
+      }
+    },
+    {
+      "id": "qualcomm-ventures",
+      "name": "Qualcomm Ventures",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nyvs26-qualcomm-ventures.svg",
+        "width": 144,
+        "height": 45,
+        "monochrome": false
+      },
+      "showName": false,
+      "historicalRepresentatives": [
+        {
+          "name": "Priyesh P",
+          "firm": "Qualcomm Ventures",
+          "role": "Investor",
+          "eventId": "nyvs26"
+        }
+      ],
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+      "logoSource": {
+        "companyPage": "https://www.qualcommventures.com",
+        "url": "https://www.qualcommventures.com/wp-content/uploads/2021/03/QCV-white-1.svg",
+        "selector": null,
+        "sha256": "2360527c058dd25dfc5eef928606783fffe901ddd4eb8a27d06a4436b64f99c5",
+        "bytes": 11329,
+        "note": "Original asset bytes downloaded without modification."
+      }
+    },
+    {
+      "id": "alumni-ventures",
+      "name": "Alumni Ventures",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nyvs26-alumni-ventures.png",
+        "width": 1600,
+        "height": 254,
+        "monochrome": true
+      },
+      "showName": false,
+      "historicalRepresentatives": [
+        {
+          "name": "Michael Beer",
+          "firm": "Alumni Ventures",
+          "role": "Principal (Venture/Growth)",
+          "eventId": "nyvs26"
+        }
+      ],
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+      "logoSource": {
+        "companyPage": "https://www.av.vc",
+        "url": "https://www.av.vc/svg/AV_WebsiteLogo_1026.png",
+        "selector": null,
+        "sha256": "9f5ac8e534b02ce00984ba7b11516526a25d580a3c6859252d911b4a2582c4d5",
+        "bytes": 29835,
+        "note": "Original asset bytes downloaded without modification."
+      }
+    },
+    {
+      "id": "woven-capital",
+      "name": "Woven Capital (Toyota)",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nyvs26-woven-capital.svg",
+        "width": 266,
+        "height": 37,
+        "monochrome": false
+      },
+      "showName": false,
+      "historicalRepresentatives": [
+        {
+          "name": "Mia Panzer",
+          "firm": "Woven Capital (Toyota)",
+          "role": "COO",
+          "eventId": "nyvs26"
+        },
+        {
+          "name": "Manas Punhani",
+          "firm": "Woven Capital (Toyota)",
+          "role": "Investor",
+          "eventId": "nyvs26"
+        }
+      ],
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+      "logoSource": {
+        "companyPage": "https://woven.vc",
+        "url": "https://woven.vc/wp-content/themes/woven-2026/assets/img/logo-white.svg",
+        "selector": null,
+        "sha256": "c1aceacde4c3a4db8a1fc58d0598aca0045d91b19e1d8814d63f0ce99d48943e",
+        "bytes": 10293,
+        "note": "Original asset bytes downloaded without modification."
+      }
+    },
+    {
+      "id": "jump-capital",
+      "name": "Jump Capital",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nyvs26-jump-capital.png",
+        "width": 512,
+        "height": 90,
+        "monochrome": false
+      },
+      "showName": false,
+      "historicalRepresentatives": [
+        {
+          "name": "Will Walker",
+          "firm": "Jump Capital",
+          "role": "Investor",
+          "eventId": "nyvs26"
+        }
+      ],
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+      "logoSource": {
+        "companyPage": "https://jumpcap.com",
+        "url": "https://jumpcap.com/wp-content/uploads/2024/01/jc-logo-white.png",
+        "selector": null,
+        "sha256": "2079dd6c4478eefb37afb83c0e88a8073e8521b5dc7925ffd2de4e93d9a71a98",
+        "bytes": 6694,
+        "note": "Original asset bytes downloaded without modification."
+      }
+    },
+    {
+      "id": "revolution",
+      "name": "Revolution",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nyvs26-revolution.svg",
+        "width": 90,
+        "height": 90,
+        "monochrome": false
+      },
+      "showName": true,
+      "historicalRepresentatives": [
+        {
+          "name": "Isabelle Styslinger",
+          "firm": "Revolution",
+          "role": "Investor",
+          "eventId": "nyvs26"
+        }
+      ],
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+      "logoSource": {
+        "companyPage": "https://www.revolution.com/",
+        "url": "https://cdn.prod.website-files.com/68ee49dad6c54c9f5bcd9106/68ef85b5bb6136bfcce54f4e_Logo%201%20(1).svg",
+        "selector": null,
+        "sha256": "1cbd8ed8d9628278531090528ec73ec3f53dc21957f386a5eeaa20b8ae8899bf",
+        "bytes": 1371,
+        "note": "Original asset bytes downloaded without modification."
+      }
+    },
+    {
+      "id": "mercury-fund",
+      "name": "Mercury Fund",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nyvs26-mercury-fund.svg",
+        "width": 360,
+        "height": 128,
+        "monochrome": false
+      },
+      "showName": false,
+      "historicalRepresentatives": [
+        {
+          "name": "Heath Butler",
+          "firm": "Mercury Fund",
+          "role": "Partner",
+          "eventId": "nyvs26"
+        },
+        {
+          "name": "Samantha Lewis",
+          "firm": "Mercury Fund",
+          "role": "Partner",
+          "eventId": "nyvs26"
+        }
+      ],
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+      "logoSource": {
+        "companyPage": "https://www.mercuryfund.com/",
+        "url": "https://cdn.prod.website-files.com/69cadb08cdf09560af856342/6a074e6b3a7642f9f4342e7e_Mercury-Fund_Logo-Lockup_White_RGB.svg",
+        "selector": null,
+        "sha256": "86814280b40eae8e46e5578a31e5ff9314f47b4e03010d52821aac370b504cd1",
+        "bytes": 3345,
+        "note": "Original asset bytes downloaded without modification."
+      }
+    },
+    {
+      "id": "draper-dragon",
+      "name": "Draper Dragon",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nyvs26-draper-dragon.png",
+        "width": 4000,
+        "height": 926,
+        "monochrome": false
+      },
+      "showName": false,
+      "historicalRepresentatives": [
+        {
+          "name": "Samiz Bayan",
+          "firm": "Draper Dragon",
+          "role": "Partner",
+          "eventId": "nyvs26"
+        }
+      ],
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+      "logoSource": {
+        "companyPage": "https://www.draperdragon.com/",
+        "url": "https://www.draperdragon.com/logo.png?v=20261015",
+        "selector": null,
+        "sha256": "ffe2ce0f811656012ec5528a6a4d91b7a19f63ab56cfcf89fc1c2a92f166931f",
+        "bytes": 69385,
+        "note": "Original asset bytes downloaded without modification."
+      }
+    },
+    {
+      "id": "mac-venture-capital",
+      "name": "MaC Venture Capital",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nyvs26-mac-venture-capital.svg",
+        "width": 313,
+        "height": 124,
+        "monochrome": true
+      },
+      "showName": false,
+      "historicalRepresentatives": [
+        {
+          "name": "Michael Palank",
+          "firm": "MaC Venture Capital",
+          "role": "Founding Managing General Partner",
+          "eventId": "nyvs26"
+        }
+      ],
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+      "logoSource": {
+        "companyPage": "https://macventurecapital.com",
+        "url": "https://macventurecapital.com/wp-content/themes/mac-venture-capital/images/logo.svg",
+        "selector": null,
+        "sha256": "980959439a405090687e8cf14a914a52f8b3ffe6738ea257d81421e0863205e9",
+        "bytes": 2662,
+        "note": "Original asset bytes downloaded without modification."
+      }
+    },
+    {
+      "id": "two-bear-capital",
+      "name": "Two Bear Capital",
+      "logo": {
+        "src": "/images/homepage-proof/vc-nyvs26-two-bear-capital.svg",
+        "width": 7720,
+        "height": 2020,
+        "monochrome": false
+      },
+      "showName": false,
+      "historicalRepresentatives": [
+        {
+          "name": "Cris Neckar",
+          "firm": "Two Bear Capital",
+          "role": "Partner",
+          "eventId": "nyvs26"
+        },
+        {
+          "name": "Mark Adams",
+          "firm": "Two Bear Capital",
+          "role": "Partner",
+          "eventId": "nyvs26"
+        }
+      ],
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/",
+      "logoSource": {
+        "companyPage": "https://www.twobearcapital.com",
+        "url": "https://brand.twobearcapital.com/svg/two-bear-capital-horizontal.svg",
+        "selector": null,
+        "sha256": "497950d9d2a5fbcfcb37a40afab8425a655b8ffd7c449ac258bbe8a359f739db",
+        "bytes": 7848,
+        "note": "Original asset bytes downloaded without modification."
+      }
+    }
+  ]
+}

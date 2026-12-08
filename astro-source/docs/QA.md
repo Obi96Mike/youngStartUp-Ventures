@@ -1,5 +1,13 @@
 # Verification record
 
+## Expanded and ordered VC logo rows — 8 December 2026
+
+Expanded the collection from 18 to 36 firms with 18 additions verified against the fresh official NYVS26 roster. The NY bundle contains 184 entries explicitly tagged NYVS26; each selected firm and named representative matches that source. Company-site original logos, hashes, historical representatives and source details are recorded in `nyvs26-vc-firms.json`. The additions are historical published representation, not check-in evidence or a current-summit confirmation.
+
+Replaced modulo distribution with three explicit rows of 12. The editorial order emphasises founder brand recognition and industry prominence, without visible ranks or claims about investment performance. The heading is exactly “TRUSTED BY TOP VCS” and keeps the shared homepage gutter. Cells now use 200px desktop / 160px mobile widths, 80px height, 12px horizontal gaps, 8px row gaps and a 32px heading gap. Loop durations are 80/88/84 seconds. Original artwork bytes are unchanged; eight transparent marks use CSS white monochrome presentation, and the Revolution monogram has a visible company-name label.
+
+Astro diagnostics passed for 112 files with zero errors, warnings or hints. Build and the 156-request Worker validation passed across 41 pages and 83 assets. Focused in-process checks on both home routes confirmed the literal heading, exact first-row order, three rows of 12 unique firms, matching hidden duplicate groups with empty image alternatives, no extra slider buttons and all 18 added assets served with their original hashes. Asset artwork and transparency were visually reviewed on dark/light analysis sheets; source-level responsive sizing was reviewed. Rendered browser/device verification remains pending.
+
 ## Venture Summit West logo in the homepage hero — 8 December 2026
 
 Added the organiser-supplied transparent WebP beside the existing event title/date/venue group on both home routes. The image is 192px wide on desktop and stacks above the title at 176px on mobile. The outer event/countdown layout stacks at 1100px to preserve text space. The `heroLogo` data field keeps the new asset scoped to the hero; the navigation remains unchanged. The file is served byte-for-byte as supplied, with explicit intrinsic dimensions and empty alternative text beside the equivalent event name.

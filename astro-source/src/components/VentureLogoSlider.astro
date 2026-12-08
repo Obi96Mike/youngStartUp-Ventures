@@ -1,14 +1,12 @@
 ---
-import { vcLogoFirms } from '../data/homepage-proof';
+import { vcLogoFirms, vcLogoRows } from '../data/homepage-proof';
 
 interface Props {
   id?: string;
 }
 
 const { id = 'trusted-venture-firms' } = Astro.props;
-const rows = Array.from({ length: 3 }, (_, row) =>
-  vcLogoFirms.filter((_, index) => index % 3 === row)
-);
+const rows = vcLogoRows;
 ---
 
 {vcLogoFirms.length > 0 && <section
@@ -19,7 +17,7 @@ const rows = Array.from({ length: 3 }, (_, row) =>
 >
   <div class="vc-logo-inner">
     <div class="vc-logo-header">
-      <h2 id={`${id}-heading`}>Trusted by top VCs</h2>
+      <h2 id={`${id}-heading`}>TRUSTED BY TOP VCS</h2>
     </div>
 
     <p id={`${id}-instructions`} class="vc-visually-hidden" data-vc-logo-instructions>
@@ -40,20 +38,23 @@ const rows = Array.from({ length: 3 }, (_, row) =>
       {rows.map(firms => <div class="vc-logo-row" data-vc-logo-row>
         <div class="vc-logo-track">
           <ul class="vc-logo-group" role="list">
-            {firms.map(firm => <li data-vc-firm={firm.id}>
+            {firms.map(firm => <li data-vc-firm={firm.id} class:list={{ 'vc-logo-name-lockup': firm.showName }}>
               <img
+                class:list={{ 'vc-logo-monochrome': firm.logo.monochrome }}
                 src={firm.logo.src}
-                alt={firm.name}
+                alt={firm.showName ? '' : firm.name}
                 width={firm.logo.width}
                 height={firm.logo.height}
                 loading="eager"
                 decoding="async"
               />
+              {firm.showName && <span class="vc-logo-name">{firm.name}</span>}
             </li>)}
           </ul>
           <ul class="vc-logo-group vc-logo-copy" aria-hidden="true">
-            {firms.map(firm => <li>
+            {firms.map(firm => <li class:list={{ 'vc-logo-name-lockup': firm.showName }}>
               <img
+                class:list={{ 'vc-logo-monochrome': firm.logo.monochrome }}
                 src={firm.logo.src}
                 alt=""
                 width={firm.logo.width}
@@ -61,6 +62,7 @@ const rows = Array.from({ length: 3 }, (_, row) =>
                 loading="eager"
                 decoding="async"
               />
+              {firm.showName && <span class="vc-logo-name">{firm.name}</span>}
             </li>)}
           </ul>
         </div>
@@ -74,8 +76,8 @@ const rows = Array.from({ length: 3 }, (_, row) =>
 
 <style>
   .vc-logo-section {
-    --vc-logo-width: clamp(176px, 20vw, 232px);
-    --vc-logo-gap: 23px;
+    --vc-logo-width: 200px;
+    --vc-logo-gap: 12px;
     min-width: 0;
     width: 100%;
     padding-block: var(--home-compact-space, 80px);
@@ -92,7 +94,7 @@ const rows = Array.from({ length: 3 }, (_, row) =>
     padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px));
   }
 
-  .vc-logo-header { margin-bottom: var(--home-heading-gap, 48px); }
+  .vc-logo-header { margin-bottom: var(--home-content-gap, 32px); }
 
   .vc-logo-header h2 {
     max-width: 780px;
@@ -101,13 +103,13 @@ const rows = Array.from({ length: 3 }, (_, row) =>
     font-size: clamp(2rem, 3.7vw, 3.35rem);
     font-weight: 560;
     line-height: 1.12;
-    letter-spacing: -.045em;
+    letter-spacing: -.025em;
   }
 
   .vc-logo-viewport {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: 8px;
     width: 100%;
     max-width: 100%;
     min-width: 0;
@@ -144,9 +146,9 @@ const rows = Array.from({ length: 3 }, (_, row) =>
     justify-content: center;
     flex: 0 0 var(--vc-logo-width);
     width: var(--vc-logo-width);
-    height: 104px;
+    height: 80px;
     margin: 0;
-    padding: 24px;
+    padding: 10px 12px;
   }
 
   .vc-logo-group img {
@@ -156,6 +158,11 @@ const rows = Array.from({ length: 3 }, (_, row) =>
     height: 60px;
     object-fit: contain;
   }
+
+  .vc-logo-monochrome { filter: brightness(0) invert(1); }
+  .vc-logo-group > li.vc-logo-name-lockup { gap: 8px; }
+  .vc-logo-name-lockup img { width: 36px; height: 36px; flex: 0 0 36px; }
+  .vc-logo-name { color: #f3f1ec; font-size: 1rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
 
   /* Equal groups include their trailing gap and each fills at least one viewport. */
   .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-viewport {
@@ -172,7 +179,7 @@ const rows = Array.from({ length: 3 }, (_, row) =>
 
   .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-track {
     min-width: 200%;
-    animation: vc-logo-drift 48s linear infinite;
+    animation: vc-logo-drift 80s linear infinite;
     animation-play-state: paused;
     will-change: transform;
   }
@@ -181,12 +188,12 @@ const rows = Array.from({ length: 3 }, (_, row) =>
   .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-group > li { flex-grow: 1; }
 
   .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-row:nth-child(2) .vc-logo-track {
-    animation-duration: 54s;
+    animation-duration: 88s;
     animation-direction: reverse;
   }
 
   .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-row:nth-child(3) .vc-logo-track {
-    animation-duration: 50s;
+    animation-duration: 84s;
   }
 
   .vc-logo-section[data-vc-logo-active="true"] .vc-logo-track {
@@ -217,14 +224,14 @@ const rows = Array.from({ length: 3 }, (_, row) =>
 
   @media (max-width: 600px) {
     .vc-logo-section {
-      --vc-logo-width: 176px;
-      --vc-logo-gap: 23px;
+      --vc-logo-width: 160px;
+      --vc-logo-gap: 12px;
       padding-block: var(--home-compact-space, 80px);
     }
     .vc-logo-inner { padding-inline: var(--page-gutter, 20px); }
-    .vc-logo-header { margin-bottom: var(--home-heading-gap, 48px); }
-    .vc-logo-viewport { gap: 16px; }
-    .vc-logo-group > li { height: 104px; padding-inline: 24px; }
+    .vc-logo-header { margin-bottom: var(--home-content-gap, 32px); }
+    .vc-logo-viewport { gap: 8px; }
+    .vc-logo-group > li { height: 80px; padding-inline: 10px; }
   }
 
   /* Also enforce the motion preference before or without JavaScript updates. */
