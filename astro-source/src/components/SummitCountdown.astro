@@ -18,7 +18,8 @@ const units = [
   <dl class="countdown-units" data-countdown-units hidden={!hasClock} aria-live="off">
     {units.map(unit => <div class="countdown-unit"><dt>{unit.label}</dt><dd data-countdown-unit={unit.key}>{String(unit.value ?? 0).padStart(2, '0')}</dd></div>)}
   </dl>
-  <p class="countdown-value" data-countdown-value hidden={hasClock} aria-live="off"><strong data-countdown-days hidden={state.days === null}>{state.days ?? ''}</strong>{' '}<span data-countdown-label>{state.label}</span></p>
+  <p class="countdown-value" data-countdown-value hidden={hasClock} aria-live="off" tabindex="-1"><strong data-countdown-days hidden={state.days === null}>{state.days ?? ''}</strong>{' '}<span data-countdown-label>{state.label}</span></p>
+  <button class="countdown-toggle" type="button" data-countdown-toggle aria-pressed="false" hidden>Pause timer</button>
   <a class="countdown-next" href="/summits/" data-countdown-next hidden={state.phase !== 'ended'}>Explore upcoming summits</a>
 </div>
 
@@ -32,18 +33,20 @@ const units = [
     const value = element.querySelector<HTMLElement>('[data-countdown-value]');
     const units = element.querySelector<HTMLElement>('[data-countdown-units]');
     const target = element.querySelector<HTMLElement>('[data-countdown-target]');
+    const toggle = element.querySelector<HTMLButtonElement>('[data-countdown-toggle]');
     const next = element.querySelector<HTMLAnchorElement>('[data-countdown-next]');
     const digits = [...element.querySelectorAll<HTMLElement>('[data-countdown-unit]')];
-    if (!startDate || !endDate || !timezone || !status || !days || !label || !value || !units || !next) return [];
+    if (!startDate || !endDate || !timezone || !status || !days || !label || !value || !units || !toggle || !next) return [];
     if (!['upcoming', 'past', 'postponed', 'cancelled'].includes(status)) return [];
     const event: CountdownEvent = { startDate, endDate, timezone, status: status as CountdownEvent['status'], ...(countdownStart !== undefined ? { countdownStart } : {}) };
-    return [{ element, event, days, label, value, units, target, next, digits }];
+    return [{ element, event, days, label, value, units, target, toggle, next, digits, paused: false }];
   });
 
   const updateCountdowns = () => {
     const now = new Date();
     for (const counter of counters) {
-      const { element, event, days, label, value, units, target, next, digits } = counter;
+      if (counter.paused) continue;
+      const { element, event, days, label, value, units, target, toggle, next, digits } = counter;
       const state = getSummitCountdown(event, now);
       const clock = state.seconds !== null;
       units.hidden = !clock;
@@ -60,6 +63,9 @@ const units = [
       if (label.textContent !== state.label) label.textContent = state.label;
       next.hidden = state.phase !== 'ended';
       element.dataset.countdownPhase = state.phase;
+      // Preserve keyboard focus when the countdown expires or resumes after its target.
+      if (!clock && document.activeElement === toggle) value.focus({ preventScroll: true });
+      toggle.hidden = !clock;
     }
   };
   if (counters.length) {
@@ -69,8 +75,17 @@ const units = [
       timer = undefined;
       if (document.hidden) return;
       updateCountdowns();
-      timer = window.setInterval(updateCountdowns, counters.some(counter => counter.event.countdownStart !== undefined) ? 1000 : 60_000);
+      const active = counters.filter(counter => !counter.paused);
+      if (active.length) timer = window.setInterval(updateCountdowns, active.some(counter => counter.event.countdownStart !== undefined) ? 1000 : 60_000);
     };
+    for (const counter of counters) {
+      counter.toggle.addEventListener('click', () => {
+        counter.paused = !counter.paused;
+        counter.toggle.setAttribute('aria-pressed', String(counter.paused));
+        counter.toggle.textContent = counter.paused ? 'Resume timer' : 'Pause timer';
+        refresh();
+      });
+    }
     refresh();
     window.addEventListener('pageshow', refresh);
     document.addEventListener('visibilitychange', refresh);
@@ -87,6 +102,8 @@ const units = [
   .countdown-unit dd { order: 0; margin: 0; color: #f3f1ec; font-size: clamp(1.75rem, 2.8vw, 2.35rem); font-weight: 600; line-height: 1.15; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
   .countdown-value { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45em; margin: 0; color: #f3f1ec; font-size: 1rem; line-height: 1.4; }
   .countdown-value strong { font-size: 2rem; font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .countdown-toggle { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; margin-top: 6px; padding: 0; border: 0; background: transparent; color: #f3f1ec; font-size: .9375rem; line-height: 1.5; text-decoration: underline; text-underline-offset: 5px; }
+  .countdown-toggle:hover { text-decoration-thickness: 2px; }
   .countdown-next { display: inline-flex; align-items: center; min-height: 44px; color: #f3f1ec; font-size: .9375rem; text-underline-offset: 5px; }
   .countdown-next:hover { text-decoration-thickness: 2px; }
   @media (max-width: 380px) { .countdown-units { gap: 10px; } .countdown-unit dt { font-size: .875rem; } }
