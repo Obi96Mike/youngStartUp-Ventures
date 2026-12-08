@@ -1,6 +1,5 @@
 ---
 import type { Summit } from '../data/site';
-import SummitWordmark from './SummitWordmark.astro';
 
 interface Props { event: Summit; }
 const { event } = Astro.props;
@@ -10,14 +9,11 @@ const message = `Join ${event.name} · ${event.dates} · ${location} · Tickets 
 
 <nav class="summit-announcement" aria-label="Upcoming summit announcement" data-summit-announcement data-motion="static">
   <div class="announcement-inner">
-    <a class="announcement-wordmark" href={`/events/${event.id}/`} aria-label={`${event.name} overview`}>
-      <SummitWordmark event={event} />
-    </a>
     <a class="announcement-message" href={`/events/${event.id}/registration/`}>
       <span class="sr-only">{message}</span>
       <span class="announcement-track" aria-hidden="true">
         {[0, 1].map(() => <span class="announcement-group">
-          {[0, 1].map(() => <span class="announcement-copy">
+          {[0, 1, 2, 3].map(() => <span class="announcement-copy">
             <strong>Join {event.name}</strong>
             <span class="announcement-separator">·</span>
             <span>{event.dates}</span>
@@ -34,7 +30,6 @@ const message = `Join ${event.name} · ${event.dates} · ${location} · Tickets 
 
 <script>
   const announcement = document.querySelector<HTMLElement>('[data-summit-announcement]');
-  const wordmark = announcement?.querySelector<HTMLAnchorElement>('.announcement-wordmark');
 
   if (announcement) {
     const desktop = window.matchMedia('(min-width: 768px)');
@@ -42,9 +37,6 @@ const message = `Join ${event.name} · ${event.dates} · ${location} · Tickets 
 
     const update = () => {
       const canAnimate = desktop.matches && !reducedMotion.matches;
-      if (!desktop.matches && document.activeElement === wordmark) {
-        announcement.querySelector<HTMLAnchorElement>('.announcement-message')?.focus();
-      }
       announcement.dataset.motion = canAnimate ? 'running' : 'static';
     };
 
@@ -61,22 +53,9 @@ const message = `Join ${event.name} · ${event.dates} · ${location} · Tickets 
     color: var(--text);
   }
   .announcement-inner {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 20px;
-    max-width: 1440px;
+    display: block;
     min-height: 56px;
-    margin-inline: auto;
-    padding: 4px 28px;
-  }
-  .announcement-wordmark {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding-right: 20px;
-    border-right: 1px solid #68474b;
-    text-decoration: none;
+    padding: 4px 0;
   }
   .announcement-message {
     display: flex;
@@ -112,13 +91,15 @@ const message = `Join ${event.name} · ${event.dates} · ${location} · Tickets 
       display: flex;
       flex: 0 0 auto;
       width: max-content;
-      animation: summit-announcement-scroll 60s linear infinite;
+      animation: summit-announcement-scroll 120s linear infinite;
     }
     [data-motion="running"]:not(:has(.announcement-message:focus)) .announcement-group {
       display: flex;
       flex: 0 0 auto;
       align-items: center;
+      justify-content: space-around;
       width: auto;
+      min-width: 100vw;
       gap: 64px;
       padding-right: 64px;
     }
@@ -138,8 +119,7 @@ const message = `Join ${event.name} · ${event.dates} · ${location} · Tickets 
     to { transform: translateX(-50%); }
   }
   @media (max-width: 767px) {
-    .announcement-inner { display: block; padding: 4px 16px; }
-    .announcement-wordmark { display: none; }
+    .announcement-inner { padding: 4px 16px; }
     .announcement-copy { gap: 3px 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
