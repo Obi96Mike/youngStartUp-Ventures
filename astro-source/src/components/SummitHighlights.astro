@@ -1,0 +1,44 @@
+---
+import type { LandingHighlight } from '../data/landing-content';
+interface Props { items: LandingHighlight[]; eventName: string; }
+const { items, eventName } = Astro.props;
+---
+
+<section class="summit-highlights" aria-label={`${eventName} at a glance`}>
+  <div class="highlights-inner">
+    <dl>
+      {items.map(item => <div class="highlight">
+        <dt>{item.label}</dt>
+        <dd><strong>{item.value}</strong><p>{item.detail}</p></dd>
+      </div>)}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .summit-highlights { background: #1c2024; border-bottom: 1px solid #3c4247; }
+  .highlights-inner { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 clamp(24px, 4vw, 64px); }
+  dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+  .highlight { position: relative; display: flex; flex-direction: column; padding: 38px 40px 34px; }
+  .highlight:first-child { padding-left: 0; }
+  .highlight:last-child { padding-right: 0; }
+  .highlight + .highlight { border-left: 1px solid #3c4247; }
+  dt { order: 1; margin: 9px 0 0; font-size: 1.0625rem; line-height: 1.45; font-weight: 550; color: #f3f1ec; }
+  dd { display: contents; margin: 0; }
+  dd strong { order: 0; display: block; font-size: clamp(2.8rem, 4vw, 4rem); line-height: 1; font-weight: 550; letter-spacing: -.055em; color: #f3f1ec; }
+  dd p { order: 2; margin: 10px 0 0; font-size: .9375rem; line-height: 1.65; color: #c5c9cb; max-width: 350px; }
+  @media (max-width: 800px) {
+    .highlight { padding: 30px 22px; }
+    dt { font-size: 1rem; }
+    dd p { font-size: .875rem; }
+  }
+  @media (max-width: 600px) {
+    .highlights-inner { padding-inline: 20px; }
+    dl { grid-template-columns: 1fr; }
+    .highlight, .highlight:first-child, .highlight:last-child { display: grid; grid-template-columns: 92px 1fr; align-content: start; column-gap: 22px; padding: 24px 0; }
+    .highlight + .highlight { border-left: 0; border-top: 1px solid #3c4247; }
+    dt { grid-column: 2; grid-row: 1; margin: 0; }
+    dd strong { grid-column: 1; grid-row: 1 / 3; font-size: 2.8rem; }
+    dd p { grid-column: 2; grid-row: 2; margin-top: 7px; max-width: none; }
+  }
+</style>

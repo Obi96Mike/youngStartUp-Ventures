@@ -23,7 +23,23 @@ export function createPreviewWorker(pages, assets, handleLead) {
         const asset=assets[path];
         const binary=atob(asset.bodyBase64);
         const bytes=Uint8Array.from(binary,char=>char.charCodeAt(0));
-        return response(bytes,200,asset.type,request,{ 'Cache-Control':'private, max-age=3600' });
+        const headers={ 'Cache-Control':'private, max-age=3600', 'Accept-Ranges':'bytes', 'Content-Length':String(bytes.length) };
+        // A single byte range lets browsers load and seek the local hero video.
+        // Unknown range units, multiple ranges and If-Range fall back to full GET.
+        const range=request.method === 'GET' && !request.headers.has('If-Range')
+          ? /^bytes=(\d*)-(\d*)$/.exec((request.headers.get('Range') || '').trim()) : null;
+        if (range && (range[1] || range[2])) {
+          const suffix=range[1] === '';
+          const first=Number(range[1] || range[2]);
+          const last=range[2] && !suffix ? Number(range[2]) : bytes.length-1;
+          const start=suffix ? Math.max(0,bytes.length-first) : first;
+          const end=suffix ? bytes.length-1 : Math.min(last,bytes.length-1);
+          if (!Number.isSafeInteger(first) || !Number.isSafeInteger(last) || !bytes.length || (suffix && first===0) || start>=bytes.length || end<start) {
+            return response(null,416,asset.type,request,{...headers,'Content-Range':`bytes */${bytes.length}`,'Content-Length':'0'});
+          }
+          return response(bytes.subarray(start,end+1),206,asset.type,request,{...headers,'Content-Range':`bytes ${start}-${end}/${bytes.length}`,'Content-Length':String(end-start+1)});
+        }
+        return response(bytes,200,asset.type,request,headers);
       }
       const page=Object.hasOwn(pages,path) ? pages[path] : pages['/404/'];
       if (!page) return response('Page not found',404,'text/plain; charset=utf-8',request);

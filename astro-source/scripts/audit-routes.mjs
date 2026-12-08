@@ -145,10 +145,15 @@ function localReference(value, source) {
 }
 
 async function run() {
-  const { publicRoutes, indexableRoutes } = await import(pathToFileURL(join(root, 'src/data/routes.ts')).href);
+  const { publicRoutes, indexableRoutes, canonicalRouteAliases } = await import(pathToFileURL(join(root, 'src/data/routes.ts')).href);
   const { brand, summits, isUpcoming } = await import(pathToFileURL(join(root, 'src/data/site.ts')).href);
   check(publicRoutes.length === 40, `Expected 40 declared public routes; found ${publicRoutes.length}. Update the audit intentionally when scope changes.`);
   check(new Set(publicRoutes).size === publicRoutes.length, 'Declared route list contains duplicates');
+  for (const [alias, canonical] of Object.entries(canonicalRouteAliases)) {
+    check(publicRoutes.includes(alias) && publicRoutes.includes(canonical), `Canonical alias ${alias}: both routes must be declared`);
+    check(alias !== canonical && !Object.hasOwn(canonicalRouteAliases, canonical), `Canonical alias ${alias}: must resolve directly to one canonical page`);
+    check(!indexableRoutes.includes(alias) && indexableRoutes.includes(canonical), `Canonical alias ${alias}: sitemap must contain only its canonical destination`);
+  }
   const titleOwners = new Map();
   const linkReferences = [];
   const assetPaths = new Set();
@@ -172,7 +177,7 @@ async function run() {
     check(meta(html, 'robots').some(value => /noindex/iu.test(value)), `${path}: preview meta robots does not include noindex`);
     check(/<html\b[^>]*\blang=["']en["']/iu.test(html), `${path}: missing English document language`);
     const canonicals = tags(html, 'link').filter(item => item.rel === 'canonical');
-    check(canonicals.length === 1 && canonicals[0]?.href === new URL(path, brand.site).href, `${path}: canonical URL does not match the declared route`);
+    check(canonicals.length === 1 && canonicals[0]?.href === new URL(canonicalRouteAliases[path] ?? path, brand.site).href, `${path}: canonical URL does not match the declared route or explicit campaign alias`);
     for (const name of ['og:title', 'og:description', 'og:url', 'og:image', 'twitter:card']) check(meta(html, name).length === 1 && meta(html, name)[0], `${path}: missing ${name}`);
     for (const source of meta(html, 'og:image')) {
       try { const url = new URL(source); if (url.origin === new URL(brand.site).origin) assetPaths.add(url.pathname); } catch { failures.push(`${path}: malformed Open Graph image URL`); }

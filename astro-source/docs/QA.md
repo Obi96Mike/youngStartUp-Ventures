@@ -1,5 +1,20 @@
 # Verification record
 
+## Shared current-summit landing — 8 December 2026
+
+| Check | Result and scope |
+| --- | --- |
+| Astro diagnostics | 95 files; zero errors, warnings or hints |
+| Standalone build | Passed; existing dependencies retained |
+| Built-handler route audit | 40 pages, 41 internal destinations, 252 anchors, 28 referenced assets, 12 lead forms, 160 footer social links, 86 requests and zero old-site navigation anchors |
+| Canonical/sitemap lifecycle | Shared current overview canonical points to home; 38 current eligible URLs; ended campaign restores 39; SSR sitemap resolves per request |
+| Hero behaviour | 15 focused checks of actual script using mocked DOM/media events, covering motion/data preferences, explicit controls, visibility and failure fallback |
+| Review export | 49 page/endpoint entries, 33 assets and 146 verified inline-script CSP hashes |
+| Review Worker | 105 in-process requests passed, including seven MP4 byte-range/HEAD/conditional-range cases; 12 forms retain validation-only behaviour |
+| Media | Two muted official-footage derivatives, 16 seconds each; desktop 1,600,803 bytes and mobile 750,080 bytes |
+
+The homepage and `/events/vsw27/` now share the complete current-summit landing. This verification did not include rendered-browser, real-device or screen-reader acceptance. Source-level accessibility and calculated contrast checks are not a WCAG certificate. The announcement strip’s existing hover-only persistent-pause limitation remains recorded. See [LANDING-REBUILD.md](LANDING-REBUILD.md) for content, design, maintenance and launch boundaries.
+
 ## Self-contained event UI and social footer — 8 December 2026
 
 | Check | Result and scope |

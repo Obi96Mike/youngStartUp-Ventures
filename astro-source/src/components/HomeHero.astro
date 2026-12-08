@@ -1,51 +1,71 @@
 ---
 import type { Summit } from '../data/site';
 import { summitLinks } from '../data/navigation';
-import SummitEventPanel from './SummitEventPanel.astro';
 interface Props { event?: Summit; }
 const { event } = Astro.props;
 const links = event ? summitLinks(event) : undefined;
 ---
-<section class="brand-hero" aria-labelledby="brand-hero-title">
-  <div class="container brand-hero-grid">
-    <div class="brand-hero-copy">
-      <h1 id="brand-hero-title">Accelerate Your <span>Capital Raise.</span></h1>
-      <p class="brand-hero-intro">Meet the venture community through startup presentations, investor perspectives and relevant conversations at youngStartup Ventures.</p>
-    </div>
-    <div class="brand-hero-panel"><SummitEventPanel event={event} context="home" /></div>
-    <figure class="brand-hero-scene">
-      <img src="/images/startups-banner-desktop-B1huye5A.webp" alt="Participants talking and networking at a past youngStartup Ventures event" width="1800" height="691" fetchpriority="high" />
-      <figcaption><span>Where Innovation Meets Capital</span><span>A scene from the Venture Summit community.</span></figcaption>
-    </figure>
+<section class="summit-hero" aria-labelledby="hero-title" data-hero-media>
+  <div class="summit-hero-media" aria-hidden="true">
+    <img class="summit-hero-poster" src="/images/startups-banner-desktop-B1huye5A.webp" alt="" width="1800" height="691" fetchpriority="high" decoding="async" />
+    <video id="summit-hero-video" class="summit-hero-video" muted loop playsinline preload="none" tabindex="-1" data-hero-video data-desktop="/media/ysv-hero-desktop.mp4" data-mobile="/media/ysv-hero-mobile.mp4"></video>
   </div>
-  <div class="container">
-    <nav class="brand-hero-paths" aria-label="Explore startup participation">
-      <a href={links?.startups ?? '/startups/'}><strong>Present your company</strong><span>Explore startup participation</span></a>
-      <a href={links?.people ?? '/investors/'}><strong>Meet the investment community</strong><span>Explore people and firms</span></a>
-      <a href={links ? `${links.overview}#meetings` : '/faq/#investor-meetings'}><strong>Plan your conversations</strong><span>Understand meeting access</span></a>
-    </nav>
+  <div class="summit-hero-shade" aria-hidden="true"></div>
+  <div class="container summit-hero-content">
+    <div class="summit-hero-copy">
+      <h1 id="hero-title"><span>Where Innovation</span>{' '}<span>Meets Capital</span></h1>
+      {event && <div class="summit-hero-event">
+        <p class="summit-hero-name">{event.name}</p>
+        <p class="summit-hero-facts"><span>{event.dates}</span><span>{event.venue} · {event.navigationLocation ?? event.city}</span></p>
+      </div>}
+      <p class="summit-hero-intro">Bring your startup into the venture community. Connect with investors, discover new perspectives and build relationships that can move your company forward.</p>
+      <div class="button-group summit-hero-actions">
+        <a class="button" href={links?.tickets ?? '/summits/'}>Get tickets</a>
+        <a class="button button-secondary" href={links?.apply ?? '/startups/#apply'}>Apply to present</a>
+      </div>
+    </div>
+    <div class="summit-hero-bottom">
+      <p>Scenes from past Venture Summits.</p>
+      <button class="hero-video-toggle" type="button" data-hero-toggle aria-controls="summit-hero-video" aria-label="Pause background video" hidden>
+        <span data-video-pause aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></span>
+        <span data-video-play aria-hidden="true" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="m5 2 9 6-9 6z" /></svg></span>
+        <span data-video-label>Pause video</span>
+      </button>
+    </div>
   </div>
 </section>
+
+<script>
+  import '../scripts/hero-video';
+</script>
+
 <style>
-  .brand-hero { padding-top: clamp(36px, 4.5vw, 64px); border-bottom: 1px solid var(--line); }
-  .brand-hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, .85fr); gap: 32px 56px; align-items: start; }
-  .brand-hero-copy { grid-column: 1; grid-row: 1; min-width: 0; }
-  .brand-hero-copy h1 { font-size: clamp(3.4rem, 5.65vw, 5.35rem); line-height: 1.04; letter-spacing: -.06em; max-width: 740px; margin: 0 0 26px; overflow-wrap: break-word; }
-  .brand-hero-copy h1 span { color: var(--accent); }
-  .brand-hero-intro { font-size: 1.125rem; line-height: 1.7; color: var(--soft); max-width: 610px; margin: 0; }
-  .brand-hero-panel { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; min-width: 0; }
-  .brand-hero-scene { grid-column: 1; grid-row: 2; min-width: 0; align-self: end; }
-  .brand-hero-scene img { width: 100%; aspect-ratio: 2.8; object-fit: cover; object-position: center; background: var(--surface); }
-  .brand-hero-scene figcaption { display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; margin: 0; padding-top: 13px; color: var(--muted); font-size: .875rem; line-height: 1.5; }
-  .brand-hero-scene figcaption span:first-child { color: var(--soft); }
-  .brand-hero-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 44px; border-top: 1px solid var(--line); }
-  .brand-hero-paths a { display: flex; flex-direction: column; gap: 5px; padding: 24px 28px; text-decoration: none; min-width: 0; }
-  .brand-hero-paths a:first-child { padding-left: 0; }
-  .brand-hero-paths a + a { border-left: 1px solid var(--line); }
-  .brand-hero-paths strong { font-size: 1rem; font-weight: 550; line-height: 1.5; color: var(--text); }
-  .brand-hero-paths span { font-size: .875rem; color: var(--muted); line-height: 1.5; }
-  .brand-hero-paths a:hover strong { color: var(--accent); text-decoration: underline; text-underline-offset: 6px; }
-  @media(max-width: 1100px) { .brand-hero-grid { gap: 28px 32px; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); } .brand-hero-copy h1 { font-size: clamp(3.15rem, 5.6vw, 4.8rem); } }
-  @media(max-width: 900px) { .brand-hero-grid { grid-template-columns: 1fr; gap: 28px; } .brand-hero-copy, .brand-hero-panel, .brand-hero-scene { grid-column: auto; grid-row: auto; } .brand-hero-copy h1 { font-size: clamp(3.1rem, 8vw, 4.7rem); max-width: 740px; } .brand-hero-intro { max-width: 740px; } .brand-hero-scene img { aspect-ratio: 2.8; max-height: 300px; } .brand-hero-paths a { padding-inline: 20px; } }
-  @media(max-width: 600px) { .brand-hero { padding-top: 32px; } .brand-hero-copy h1 { font-size: clamp(2.65rem, 9vw, 3.7rem); margin-bottom: 20px; } .brand-hero-intro { font-size: 1rem; } .brand-hero-scene img { aspect-ratio: 1.8; } .brand-hero-paths { grid-template-columns: 1fr; margin-top: 30px; } .brand-hero-paths a, .brand-hero-paths a:first-child { padding: 18px 0; } .brand-hero-paths a + a { border-left: 0; border-top: 1px solid var(--line); } .brand-hero-scene figcaption { gap: 5px; } }
+  .summit-hero { position: relative; isolation: isolate; overflow: hidden; background: #111312; color: #f3f1ec; min-height: 650px; min-height: clamp(640px, calc(100svh - 140px), 920px); display: flex; }
+  .summit-hero-media, .summit-hero-shade { position: absolute; inset: 0; z-index: -1; }
+  .summit-hero-media img, .summit-hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .summit-hero-video { opacity: 0; }
+  .summit-hero[data-video-ready] .summit-hero-video { opacity: 1; }
+  .summit-hero-shade { background: rgb(0 0 0 / 66%); }
+  .summit-hero-content { width: 100%; max-width: 1600px; padding-inline: clamp(24px, 5vw, 88px); padding-block: clamp(68px, 6.5vw, 112px) 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 52px; }
+  .summit-hero-copy { max-width: 1160px; }
+  .summit-hero h1 { font-size: clamp(3.5rem, 7.7vw, 7.5rem); line-height: 1; letter-spacing: -.065em; font-weight: 570; margin: 0 0 32px; max-width: 1160px; text-wrap: initial; }
+  .summit-hero h1 span { display: block; }
+  .summit-hero-event { margin-bottom: 22px; }
+  .summit-hero-name { font-size: clamp(1.375rem, 2.1vw, 1.8rem); font-weight: 580; line-height: 1.35; letter-spacing: -.025em; margin: 0 0 10px; }
+  .summit-hero-facts { display: flex; flex-wrap: wrap; gap: 7px 24px; margin: 0; font-size: 1rem; color: #f3f1ec; line-height: 1.6; }
+  .summit-hero-facts span + span { padding-left: 24px; border-left: 1px solid #a6aaa5; }
+  .summit-hero-intro { max-width: 640px; margin: 0; font-size: 1.125rem; line-height: 1.65; color: #f3f1ec; }
+  .summit-hero-actions { margin-top: 30px; gap: 14px; }
+  .summit-hero-actions .button { min-height: 56px; min-width: 170px; padding: 16px 28px; font-size: 1rem; border-radius: 2px; background: #d70026; border-color: #d70026; }
+  .summit-hero-actions .button:hover { background: #b80021; border-color: #b80021; }
+  .summit-hero-actions .button-secondary { background: rgb(17 19 18 / 55%); border-color: #d8dcd4; }
+  .summit-hero-actions .button-secondary:hover { background: #282d33; border-color: #fff; }
+  .summit-hero-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .summit-hero-bottom p { margin: 0; font-size: .875rem; line-height: 1.5; }
+  .hero-video-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; min-height: 44px; border: 1px solid #8e958f; border-radius: 2px; color: #f3f1ec; background: rgb(17 19 18 / 70%); font-size: .875rem; white-space: nowrap; }
+  .hero-video-toggle:hover { background: #282d33; border-color: #f3f1ec; }
+  @media(min-width: 1700px) { .summit-hero-content { max-width: none; padding-inline: 7vw; } }
+  @media(max-width: 900px) { .summit-hero { min-height: 700px; } .summit-hero h1 { font-size: clamp(3.5rem, 8.5vw, 5.5rem); } .summit-hero-content { padding-top: 64px; gap: 44px; } .summit-hero-facts { display: grid; gap: 5px; } .summit-hero-facts span + span { padding-left: 0; border: 0; } }
+  @media(max-width: 600px) { .summit-hero { min-height: 700px; } .summit-hero-content { padding: 46px 24px 18px; gap: 36px; } .summit-hero h1 { font-size: clamp(2.875rem, 10.6vw, 4rem); letter-spacing: -.055em; line-height: 1.05; margin-bottom: 27px; } .summit-hero-name { font-size: 1.375rem; } .summit-hero-event { margin-bottom: 18px; } .summit-hero-intro { font-size: 1rem; line-height: 1.65; } .summit-hero-actions { gap: 10px; margin-top: 24px; } .summit-hero-actions .button { min-width: 0; flex: 1 1 135px; padding: 14px 16px; } .summit-hero-bottom { align-items: center; } .summit-hero-bottom p { max-width: 175px; } .summit-hero-shade { background: rgb(0 0 0 / 68%); } }
+  @media(max-width: 360px) { .summit-hero-content { padding-inline: 20px; } .summit-hero-actions .button { flex-basis: 100%; } .summit-hero-bottom { align-items: flex-end; } }
 </style>

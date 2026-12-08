@@ -7,13 +7,13 @@ import Consent from '../components/Consent.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getBreadcrumbs } from '../data/breadcrumbs';
 import { brand, isSiteLive } from '../data/site';
-interface Props { title: string; description: string; image?: string; noindex?: boolean; schema?: Record<string, unknown> | Record<string, unknown>[]; }
-const { title, description, image = '/og-image.png', noindex = false, schema } = Astro.props;
+interface Props { title: string; description: string; image?: string; noindex?: boolean; schema?: Record<string, unknown> | Record<string, unknown>[]; canonicalPath?: string; hideBreadcrumbs?: boolean; }
+const { title, description, image = '/og-image.png', noindex = false, schema, canonicalPath, hideBreadcrumbs = false } = Astro.props;
 const fullTitle = title.includes('youngStartup') ? title : `${title} | youngStartup Ventures`;
-const canonical = new URL(Astro.url.pathname, brand.site).href;
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, brand.site).href;
 const imageUrl = new URL(image, brand.site).href;
 const baseSchema = { '@context': 'https://schema.org', '@type': 'Organization', name: brand.name, url: brand.site, logo: `${brand.site}/images/ysv-wordmark.webp` };
-const breadcrumbs = getBreadcrumbs(Astro.url.pathname);
+const breadcrumbs = hideBreadcrumbs ? [] : getBreadcrumbs(Astro.url.pathname);
 const breadcrumbSchema = breadcrumbs.length > 1 ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.label, item: new URL(item.href, brand.site).href })) } : undefined;
 const schemas = [baseSchema, ...(Array.isArray(schema) ? schema : schema ? [schema] : []), ...(breadcrumbSchema ? [breadcrumbSchema] : [])];
 const jsonLd = JSON.stringify(schemas.length === 1 ? schemas[0] : schemas).replace(/</g, '\\u003c');

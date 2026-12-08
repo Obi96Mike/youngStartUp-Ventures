@@ -7,7 +7,7 @@ import worker from '../dist/server/index.js';
 const origin='https://ysv-private-preview.example';
 const assets=JSON.parse(await readFile(new URL('../preview/assets.json',import.meta.url),'utf8'));
 const manifest=JSON.parse(await readFile(new URL('../preview/export-manifest.json',import.meta.url),'utf8'));
-const counts={pages:0,assets:0,assetBytes:0,forms:0,missingRoutes:0,headRequests:0,redirects:0,formPosts:0,healthChecks:0,requests:0};
+const counts={pages:0,assets:0,assetBytes:0,forms:0,missingRoutes:0,headRequests:0,redirects:0,formPosts:0,healthChecks:0,mediaRanges:0,requests:0};
 const previousFetch=globalThis.fetch;
 const previousListen=Server.prototype.listen;
 globalThis.fetch=async()=>{throw new Error('Preview verification does not allow external network requests.');};
@@ -69,6 +69,38 @@ try {
     counts.assets++;
     counts.assetBytes+=actual.length;
   }
+  const videoPath='/media/ysv-hero-desktop.mp4';
+  assert.ok(assets[videoPath],'The local hero video must be packaged.');
+  const videoBytes=Buffer.from(assets[videoPath].bodyBase64,'base64');
+  for (const [range,start,end] of [
+    ['bytes=0-15',0,15],
+    ['bytes=-8',videoBytes.length-8,videoBytes.length-1],
+    [`bytes=${videoBytes.length-8}-`,videoBytes.length-8,videoBytes.length-1],
+    [`bytes=${videoBytes.length-8}-${videoBytes.length+50}`,videoBytes.length-8,videoBytes.length-1]
+  ]) {
+    const response=await invoke(videoPath,{headers:{Range:range}});
+    assert.equal(response.status,206);
+    assert.equal(response.headers.get('content-type'),'video/mp4');
+    assert.equal(response.headers.get('accept-ranges'),'bytes');
+    assert.equal(response.headers.get('content-range'),`bytes ${start}-${end}/${videoBytes.length}`);
+    assert.equal(response.headers.get('content-length'),String(end-start+1));
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()),videoBytes.subarray(start,end+1));
+    counts.mediaRanges++;
+  }
+  const unavailableRange=await invoke(videoPath,{headers:{Range:`bytes=${videoBytes.length}-`}});
+  assert.equal(unavailableRange.status,416);
+  assert.equal(unavailableRange.headers.get('content-range'),`bytes */${videoBytes.length}`);
+  assert.equal((await unavailableRange.arrayBuffer()).byteLength,0);
+  counts.mediaRanges++;
+  const videoHead=await invoke(videoPath,{method:'HEAD',headers:{Range:'bytes=0-15'}});
+  assert.equal(videoHead.status,200);
+  assert.equal(videoHead.headers.get('content-length'),String(videoBytes.length));
+  assert.equal((await videoHead.arrayBuffer()).byteLength,0);
+  counts.mediaRanges++;
+  const conditionalRange=await invoke(videoPath,{headers:{Range:'bytes=0-15','If-Range':'"unknown-version"'}});
+  assert.equal(conditionalRange.status,200);
+  assert.equal((await conditionalRange.arrayBuffer()).byteLength,videoBytes.length);
+  counts.mediaRanges++;
   for (const path of ['/missing-preview-route/','/events/missing/','/resources/missing-guide/','/404/']) {
     const response=await invoke(path);
     assert.equal(response.status,404,`${path}: missing content must return 404`);

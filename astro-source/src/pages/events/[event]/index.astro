@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CurrentSummitLanding from '../../../components/CurrentSummitLanding.astro';
 import PageHero from '../../../components/PageHero.astro';
 import EventNav from '../../../components/EventNav.astro';
 import FAQ from '../../../components/FAQ.astro';
@@ -13,19 +14,20 @@ import CTA from '../../../components/CTA.astro';
 import { getEventContent } from '../../../data/event-content';
 import testimonialFeed from '../../../data/testimonials.json';
 import { selectTestimonials, validateTestimonialFeed } from '../../../lib/testimonials';
-import { getSummit, isUpcoming, generalFaqs, brand } from '../../../data/site';
+import { getSummit, getFeaturedSummit, isUpcoming, generalFaqs, brand } from '../../../data/site';
 const event = getSummit(Astro.params.event);
 const content = event ? getEventContent(event) : undefined;
 if (!event) Astro.response.status = 404;
 const active = event ? isUpcoming(event) : false;
 const isWest = event?.id === 'vsw27';
+const isCurrentLanding = Boolean(event && event.id === getFeaturedSummit()?.id);
 const unavailableState = event?.status === 'cancelled' || event?.status === 'postponed' ? event.status : null;
 const hasTestimonials = event ? selectTestimonials(validateTestimonialFeed(testimonialFeed), { placement: 'event-overview', collection: event.id, limit: 3 }).length > 0 : false;
 const statusText = event?.status === 'cancelled' ? 'This edition has been cancelled. Contact the team about existing registrations.' : event?.status === 'postponed' ? 'This edition has been postponed. Check with the team for revised dates and participation information.' : 'This edition has ended. Applications and ticket sales for this edition are closed.';
-const schema = event ? { '@context':'https://schema.org', '@type':'Event', name:event.name, description:event.intro, startDate:event.startDate, endDate:event.endDate, eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode', eventStatus:event.status === 'cancelled' ? 'https://schema.org/EventCancelled' : event.status === 'postponed' ? 'https://schema.org/EventPostponed' : 'https://schema.org/EventScheduled', url:`${brand.site}/events/${event.id}/`, location:{'@type':'Place',name:event.venue,address:event.address || event.city}, organizer:{'@type':'Organization',name:brand.name,url:brand.site} } : undefined;
+const schema = event ? { '@context':'https://schema.org', '@type':'Event', name:event.name, description:event.intro, startDate:event.startDate, endDate:event.endDate, eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode', eventStatus:event.status === 'cancelled' ? 'https://schema.org/EventCancelled' : event.status === 'postponed' ? 'https://schema.org/EventPostponed' : 'https://schema.org/EventScheduled', url:isCurrentLanding ? `${brand.site}/` : `${brand.site}/events/${event.id}/`, location:{'@type':'Place',name:event.venue,address:event.address || event.city}, organizer:{'@type':'Organization',name:brand.name,url:brand.site} } : undefined;
 ---
-<BaseLayout title={event?.name || 'Summit not found'} description={event?.intro || 'Find upcoming Venture Summits and past editions.'} noindex={!event} schema={schema}>
-  {event ? <>
+<BaseLayout title={isCurrentLanding ? `${event?.name} Overview` : event?.name || 'Summit not found'} description={event?.intro || 'Find upcoming Venture Summits and past editions.'} noindex={!event} schema={schema} canonicalPath={isCurrentLanding ? '/' : undefined} hideBreadcrumbs={isCurrentLanding}>
+  {event ? isCurrentLanding ? <CurrentSummitLanding event={event} /> : <>
     {active ? <EventHero event={event} /> : <PageHero title={event.name} intro={event.intro} image={event.image} imageAlt="Scenes from the Venture Summit community">
       <div class="event-facts"><p>{event.dates}</p><p>{event.venue} · {event.city}</p></div>
       {active ? <div class="button-group"><a class="button" href={`/events/${event.id}/registration/`}>Get Startup Tickets</a><a class="button button-secondary" href="/startups/apply/">Apply to Present</a></div> : <div class="notice"><p>{statusText}</p><a class="text-link" href="/summits/">Explore upcoming summits</a></div>}
