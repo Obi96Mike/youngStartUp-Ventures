@@ -242,22 +242,17 @@
       "company": "LinkedIn",
       "companyLabel": "LinkedIn",
       "portrait": {
-        "src": "/images/homepage-proof/eric-ly-hires.jpg",
-        "width": 1280,
-        "height": 1171,
-        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Eric_Ly_AIMG_1602.jpg/1280px-Eric_Ly_AIMG_1602.jpg",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Eric_Ly_AIMG_1602.jpg",
+        "src": "/images/homepage-proof/eric-ly-linkedin.jpg",
+        "width": 200,
+        "height": 200,
+        "sourceUrl": "https://media.licdn.com/dms/image/v2/C5603AQFt3k3QNk2HZw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1529977911990?e=2147483647&v=beta&t=JPEcphd6wsU8bLDgom1DuINscsUzuxciFuzyeUqwHYM",
+        "sourcePageUrl": "https://www.linkedin.com/in/ericly",
         "position": "50% 50%",
-        "bytes": 203275,
-        "sha256": "ca7483b8a92724ec1d95d1b1212ba723aa9d6a6f200508ab76f215bfd9caf5c0",
-        "usageNote": "Authentic published photograph. Source-served bytes downloaded unchanged and hosted locally; framing is set in CSS. This is not evidence of a current-summit appearance.",
-        "sourceOriginalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Eric_Ly_AIMG_1602.jpg",
-        "sourceOriginalWidth": 4199,
-        "sourceOriginalHeight": 3840,
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "credit": "Christophe Testi / CreativeShot Photography; uploaded by Betterworld887, via Wikimedia Commons",
-        "attributionNote": "The Commons summary lists Betterworld887 as author; original EXIF identifies Christophe Testi / CreativeShot Photography. Credit both. Display source and CC BY-SA 4.0 links. Original image bytes unchanged; square framing is by CSS.",
+        "bytes": 14933,
+        "sha256": "6de783e98e851ec9a2e6aba2b68c55e4fda746af73fce0235ba1bf13b4f061af",
+        "usageNote": "User-selected public LinkedIn profile photo, downloaded unchanged and hosted locally. Different photograph from the retired Commons image. This source record does not assert copyright-free status or independently verify image rights. Historical keynote identity remains sourced to YSV; this image is not evidence of a current-summit appearance.",
+        "qualityNote": "Public profile HTML exposes only this 200x200 file. No higher-resolution URL was inferred, no source query was changed, and no upscaling was performed.",
+        "checkedOn": "2026-12-09",
         "scale": 1,
         "origin": "50% 50%"
       },
@@ -274,14 +269,6 @@
           831
         ],
         "viewportNote": "Display viewport removes transparent canvas only. Original graphic bytes, proportions, symbols and lettering are preserved."
-      },
-      "originalPortrait": {
-        "src": "/images/homepage-proof/eric-ly-portrait.png",
-        "width": 300,
-        "height": 300,
-        "sourceUrl": "https://youngstartup.com/static/media/eric-ly.1fb681d0e13b5bb3059e.png",
-        "sha256": "3645a6c3a8c70b98974e1c9370dabdfdc7f41386a0b244c0d32caf07aa4f8c2f",
-        "position": "50% 50%"
       }
     },
     {
@@ -550,17 +537,5 @@
       "sha256": "79bec7ffbb26a6f6780f4a09b4185c11f24086dbcc674d01dc7169b1823f6b70"
     }
   ],
-  "keynotesCheckedOn": "2026-12-09",
-  "keynotePortraitCredits": [
-    {
-      "speakerId": "eric-ly",
-      "src": "/images/homepage-proof/eric-ly-hires.jpg",
-      "label": "Eric Ly",
-      "credit": "Christophe Testi / CreativeShot Photography; uploaded by Betterworld887, via Wikimedia Commons",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eric_Ly_AIMG_1602.jpg",
-      "licenseLabel": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "note": "Displayed with square framing; the photograph and its display crop are available under the same license."
-    }
-  ]
+  "keynotesCheckedOn": "2026-12-09"
 }

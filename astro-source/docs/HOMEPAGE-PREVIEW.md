@@ -97,7 +97,7 @@ These values use the existing primary `#f3f1ec` and supporting `#b9bdb6` colours
 - `VentureLogoSlider.astro` and `venture-logo-slider.ts` implement the trust section. `VentureLogoDetail.astro` preserves the original Antler and Woven geometry in their monochrome display adaptations.
 - `homepage-proof.ts` holds the explicit three-row editorial order; `nyvs26-vc-firms.json` records the additions' historical evidence and asset provenance.
 - `SummitShowcase.astro` implements current and past events.
-- `PastKeynoteSpeakers.astro` implements historical keynote cards, the keynote-history link and the required photo-credit disclosure.
+- `PastKeynoteSpeakers.astro` implements seven historical keynote cards. The homepage section has no keynote-history link or Photo credits disclosure.
 
 Both home routes now share the approved summit, keynote, and testimonial arrangement. The preview retains the documented lower investor-section and update-form variations. Full browser/device and assistive-technology acceptance remain pending; source and automated checks are recorded in QA.md.
 
@@ -136,7 +136,7 @@ The section's “View past summits” link and the historical card fragments ret
 
 ## Keynotes, testimonials and mobile summit selection — 9 December 2026
 
-Past Keynote Speakers now immediately follows the event grid on both home routes. Its seven cards use one row on large screens and a horizontal swipe/scroll row on smaller screens, with square photograph frames, name/role/company text and a separate aligned logo area beneath. Cards fill their grid tracks, avoiding empty space inside the columns. Larger-source photographs are used for all seven speakers; the latest compact-card and portrait update is documented below. All files are hosted locally and unchanged; the CSS sets focal positions. SVG viewports remove only transparent canvas from the original company artwork so logos have legible optical sizes without removing symbols or lettering. The section uses a white surface, with a divider before the warm-light attendance section.
+Past Keynote Speakers now immediately follows the event grid on both home routes. Its seven cards use one row on large screens and a horizontal swipe/scroll row on smaller screens, with square photograph frames, name/role/company text and a separate aligned logo area beneath. Cards fill their grid tracks, avoiding empty space inside the columns. Six speakers retain their larger-source photographs; Eric now uses the owner's selected 200×200 public LinkedIn portrait, as documented in the latest cleanup note below. All active files are hosted locally and unchanged; the CSS sets focal positions. SVG viewports remove only transparent canvas from the original company artwork so logos have legible optical sizes without removing symbols or lettering. The section uses a white surface, with a divider before the warm-light attendance section.
 
 On mobile at widths up to 700px, only the first two summit cards are visible: VSW27 and NYVS26. The third and fourth cards are removed from layout and keyboard access with display:none; the archive link remains. Larger screens retain all four. No data record is deleted.
 
@@ -146,7 +146,7 @@ The homepage's three featured testimonials now follow Why attend, ahead of audie
 
 Each speaker now has one inline role/company paragraph, for example “Co-Founder, PayPal” and “Co-Founder, Waze”. The company is slightly heavier within that same line. Longer affiliations can wrap naturally at narrow widths or enlarged text sizes; there is no truncation, nowrap overflow or smaller-font workaround. Photo-to-details spacing is 12px, name-to-affiliation spacing is 4px, and the text/logo separator has 10px spacing on each side. The latest single-row layout uses desktop gaps of 14–20px, 20px gaps on smaller screens and 16px gaps on phones. Cards now fill their tracks rather than stopping at a 340px cap. Shared page gutters and section headings remain aligned.
 
-Four remaining small portraits were replaced with authentic, higher-resolution source files:
+This earlier update replaced four remaining small portraits with authentic, higher-resolution source files. The table records that change; Eric's Commons replacement was subsequently retired in the cleanup documented below.
 
 | Speaker | Previous file | Replacement dimensions | Replacement bytes | Source |
 | --- | --- | --- | --- | --- |
@@ -157,7 +157,7 @@ Four remaining small portraits were replaced with authentic, higher-resolution s
 
 The active Peter, Uri and Ram portraits remain. A published 1000px square Uri candidate was checked but was visibly softer than the existing 1200×630 photograph, so a larger file dimension alone was not treated as an improvement. New portrait bytes are hosted locally and unchanged. Jeff uses a static 1.75× CSS crop from his 1920px source, leaving approximately 1097 native pixels across the visible square; Nick uses 84% horizontal object-position, preserving his face and torso in a 750px square crop. There is no image generation or local raster resampling. Lazy loading and intrinsic dimensions remain.
 
-The original small-image records remain in `originalPortrait` metadata. Source URLs, checksums, dimensions, source variant details and credit information are recorded alongside each active portrait. Eric's source and CC BY-SA 4.0 links are exposed through a native Photo credits disclosure, with both the Commons contributor and embedded photographer credit retained. That credit is tied to the active image path so a later asset replacement does not automatically inherit the old attribution.
+The original small-image records were preserved in `originalPortrait` metadata, with source URLs, checksums, dimensions, source variant details and credit information recorded alongside the replacements. While Eric's Commons photograph was active, its source and CC BY-SA 4.0 links were exposed through a native Photo credits disclosure, with both the Commons contributor and embedded photographer credit retained. The disclosure was tied to the active image path. The later cleanup replaced that photograph and removed the disclosure; the retired photograph's license was not changed.
 
 ## City-first summit cards and a single keynote row — 9 December 2026
 
@@ -174,8 +174,18 @@ City type is approximately 38–48px at a default 16px root size; summit names a
 
 All seven keynote cards form one equal-column row from 1280px upward. Below that, the focusable, named overflow region provides native horizontal touch, trackpad and keyboard scrolling. Tablet cards range from 240–280px; below 600px, cards use 80% of the available row width, exposing the next card. The row has a thin native scrollbar, clear focus and screen-reader instructions. There is no autoplay or previous/next/pause control. Scroll snapping is proximity-based and disabled for reduced-motion preferences. No wheel/touch event handler intercepts vertical page scrolling.
 
-Speaker names are 20–22.4px on wide screens and 22.4px in the scroll row; affiliations remain 16px and may wrap naturally. Original portraits, focal settings, company artwork, inline affiliations, required source/license credit and the keynote-history link are retained. No image data was changed for this layout update.
+Speaker names are 20–22.4px on wide screens and 22.4px in the scroll row; affiliations remain 16px and may wrap naturally. This layout update retained the portraits, focal settings, company artwork and inline affiliations then in use, together with the source/license disclosure and keynote-history link. No image data was changed for that layout update. The subsequent cleanup below replaced Eric's portrait and removed both the disclosure and history link.
 
 ## Keynote event-callout removal — 9 December 2026
 
-The Venture Summit West 2027 callout beneath the past keynote cards has been removed from both `/` and `/homepage-preview/`, including its heading, explanatory sentence and “View speakers & VCs” button. The keynote row, keynote-history link and required Photo credits disclosure remain. Attendance benefits follow the keynote section.
+The Venture Summit West 2027 callout beneath the past keynote cards was removed from both `/` and `/homepage-preview/`, including its heading, explanatory sentence and “View speakers & VCs” button. At that stage, the keynote row, keynote-history link and Photo credits disclosure remained. The subsequent cleanup below removed the latter two elements. Attendance benefits follow the keynote section.
+
+## Keynote links and portrait cleanup — 9 December 2026
+
+Both `/` and `/homepage-preview/` now retain all seven keynote cards without “View keynote history” or the Photo credits disclosure. The card names, historical affiliations, company logos, responsive row behavior and section order remain.
+
+At the owner's request to use Eric Ly's LinkedIn photo, his active card now uses the exact public profile JPEG from https://www.linkedin.com/in/ericly. The 200×200 file is 14,933 bytes and is hosted locally unchanged. Its blue-background, head-and-torso composition is visually distinct from the retired warm-background Commons photograph. No larger CDN URL was inferred and no upscaling was performed; the smaller public source limits sharpness at larger display sizes.
+
+The Commons image is no longer displayed in the homepage keynote section. Removing its former disclosure does not remove or alter that photograph's CC BY-SA 4.0 requirements. The replacement's recorded LinkedIn provenance reflects the owner's chosen source and does not claim independent rights clearance or that public profile photographs are copyright-free.
+
+Validation for this cleanup: Astro check passed across 122 files with no errors, warnings or hints. The Astro build, in-process export (42 public routes, 51 page entries, 97 assets) and Worker build passed. Focused Worker requests verified both home routes, all seven cards, the accessible scroll region and company logos, removal of both requested UI elements, the exact LinkedIn image checksum, and 404 responses for both retired Eric image paths. No new browser or device visual check was performed.

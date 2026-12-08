@@ -1,0 +1,83 @@
+{
+  "updatedOn": "2026-12-09",
+  "speakerId": "eric-ly",
+  "context": "Internal source and retirement history; not public photo credits.",
+  "activePortrait": {
+    "src": "/images/homepage-proof/eric-ly-linkedin.jpg",
+    "width": 200,
+    "height": 200,
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C5603AQFt3k3QNk2HZw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1529977911990?e=2147483647&v=beta&t=JPEcphd6wsU8bLDgom1DuINscsUzuxciFuzyeUqwHYM",
+    "sourcePageUrl": "https://www.linkedin.com/in/ericly",
+    "position": "50% 50%",
+    "bytes": 14933,
+    "sha256": "6de783e98e851ec9a2e6aba2b68c55e4fda746af73fce0235ba1bf13b4f061af",
+    "usageNote": "User-selected public LinkedIn profile photo, downloaded unchanged and hosted locally. Different photograph from the retired Commons image. This source record does not assert copyright-free status or independently verify image rights. Historical keynote identity remains sourced to YSV; this image is not evidence of a current-summit appearance.",
+    "qualityNote": "Public profile HTML exposes only this 200x200 file. No higher-resolution URL was inferred, no source query was changed, and no upscaling was performed.",
+    "checkedOn": "2026-12-09",
+    "scale": 1,
+    "origin": "50% 50%"
+  },
+  "verification": {
+    "profileUrl": "https://www.linkedin.com/in/ericly",
+    "sourceUrl": "https://media.licdn.com/dms/image/v2/C5603AQFt3k3QNk2HZw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1529977911990?e=2147483647&v=beta&t=JPEcphd6wsU8bLDgom1DuINscsUzuxciFuzyeUqwHYM",
+    "sourceLocation": "og:image, twitter:image and profile img data-delayed-url in public profile HTML",
+    "width": 200,
+    "height": 200,
+    "format": "JPEG",
+    "bytes": 14933,
+    "sha256": "6de783e98e851ec9a2e6aba2b68c55e4fda746af73fce0235ba1bf13b4f061af",
+    "profileHtmlSha256": "11e1a0bc3818a8de81795d1f83665d45527c78343ee7485068a4661346c07ae5",
+    "position": "50% 50%",
+    "visuallyDistinctFromCommonsPortrait": true,
+    "visualComparison": "Different blue-background head-and-torso portrait with a broader frontal smile and different framing; not the warm blurred-background Commons photograph. Both photographs show a checked shirt. Inspected actual downloaded LinkedIn JPEG against the known Commons/YSV versions.",
+    "qualityLimit": "Public profile HTML exposes only this 200x200 file. No higher-resolution URL was inferred, no source query was changed, and no upscaling was performed.",
+    "access": "Unauthenticated public profile returned HTTP 200; the exact profile photo URL was present in og:image, twitter:image and the Eric Ly profile-image tag. No login, cookies, credentials, browser or private endpoint used.",
+    "rightsNote": "Records the user-requested LinkedIn provenance; does not assert that LinkedIn publication makes the image copyright-free or independently verifies image rights."
+  },
+  "retiredPortraits": [
+    {
+      "width": 1280,
+      "height": 1171,
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Eric_Ly_AIMG_1602.jpg/1280px-Eric_Ly_AIMG_1602.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Eric_Ly_AIMG_1602.jpg",
+      "position": "50% 50%",
+      "bytes": 203275,
+      "sha256": "ca7483b8a92724ec1d95d1b1212ba723aa9d6a6f200508ab76f215bfd9caf5c0",
+      "usageNote": "Authentic published photograph. Source-served bytes downloaded unchanged and hosted locally; framing is set in CSS. This is not evidence of a current-summit appearance.",
+      "sourceOriginalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Eric_Ly_AIMG_1602.jpg",
+      "sourceOriginalWidth": 4199,
+      "sourceOriginalHeight": 3840,
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Christophe Testi / CreativeShot Photography; uploaded by Betterworld887, via Wikimedia Commons",
+      "attributionNote": "The Commons summary lists Betterworld887 as author; original EXIF identifies Christophe Testi / CreativeShot Photography. Credit both. Display source and CC BY-SA 4.0 links. Original image bytes unchanged; square framing is by CSS.",
+      "scale": 1,
+      "origin": "50% 50%",
+      "formerPublicPath": "/images/homepage-proof/eric-ly-hires.jpg",
+      "retiredOn": "2026-12-09",
+      "retirementReason": "Replaced by the distinct, user-selected public LinkedIn profile photo. The Commons photograph and the older YSV copy of the same photograph are no longer distributed in the public build."
+    },
+    {
+      "width": 300,
+      "height": 300,
+      "sourceUrl": "https://youngstartup.com/static/media/eric-ly.1fb681d0e13b5bb3059e.png",
+      "sha256": "3645a6c3a8c70b98974e1c9370dabdfdc7f41386a0b244c0d32caf07aa4f8c2f",
+      "position": "50% 50%",
+      "formerPublicPath": "/images/homepage-proof/eric-ly-portrait.png",
+      "retiredOn": "2026-12-09",
+      "retirementReason": "Replaced by the distinct, user-selected public LinkedIn profile photo. The Commons photograph and the older YSV copy of the same photograph are no longer distributed in the public build."
+    }
+  ],
+  "retiredCreditDisclosure": [
+    {
+      "speakerId": "eric-ly",
+      "src": "/images/homepage-proof/eric-ly-hires.jpg",
+      "label": "Eric Ly",
+      "credit": "Christophe Testi / CreativeShot Photography; uploaded by Betterworld887, via Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eric_Ly_AIMG_1602.jpg",
+      "licenseLabel": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Displayed with square framing; the photograph and its display crop are available under the same license."
+    }
+  ]
+}
