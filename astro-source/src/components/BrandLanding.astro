@@ -27,14 +27,14 @@ const benefits = [
 <div class="brand-landing" data-home-interactions data-homepage-preview={proofPreview ? '' : undefined}>
   <HomeHero featuredEvent={event} />
 
+  {proofPreview && <VentureLogoSlider />}
+
   <section class="brand-section brand-introduction brand-light" aria-labelledby="ysv-purpose-heading">
     <div class="brand-container introduction-layout" data-home-enter>
       <h2 id="ysv-purpose-heading">We host Venture Summits that drive innovation and investment.</h2>
       <div><p class="brand-intro">youngStartup Ventures brings founders, investors and strategic partners together around the companies shaping what comes next.</p><p>Our summits combine startup presentations, investor perspectives and opportunities to make meaningful connections. Whether you are building a business, exploring investments or supporting the startup community, there is a way to take part.</p><a class="text-link" href="/about-us/">Get to know youngStartup</a></div>
     </div>
   </section>
-
-  {proofPreview && <VentureLogoSlider />}
 
   {proofPreview ? <SummitShowcase event={event} /> : event && eventLinks && <section class="featured-summit" id="next-summit" aria-labelledby="featured-summit-heading">
     <div class="brand-container">

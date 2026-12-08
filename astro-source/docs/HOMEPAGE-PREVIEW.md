@@ -8,12 +8,12 @@ Prepared 8 December 2026 in response to the owner's request to see the proposed 
 
 The proposal introduces:
 
-1. A three-row VC logo slider after the YSV introduction.
+1. A three-row VC logo slider immediately below the hero.
 2. A larger current-summit feature followed by three past-edition links.
 3. Six past keynote speakers with original portraits, historical role/company text and original company logos, replacing the four historical investor profiles in this preview.
 4. A clear internal link from those past keynotes to the selected current summit's speaker and investor information.
 
-The proposed order is hero, YSV introduction, VC trust section, current and past summits, benefits, audience paths, startup participation, past keynotes and current-speaker link, testimonials, FAQs, updates, footer. The preview's update action links to the existing summit update form; it does not create another form instance.
+The proposed order is hero, VC trust section, YSV introduction, current and past summits, benefits, audience paths, startup participation, past keynotes and current-speaker link, testimonials, FAQs, updates, footer. The preview's update action links to the existing summit update form; it does not create another form instance.
 
 ## Source evidence and assets
 
