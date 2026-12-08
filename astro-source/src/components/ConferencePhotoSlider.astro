@@ -5,7 +5,6 @@ interface Photo {
   alt: string;
   width: number;
   height: number;
-  position: string;
 }
 interface Props { photos: Photo[]; id?: string; }
 const { photos, id = 'ysv-conference-photos' } = Astro.props;
@@ -13,7 +12,7 @@ const { photos, id = 'ysv-conference-photos' } = Astro.props;
 
 <div class="conference-gallery" data-conference-gallery>
   <p class="sr-only" id={`${id}-instructions`} data-photo-instructions>
-    Explore {photos.length} youngStartup event images. Swipe or scroll horizontally. When the photographs have keyboard focus, use the Left and Right Arrow keys to browse.
+    Explore {photos.length} youngStartup event photographs. Swipe or scroll horizontally. When this area has focus, use the Left and Right Arrow keys, Home or End to browse.
   </p>
   <button class="photo-motion" type="button" data-photo-motion aria-controls={`${id}-viewport`} hidden>Pause photos</button>
   <div
@@ -23,21 +22,24 @@ const { photos, id = 'ysv-conference-photos' } = Astro.props;
     role="region"
     aria-label="youngStartup event photographs"
     aria-describedby={`${id}-instructions`}
+    aria-live="off"
     dir="ltr"
     data-photo-viewport
-    data-home-enter
   >
-    <ul class="photo-track" role="list">
-      {photos.map(photo => <li class="photo-slide" data-photo-slide={photo.id} style={`--photo-position: ${photo.position}`}>
-        <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" draggable="false" />
-      </li>)}
-    </ul>
+    <div class="photo-track" data-photo-track>
+      <ul class="photo-group" role="list" data-photo-originals>
+        {photos.map(photo => <li class="photo-slide" data-photo-slide={photo.id} style={`--photo-ratio: ${photo.width / photo.height}`}>
+          <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="eager" decoding="async" draggable="false" />
+        </li>)}
+      </ul>
+      <ul class="photo-group photo-copy" aria-hidden="true" inert>
+        {photos.map(photo => <li class="photo-slide" style={`--photo-ratio: ${photo.width / photo.height}`}>
+          <img src={photo.src} alt="" width={photo.width} height={photo.height} loading="eager" decoding="async" draggable="false" />
+        </li>)}
+      </ul>
+    </div>
   </div>
-  <div class="photo-footer">
-    <div class="photo-pagination" data-photo-pagination hidden role="group" aria-label="Choose photographs"></div>
-    <div class="photo-action"><slot /></div>
-  </div>
-  <p class="sr-only" data-photo-status role="status" aria-live="polite" aria-atomic="true"></p>
+  <div class="photo-action"><slot /></div>
 </div>
 
 <script>
@@ -45,50 +47,39 @@ const { photos, id = 'ysv-conference-photos' } = Astro.props;
 </script>
 
 <style>
-  .conference-gallery { display: grid; grid-template-columns: minmax(0, 22rem) max-content minmax(max-content, 1fr); gap: 18px 24px; min-width: 0; margin-top: 48px; }
-  .photo-viewport { grid-row: 1; grid-column: 1 / -1; min-width: 0; width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #737b77 #e3e4dd; padding-bottom: 10px; }
+  .conference-gallery { --photo-height: 320px; --photo-gap: 24px; --photo-duration: 150s; --photo-delay: 0s; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px 24px; min-width: 0; margin-top: 48px; }
+  .photo-viewport { grid-row: 1; grid-column: 1 / -1; min-width: 0; width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: #737b77 #e3e4dd; }
   .photo-viewport:focus-visible { outline: 3px solid var(--focus, #8e1726); outline-offset: 6px; }
-  .photo-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 72px) / 4); gap: 24px; list-style: none; padding: 0; margin: 0; }
-  .photo-slide { min-width: 0; aspect-ratio: 4 / 3; overflow: hidden; margin: 0; padding: 0; background: #e3e4dd; scroll-snap-align: start; border-radius: 2px; }
-  .photo-slide img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--photo-position, center); transition: transform 550ms cubic-bezier(.2, .65, .3, 1); -webkit-user-drag: none; }
-  .photo-footer { display: contents; }
-  .photo-pagination { grid-row: 2; grid-column: 1; display: flex; align-items: center; align-self: center; gap: 6px; min-width: 0; }
-  .photo-pagination[hidden] { display: none; }
-  .photo-motion { grid-row: 2; grid-column: 2; justify-self: start; align-self: center; min-height: 44px; margin: 0; padding: 0; border: 0; border-radius: 2px; background: transparent; color: var(--impact-ink, #111312); font: inherit; font-size: 1rem; font-weight: 500; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; cursor: pointer; }
+  .photo-track { display: flex; width: max-content; }
+  .photo-group { display: flex; flex: 1 0 auto; justify-content: space-between; gap: var(--photo-gap); width: max-content; list-style: none; margin: 0; padding: 0 var(--photo-gap) 0 0; }
+  .photo-slide { flex: 0 0 auto; width: calc(var(--photo-height) * var(--photo-ratio)); height: var(--photo-height); margin: 0; padding: 0; background: #e3e4dd; }
+  .photo-slide img { display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; -webkit-user-drag: none; }
+  .photo-copy { display: none; }
+
+  /* Identical groups include their end gap, so the loop has no empty frame. */
+  [data-photo-mode="animated"] .photo-track { min-width: 200%; animation: conference-photo-drift var(--photo-duration) linear infinite; animation-delay: var(--photo-delay); animation-play-state: paused; will-change: transform; }
+  [data-photo-mode="animated"] .photo-copy { display: flex; }
+  [data-photo-mode="animated"] .photo-viewport { scrollbar-width: none; }
+  [data-photo-mode="animated"] .photo-viewport::-webkit-scrollbar { display: none; }
+  [data-photo-running="true"] .photo-track { animation-play-state: running; }
+  @keyframes conference-photo-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .photo-motion { grid-row: 2; grid-column: 1; justify-self: start; min-height: 44px; margin: 0; padding: 0; border: 0; border-radius: 2px; background: transparent; color: var(--impact-ink, #111312); font: inherit; font-size: 1rem; font-weight: 500; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; cursor: pointer; }
   .photo-motion[hidden] { display: none; }
   .photo-motion:hover { color: var(--impact-accent, #d70026); }
   .photo-motion:focus-visible { outline: 3px solid var(--focus, #8e1726); outline-offset: 4px; }
-  .photo-pagination :global(.photo-page) { display: grid; place-items: center; flex: 1 1 44px; min-width: 24px; max-width: 44px; min-height: 44px; margin: 0; padding: 0; border: 0; border-radius: 2px; appearance: none; background: transparent; cursor: pointer; }
-  .photo-pagination :global(.photo-page)::before { content: ''; display: block; width: 100%; height: 3px; border-radius: 2px; background: #737b77; transition: background-color 180ms ease, height 180ms ease; }
-  .photo-pagination :global(.photo-page[aria-current="true"])::before { height: 6px; background: var(--impact-ink, #111312); }
-  .photo-pagination :global(.photo-page:hover)::before { background: var(--impact-accent, #d70026); }
-  .photo-pagination :global(.photo-page:focus-visible) { outline: 3px solid var(--focus, #8e1726); outline-offset: 2px; }
-  .photo-action { grid-row: 2; grid-column: 3; justify-self: end; align-self: center; min-width: 0; }
-  .photo-viewport[data-photo-dragging="true"] { cursor: grabbing; scroll-snap-type: none; user-select: none; }
-  .photo-viewport[data-photo-dragging="true"] img { pointer-events: none; }
-  @media (hover: hover) and (pointer: fine) {
-    [data-photo-slider-ready="true"] .photo-viewport { cursor: grab; }
-    [data-photo-slider-ready="true"] .photo-viewport[data-photo-dragging="true"] { cursor: grabbing; }
-  }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .photo-viewport:not([data-photo-dragging="true"]) .photo-slide:hover img { transform: scale(1.025); }
-  }
+  .photo-action { grid-row: 2; grid-column: 2; justify-self: end; min-width: 0; }
+
   @media (max-width: 991px) {
-    .photo-track { grid-auto-columns: calc((100% - 24px) / 2.15); }
+    .conference-gallery { --photo-height: 260px; --photo-gap: 20px; --photo-duration: 135s; }
   }
   @media (max-width: 600px) {
-    .conference-gallery { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(44px, auto) minmax(56px, auto); gap: 12px 16px; margin-top: 36px; }
-    .photo-track { grid-auto-columns: 86%; gap: 16px; }
-    .photo-pagination { grid-row: 2; grid-column: 1 / -1; }
-    .photo-motion { grid-row: 3; grid-column: 1; }
-    .photo-action { grid-row: 3; grid-column: 2; }
+    .conference-gallery { --photo-height: 220px; --photo-gap: 16px; --photo-duration: 130s; gap: 12px 16px; margin-top: 36px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .photo-slide img, .photo-pagination :global(.photo-page)::before { transition: none; }
-    .photo-slide:hover img { transform: none; }
-  }
-  @media (forced-colors: active) {
-    .photo-pagination :global(.photo-page)::before { background: ButtonText; }
-    .photo-pagination :global(.photo-page[aria-current="true"]) { outline: 1px solid Highlight; }
+    [data-photo-mode="animated"] .photo-track { min-width: 0; animation: none; transform: none; will-change: auto; }
+    [data-photo-mode="animated"] .photo-copy, .photo-motion { display: none; }
+    [data-photo-mode="animated"] .photo-viewport { scrollbar-width: thin; }
+    [data-photo-mode="animated"] .photo-viewport::-webkit-scrollbar { display: block; }
   }
 </style>
