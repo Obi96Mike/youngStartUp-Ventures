@@ -1,5 +1,11 @@
 # Verification record
 
+## Hero countdown cleanup — 8 December 2026
+
+The owner explicitly requested removal of both the visible planned-start line and the timer Pause/Resume control after restoring the previous layout. Both are removed from the shared hero countdown. The approved internal timestamp remains so the Days, Hours, Minutes and Seconds continue running; the event date range remains May 18–19, 2027. The hero video control is independent.
+
+Astro diagnostics: 106 files, zero errors/warnings/hints. Build and route audit passed: 40 pages, 258 anchors, 29 referenced assets and 12 forms. Export: 49 entries, 34 assets and 159 verified inline-script CSP hashes. Worker validation: 106 requests passed. Exported markup on both `/` and `/events/vsw27/` confirms no planned-start line or timer control, with the date range and four units retained. No rendered-browser acceptance was performed. Automatically updating seconds without a stop control remain an accessibility review item; this is the owner's requested treatment, not a full WCAG conformance claim.
+
 ## Audience FAQs, social icons, timed countdown and homepage interaction — 8 December 2026
 
 This pass follows the owner's request for audience-specific FAQs, four icon-only social links, a four-unit hero countdown and more homepage interactivity inspired by TechBBQ and Slush. The approved working countdown target is 18 May 2027 at 4:00 p.m. Pacific, visibly labelled planned. Event schema and calendar reminders remain date-only.

@@ -39,7 +39,7 @@ The user requested more interactivity inspired by TechBBQ and Slush, followed by
 
 | Section | Interaction | Purpose |
 | --- | --- | --- |
-| Hero | Four-part countdown with a quiet pause/resume control | Make the current event approachable and time-specific |
+| Hero | Four-part countdown | Make the current event approachable and time-specific |
 | Why attend | Native benefit disclosures with relevant internal next steps | Let visitors explore the value that matters to them |
 | Community | Three audience selectors with role-specific copy and actions | Help founders, investors and partners choose their route |
 | Investor profiles | Existing accessible profile dialogs and no-JS disclosures | Explore people and firms without leaving the rebuilt UI |
@@ -76,13 +76,13 @@ No decorative eyebrows or generic photograph captions appear on the landing page
 
 ## Countdown and media
 
-Venture Summit West's countdown uses the owner-approved working target of **18 May 2027 at 4:00 p.m. Pacific**, encoded as `2027-05-18T16:00:00-07:00`. The label explicitly says **planned** because the owner's “4PM ish” guidance is not a confirmed agenda time. Calendar reminders and Event metadata retain date-only values. Change the two countdown fields together when the final opening time is confirmed.
+Venture Summit West's countdown uses the owner-approved working target of **18 May 2027 at 4:00 p.m. Pacific**, encoded as `2027-05-18T16:00:00-07:00`. This is an internal configuration estimate, not a confirmed agenda time. At the owner's explicit request, the hero no longer displays the separate planned-start line or a timer Pause/Resume control. The published event date range and four countdown units remain. Calendar reminders and Event metadata retain date-only values. Update `countdownStart` when the final opening time is confirmed.
 
-The countdown renders four units on the server and recalculates against the fixed instant every second while the page is visible. It does not flash or announce each update to screen readers. Pause freezes the display; Resume recalculates the true remaining time. Opening, ended, postponed, cancelled and unavailable states are handled. Other editions without an explicit target retain the date-only calendar-day fallback.
+The countdown renders four units on the server and recalculates against the fixed instant every second while the page is visible. It does not flash or announce each update to screen readers. Opening, ended, postponed, cancelled and unavailable states are handled. Other editions without an explicit target retain the date-only calendar-day fallback.
 
 The existing locally hosted desktop/mobile clips and motion controls remain; see LANDING-MEDIA.md. Reduced motion and Save-Data avoid automatic video loading. User Pause persists through viewport and visibility changes. The video falls back to the still image on error. No third-party player is embedded.
 
-The announcement strip retains its user-requested hover/focus/reduced-motion behaviour. Its missing persistent pause mechanism remains a WCAG 2.2.2 review item. This update is not a full WCAG conformance claim.
+The announcement strip retains its user-requested hover/focus/reduced-motion behaviour. Its missing persistent pause mechanism, and the countdown's automatically updating seconds without a stop control, remain WCAG 2.2.2 review items. This update is not a full WCAG conformance claim.
 
 ## Routes and SEO
 
