@@ -30,9 +30,12 @@ const intro = event
         <a class="button button-secondary" href={event ? links?.apply : featuredLinks?.partners ?? '/partners/'}>{event ? 'Apply to present' : 'Become a Partner'}</a>
       </div>
       {featuredEvent && featuredLinks && <div class="hero-featured-summit">
-        <div class="hero-featured-details">
-          <p class="hero-featured-name"><a href={featuredLinks.overview}>{featuredEvent.name}</a></p>
-          <p class="hero-featured-facts"><span>{featuredEvent.dates}</span><span>{featuredEvent.venue} · {featuredEvent.navigationLocation ?? featuredEvent.city}</span></p>
+        <div class:list={['hero-featured-details', { 'hero-featured-details-with-logo': Boolean(featuredEvent.heroLogo) }]}>
+          {featuredEvent.heroLogo && <img class="hero-featured-logo" src={featuredEvent.heroLogo.src} alt="" width={featuredEvent.heroLogo.width} height={featuredEvent.heroLogo.height} decoding="async" />}
+          <div class="hero-featured-copy">
+            <p class="hero-featured-name"><a href={featuredLinks.overview}>{featuredEvent.name}</a></p>
+            <p class="hero-featured-facts"><span>{featuredEvent.dates}</span><span>{featuredEvent.venue} · {featuredEvent.navigationLocation ?? featuredEvent.city}</span></p>
+          </div>
         </div>
         <div class="hero-featured-action"><SummitCountdown event={featuredEvent} /></div>
       </div>}
@@ -77,13 +80,18 @@ const intro = event
   .hero-video-toggle:hover { background: #282d33; border-color: #f3f1ec; }
   .event-hero-countdown { margin-top: 12px; max-width: 360px; }
   .hero-featured-summit { display: grid; grid-template-columns: minmax(0,1fr) minmax(280px,360px); align-items: center; gap: 24px 40px; max-width: 1050px; border-top: 1px solid #a6aaa5; padding-top: var(--home-copy-gap, 22px); margin-top: var(--home-content-gap, 36px); }
+  .hero-featured-details, .hero-featured-copy { min-width: 0; }
+  .hero-featured-details-with-logo { display: grid; grid-template-columns: 12rem minmax(0,1fr); align-items: center; gap: var(--home-copy-gap, 24px); }
+  .hero-featured-logo { display: block; width: 12rem; max-width: 100%; height: auto; }
   .hero-featured-name { margin: 0 0 7px; font-size: 1.25rem; font-weight: 580; line-height: 1.4; letter-spacing: -.02em; }
   .hero-featured-name a { text-decoration: none; }
   .hero-featured-name a:hover { text-decoration: underline; }
   .hero-featured-facts { display: flex; flex-wrap: wrap; gap: 3px 20px; font-size: 1rem; line-height: 1.6; margin: 0; }
   .hero-featured-action { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
   .hero-featured-action :global(.summit-countdown) { width: 100%; max-width: 360px; }
+  @media(max-width: 1100px) { .hero-featured-summit { grid-template-columns: 1fr; gap: var(--home-copy-gap, 24px); } }
   @media(max-width: 760px) { .hero-featured-summit { grid-template-columns: 1fr; gap: 12px; margin-top: var(--home-content-gap, 28px); padding-top: var(--home-copy-gap, 20px); } .hero-featured-action { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; } .hero-featured-facts { flex-direction: column; } }
+  @media(max-width: 600px) { .hero-featured-details-with-logo { grid-template-columns: minmax(0,1fr); gap: 1rem; } .hero-featured-logo { width: 11rem; } }
   @media(min-width: 1700px) { .summit-hero-content { max-width: none; padding-inline: var(--page-gutter, 7vw); } }
   @media(max-width: 900px) { .summit-hero { min-height: 700px; } .summit-hero h1 { font-size: clamp(3.5rem, 8.5vw, 5.5rem); } .summit-hero-content { padding-top: var(--home-hero-inset, 64px); gap: var(--home-content-gap, 44px); } .summit-hero-facts { display: grid; gap: 5px; } .summit-hero-facts span + span { padding-left: 0; border: 0; } }
   @media(max-width: 600px) { .summit-hero { min-height: 700px; } .summit-hero-content { padding: var(--home-hero-inset, 46px) var(--page-gutter, 24px) var(--home-copy-gap, 18px); gap: var(--home-content-gap, 36px); } .summit-hero h1 { font-size: clamp(2.875rem, 10.6vw, 4rem); letter-spacing: -.055em; line-height: 1.05; margin-bottom: var(--home-copy-gap, 27px); } .summit-hero-name { font-size: 1.375rem; } .summit-hero-event { margin-bottom: 18px; } .summit-hero-intro { font-size: 1rem; line-height: 1.65; } .summit-hero-actions { gap: var(--home-button-gap, 10px); margin-top: var(--home-content-gap, 24px); } .summit-hero-actions .button { min-width: 0; flex: 1 1 135px; padding: 14px 16px; } .summit-hero-bottom { align-items: center; } .summit-hero-shade { background: rgb(0 0 0 / 68%); } }

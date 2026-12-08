@@ -1,5 +1,11 @@
 # Verification record
 
+## Venture Summit West logo in the homepage hero — 8 December 2026
+
+Added the organiser-supplied transparent WebP beside the existing event title/date/venue group on both home routes. The image is 192px wide on desktop and stacks above the title at 176px on mobile. The outer event/countdown layout stacks at 1100px to preserve text space. The `heroLogo` data field keeps the new asset scoped to the hero; the navigation remains unchanged. The file is served byte-for-byte as supplied, with explicit intrinsic dimensions and empty alternative text beside the equivalent event name.
+
+Astro build and the 138-request Worker validation passed across 41 pages and 65 assets. Focused in-process checks confirmed one logo within each homepage hero and no duplicate in the header, an HTTP 200 WebP response identical to the upload, the unchanged headline and 160-character introduction, both approved main CTAs and all four countdown units. The removed ticket link stays absent. Source-level responsive layout was reviewed; rendered browser/device verification remains pending.
+
 ## Venture Atlanta spacing and updated hero — 8 December 2026
 
 Applied the source-derived Venture Atlanta spacing scale to both homepage layouts: 112px major sections, 80px compact/logo bands and smaller-screen sections, 48px heading gaps, 24px copy gaps, 32px action spacing and 16px button gaps. Footer spacing follows 75px desktop / 45px smaller screens. The common fluid gutters remain; the moving VC rows now extend to the page edges. Photo heights are capped and the doubled dark-section gap is removed. Reference details and intentional adaptations are recorded in HOMEPAGE-PREVIEW.md.

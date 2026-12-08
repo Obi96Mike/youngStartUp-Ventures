@@ -18,3 +18,9 @@ Combined payload is 2,350,883 bytes (about 2.35 MB). Both files are H.264, yuv42
 The existing `/images/startups-banner-desktop-B1huye5A.webp` remains suitable as a still fallback. Playback should be decorative, paused when reduced motion is requested, and controlled by an accessible play/pause button. The page's event information and calls to action must remain readable without video playback. The derivatives are locally hosted so the hero does not require a third-party media player.
 
 Fresh approved YSV footage can replace these two files later. Keep the same public paths, retain a useful poster, and preserve the reduced-motion and playback controls. This note records provenance; it does not claim that the original video has an open stock-media licence.
+
+## Venture Summit West hero logo
+
+The organiser supplied `image(1).webp` in the design conversation on 8 December 2026. The original 1036 × 348 transparent WebP is used unchanged at `/images/vsw27-hero-logo.webp` (13,852 bytes). The summit's `heroLogo` property scopes it to the homepage hero feature without changing the navigation wordmark.
+
+It appears beside the event title, dates and venue at 192px wide on desktop and at 176px wide above those details on mobile. Intrinsic dimensions reserve its aspect ratio; the image has empty alternative text because the adjacent event name conveys the same information. The countdown moves below the identity group at 1100px and below; the logo stacks above the name at 600px and below.
