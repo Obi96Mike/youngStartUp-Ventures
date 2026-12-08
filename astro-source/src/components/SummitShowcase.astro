@@ -90,7 +90,7 @@ const previousEditions = [
     --showcase-text: #f3f1ec;
     --showcase-muted: #c5c9cb;
     --showcase-line: #535b61;
-    padding-block: clamp(56px, 7vw, 104px);
+    padding-block: var(--home-section-space, clamp(56px, 7vw, 104px)) 0;
     background: #111312;
     color: var(--showcase-text);
     scroll-margin-top: 140px;
@@ -112,7 +112,7 @@ const previousEditions = [
 
   .summit-showcase h2 {
     max-width: 870px;
-    margin-bottom: clamp(32px, 4vw, 52px);
+    margin-bottom: var(--home-heading-gap, clamp(32px, 4vw, 52px));
     color: var(--showcase-text);
     font-size: clamp(2rem, 3.7vw, 3.25rem);
     font-weight: 650;
@@ -125,7 +125,7 @@ const previousEditions = [
     display: grid;
     grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
     align-items: stretch;
-    gap: clamp(32px, 4.5vw, 64px);
+    gap: var(--home-column-gap, clamp(32px, 4.5vw, 64px));
   }
 
   .current-summit-image {
@@ -193,7 +193,7 @@ const previousEditions = [
     flex-wrap: wrap;
     align-items: center;
     gap: 12px 28px;
-    margin-top: 28px;
+    margin-top: var(--home-content-gap, 28px);
   }
 
   .showcase-text-link,
@@ -247,7 +247,7 @@ const previousEditions = [
     grid-template-columns: minmax(180px, .4fr) minmax(0, 1fr);
     align-items: start;
     gap: 32px clamp(32px, 5vw, 72px);
-    margin-top: clamp(40px, 5vw, 72px);
+    margin-top: var(--home-heading-gap, clamp(40px, 5vw, 72px));
     padding-top: 32px;
     border-top: 1px solid var(--showcase-line);
   }
@@ -379,12 +379,12 @@ const previousEditions = [
     }
 
     .current-summit h3 {
-      margin-bottom: 20px;
+      margin-bottom: var(--home-copy-gap, 20px);
     }
 
     .current-summit-actions {
       width: 100%;
-      gap: 12px 22px;
+      gap: var(--home-button-gap, 12px) var(--home-content-gap, 22px);
     }
 
     .past-summit-link {

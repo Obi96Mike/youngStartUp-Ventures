@@ -1,5 +1,13 @@
 # Verification record
 
+## Venture Atlanta spacing and updated hero — 8 December 2026
+
+Applied the source-derived Venture Atlanta spacing scale to both homepage layouts: 112px major sections, 80px compact/logo bands and smaller-screen sections, 48px heading gaps, 24px copy gaps, 32px action spacing and 16px button gaps. Footer spacing follows 75px desktop / 45px smaller screens. The common fluid gutters remain; the moving VC rows now extend to the page edges. Photo heights are capped and the doubled dark-section gap is removed. Reference details and intentional adaptations are recorded in HOMEPAGE-PREVIEW.md.
+
+The hero headline is exactly “Where Innovation Meets Capital”. Its description is exactly 160 characters including spaces and punctuation. Its main actions are “Buy tickets for VSW27” and “Become a Partner”, pointing to the internal VSW27 registration and partner pages. The redundant ticket link beneath the countdown is removed.
+
+Astro diagnostics passed for 112 files with zero errors, warnings or hints. Final build and the 137-request Worker validation passed. Focused checks confirmed the exact copy, both CTA labels/URLs, HTTP 200 at both destinations, and the four countdown units with no redundant ticket link beneath them. The countdown's existing post-event link stays hidden until the event ends. The 18 original VC logos and three rows remain. Source-level responsive layout review found no blocking issue; rendered browser/device verification remains pending.
+
 ## Shared wide homepage alignment — 8 December 2026
 
 Aligned the header logo, hero, VC section, main section containers and footer to one responsive gutter on `/` and `/homepage-preview/`. Containers now use the available page width; testimonial quotations and controls start at the same left edge while keeping their reading-width caps. Benefit answers and closing paragraphs are capped at 640px. The no-script header navigation also uses the shared gutter.

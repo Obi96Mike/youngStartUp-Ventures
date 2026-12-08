@@ -182,7 +182,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
   .testimonial-video summary { cursor: pointer; padding: .8rem 0; font-size: .9375rem; min-height: 44px; }
   .testimonial-transcript { white-space: pre-line; color: var(--soft); font-size: .9375rem; }
   .testimonials-carousel-ready .testimonials-list { display: block; }
-  .testimonials-carousel-ready .testimonials-list > li { max-width: 1080px; min-height: 270px; margin-inline: var(--testimonial-inline-margin, auto); padding-top: 32px; }
+  .testimonials-carousel-ready .testimonials-list > li { max-width: 1080px; min-height: 270px; margin-inline: var(--testimonial-inline-margin, auto); padding-top: var(--testimonial-top-space, 32px); }
   .testimonials-carousel-ready .testimonial blockquote p,
   .testimonials-carousel-ready .testimonial-summary { max-width: 960px; font-size: clamp(1.75rem, 3.4vw, 3rem); line-height: 1.35; letter-spacing: -.035em; margin-bottom: 32px; }
   .testimonials-carousel-ready .testimonial-attribution strong { font-size: 1.125rem; }
@@ -201,7 +201,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
     .testimonials-list, .testimonials-filters { grid-template-columns: minmax(0, 1fr); }
     .testimonials-filters > * { grid-column: 1; }
     .testimonial blockquote p, .testimonial-summary { font-size: 1.1875rem; }
-    .testimonials-carousel-ready .testimonials-list > li { min-height: 300px; padding-top: 24px; }
+    .testimonials-carousel-ready .testimonials-list > li { min-height: 300px; padding-top: var(--testimonial-top-space, 24px); }
     .testimonials-carousel-ready .testimonial blockquote p,
     .testimonials-carousel-ready .testimonial-summary { font-size: 1.75rem; }
     .testimonial-carousel-controls { gap: 10px; margin-top: 24px; }

@@ -17,9 +17,9 @@ The proposed order is hero, VC trust section, YSV introduction, current and past
 
 ## Shared homepage alignment
 
-Both home routes opt into `wideHomepage` in BaseLayout. This sets one inherited outer width and side gutter for the header logo, hero content, VC heading and rows, main content containers, testimonial heading, preview-only summit/keynote sections and footer. The outer containers use the available page width. The gutter is `clamp(1.5rem, 4vw, 6rem)`, with `1.25rem` at viewport widths up to 600px. At standard font settings, this is 20px at 390px, about 31px at 768px, 58px at 1440px, 77px at 1920px and 96px at 2560px.
+Both home routes opt into `wideHomepage` in BaseLayout. This sets one inherited outer width and side gutter for the header logo, hero content, VC heading, main content containers, testimonial heading, preview-only summit/keynote sections and footer. The outer containers use the available page width. The gutter is `clamp(1.5rem, 4vw, 6rem)`, with `1.25rem` at viewport widths up to 600px. At standard font settings, this is 20px at 390px, about 31px at 768px, 58px at 1440px, 77px at 1920px and 96px at 2560px.
 
-Video and section backgrounds span the page. Paragraphs keep readable maximum widths, including explicit 640px caps on benefit answers and closing copy. The testimonial quote and its controls align to the shared left edge while retaining their narrower reading widths. Internal card padding remains part of each card's layout. Other page types retain their existing container defaults through CSS variable fallbacks.
+Video, the moving VC logo rows and section backgrounds span the page. The VC heading follows the shared text gutter. Paragraphs keep readable maximum widths, including explicit 640px caps on benefit answers and closing copy. The testimonial quote and its controls align to the shared left edge while retaining their narrower reading widths. Internal card padding remains part of each card's layout. Other page types retain their existing container defaults through CSS variable fallbacks.
 
 ## Source evidence and assets
 
@@ -55,3 +55,21 @@ Original image dimensions are set and assets are locally hosted. The small trust
 - `PastKeynoteSpeakers.astro` implements historical keynote cards and the event-specific CTA.
 
 Use this route for visual review before applying the variation to `/`. Full browser/device and assistive-technology acceptance remain pending; source and automated checks are recorded in QA.md.
+
+## Venture Atlanta spacing and final hero copy
+
+Spacing reference: https://www.ventureatlanta.org/, checked 8 December 2026. Its delivered homepage defines the relevant rules in the inline `#wpr-usedcss` stylesheet. Source HTML SHA-256: `4cec7bb3e20f6acacc0e311ab1e98e3dd34bab4408e08f1743c68ff227c4eaca`. The CSS was inspected as text, not executed or measured in a rendered browser.
+
+Adopted reference values: major editorial sections use 112px vertical padding; intro/logo bands use 80px; heading-to-logo spacing is 48px; title-to-copy spacing is 24px; content-to-actions spacing is 32px; button gaps are 16px. YSV uses 80px major-section padding at widths up to 991px. Footer vertical spacing follows 75px desktop / 45px smaller screens. The approved fluid horizontal grid remains.
+
+Primary reference selectors are `#section-1149-12 > .ct-section-inner-wrap` (112/80px), `#section-1173-12 > .ct-section-inner-wrap` (80px plus 48px gap), `.cta-title--wrapper` (24px), `.cta--wrapper` (32px) and `#section-279-12` (footer). VA's logo sliders use one row with 104px cells, 24px cell padding and 23px horizontal gaps. YSV retains the owner's three rows; 24px row gaps on desktop and 16px on mobile are adaptations, not measurements from VA.
+
+The logo rows now span the page while their heading retains the common left edge. Large benefit/startup photos are capped at 40rem. The preview summit block has no bottom padding, avoiding a doubled gap before the following dark section. Testimonial heading and divider gaps together total 48px.
+
+Hero heading: **Where Innovation Meets Capital**
+
+Hero description (exactly 160 characters, including spaces and punctuation):
+
+> youngStartup Ventures connects founders with venture capitalists, corporate investors and strategic partners via startup presentations, insights and networking.
+
+Main hero actions: **Buy tickets for VSW27** links to `/events/vsw27/registration/`; **Become a Partner** links to `/events/vsw27/partners/`. They display together on desktop and adapt to mobile. The extra Get tickets link beneath the countdown has been removed. The event details and four countdown units remain.
