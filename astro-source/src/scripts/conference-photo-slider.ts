@@ -12,7 +12,7 @@ document.querySelectorAll<HTMLElement>('[data-conference-gallery]').forEach((roo
 
   interface Page { left: number; first: number; last: number; }
   interface Drag { id: number; x: number; y: number; left: number; started: boolean; }
-  interface Contact { id: number; x: number; y: number; left: number; intent: 'pending' | 'horizontal' | 'vertical'; }
+  interface Contact { id: number; x: number; y: number; intent: 'pending' | 'horizontal' | 'vertical'; }
   let pages: Page[] = [];
   let scrollFrame: number | null = null;
   let resizeFrame: number | null = null;
@@ -24,11 +24,12 @@ document.querySelectorAll<HTMLElement>('[data-conference-gallery]').forEach((roo
   let autoplayTimer: number | null = null;
   let direction = 1;
   let inView = false;
-  let hovered = viewport.matches(':hover');
-  let blurred = false;
+  const hoverSupported = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches ?? false;
+  let hovered = hoverSupported && viewport.matches(':hover');
   let pageSuspended = false;
   let userPaused = Boolean(motion?.matches || root.contains(document.activeElement));
   let automaticScroll = false;
+  let automaticTarget: number | null = null;
   let pointerIntention: 'play' | 'pause' | null = null;
   const manualInstructions = 'Swipe, drag, or use the photograph selectors to explore. When the photograph area is focused, use the Left and Right Arrow keys, Home or End.';
   const clamp = (value: number, max: number) => Math.max(0, Math.min(value, max));
@@ -37,7 +38,7 @@ document.querySelectorAll<HTMLElement>('[data-conference-gallery]').forEach((roo
     ? `photograph ${page.first + 1}` : `photographs ${page.first + 1}–${page.last + 1}`;
 
   function autoAvailable() { return autoSupported && !motion?.matches && autoTargets.length > 1; }
-  function canAdvance() { return autoAvailable() && !userPaused && !hovered && inView && !document.hidden && !blurred && !pageSuspended && !drag && !contact; }
+  function canAdvance() { return autoAvailable() && !userPaused && !hovered && inView && !document.hidden && !pageSuspended && !drag && !contact; }
   function clearAutoplay() {
     if (autoplayTimer !== null) window.clearTimeout(autoplayTimer);
     autoplayTimer = null;
@@ -45,6 +46,7 @@ document.querySelectorAll<HTMLElement>('[data-conference-gallery]').forEach((roo
   function stopAutomaticScroll() {
     if (!automaticScroll) return;
     automaticScroll = false;
+    automaticTarget = null;
     viewport!.scrollTo({ left: viewport!.scrollLeft, behavior: 'auto' });
   }
   function updateMotionControl() {
@@ -64,10 +66,10 @@ document.querySelectorAll<HTMLElement>('[data-conference-gallery]').forEach((roo
     if (instructions && instructions.textContent !== intro + manualInstructions) instructions.textContent = intro + manualInstructions;
   }
   function refreshAutoplay() {
-    clearAutoplay();
     updateMotionControl();
-    if (!canAdvance()) { stopAutomaticScroll(); return; }
-    autoplayTimer = window.setTimeout(advanceAutomatically, 5000);
+    if (!canAdvance()) { clearAutoplay(); stopAutomaticScroll(); return; }
+    // Scroll/layout notifications must not keep postponing an eligible step.
+    if (autoplayTimer === null) autoplayTimer = window.setTimeout(advanceAutomatically, 5000);
   }
   function pauseByUser() { userPaused = true; refreshAutoplay(); }
   function advanceAutomatically() {
@@ -80,6 +82,7 @@ document.querySelectorAll<HTMLElement>('[data-conference-gallery]').forEach((roo
     if (target === undefined) { direction *= -1; target = next(); }
     if (target !== undefined) {
       automaticScroll = true;
+      automaticTarget = target;
       viewport!.scrollTo({ left: target, behavior: 'smooth' });
     }
     refreshAutoplay();
@@ -112,6 +115,7 @@ document.querySelectorAll<HTMLElement>('[data-conference-gallery]').forEach((roo
   function recalculate() {
     resizeFrame = null;
     if (!viewport!.isConnected) return;
+    stopAutomaticScroll();
     const focused = document.activeElement as HTMLElement | null;
     const restoreFocus = Boolean(focused && controls!.contains(focused));
     const focusedIndex = Number(focused?.closest<HTMLElement>('[data-photo-page]')?.dataset.photoPage ?? 0);
@@ -220,17 +224,17 @@ document.querySelectorAll<HTMLElement>('[data-conference-gallery]').forEach((roo
     goToPage(next);
   });
   viewport.addEventListener('scroll', () => {
-    if (contact && Math.abs(viewport.scrollLeft - contact.left) > 2) {
-      contact.intent = 'horizontal';
-      userPaused = true;
+    if (automaticTarget !== null && Math.abs(viewport.scrollLeft - automaticTarget) <= 2) {
+      automaticScroll = false;
+      automaticTarget = null;
     }
     scheduleActive();
-    refreshAutoplay();
   }, { passive: true });
   viewport.addEventListener('pointerdown', event => {
     if (event.pointerType === 'touch' || event.pointerType === 'pen') {
       if (event.isPrimary === false) return;
-      contact = { id: event.pointerId, x: event.clientX, y: event.clientY, left: viewport.scrollLeft, intent: 'pending' };
+      if (event.pointerType === 'touch') hovered = false;
+      contact = { id: event.pointerId, x: event.clientX, y: event.clientY, intent: 'pending' };
       refreshAutoplay();
       return;
     }
@@ -301,13 +305,18 @@ document.querySelectorAll<HTMLElement>('[data-conference-gallery]').forEach((roo
     pointerIntention = null;
     if (!autoAvailable()) return;
     userPaused = action === 'pause';
+    // An explicit Play request overrides the current hover suspension. A new
+    // pointer entry will pause normally again.
+    if (action === 'play') hovered = false;
     refreshAutoplay();
   });
   window.addEventListener('pointerup', endContact);
   window.addEventListener('pointercancel', endContact);
   document.addEventListener('visibilitychange', refreshAutoplay);
-  window.addEventListener('blur', () => { blurred = true; pointerIntention = null; contact = null; endDrag(); refreshAutoplay(); });
-  window.addEventListener('focus', () => { blurred = false; refreshAutoplay(); });
+  // A visible embedded preview may lose window focus while still being viewed.
+  // Release input on blur; visibility and intersection determine suspension.
+  window.addEventListener('blur', () => { pointerIntention = null; contact = null; endDrag(); refreshAutoplay(); });
+  window.addEventListener('focus', refreshAutoplay);
   window.addEventListener('pagehide', () => {
     pageSuspended = true;
     contact = null;
