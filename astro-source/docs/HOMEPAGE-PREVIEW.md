@@ -11,9 +11,8 @@ The proposal introduces:
 1. A continuously moving three-row VC logo slider immediately below the hero, now also applied to the main homepage. Only the heading “Trusted By Top VCs” appears above the logos; there is no supporting sentence or Previous/Next control.
 2. One responsive card grid for the upcoming summit and three recent past editions, now also applied to the main homepage.
 3. Seven past keynote speakers on both home routes, immediately after the summit grid, with individual portraits, historical role/company text and company logos. The main homepage also retains its four historical investor profiles further down.
-4. A clear internal link from those past keynotes to the selected current summit's speaker and investor information.
 
-The homepage order is hero, VC trust section, YSV introduction, current and past summits, past keynote speakers with a current-speaker link, attendance benefits, testimonials, audience paths, startup participation, historical investor profiles on the main route, FAQs, updates and footer. The preview's update action links to the existing summit update form; it does not create another form instance.
+The homepage order is hero, VC trust section, YSV introduction, current and past summits, past keynote speakers, attendance benefits, testimonials, audience paths, startup participation, historical investor profiles on the main route, FAQs, updates and footer. The preview's update action links to the existing summit update form; it does not create another form instance.
 
 ## Shared homepage alignment
 
@@ -66,7 +65,7 @@ All 36 firms use a white presentation on the dark section. Downloaded source art
 
 The current summit reads its dates, venue, location and destinations from the central event record. The shared four-card grid now shows VSW27 followed by New York 2026, West 2026 and New England 2025. Both home routes use four columns on wide screens, two at widths up to 1200px, and one at widths up to 700px. Status text follows each title/date rather than appearing as an eyebrow. The current title opens its overview and its primary action opens tickets; historical actions open the past event or its exact archive fragment. West 2026 (June 16–17) and New England 2025 (December 9–10, Hilton Boston/Dedham) were checked against official published content on 8 December. Stable archive targets include /summits/past/#summit-vsw26 and /summits/past/#summit-nevs25. There are no old-site navigation handoffs. The event section has a charcoal surface and complete section padding; the separate Why attend section below uses the warm light theme, retaining its photo and native accordion. Competitor research, sources and implementation decisions are in docs/SUMMIT-GRID-RESEARCH.md.
 
-The current-event speaker link leads to `/events/vsw27/speakers/` while that edition is featured. The currently approved per-edition participant collection is empty; that page distinguishes recent historical profiles from current-edition information. The prototype does not promote past keynotes or corporate trust logos into the 2027 roster.
+Current-edition speaker and investor information remains on `/events/vsw27/speakers/`. The currently approved per-edition participant collection is empty; that page distinguishes recent historical profiles from current-edition information. The prototype does not promote past keynotes or corporate trust logos into the 2027 roster.
 
 ## Slider and accessibility behavior
 
@@ -98,7 +97,7 @@ These values use the existing primary `#f3f1ec` and supporting `#b9bdb6` colours
 - `VentureLogoSlider.astro` and `venture-logo-slider.ts` implement the trust section. `VentureLogoDetail.astro` preserves the original Antler and Woven geometry in their monochrome display adaptations.
 - `homepage-proof.ts` holds the explicit three-row editorial order; `nyvs26-vc-firms.json` records the additions' historical evidence and asset provenance.
 - `SummitShowcase.astro` implements current and past events.
-- `PastKeynoteSpeakers.astro` implements historical keynote cards and the event-specific CTA.
+- `PastKeynoteSpeakers.astro` implements historical keynote cards, the keynote-history link and the required photo-credit disclosure.
 
 Both home routes now share the approved summit, keynote, and testimonial arrangement. The preview retains the documented lower investor-section and update-form variations. Full browser/device and assistive-technology acceptance remain pending; source and automated checks are recorded in QA.md.
 
@@ -137,7 +136,7 @@ The section's “View past summits” link and the historical card fragments ret
 
 ## Keynotes, testimonials and mobile summit selection — 9 December 2026
 
-Past Keynote Speakers now immediately follows the event grid on both home routes. Its seven cards use one row on large screens and a horizontal swipe/scroll row on smaller screens, with square photograph frames, name/role/company text and a separate aligned logo area beneath. Cards fill their grid tracks, avoiding empty space inside the columns. Larger-source photographs are used for all seven speakers; the latest compact-card and portrait update is documented below. All files are hosted locally and unchanged; the CSS sets focal positions. SVG viewports remove only transparent canvas from the original company artwork so logos have legible optical sizes without removing symbols or lettering. The section uses a white surface, with a divider before the warm-light attendance section. The separate current-event action leads to that event's speaker/VC directory.
+Past Keynote Speakers now immediately follows the event grid on both home routes. Its seven cards use one row on large screens and a horizontal swipe/scroll row on smaller screens, with square photograph frames, name/role/company text and a separate aligned logo area beneath. Cards fill their grid tracks, avoiding empty space inside the columns. Larger-source photographs are used for all seven speakers; the latest compact-card and portrait update is documented below. All files are hosted locally and unchanged; the CSS sets focal positions. SVG viewports remove only transparent canvas from the original company artwork so logos have legible optical sizes without removing symbols or lettering. The section uses a white surface, with a divider before the warm-light attendance section.
 
 On mobile at widths up to 700px, only the first two summit cards are visible: VSW27 and NYVS26. The third and fourth cards are removed from layout and keyboard access with display:none; the archive link remains. Larger screens retain all four. No data record is deleted.
 
@@ -175,4 +174,8 @@ City type is approximately 38–48px at a default 16px root size; summit names a
 
 All seven keynote cards form one equal-column row from 1280px upward. Below that, the focusable, named overflow region provides native horizontal touch, trackpad and keyboard scrolling. Tablet cards range from 240–280px; below 600px, cards use 80% of the available row width, exposing the next card. The row has a thin native scrollbar, clear focus and screen-reader instructions. There is no autoplay or previous/next/pause control. Scroll snapping is proximity-based and disabled for reduced-motion preferences. No wheel/touch event handler intercepts vertical page scrolling.
 
-Speaker names are 20–22.4px on wide screens and 22.4px in the scroll row; affiliations remain 16px and may wrap naturally. Original portraits, focal settings, company artwork, inline affiliations, required source/license credit and current-summit links are retained. No image data was changed for this layout update.
+Speaker names are 20–22.4px on wide screens and 22.4px in the scroll row; affiliations remain 16px and may wrap naturally. Original portraits, focal settings, company artwork, inline affiliations, required source/license credit and the keynote-history link are retained. No image data was changed for this layout update.
+
+## Keynote event-callout removal — 9 December 2026
+
+The Venture Summit West 2027 callout beneath the past keynote cards has been removed from both `/` and `/homepage-preview/`, including its heading, explanatory sentence and “View speakers & VCs” button. The keynote row, keynote-history link and required Photo credits disclosure remain. Attendance benefits follow the keynote section.

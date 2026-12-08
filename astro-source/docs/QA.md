@@ -1,5 +1,11 @@
 # Verification record
 
+## Removed current-summit callout below keynotes — 9 December 2026
+
+Removed the Venture Summit West 2027 heading, explanatory line and View speakers & VCs action below the keynote row on both home routes, along with unused event props/imports and the callout's styles. The seven keynote cards, horizontal layout, photo credits and history link remain; Why attend follows the keynote section.
+
+Astro diagnostics passed for 122 files without errors, warnings or hints. The production build, 51-entry export and Worker build passed with 98 assets and 177 verified inline-script CSP hashes. Two focused in-process page reads confirmed absence of the event callout, preservation of all seven keynote records and their scroll/credit markup, and the following Why attend section. Diff whitespace checks passed. No new tests or browser/server session were needed for this content removal; no rendered-device verification is claimed.
+
 ## City-first summit cards and one-row keynote layout — 9 December 2026
 
 Summit cards now lead with a bold city/region inside the linked H3, followed by the full event name/year and then dates. The displayed locations are Silicon Valley, New York City, Silicon Valley and Boston / Dedham. Location icons remain; dates, next/past status, local actions and the current-summit red treatment are preserved. Type is larger throughout the card hierarchy. Names and dates may wrap, and a content-driven card with a minimum height replaces the fixed aspect constraint. The existing gradient remains anchored to the growing content body. Mobile still shows only the first two summits at 700px or below.
