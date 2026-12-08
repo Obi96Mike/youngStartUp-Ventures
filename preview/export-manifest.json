@@ -1,6 +1,6 @@
 {
   "source": "YSV Astro rebuild 1.0.0",
-  "exportedAt": "2026-12-08T16:59:26.960Z",
+  "exportedAt": "2026-12-08T17:05:04.635Z",
   "publicRoutes": 41,
   "pageEntries": 50,
   "assetEntries": 83,
@@ -29,5 +29,5 @@
     "The preview explains when a request is only saved locally. In that mode, no enquiry is sent to youngStartup Ventures and no email subscription is created. In connected mode, a successful receipt means the configured submission receiver accepted the request; it does not approve investor eligibility or a presentation place.": 1
   },
   "pagesBytes": 2184500,
-  "assetsBytes": 5627451
+  "assetsBytes": 5627455
 }
