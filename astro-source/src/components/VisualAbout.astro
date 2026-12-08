@@ -1,14 +1,8 @@
 ---
 import OrganisationImpactStats from './OrganisationImpactStats.astro';
-import assets from '../data/verified-assets.json';
+import ConferencePhotoSlider from './ConferencePhotoSlider.astro';
+import { conferenceGalleryPhotos } from '../data/conference-gallery';
 import { organisationImpactEvidence } from '../data/organisation-impact';
-
-const photos = [
-  { ...assets.photos.hero, position: '54% 50%', alt: 'Attendees talking in a busy networking hall at a youngStartup event.' },
-  { ...assets.photos.networking, position: '50% 50%', alt: 'Two attendees in conversation beside large windows at a youngStartup event.' },
-  { ...assets.photos.presenting, position: '25% 50%', alt: 'A speaker presenting to a seated audience at a youngStartup event.' },
-  { ...assets.photos.panel, position: '20% 50%', alt: 'Panelists speaking into microphones at a youngStartup event.' },
-];
 ---
 
 <section class="about-impact" id="about-youngstartup" aria-labelledby="ysv-purpose-heading" data-visual-about>
@@ -20,21 +14,12 @@ const photos = [
 
     <div class="impact-metrics"><OrganisationImpactStats animate /></div>
 
-    <p class="sr-only" id="impact-photo-instructions">On smaller screens, scroll horizontally to explore the four conference photographs. When this area is focused, use the Left and Right Arrow keys.</p>
-    <div class="impact-gallery" tabindex="0" role="region" aria-label="youngStartup conference photographs" aria-describedby="impact-photo-instructions" data-home-enter>
-      <ul class="impact-photo-track" role="list">
-        {photos.map(photo => <li class="impact-photo" style={`--photo-position: ${photo.position}`}>
-          <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
-        </li>)}
-      </ul>
-    </div>
-
-    <div class="impact-action">
+    <ConferencePhotoSlider photos={conferenceGalleryPhotos}>
       <a class="impact-about-link" href="/about-us/">
         <span>About us</span>
         <span class="impact-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
       </a>
-    </div>
+    </ConferencePhotoSlider>
   </div>
 </section>
 
@@ -49,23 +34,11 @@ const photos = [
   .impact-years { color: var(--impact-accent); font-size: clamp(7rem, 16vw, 14rem); line-height: .85; letter-spacing: -.085em; font-weight: 590; white-space: nowrap; }
   .impact-heading-text { display: block; max-width: 22ch; font-size: clamp(2rem, 3.5vw, 4rem); line-height: 1.08; letter-spacing: -.05em; font-weight: 550; text-wrap: balance; }
   .impact-metrics { margin-top: clamp(48px, 5vw, 80px); }
-  .impact-gallery { min-width: 0; width: 100%; margin-top: 48px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #929992 #e3e4dd; padding-bottom: 8px; }
-  .impact-gallery:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; }
-  .impact-photo-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; list-style: none; padding: 0; margin: 0; }
-  .impact-photo { min-width: 0; aspect-ratio: 4 / 3; overflow: hidden; margin: 0; padding: 0; background: #e3e4dd; scroll-snap-align: start; border-radius: 2px; }
-  .impact-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--photo-position, center); transition: transform 550ms cubic-bezier(.2, .65, .3, 1); }
-  .impact-action { display: flex; justify-content: flex-end; margin-top: 24px; }
   .impact-about-link { display: inline-flex; align-items: center; gap: 20px; min-height: 56px; color: var(--impact-ink); font-size: 1.125rem; font-weight: 550; text-decoration: none; }
   .impact-about-link > span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
   .impact-link-icon { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid #89918c; border-radius: 50%; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease; }
   .impact-about-link:focus-visible { outline-color: var(--focus); }
   .impact-about-link:hover .impact-link-icon { color: #fff; background-color: #d70026; border-color: #d70026; }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .impact-photo:hover img { transform: scale(1.025); }
-  }
-  @media (max-width: 991px) {
-    .impact-photo-track { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 2.15); }
-  }
   @media (max-width: 700px) {
     .impact-heading { grid-template-columns: 1fr; gap: 24px; }
     .impact-years { font-size: clamp(7rem, 24vw, 10rem); }
@@ -74,12 +47,8 @@ const photos = [
   @media (max-width: 600px) {
     .impact-container { padding-inline: var(--page-gutter, 20px); }
     .impact-metrics { margin-top: 36px; }
-    .impact-gallery { margin-top: 36px; }
-    .impact-photo-track { grid-auto-columns: 86%; gap: 16px; }
-    .impact-action { margin-top: 20px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .impact-photo img, .impact-link-icon { transition: none; }
-    .impact-photo:hover img { transform: none; }
+    .impact-link-icon { transition: none; }
   }
 </style>

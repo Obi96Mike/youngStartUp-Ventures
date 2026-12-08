@@ -1,0 +1,87 @@
+---
+interface Photo {
+  id: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  position: string;
+}
+interface Props { photos: Photo[]; id?: string; }
+const { photos, id = 'ysv-conference-photos' } = Astro.props;
+---
+
+<div class="conference-gallery" data-conference-gallery>
+  <p class="sr-only" id={`${id}-instructions`}>
+    Explore {photos.length} youngStartup event images. Swipe or scroll horizontally. When the photographs have keyboard focus, use the Left and Right Arrow keys to browse.
+  </p>
+  <div
+    class="photo-viewport"
+    id={`${id}-viewport`}
+    tabindex="0"
+    role="region"
+    aria-label="youngStartup event photographs"
+    aria-describedby={`${id}-instructions`}
+    dir="ltr"
+    data-photo-viewport
+    data-home-enter
+  >
+    <ul class="photo-track" role="list">
+      {photos.map(photo => <li class="photo-slide" data-photo-slide={photo.id} style={`--photo-position: ${photo.position}`}>
+        <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" draggable="false" />
+      </li>)}
+    </ul>
+  </div>
+  <div class="photo-footer">
+    <div class="photo-pagination" data-photo-pagination hidden role="group" aria-label="Choose photographs"></div>
+    <div class="photo-action"><slot /></div>
+  </div>
+  <p class="sr-only" data-photo-status role="status" aria-live="polite" aria-atomic="true"></p>
+</div>
+
+<script>
+  import '../scripts/conference-photo-slider';
+</script>
+
+<style>
+  .conference-gallery { min-width: 0; margin-top: 48px; }
+  .photo-viewport { width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #737b77 #e3e4dd; padding-bottom: 10px; }
+  .photo-viewport:focus-visible { outline: 3px solid var(--focus, #8e1726); outline-offset: 6px; }
+  .photo-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 72px) / 4); gap: 24px; list-style: none; padding: 0; margin: 0; }
+  .photo-slide { min-width: 0; aspect-ratio: 4 / 3; overflow: hidden; margin: 0; padding: 0; background: #e3e4dd; scroll-snap-align: start; border-radius: 2px; }
+  .photo-slide img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--photo-position, center); transition: transform 550ms cubic-bezier(.2, .65, .3, 1); -webkit-user-drag: none; }
+  .photo-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 18px; }
+  .photo-pagination { display: flex; flex: 0 1 22rem; align-items: center; gap: 6px; min-width: 0; }
+  .photo-pagination[hidden] { display: none; }
+  .photo-pagination :global(.photo-page) { display: grid; place-items: center; flex: 1 1 44px; min-width: 24px; max-width: 44px; min-height: 44px; margin: 0; padding: 0; border: 0; border-radius: 2px; appearance: none; background: transparent; cursor: pointer; }
+  .photo-pagination :global(.photo-page)::before { content: ''; display: block; width: 100%; height: 3px; border-radius: 2px; background: #737b77; transition: background-color 180ms ease, height 180ms ease; }
+  .photo-pagination :global(.photo-page[aria-current="true"])::before { height: 6px; background: var(--impact-ink, #111312); }
+  .photo-pagination :global(.photo-page:hover)::before { background: var(--impact-accent, #d70026); }
+  .photo-pagination :global(.photo-page:focus-visible) { outline: 3px solid var(--focus, #8e1726); outline-offset: 2px; }
+  .photo-action { flex: 0 0 auto; margin-left: auto; }
+  .photo-viewport[data-photo-dragging="true"] { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+  .photo-viewport[data-photo-dragging="true"] img { pointer-events: none; }
+  @media (hover: hover) and (pointer: fine) {
+    [data-photo-slider-ready="true"] .photo-viewport { cursor: grab; }
+    [data-photo-slider-ready="true"] .photo-viewport[data-photo-dragging="true"] { cursor: grabbing; }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .photo-viewport:not([data-photo-dragging="true"]) .photo-slide:hover img { transform: scale(1.025); }
+  }
+  @media (max-width: 991px) {
+    .photo-track { grid-auto-columns: calc((100% - 24px) / 2.15); }
+  }
+  @media (max-width: 600px) {
+    .conference-gallery { margin-top: 36px; }
+    .photo-track { grid-auto-columns: 86%; gap: 16px; }
+    .photo-footer { margin-top: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .photo-slide img, .photo-pagination :global(.photo-page)::before { transition: none; }
+    .photo-slide:hover img { transform: none; }
+  }
+  @media (forced-colors: active) {
+    .photo-pagination :global(.photo-page)::before { background: ButtonText; }
+    .photo-pagination :global(.photo-page[aria-current="true"]) { outline: 1px solid Highlight; }
+  }
+</style>
