@@ -5,6 +5,7 @@ interface Photo {
   alt: string;
   width: number;
   height: number;
+  position?: string;
 }
 interface Props { photos: Photo[]; id?: string; }
 const { photos, id = 'ysv-conference-photos' } = Astro.props;
@@ -27,12 +28,12 @@ const { photos, id = 'ysv-conference-photos' } = Astro.props;
   >
     <div class="photo-track" data-photo-track>
       <ul class="photo-group" role="list" data-photo-originals>
-        {photos.map(photo => <li class="photo-slide" data-photo-slide={photo.id} style={`--photo-ratio: ${photo.width / photo.height}`}>
+        {photos.map(photo => <li class="photo-slide" data-photo-slide={photo.id} style={`--photo-position: ${photo.position ?? 'center'}`}>
           <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="eager" decoding="async" draggable="false" />
         </li>)}
       </ul>
       <ul class="photo-group photo-copy" aria-hidden="true" inert>
-        {photos.map(photo => <li class="photo-slide" style={`--photo-ratio: ${photo.width / photo.height}`}>
+        {photos.map(photo => <li class="photo-slide" style={`--photo-position: ${photo.position ?? 'center'}`}>
           <img src={photo.src} alt="" width={photo.width} height={photo.height} loading="eager" decoding="async" draggable="false" />
         </li>)}
       </ul>
@@ -51,8 +52,8 @@ const { photos, id = 'ysv-conference-photos' } = Astro.props;
   .photo-viewport:focus-visible { outline: 3px solid var(--focus, #8e1726); outline-offset: 6px; }
   .photo-track { display: flex; width: max-content; }
   .photo-group { display: flex; flex: 1 0 auto; justify-content: space-between; gap: var(--photo-gap); width: max-content; list-style: none; margin: 0; padding: 0 var(--photo-gap) 0 0; }
-  .photo-slide { flex: 0 0 auto; width: calc(var(--photo-height) * var(--photo-ratio)); height: var(--photo-height); margin: 0; padding: 0; background: #e3e4dd; }
-  .photo-slide img { display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; -webkit-user-drag: none; }
+  .photo-slide { flex: 0 0 auto; width: calc(var(--photo-height) * 4 / 3); height: var(--photo-height); margin: 0; padding: 0; overflow: hidden; background: #e3e4dd; }
+  .photo-slide img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--photo-position, center); -webkit-user-drag: none; }
   .photo-copy { display: none; }
 
   /* Identical groups include their end gap, so the loop has no empty frame. */
@@ -69,7 +70,7 @@ const { photos, id = 'ysv-conference-photos' } = Astro.props;
     .conference-gallery { --photo-height: 260px; --photo-gap: 20px; --photo-duration: 135s; }
   }
   @media (max-width: 600px) {
-    .conference-gallery { --photo-height: 220px; --photo-gap: 16px; --photo-duration: 130s; gap: 12px 16px; margin-top: 36px; }
+    .conference-gallery { --photo-height: min(220px, calc((100vw - 2 * var(--page-gutter, 20px)) * 3 / 4)); --photo-gap: 16px; --photo-duration: 130s; gap: 12px 16px; margin-top: 36px; }
   }
   @media (prefers-reduced-motion: reduce) {
     [data-photo-mode="animated"] .photo-track { min-width: 0; animation: none; transform: none; will-change: auto; }

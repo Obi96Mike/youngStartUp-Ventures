@@ -1,5 +1,11 @@
 # Verification record
 
+## Equal-sized conference photographs — 8 December 2026
+
+Restored the owner's earlier preferred equal 4:3 photo treatment. All frames use the same width and height within each responsive breakpoint: approximately 427×320px desktop, 347×260px tablet and 293×220px mobile, with proportional reduction on narrower mobile viewports to fit the shared gutters. Source-dependent card widths were removed. Each original and duplicate now uses the same saved focal position and `object-fit: cover`; image files and intrinsic dimensions are unchanged. Continuous sliding, hover pause, keyboard behavior, gaps and loop duration are retained. No playback button was restored.
+
+Astro diagnostics passed for 120 files without errors, warnings or hints. The build, 50-entry export and Worker build passed with 87 assets and 174 verified inline-script CSP hashes. Fourteen focused in-process requests verified the shared 4:3 width/height rule, crop styles, mobile maximum, identical focal positions in both groups, nine photographs, absence of the playback control and unchanged 3,162-byte inline hover controller on both home routes. The CSS assertion was made whitespace-tolerant for the compiler's retained `4 / 3` expression. No new interaction suite was needed because the controller did not change. Rendered-browser/device acceptance remains unavailable; no preview infrastructure was retried or bypassed.
+
 ## Hover-to-pause photo strip — 8 December 2026
 
 Removed the visible Pause photos / Play photos control at the owner's explicit request. Pointer entry on a hover-capable device pauses the existing animation phase; pointer exit resumes it unless keyboard focus or a persistent Escape stop still holds playback. Focus pauses and focus departure resumes. Escape stops persistently, while Enter allows a later resume after leaving the region. The shortcuts are described for keyboard and assistive-technology users. Touch input does not create a hover state; manual horizontal browsing and reduced-motion support remain. Image assets, natural proportions, responsive heights, spacing and loop speed are unchanged.
