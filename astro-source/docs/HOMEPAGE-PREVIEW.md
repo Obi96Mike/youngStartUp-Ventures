@@ -40,7 +40,7 @@ The original 18 VC logos come from the corporate homepage's general trust collec
 - NY bundle SHA-256: `a547678fa54b8523826b20601887d241f0e09aaa438212cf909cc9dc3cd85074`
 - Integrated firm evidence, representative names, original logo sources and asset hashes: `src/data/nyvs26-vc-firms.json`
 
-All 36 firms now use a white presentation on the dark section. Downloaded artwork is retained unchanged for each selected source asset, with CSS controlling its presentation. Antler uses its official single-colour newsroom lockup, whose transparent cutouts remain clear when displayed in white. Draper Dragon and Two Bear Capital use a detail-preserving threshold and screen blend against an isolated matching backdrop, retaining their white symbols and lettering. Woven Capital displays the original white wordmark with its multicolour symbol cropped out; this is a presentation choice, not a new official monochrome logo. The Revolution monogram is accompanied by its white company-name label. The 18 added files total 201,478 bytes.
+All 36 firms use a white presentation on the dark section. Downloaded source artwork remains unchanged. Antler and Woven are rendered as inline SVG using every original path from their local assets. Antler has a black backing precisely beneath its white square, making the existing A cutout solid black. Woven retains all five symbol segments and its complete wordmark; narrow dark seams distinguish the white symbol segments, and the previous symbol crop is removed. These are display adaptations, not new official brand assets. Draper Dragon and Two Bear Capital use a threshold and screen blend against an isolated matching backdrop, retaining their white symbols and lettering while removing the coloured fields. The Revolution monogram is accompanied by its white company-name label. The 18 downloaded files total 201,478 bytes.
 
 The current summit reads its dates, venue, location and destinations from the central event record. Past editions use existing records: New York 2026 has a local event page; West 2026 and New England 2025 link to the existing local archive. There are no old-site navigation handoffs in the preview.
 
@@ -73,7 +73,7 @@ These values use the existing primary `#f3f1ec` and supporting `#b9bdb6` colours
 ## Maintenance and next step
 
 - `BrandLanding.astro` always renders the VC logo slider after the hero; `proofPreview` controls the additional keynote and summit layout variation.
-- `VentureLogoSlider.astro` and `venture-logo-slider.ts` implement the trust section.
+- `VentureLogoSlider.astro` and `venture-logo-slider.ts` implement the trust section. `VentureLogoDetail.astro` preserves the original Antler and Woven geometry in their monochrome display adaptations.
 - `homepage-proof.ts` holds the explicit three-row editorial order; `nyvs26-vc-firms.json` records the additions' historical evidence and asset provenance.
 - `SummitShowcase.astro` implements current and past events.
 - `PastKeynoteSpeakers.astro` implements historical keynote cards and the event-specific CTA.

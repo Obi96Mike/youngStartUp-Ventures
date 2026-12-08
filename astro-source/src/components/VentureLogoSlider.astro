@@ -1,5 +1,6 @@
 ---
 import { vcLogoFirms, vcLogoRows } from '../data/homepage-proof';
+import VentureLogoDetail from './VentureLogoDetail.astro';
 
 interface Props {
   id?: string;
@@ -39,8 +40,8 @@ const rows = vcLogoRows;
         <div class="vc-logo-track">
           <ul class="vc-logo-group" role="list">
             {firms.map(firm => <li data-vc-firm={firm.id} class:list={{ 'vc-logo-name-lockup': firm.showName }}>
-              <span class:list={['vc-logo-artwork', { 'vc-logo-artwork-detail': firm.logo.whiteDetail, 'vc-logo-wordmark-crop': firm.logo.wordmarkOnly }]}>
-              <img
+              <span class:list={['vc-logo-artwork', { 'vc-logo-artwork-detail': firm.logo.whiteDetail }]}>
+              {firm.logo.detailVariant ? <VentureLogoDetail variant={firm.logo.detailVariant} label={firm.name} /> : <img
                 class:list={{ 'vc-logo-monochrome': firm.logo.monochrome }}
                 src={firm.logo.src}
                 alt={firm.showName ? '' : firm.name}
@@ -48,15 +49,15 @@ const rows = vcLogoRows;
                 height={firm.logo.height}
                 loading="eager"
                 decoding="async"
-              />
+              />}
               </span>
               {firm.showName && <span class="vc-logo-name">{firm.name}</span>}
             </li>)}
           </ul>
           <ul class="vc-logo-group vc-logo-copy" aria-hidden="true">
             {firms.map(firm => <li class:list={{ 'vc-logo-name-lockup': firm.showName }}>
-              <span class:list={['vc-logo-artwork', { 'vc-logo-artwork-detail': firm.logo.whiteDetail, 'vc-logo-wordmark-crop': firm.logo.wordmarkOnly }]}>
-              <img
+              <span class:list={['vc-logo-artwork', { 'vc-logo-artwork-detail': firm.logo.whiteDetail }]}>
+              {firm.logo.detailVariant ? <VentureLogoDetail variant={firm.logo.detailVariant} /> : <img
                 class:list={{ 'vc-logo-monochrome': firm.logo.monochrome }}
                 src={firm.logo.src}
                 alt=""
@@ -64,7 +65,7 @@ const rows = vcLogoRows;
                 height={firm.logo.height}
                 loading="eager"
                 decoding="async"
-              />
+              />}
               </span>
               {firm.showName && <span class="vc-logo-name">{firm.name}</span>}
             </li>)}
@@ -176,9 +177,6 @@ const rows = vcLogoRows;
   /* Retain white detail over coloured fields instead of turning them into blocks. */
   .vc-logo-artwork-detail { background: var(--vc-logo-surface); isolation: isolate; }
   .vc-logo-artwork-detail img { filter: grayscale(1) brightness(.72) contrast(20); mix-blend-mode: screen; }
-  /* The official Woven artwork includes a multicolour symbol; show its white wordmark. */
-  .vc-logo-wordmark-crop { position: relative; overflow: hidden; }
-  .vc-logo-wordmark-crop img { position: absolute; left: -22%; width: 122%; max-width: none; height: 100%; }
   .vc-logo-group > li.vc-logo-name-lockup { gap: 8px; }
   .vc-logo-name-lockup .vc-logo-artwork { width: 36px; height: 36px; flex: 0 0 36px; }
   .vc-logo-name-lockup img { width: 36px; height: 36px; flex: 0 0 36px; }

@@ -7,7 +7,7 @@ export const pastKeynoteSpeakers = published.keynotes;
 export interface VcLogoFirm {
   id: string;
   name: string;
-  logo: { src: string; width: number; height: number; monochrome?: boolean; whiteDetail?: boolean; wordmarkOnly?: boolean };
+  logo: { src: string; width: number; height: number; monochrome?: boolean; whiteDetail?: boolean; detailVariant?: 'antler' | 'woven-capital' };
   showName?: boolean;
 }
 
@@ -17,7 +17,7 @@ const availableVcFirms: VcLogoFirm[] = [...published.vcFirms, ...newYork.vcFirms
     ...firm.logo,
     monochrome: true,
     whiteDetail: ['draper-dragon', 'two-bear-capital'].includes(firm.id),
-    wordmarkOnly: firm.id === 'woven-capital',
+    detailVariant: firm.id === 'antler' ? 'antler' : firm.id === 'woven-capital' ? 'woven-capital' : undefined,
   },
 }));
 const firmsById = new Map(availableVcFirms.map(firm => [firm.id, firm]));

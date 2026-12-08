@@ -1,0 +1,41 @@
+---
+import antlerOriginal from '../../public/images/homepage-proof/vc-nyvs26-antler.svg?raw';
+import wovenOriginal from '../../public/images/homepage-proof/vc-nyvs26-woven-capital.svg?raw';
+
+interface Props {
+  variant: 'antler' | 'woven-capital';
+  label?: string;
+}
+
+const { variant, label } = Astro.props;
+const original = variant === 'antler' ? antlerOriginal : wovenOriginal;
+// These are fixed, locally reviewed source assets. Preserve their original path geometry.
+const paths = [...original.matchAll(/<path\b[^>]*\sd="([^"]+)"/g)].map(match => match[1]);
+if (paths.length !== 6) throw new Error(`Unexpected source artwork for ${variant}`);
+---
+
+<svg
+  class="vc-logo-svg"
+  data-vc-detail-logo={variant}
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={variant === 'antler' ? '47.9 292.1 973.8 234.9' : '0 0 266 37'}
+  width={variant === 'antler' ? 199 : 266}
+  height={variant === 'antler' ? 48 : 37}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+>
+  {variant === 'antler' && <rect x="47.9" y="292.1" width="233.9" height="234.9" fill="#000" />}
+  {paths.map((d, index) => <path
+    d={d}
+    fill="#fff"
+    stroke={variant === 'woven-capital' && index < 5 ? 'var(--vc-logo-surface, #1c2024)' : undefined}
+    stroke-width={variant === 'woven-capital' && index < 5 ? 1.1 : undefined}
+    stroke-linejoin={variant === 'woven-capital' && index < 5 ? 'round' : undefined}
+  />)}
+</svg>
+
+<style>
+  .vc-logo-svg { display: block; width: 180px; max-width: 100%; height: 60px; overflow: visible; }
+</style>

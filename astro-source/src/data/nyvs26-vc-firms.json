@@ -3,7 +3,7 @@
   "sourceUrl": "https://youngstartup.com/events/nyvs26/",
   "sourceBundle": "https://youngstartup.com/events/nyvs26/assets/index-U1Zzs1-g.js",
   "sourceBundleSha256": "a547678fa54b8523826b20601887d241f0e09aaa438212cf909cc9dc3cd85074",
-  "context": "Historical firms represented in the published NYVS26 investor roster. This is not a check-in record or a confirmation for any future edition. Logo assets are original company-site assets; the homepage renders every mark in white, preserving internal symbol detail through the selected presentation mode.",
+  "context": "Historical firms represented in the published NYVS26 investor roster. This is not a check-in record or a confirmation for any future edition. Logo assets are original company-site assets; the homepage uses white presentation with dark internal details where needed to preserve the complete symbol.",
   "vcFirms": [
     {
       "id": "notable-capital",

@@ -1,5 +1,11 @@
 # Verification record
 
+## Black Antler A and restored Woven symbol — 8 December 2026
+
+Antler now displays a pure black A within its white square. The original press asset's six paths are preserved, with a black backing beneath the compound square/A path. Woven's full symbol is restored: all five original symbol paths use white fill with narrow dark seams, followed by the original white wordmark. Its former crop is removed. These two SVGs are excluded from the general image filter so that their dark detail remains visible. Original occurrences have firm-name image labels; repeated occurrences remain decorative within the hidden copy group. The other 34 firms and all spacing values are unchanged.
+
+Astro diagnostics passed for 113 files with zero errors, warnings or hints. The build, 50-entry export and Worker build passed. Focused in-process requests returned HTTP 200 for both homepage routes and confirmed 36 unique firms, the exact original path geometry for both updated marks and both copies, the black Antler backing, five Woven separators, absence of the crop and all four labelled footer social icons. A static raster of the emitted SVG artwork was visually reviewed on the section's dark background. This is asset-level inspection, not rendered-browser or device acceptance. No broader functional suite was rerun for this local presentation correction.
+
 ## Clear VC heading separation, white logos and corporate gradients — 8 December 2026
 
 Separated “Trusted By Top VCs” from its logo rows with 56px desktop / 40px mobile spacing. Horizontal gaps are now 40px / 32px and row gaps are 32px / 28px, respectively. All 36 logos use white presentation. Antler now uses an official single-colour press asset; Draper Dragon and Two Bear Capital preserve their white detail through local threshold/screen treatment; Woven displays its original white wordmark without the multicolour symbol. Selected current-summit, investor-card and updates panels receive static charcoal/slate/teal gradients, disabled under high-contrast preferences and forced colours.
