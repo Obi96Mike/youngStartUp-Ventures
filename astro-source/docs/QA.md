@@ -1,5 +1,13 @@
 # Verification record
 
+## Scroll-triggered impact statistics — 8 December 2026
+
+The four homepage impact metrics now count from zero to their published totals over one second, once per page load. Each statistic starts independently at 40% visibility, preserving the second row's entrance on mobile. The large 25+ history figure stays static. Final totals are present in initial HTML and remain the single accessible value; changing numerals and width reserves are hidden from assistive technology. Plus signs retain their position. Reduced-motion preferences bypass the effect. Leaving the viewport, page visibility changes, blur and pagehide settle active counters without consuming unseen metrics. The About page retains static numbers.
+
+Astro diagnostics passed for 117 files with zero errors, warnings or hints. The standalone build, 50-entry export and Worker build passed, retaining 83 assets and verifying 172 inline-script CSP hashes. Nine in-memory controller scenarios passed: visibility threshold and easing/completion, per-metric entry, initial reduced motion, reduced-motion changes, page lifecycle, initially hidden tabs, viewport exit, unsupported APIs/invalid targets and duplicate initialization. A separate source review found no blocking lifecycle, layout or accessible-markup issue.
+
+Nine focused in-process Worker requests confirmed HTTP 200 on both home routes and `/about-us/`, all four exact targets and final formatted values, one accessible final value per metric, the loaded count-up controller and width-reservation styles, four photos, one internal About CTA, no added section buttons and all 36 VC firms. The About page excludes the animation controller and keeps the shared static statistics. Rendered-browser, device and assistive-technology acceptance remain pending. No full WCAG conformance or conversion improvement is claimed, and no broader functional suite was rerun for this isolated interaction.
+
 ## Visual About section and conference photographs — 8 December 2026
 
 Replaced the homepage's paragraph-heavy introduction with one editorial H2: a large red “25+” alongside “years connecting founders and investors.” Added the four exact published organisation statistics, thin dividers and four equally sized 4:3 conference photographs. The photo strip shows four frames on desktop and scrolls horizontally on smaller screens. Its focal crops were reviewed against the actual original photos. One internal About us CTA leads to the About page, which repeats the same shared data. The history/source metadata does not assert an unknown reporting period or unique-person methodology.

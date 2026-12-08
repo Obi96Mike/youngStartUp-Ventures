@@ -1,11 +1,24 @@
 ---
 import { organisationImpactStats } from '../data/organisation-impact';
+
+interface Props { animate?: boolean; }
+const { animate = false } = Astro.props;
 ---
 
-<dl class="impact-stats" aria-label="youngStartup Ventures published impact" data-organisation-impact>
+<dl class="impact-stats" aria-label="youngStartup Ventures published impact" data-organisation-impact data-impact-countup={animate ? '' : undefined}>
   {organisationImpactStats.map(stat => <div class="impact-stat" data-impact-stat={stat.id}>
     <dt>{stat.label}</dt>
-    <dd>{stat.value}<span class="impact-plus">{stat.suffix}</span></dd>
+    <dd>
+      {animate ? <>
+        <span class="sr-only">{stat.value}{stat.suffix}</span>
+        <span aria-hidden="true">
+          <span class="impact-number">
+            <span class="impact-number-reserve">{stat.value}</span>
+            <span class="impact-number-display" data-impact-number data-impact-target={Number(stat.value.replaceAll(',', ''))} data-impact-final={stat.value}>{stat.value}</span>
+          </span><span class="impact-plus">{stat.suffix}</span>
+        </span>
+      </> : <>{stat.value}<span class="impact-plus">{stat.suffix}</span></>}
+    </dd>
   </div>)}
 </dl>
 
@@ -15,6 +28,9 @@ import { organisationImpactStats } from '../data/organisation-impact';
   .impact-stat dt { grid-area: label; color: var(--impact-muted, var(--muted)); font-size: 1.0625rem; font-weight: 500; line-height: 1.4; }
   .impact-stat dd { grid-area: value; margin: 0; color: var(--impact-ink, var(--text)); font-size: clamp(2rem, 5vw, 5.5rem); font-size: clamp(2rem, 5cqw, 5.5rem); font-weight: 570; font-variant-numeric: lining-nums; line-height: 1.05; letter-spacing: -.065em; white-space: nowrap; }
   .impact-plus { color: var(--impact-accent, var(--accent)); font-size: .65em; vertical-align: .17em; margin-left: .03em; }
+  .impact-number { display: inline-grid; font-variant-numeric: lining-nums tabular-nums; vertical-align: baseline; }
+  .impact-number-reserve, .impact-number-display { grid-area: 1 / 1; text-align: right; }
+  .impact-number-reserve { visibility: hidden; }
   @media (max-width: 991px) {
     .impact-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; }
     .impact-stat dd { font-size: clamp(2rem, 7vw, 4.75rem); font-size: clamp(2rem, 7cqw, 4.75rem); }

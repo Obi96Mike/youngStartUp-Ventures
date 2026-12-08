@@ -18,7 +18,7 @@ const photos = [
       <span class="impact-heading-text">years connecting<br class="impact-heading-break" /> founders and investors.</span>
     </h2>
 
-    <div class="impact-metrics" data-home-enter><OrganisationImpactStats /></div>
+    <div class="impact-metrics"><OrganisationImpactStats animate /></div>
 
     <p class="sr-only" id="impact-photo-instructions">On smaller screens, scroll horizontally to explore the four conference photographs. When this area is focused, use the Left and Right Arrow keys.</p>
     <div class="impact-gallery" tabindex="0" role="region" aria-label="youngStartup conference photographs" aria-describedby="impact-photo-instructions" data-home-enter>
@@ -37,6 +37,10 @@ const photos = [
     </div>
   </div>
 </section>
+
+<script>
+  import '../scripts/impact-countup';
+</script>
 
 <style>
   .about-impact { --impact-ink: #111312; --impact-muted: #4d5456; --impact-line: #afb5b0; --impact-accent: #d70026; --focus: #8e1726; color-scheme: light; color: var(--impact-ink); background: #f3f1ec; padding-block: var(--home-compact-space, 80px); }
