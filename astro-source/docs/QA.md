@@ -1,5 +1,11 @@
 # Verification record
 
+## More space between VC logos and rows — 8 December 2026
+
+Increased horizontal logo gaps by 8px to 48px on desktop and 40px on mobile. Increased the gaps between the three rows by 8px to 40px on desktop and 36px on mobile. Logo sizes, ordering, title spacing, artwork, loop behavior and the photo gallery remain unchanged. Both repeated logo groups use the same gap variable for inter-item spacing and trailing padding, preserving the loop seam.
+
+The Astro production build, 50-entry export and Worker build passed with 87 assets and 174 verified inline-script CSP hashes. Fourteen focused in-process requests verified all four spacing values in delivered CSS, the shared trailing-gap rule, 36 VC firm records and nine gallery images on both home routes. Diff whitespace checks passed. No new interaction tests were added for this CSS-only adjustment. An independent read-only source review found no conflicting override or loop-seam risk. Rendered-browser acceptance remains unavailable.
+
 ## Equal-sized conference photographs — 8 December 2026
 
 Restored the owner's earlier preferred equal 4:3 photo treatment. All frames use the same width and height within each responsive breakpoint: approximately 427×320px desktop, 347×260px tablet and 293×220px mobile, with proportional reduction on narrower mobile viewports to fit the shared gutters. Source-dependent card widths were removed. Each original and duplicate now uses the same saved focal position and `object-fit: cover`; image files and intrinsic dimensions are unchanged. Continuous sliding, hover pause, keyboard behavior, gaps and loop duration are retained. No playback button was restored.
