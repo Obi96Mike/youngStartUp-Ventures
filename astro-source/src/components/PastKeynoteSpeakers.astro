@@ -34,7 +34,7 @@ const links = event ? summitLinks(event) : undefined;
 
 <style>
   .past-keynote-section { color: #111312; background: #f3f1ec; padding-block: clamp(68px, 7.3vw, 108px); color-scheme: light; scroll-margin-top: var(--site-header-offset); }
-  .past-keynote-container { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: clamp(24px, 4vw, 64px); }
+  .past-keynote-container { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
   .past-keynote-heading { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: end; margin-bottom: 44px; }
   .past-keynote-heading h2 { margin: 0; color: #111312; font-size: clamp(2.3rem, 4.15vw, 3.85rem); font-weight: 550; line-height: 1.1; letter-spacing: -.055em; }
   .past-keynote-heading p { max-width: 540px; margin: 0; color: #4d5456; font-size: 1.0625rem; line-height: 1.7; }

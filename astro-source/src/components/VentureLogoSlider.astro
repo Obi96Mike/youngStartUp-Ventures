@@ -87,9 +87,9 @@ const rows = Array.from({ length: 3 }, (_, row) =>
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
-    max-width: 1440px;
+    max-width: var(--page-shell-max, 1440px);
     margin-inline: auto;
-    padding-inline: clamp(24px, 4vw, 64px);
+    padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px));
   }
 
   .vc-logo-header { margin-bottom: 32px; }
@@ -157,7 +157,7 @@ const rows = Array.from({ length: 3 }, (_, row) =>
     object-fit: contain;
   }
 
-  /* Two equal groups include their own trailing gap, so each loop is exact. */
+  /* Equal groups include their trailing gap and each fills at least one viewport. */
   .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-viewport {
     overflow: hidden;
   }
@@ -171,10 +171,14 @@ const rows = Array.from({ length: 3 }, (_, row) =>
   .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-copy { display: flex; }
 
   .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-track {
+    min-width: 200%;
     animation: vc-logo-drift 48s linear infinite;
     animation-play-state: paused;
     will-change: transform;
   }
+
+  .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-group,
+  .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-group > li { flex-grow: 1; }
 
   .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-row:nth-child(2) .vc-logo-track {
     animation-duration: 54s;
@@ -217,7 +221,7 @@ const rows = Array.from({ length: 3 }, (_, row) =>
       --vc-logo-gap: 16px;
       padding-block: 56px;
     }
-    .vc-logo-inner { padding-inline: 20px; }
+    .vc-logo-inner { padding-inline: var(--page-gutter, 20px); }
     .vc-logo-header { margin-bottom: 24px; }
     .vc-logo-viewport { gap: 12px; }
     .vc-logo-group > li { height: 92px; padding-inline: 8px; }
@@ -232,10 +236,13 @@ const rows = Array.from({ length: 3 }, (_, row) =>
       overflow: visible;
     }
     .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-track {
+      min-width: 0;
       animation: none;
       transform: none;
       will-change: auto;
     }
     .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-copy { display: none; }
+    .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-group,
+    .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-group > li { flex-grow: 0; }
   }
 </style>

@@ -82,7 +82,7 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
   .summit-menu-panel .summit-menu-footer a { text-decoration: underline; min-height: 44px; font-size: .875rem; }
   .mobile-event-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin: -6px 0 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
   .mobile-menu .mobile-event-links a { font-size: 1rem; min-height: 44px; padding: 8px 0; color: var(--soft); }
-  .no-script-navigation { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 12px 20px; border-top: 1px solid var(--line); }
+  .no-script-navigation { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 12px var(--page-gutter, 20px); border-top: 1px solid var(--line); }
   .no-script-navigation a { display: inline-flex; align-items: center; min-height: 44px; }
   @media(min-width: 1101px) { .no-script-navigation { display: none; } }
   @media(max-width: 520px) {

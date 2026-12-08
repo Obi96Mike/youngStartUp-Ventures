@@ -182,11 +182,11 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
   .testimonial-video summary { cursor: pointer; padding: .8rem 0; font-size: .9375rem; min-height: 44px; }
   .testimonial-transcript { white-space: pre-line; color: var(--soft); font-size: .9375rem; }
   .testimonials-carousel-ready .testimonials-list { display: block; }
-  .testimonials-carousel-ready .testimonials-list > li { max-width: 1080px; min-height: 270px; margin-inline: auto; padding-top: 32px; }
+  .testimonials-carousel-ready .testimonials-list > li { max-width: 1080px; min-height: 270px; margin-inline: var(--testimonial-inline-margin, auto); padding-top: 32px; }
   .testimonials-carousel-ready .testimonial blockquote p,
   .testimonials-carousel-ready .testimonial-summary { max-width: 960px; font-size: clamp(1.75rem, 3.4vw, 3rem); line-height: 1.35; letter-spacing: -.035em; margin-bottom: 32px; }
   .testimonials-carousel-ready .testimonial-attribution strong { font-size: 1.125rem; }
-  .testimonial-carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1080px; margin: 28px auto 0; }
+  .testimonial-carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1080px; margin: 28px 0 0; margin-inline: var(--testimonial-inline-margin, auto); }
   .testimonial-carousel-controls .button { min-height: 44px; min-width: 112px; padding: 10px 18px; border-color: #aeb5ab; color: #f3f1ec; font-size: 1rem; }
   .testimonial-carousel-controls .button:hover { border-color: #f3f1ec; background: #111312; }
   .testimonial-carousel-position { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--soft); white-space: nowrap; }

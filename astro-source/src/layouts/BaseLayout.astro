@@ -7,8 +7,8 @@ import Consent from '../components/Consent.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getBreadcrumbs } from '../data/breadcrumbs';
 import { brand, isSiteLive } from '../data/site';
-interface Props { title: string; description: string; image?: string; noindex?: boolean; schema?: Record<string, unknown> | Record<string, unknown>[]; canonicalPath?: string; hideBreadcrumbs?: boolean; }
-const { title, description, image = '/og-image.png', noindex = false, schema, canonicalPath, hideBreadcrumbs = false } = Astro.props;
+interface Props { title: string; description: string; image?: string; noindex?: boolean; schema?: Record<string, unknown> | Record<string, unknown>[]; canonicalPath?: string; hideBreadcrumbs?: boolean; wideHomepage?: boolean; }
+const { title, description, image = '/og-image.png', noindex = false, schema, canonicalPath, hideBreadcrumbs = false, wideHomepage = false } = Astro.props;
 const fullTitle = title.includes('youngStartup') ? title : `${title} | youngStartup Ventures`;
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, brand.site).href;
 const imageUrl = new URL(image, brand.site).href;
@@ -42,7 +42,7 @@ const jsonLd = JSON.stringify(schemas.length === 1 ? schemas[0] : schemas).repla
     <script type="application/ld+json" set:html={jsonLd} />
     <slot name="head" />
   </head>
-  <body>
+  <body class:list={{ 'home-page-wide': wideHomepage }}>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <Header />
     <main id="main-content" tabindex="-1"><Breadcrumbs items={breadcrumbs} /><slot /></main>

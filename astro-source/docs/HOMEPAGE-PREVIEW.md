@@ -15,6 +15,12 @@ The proposal introduces:
 
 The proposed order is hero, VC trust section, YSV introduction, current and past summits, benefits, audience paths, startup participation, past keynotes and current-speaker link, testimonials, FAQs, updates, footer. The preview's update action links to the existing summit update form; it does not create another form instance.
 
+## Shared homepage alignment
+
+Both home routes opt into `wideHomepage` in BaseLayout. This sets one inherited outer width and side gutter for the header logo, hero content, VC heading and rows, main content containers, testimonial heading, preview-only summit/keynote sections and footer. The outer containers use the available page width. The gutter is `clamp(1.5rem, 4vw, 6rem)`, with `1.25rem` at viewport widths up to 600px. At standard font settings, this is 20px at 390px, about 31px at 768px, 58px at 1440px, 77px at 1920px and 96px at 2560px.
+
+Video and section backgrounds span the page. Paragraphs keep readable maximum widths, including explicit 640px caps on benefit answers and closing copy. The testimonial quote and its controls align to the shared left edge while retaining their narrower reading widths. Internal card padding remains part of each card's layout. Other page types retain their existing container defaults through CSS variable fallbacks.
+
 ## Source evidence and assets
 
 The official corporate homepage explicitly publishes both **TRUSTED BY TOP VCS** and **PAST KEYNOTE SPEAKERS**. Its public application bundle was read as text to locate the exact original asset references. Fetched JavaScript was never executed.
@@ -35,7 +41,7 @@ The current-event speaker link leads to `/events/vsw27/speakers/` while that edi
 
 ## Slider and accessibility behavior
 
-The 18 original logos are server-rendered in three lists of six. Each list has an equal-width visual copy, hidden from assistive technology, to create a continuous loop without a reset jump. The middle row moves in the opposite direction; row loops take 48, 54 and 50 seconds. Original lists remain the only accessible copies, with firm-name image alternatives. The section has no Previous/Next buttons or visible pause control.
+The 18 original logos are server-rendered in three lists of six. Each list has an equal-width visual copy, hidden from assistive technology, to create a continuous loop without a reset jump. Each animated track is at least twice its viewport width; its two groups and their logo cells grow equally, so wider screens do not expose an empty segment. Reduced-motion mode resets that sizing along with animation. The middle row moves in the opposite direction; row loops take 48, 54 and 50 seconds. Original lists remain the only accessible copies, with firm-name image alternatives. The section has no Previous/Next buttons or visible pause control.
 
 Movement pauses on hover or keyboard focus, when the section is offscreen, or while the page is hidden. Touch gives the logo area focus and pauses it. Escape stops motion persistently and exposes native horizontal scrolling; Enter resumes automatic movement after focus leaves the area. Reduced-motion preferences and no-JavaScript mode expose all original logos through native horizontal scrolling, with duplicates hidden. Screen-reader instructions reflect the current mode. Browser/device and assistive-technology review remain pending, so these measures are not a full WCAG conformance claim.
 

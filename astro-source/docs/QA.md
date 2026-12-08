@@ -1,5 +1,13 @@
 # Verification record
 
+## Shared wide homepage alignment — 8 December 2026
+
+Aligned the header logo, hero, VC section, main section containers and footer to one responsive gutter on `/` and `/homepage-preview/`. Containers now use the available page width; testimonial quotations and controls start at the same left edge while keeping their reading-width caps. Benefit answers and closing paragraphs are capped at 640px. The no-script header navigation also uses the shared gutter.
+
+Source review verified shared left gutters of 20, 30.72, 57.6, 76.8 and 96px at viewport widths of 390, 768, 1440, 1920 and 2560px, assuming a 16px root and excluding scrollbar width. Both equal marquee groups grow to at least one viewport each; the track's 200% minimum and equal flex growth prevent empty loops on wider screens, with sizing reset for reduced motion.
+
+Astro diagnostics passed for 112 files with zero errors, warnings or hints. Final build and the 137-request Worker validation passed. Export contains 50 page/endpoint entries, 64 assets and 170 verified inline-script CSP hashes. Focused in-process checks verified that only the two home routes enable the wide layout and that both retain the exact VC heading, 18 original logos and three rows without the removed subtitle or Previous/Next controls. Other pages retain existing layout fallbacks. Rendered browser/device verification remains pending.
+
 ## Automatic VC logo rows and heading-only copy — 8 December 2026
 
 Replaced the manual Previous/Next slider with three continuous CSS loops on both home routes. Removed the supporting sentence so the only visible descriptive copy is “Trusted by top VCs”. All 18 source logos are preserved; repeated groups are hidden from assistive technology. Hover/focus, visibility and reduced-motion states control animation, with a persistent Escape stop and native horizontal browsing fallback.
