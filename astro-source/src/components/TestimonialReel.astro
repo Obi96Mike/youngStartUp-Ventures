@@ -20,7 +20,6 @@ const Card = externalStory ? 'a' : 'article';
     {story.poster && <img class="story-reel-image" src={story.poster} alt="" loading="lazy" decoding="async" width="720" height="1280" />}
     <span class="story-reel-shade" aria-hidden="true"></span>
     {story.sample && <span class="story-sample-label">Video template</span>}
-    <span class="story-reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25"><path d="m8 4 12 8-12 8Z" fill="currentColor"/></svg></span>
   </div> : <div class="story-reel-panel story-reel-copy">
     {record.text.kind === 'excerpt'
       ? <svg class="story-quote-mark" viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path d="M0 13C0 6 4 2 11 0l2 4C8 6 6 8 6 11h7v13H0Zm18 0C18 6 22 2 29 0l2 4c-5 2-7 4-7 7h7v13H18Z" fill="currentColor"/></svg>
@@ -38,15 +37,14 @@ const Card = externalStory ? 'a' : 'article';
       <p class="story-company">{story.company}</p>
       {story.sample && <p class="story-profile-note">Sample profile</p>}
     </div>
-    {externalStory && <svg class="story-external-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>}
   </div>
   {externalStory && !story.hasVideo && <span class="sr-only">Original testimonial (opens in a new tab)</span>}
 </Card>
 
 <style>
-  .story-reel { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 416px; color: #fff; text-decoration: none; border-radius: 16px; }
-  .story-reel-panel { position: relative; isolation: isolate; flex: 1 0 auto; min-height: 320px; overflow: hidden; border-radius: 16px; border: 1px solid rgb(255 255 255 / 20%); background: radial-gradient(ellipse at 100% 0, rgb(131 31 58 / 40%), transparent 70%), linear-gradient(150deg, #24151d, #100e14); box-shadow: 0 12px 35px rgb(0 0 0 / 12%); transition: border-color .2s, box-shadow .2s; }
-  .story-reel-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 24px; }
+  .story-reel { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 416px; overflow: hidden; color: #fff; text-decoration: none; border: 1px solid rgb(255 255 255 / 20%); border-radius: 16px; background: radial-gradient(ellipse at 100% 0, rgb(131 31 58 / 40%), transparent 70%), linear-gradient(150deg, #24151d, #100e14); box-shadow: 0 12px 35px rgb(0 0 0 / 12%); transition: border-color .2s, box-shadow .2s; }
+  .story-reel-panel { position: relative; isolation: isolate; flex: 1 0 auto; min-height: 280px; overflow: hidden; }
+  .story-reel-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 28px 28px 24px; }
   .story-quote-mark { flex-shrink: 0; color: #ee7994; margin-bottom: 20px; }
   .story-summary-label { margin-bottom: 20px; font-size: var(--type-meta); font-weight: 500; line-height: 1.5; color: #f1adc0; }
   .story-reel-quote { margin: 0; padding: 0; border: 0; }
@@ -56,8 +54,7 @@ const Card = externalStory ? 'a' : 'article';
   .story-reel-image { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: 50% 40%; transition: transform .5s cubic-bezier(.2,.65,.3,1); }
   .story-reel-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(3 7 12 / 10%), transparent 40%, rgb(14 7 13 / 50%) 100%); }
   .story-sample-label { position: absolute; z-index: 2; top: 16px; right: 16px; font-size: var(--type-meta); line-height: 1.4; color: #fff; padding: 6px 8px; background: rgb(6 10 16 / 80%); border: 1px solid rgb(255 255 255 / 30%); border-radius: 4px; }
-  .story-reel-play { display: grid; place-items: center; position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 68px; height: 68px; border-radius: 50%; color: #fff; background: rgb(255 255 255 / 16%); border: 1px solid rgb(255 255 255 / 85%); backdrop-filter: blur(8px); padding-left: 3px; box-shadow: 0 5px 35px rgb(0 0 0 / 20%); transition: background .2s, transform .2s; }
-  .story-reel-attribution { display: flex; align-items: center; gap: 14px; min-height: 96px; padding: 20px 4px 4px; }
+  .story-reel-attribution { display: flex; align-items: center; gap: 14px; min-height: 96px; margin: 0 28px 24px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / 16%); }
   .story-profile-picture { display: grid; place-items: center; width: 52px; height: 52px; flex: 0 0 52px; border-radius: 50%; overflow: hidden; color: #ffe6ec; border: 1px solid #b46b7f; background: linear-gradient(135deg, #6a2540, #252337); font-size: var(--type-body); font-weight: 600; }
   .story-profile-picture img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
   .story-profile-picture--company { background: #fff; }
@@ -66,15 +63,13 @@ const Card = externalStory ? 'a' : 'article';
   .story-profile-text h3 { display: block; margin: 0; font-size: var(--type-body); line-height: 1.4; letter-spacing: normal; font-weight: 600; color: #fff; text-wrap: initial; }
   .story-company { display: block; margin: 3px 0 0; font-size: var(--type-label); line-height: 1.5; color: #dfcdd6; }
   .story-profile-note { margin: 3px 0 0; font-size: var(--type-meta); line-height: 1.5; color: #d3aebd; }
-  .story-external-mark { flex: 0 0 20px; margin-left: auto; color: #ffc1d1; }
-  .story-reel--linked:hover .story-reel-panel { border-color: #e188a0; box-shadow: 0 14px 40px rgb(0 0 0 / 24%); }
+  .story-reel--linked:hover { border-color: #e188a0; box-shadow: 0 14px 40px rgb(0 0 0 / 24%); }
   .story-reel--linked:hover .story-reel-image { transform: scale(1.035); }
-  .story-reel--linked:hover .story-reel-play { background: #d9163f; border-color: #ff95ac; transform: translate(-50%, -50%) scale(1.07); }
   .story-reel:focus-visible { outline: 3px solid #ffb4c1; outline-offset: 5px; }
   @media (max-width: 700px) {
-    .story-reel-panel { border-radius: 13px; }
+    .story-reel { border-radius: 13px; }
     .story-reel-copy { padding: 20px; }
-    .story-reel-attribution { gap: 12px; padding-inline: 0; }
+    .story-reel-attribution { gap: 12px; margin-inline: 20px; margin-bottom: 20px; }
   }
-  @media (prefers-reduced-motion: reduce) { .story-reel-panel, .story-reel-image, .story-reel-play { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .story-reel, .story-reel-image { transition: none; } }
 </style>

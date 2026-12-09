@@ -39,7 +39,7 @@ const intro = 'Bring your startup into the venture community. Connect with inves
           {featuredEvent.heroLogo && <img class="hero-featured-logo" src={featuredEvent.heroLogo.src} alt="" width={featuredEvent.heroLogo.width} height={featuredEvent.heroLogo.height} decoding="async" />}
           <div class="hero-featured-copy">
             <p class="hero-featured-name"><a href={featuredLinks.overview}>{featuredEvent.name}</a></p>
-            <p class="hero-featured-facts"><span>{featuredEvent.dates}</span><span>{featuredEvent.venue} · {featuredEvent.navigationLocation ?? featuredEvent.city}</span></p>
+            <p class="hero-featured-facts"><span>{featuredEvent.dates}</span><span class="hero-featured-location">{featuredEvent.venue}{' '}<span class="hero-featured-city">· {featuredEvent.navigationLocation ?? featuredEvent.city}</span></span></p>
           </div>
         </div>
         <div class="hero-featured-action"><SummitCountdown event={featuredEvent} /></div>
@@ -77,17 +77,23 @@ const intro = 'Bring your startup into the venture community. Connect with inves
   .hero-video-toggle { position: absolute; right: var(--page-gutter, clamp(24px, 5vw, 88px)); bottom: var(--home-copy-gap, 22px); z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; min-height: 44px; border: 1px solid #8e958f; border-radius: 2px; color: #f3f1ec; background: rgb(17 19 18 / 70%); font-size: var(--type-control); line-height: 1.3; white-space: nowrap; }
   .hero-video-toggle:hover { background: #282d33; border-color: #f3f1ec; }
   .event-hero-countdown { margin-top: 12px; max-width: 360px; }
-  .hero-featured-summit { display: grid; grid-template-columns: minmax(0,1fr) minmax(280px,360px); align-items: center; gap: 24px 40px; max-width: 1050px; border-top: 1px solid #a6aaa5; padding-top: var(--home-copy-gap, 22px); margin-top: var(--home-content-gap, 36px); }
+  .hero-featured-summit { display: grid; grid-template-columns: minmax(0,1fr) 18rem; align-items: center; gap: 24px 32px; max-width: 1160px; border-top: 1px solid #a6aaa5; padding-top: var(--home-copy-gap, 22px); margin-top: var(--home-content-gap, 36px); }
   .hero-featured-details, .hero-featured-copy { min-width: 0; }
   .hero-featured-details-with-logo { display: grid; grid-template-columns: 12rem minmax(0,1fr); align-items: center; gap: var(--home-copy-gap, 24px); }
   .hero-featured-logo { display: block; width: 12rem; max-width: 100%; height: auto; }
   .hero-featured-name { margin: 0 0 7px; font-size: var(--type-subhead); font-weight: 600; line-height: 1.4; letter-spacing: -.02em; }
   .hero-featured-name a { text-decoration: none; }
   .hero-featured-name a:hover { text-decoration: underline; }
-  .hero-featured-facts { display: flex; flex-wrap: wrap; gap: 3px 20px; font-size: var(--type-body); line-height: 1.6; margin: 0; }
+  .hero-featured-facts { display: grid; gap: 3px; font-size: var(--type-body); line-height: 1.6; margin: 0; }
+  .hero-featured-city { white-space: nowrap; }
   .hero-featured-action { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
   .hero-featured-action :global(.summit-countdown) { width: 100%; max-width: 360px; }
-  @media(max-width: 1100px) { .hero-featured-summit { grid-template-columns: 1fr; gap: var(--home-copy-gap, 24px); } }
+  @media(min-width: 901px) {
+    .summit-hero-home .summit-hero-content { justify-content: flex-end; }
+    .hero-featured-details-with-logo { grid-template-columns: 20rem minmax(0,1fr); }
+    .hero-featured-logo { width: 20rem; }
+  }
+  @media(max-width: 1200px) { .hero-featured-summit { grid-template-columns: 1fr; gap: var(--home-copy-gap, 24px); } }
   @media(max-width: 760px) { .hero-featured-summit { grid-template-columns: 1fr; gap: 12px; margin-top: var(--home-content-gap, 28px); padding-top: var(--home-copy-gap, 20px); } .hero-featured-action { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; } .hero-featured-facts { flex-direction: column; } }
   @media(max-width: 600px) { .hero-featured-details-with-logo { grid-template-columns: minmax(0,1fr); gap: 1rem; } .hero-featured-logo { width: 11rem; } }
   @media(min-width: 1700px) { .summit-hero-content { max-width: none; padding-inline: var(--page-gutter, 7vw); } .hero-video-toggle { right: var(--page-gutter, 7vw); } }

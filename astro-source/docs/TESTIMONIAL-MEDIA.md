@@ -1,20 +1,20 @@
 # Testimonial photos, video and social posts
 
-The editorial feed keeps `schemaVersion: 1`. Types and validation live in `src/lib/testimonials.ts`. The collection currently contains **20 stories**: 16 attributed accounts from published YSV pages, three supplied LinkedIn accounts and one supplied organiser video with an explicitly labelled sample profile. Ten records contain checked excerpts and ten contain editorial summaries. Synthetic media examples remain confined to tests.
+The editorial feed keeps `schemaVersion: 1`. Types and validation live in `src/lib/testimonials.ts`. The collection currently contains **20 stories**: 16 attributed accounts from published YSV pages, three supplied LinkedIn accounts and one supplied organiser video with an explicitly labelled sample profile. Nineteen records contain checked direct excerpts; only the nonpersonal organiser-video template retains a stored summary. Synthetic media examples remain confined to tests.
 
 ## Current cards and links
 
-The homepage presents text-first cards in a horizontal slider, with a red-to-near-black section background. Each text card shows the **complete stored testimonial**, followed by a circular verified portrait or initials, the person's name and the published company or affiliation. Cards grow to fit the text. LinkedIn accounts use this same layout; their post photographs do not fill the card. Text and attribution use the site's shared typography scale.
+The homepage presents text-first cards in a horizontal slider, with a red-to-near-black section background. Each unified card contains the **complete stored testimonial**, followed by a circular verified portrait or initials, the person's name and the published company or affiliation, all within the same bordered surface. Cards grow to fit the text. LinkedIn accounts use this same layout; their post photographs do not fill the card. Text and attribution use the site's shared typography scale.
 
 Checked excerpts use quotation semantics. Editorial summaries remain unquoted and must be visibly distinguishable from a person's exact words. The user's **380-character** reference, excluding decorative quotation marks, guides the current editorial selection; it is not a runtime truncation or line-clamp rule. A short authentic quote stays short. Existing curated ellipses remain source excerpts, rather than evidence of a hidden full account in this interface.
 
 | Card type | Visible content | Activation |
 | --- | --- | --- |
-| Ordinary YSV text account | Full excerpt or summary, then circular portrait/initials, name and company | Noninteractive article; no text dialog or implied click target |
+| Ordinary YSV text account | Full direct testimonial, then circular portrait/initials, name and company within one card | Noninteractive article; no text dialog or implied click target |
 | External social account | The same full-text and attribution layout | Native link directly to the reviewed original post in a new tab |
-| YouTube or local video | Poster with a play icon, then circular profile/initials, name and company | Native link directly to the original video or local media file in a new tab |
+| YouTube or local video | Clickable poster, then circular profile/initials, name and company within one card | Native link directly to the original video or local media file in a new tab |
 
-Provider names and logos do not label the card fronts. Linked cards have accessible names identifying the original destination and the new tab. There are no intermediate story dialogs, inline players, provider widgets, social SDKs or automatic video playback. Video links take visitors to the actual source player; they do not expand the card or change the slider's height. No “Watch” or “Read” caption accompanies the play icon.
+Provider names and logos do not label the card fronts. Linked cards have accessible names identifying the original destination and the new tab. There are no intermediate story dialogs, inline players, provider widgets, social SDKs or automatic video playback. Video links take visitors to the actual source player; they do not expand the card or change the slider's height. No visible play icon, “Watch” or “Read” caption appears on these cards.
 
 A video's stored editorial summary and source metadata remain in the feed, but its card shows the poster and attribution only. The current video is a working **Video template**, using organiser footage. The user explicitly authorized the fictional **Alex Morgan, Founder & CEO, Northstar AI** profile stored separately in `sampleProfile`. Both **Video template** and **Sample profile** remain visible. No personal quote is attributed to that identity, and the actual event title, publisher and video metadata remain unchanged.
 
@@ -24,7 +24,7 @@ The directory reuses the same card structure in a responsive grid and retains se
 
 The homepage accepts up to **24 records**, including accounts without a portrait. All 20 current records are eligible: the original 13 YSV text accounts, three added YSV accounts, the three supplied social accounts, then the video template. The video has priority **1000**, so it stays last. Lower priority values sort first within the collection.
 
-The slider advances every **12 seconds** and exposes **Pause / Play**, Previous and Next controls. It pauses for reading and interaction: pointer hover temporarily blocks movement, while focus, pointer interaction, wheel input, arrow-key use and manual navigation stop automatic progression until Play is chosen. Movement also pauses when the slider is offscreen or the page is hidden, including while the visitor views an external video in another tab. Reduced-motion preferences are respected. Swipe, horizontal scrolling and manual controls remain available.
+The slider moves continuously at **8 pixels per second**, more slowly than the VC logo rows. There is no Play/Pause button. Previous and Next controls and native swiping remain available. Hover and keyboard focus pause movement; touch or manual navigation gives a 20-second reading pause. Escape stops movement persistently, and Enter on the slider allows it to resume after focus leaves. It also pauses offscreen, in a hidden tab and with a reduced-motion preference. At either end the row rests for four seconds, then reverses gently without duplicated interactive cards. The full-width section heading appears above the row.
 
 ## Authentic profile images
 
@@ -44,7 +44,7 @@ The user supplied Dan Burstein's complete **380-character, 56-word** testimonial
 
 Dan's real portrait comes from [Millennium's named biography](https://mtvlp.com/2024/12/31/daniel-burstein/), which directly publishes [the photograph](https://mtvlp.com/wp-content/uploads/2024/07/team_burstein-2.jpg). The unchanged local JPEG is **333 × 500**, **139,066 bytes**. His published collection remains `vsw27`; publication does not establish an attended edition or date.
 
-The three added accounts are **Cora Leibig — Chromatic 3D Materials**, **Daniel Ellis — InRoad Ventures**, and **Samantha Scott — Junebrain**. Official YSV testimonial and startup pages verify their attribution and source meaning. They use original editorial summaries, null unverified roles/dates and initials where no portrait has been checked. Six existing summaries were clarified from their official sources, while every exact excerpt stayed unchanged. The exact main testimonials URL returned a JavaScript shell to the web opener and HTTP 403 to an ordinary request; this is a sourced selection from accessible official collections, not a verified complete import of that main page. See [the expansion provenance](sources/testimonial-expansion-2026-12-09.json).
+The three added accounts are **Cora Leibig — Chromatic 3D Materials**, **Daniel Ellis — InRoad Ventures**, and **Samantha Scott — Junebrain**. Official YSV testimonial and startup pages verify their attribution and source meaning. They now use their original verified words, with unverified roles/dates kept null and initials where no portrait has been checked. Nine former third-person summaries were replaced with direct wording, and Stephen McKay and Mary Lincoln Campbell were expanded to their full published accounts. Exact originals, chosen excerpts and hashes appear in [the verbatim-source check](sources/testimonial-verbatim-2026-12-09.json), which supersedes the earlier summary copy. The exact main testimonials URL returned a JavaScript shell to the web opener and HTTP 403 to an ordinary request; this is a sourced selection from accessible official collections, not a verified complete import of that main page. See [the expansion provenance](sources/testimonial-expansion-2026-12-09.json).
 
 ## Media data contract
 
@@ -66,7 +66,7 @@ Supported social providers are `linkedin`, `instagram`, `facebook`, `vimeo` and 
 ## Add or update a story
 
 1. Match the real author, organisation and wording against the original source. Add its exact URL to `sourceCollections`, with a check date. A company post stays attributed to the company if no individual author is established.
-2. Use `excerpt` only for checked source words within the applicable allowance; otherwise write an explicitly identified original summary. Do not infer an attended edition, role, result or participant release.
+2. Use `excerpt` for verified speaker words from the original YSV account or an appropriately bounded external quotation. Do not publish a third-person paraphrase as the testimonial or invent first-person wording. Do not infer an attended edition, role, result or participant release.
 3. Preserve the complete approved body in `text.body`. Hooks remain separate editorial metadata. Add a verified portrait or retain `null`; never substitute an unidentified face.
 4. Add one valid media choice, publication state, relevant placements, priority and truthful reuse evidence. Keep video after the text accounts. New stories are drafts until their content and sources have been checked.
 5. Run the focused contract tests and review the final name/company/text association. A future individual video should replace the sample with its actual speaker, company and source, not reinterpret the organiser footage as a personal endorsement.
@@ -75,7 +75,7 @@ Supported social providers are `linkedin`, `instagram`, `facebook`, `vimeo` and 
 node --test tests/testimonials.test.ts
 ```
 
-The existing checks cover the collection's counts and order, original attributions, quotation allowance, Dan's exact supplied-text exception, safe media fields, nonblank hooks and allowed fit values. Current featured bodies fit within the 380-character editorial reference; the renderer still displays each stored body in full.
+The existing checks cover the collection's counts and order, original attributions, checked verbatim wording, bounded social excerpts, Dan's exact supplied text, safe media fields, nonblank hooks and allowed fit values. Current featured bodies fit within the 380-character editorial reference; the renderer still displays each stored body in full.
 
 ## Supplied Venture Summit West video
 
@@ -94,4 +94,4 @@ The user supplied [this YouTube Short](https://www.youtube.com/shorts/PM2013qxtw
 | Local poster | `/images/testimonials/vsw26-youtube-short.jpg`; unchanged JPEG, 1280 × 720, 44,053 bytes |
 | Treatment | Labelled Video template / Sample profile using organiser footage; no real person is identified as its testimonial speaker |
 
-The thumbnail contains a portrait montage inside a wider frame; the video itself is portrait. The record is homepage-only at priority **1000**. Its stored summary and **Your next connection starts here.** editorial hook remain metadata; the card displays the poster, play icon and visibly labelled illustrative profile.
+The thumbnail contains a portrait montage inside a wider frame; the video itself is portrait. The record is homepage-only at priority **1000**. Its stored summary and **Your next connection starts here.** editorial hook remain metadata; the card displays a clickable poster and visibly labelled illustrative profile without a play overlay.

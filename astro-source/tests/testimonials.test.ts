@@ -22,6 +22,7 @@ const linkedInRecordIds = [
   'ysv-t-fiercely-linkedin-nyvs26',
 ];
 const suppliedDanQuote = JSON.parse(readFileSync(new URL('../docs/sources/dan-burstein-user-supplied-quote.json', import.meta.url), 'utf8'));
+const verifiedWording = JSON.parse(readFileSync(new URL('../docs/sources/testimonial-verbatim-2026-12-09.json', import.meta.url), 'utf8'));
 const suppliedDanQuoteHash = '4438ce0264ac2cb2c55d5f2e6e09b0a7e34a9bf6545dc0ca48a9603c9295a149';
 
 /** Only the exact quote supplied in chat qualifies; approval alone is insufficient. */
@@ -43,8 +44,8 @@ test('seed preserves the 13 original attributions with three added YSV accounts,
   assert.equal(personal.length, 19);
   assert.equal(feed.records.length, 20);
   assert.equal(new Set(feed.records.map(record => record.personId)).size, 20);
-  assert.equal(feed.records.filter(record => record.sourcePageEventId === 'vsw27').length, 9);
-  assert.equal(feed.records.filter(record => record.sourcePageEventId === 'nyvs25').length, 7);
+  assert.equal(feed.records.filter(record => record.sourcePageEventId === 'vsw27').length, 8);
+  assert.equal(feed.records.filter(record => record.sourcePageEventId === 'nyvs25').length, 8);
   assert.ok(originalAccounts.every(record => record.experienceEventId === null && record.experienceDate === null));
   assert.ok(originalAccounts.every(record => record.roleAsPublished === null));
   assert.ok(originalAccounts.filter(record => record.personId !== 'dan-burstein').every(record => record.permissionRecord === null));
@@ -58,14 +59,19 @@ test('seed preserves the 13 original attributions with three added YSV accounts,
   assert.equal(companyPost?.personId, 'fiercely-company');
 });
 
-test('externally retrieved quotes remain within the curated word allowance per source', () => {
-  for (const source of feed.sourceCollections) {
-    const words = feed.records.filter(record => record.sourcePageEventId === source.id && record.text.kind === 'excerpt' && !isExactUserSuppliedDanQuote(record))
-      .flatMap(record => record.text.body.trim().split(/\s+/));
-    assert.ok(words.length <= 25, `${source.id} has ${words.length} verbatim words`);
+test('YSV testimonials retain verified source words and social excerpts keep their source links', () => {
+  for (const evidence of verifiedWording.records) {
+    const record = feed.records.find(item => item.id === evidence.recordId);
+    assert.ok(record, evidence.recordId);
+    assert.equal(record.text.kind, 'excerpt');
+    assert.equal(record.displayName, evidence.displayName);
+    assert.equal(record.organisationAsPublished, evidence.organisationAsPublished);
+    assert.equal(record.text.body, evidence.chosenBody);
+    assert.ok(evidence.exactOriginalSourceBody.includes(record.text.body), evidence.recordId);
+    assert.equal(createHash('sha256').update(record.text.body).digest('hex'), evidence.chosenBodySha256);
   }
-  assert.equal(originalAccounts.filter(record => record.text.kind === 'excerpt').length, 7);
-  assert.equal(originalAccounts.filter(record => record.text.kind === 'summary').length, 6);
+  assert.equal(originalAccounts.filter(record => record.text.kind === 'excerpt').length, 13);
+  assert.equal(originalAccounts.filter(record => record.text.kind === 'summary').length, 0);
   const linkedInSources = new Set<string>();
   for (const id of linkedInRecordIds) {
     const record = feed.records.find(item => item.id === id);
@@ -80,8 +86,8 @@ test('externally retrieved quotes remain within the curated word allowance per s
     linkedInSources.add(source.url);
   }
   assert.equal(linkedInSources.size, 3);
-  assert.equal(feed.records.filter(record => record.text.kind === 'excerpt').length, 10);
-  assert.equal(feed.records.filter(record => record.text.kind === 'summary').length, 10);
+  assert.equal(feed.records.filter(record => record.text.kind === 'excerpt').length, 19);
+  assert.equal(feed.records.filter(record => record.text.kind === 'summary').length, 1);
 });
 
 test('the exact user-supplied Dan quote has a record-specific, evidenced budget exception', () => {
@@ -162,7 +168,7 @@ test('filters combine search, editorial audience, topic and published collection
   assert.equal(index.filter(entry => matchesTestimonial(entry, { ...filters, collection: 'nyvs25' })).length, 0);
   assert.equal(index.filter(entry => matchesTestimonial(entry, { query: 'no matching person' })).length, 0);
   assert.equal(index.filter(entry => matchesTestimonial(entry, { query: '   ', audience: '', theme: '', collection: '' })).length, 20);
-  assert.equal(index.filter(entry => matchesTestimonial(entry, { collection: 'nyvs25' })).length, 7);
+  assert.equal(index.filter(entry => matchesTestimonial(entry, { collection: 'nyvs25' })).length, 8);
   assert.deepEqual(index.filter(entry => matchesTestimonial(entry, { query: 'LOULOU', collection: 'nyvs26-linkedin-margaret-seeley' })).map(entry => entry.id), ['ysv-t-margaret-seeley-linkedin-nyvs26']);
 });
 

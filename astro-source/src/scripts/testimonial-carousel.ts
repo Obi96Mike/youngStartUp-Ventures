@@ -91,7 +91,9 @@ function visibleRange(visible: number[], total: number): string {
   return `${first + 1}${first === last ? '' : `–${last + 1}`} of ${total}`;
 }
 
-/** Native scrolling remains available without scripts; rotation has an explicit control. */
+/** Slow drift keeps native scrolling available and never clones interactive cards. */
+export const TESTIMONIAL_SCROLL_SPEED = 8;
+
 function initialiseTestimonialCarousels(): void {
   document.querySelectorAll<HTMLElement>('[data-testimonial-carousel]').forEach(section => {
     if (section.dataset.carouselReady === 'true') return;
@@ -100,7 +102,6 @@ function initialiseTestimonialCarousels(): void {
     const controls = section.querySelector<HTMLElement>('[data-carousel-controls]');
     const previous = section.querySelector<HTMLButtonElement>('[data-carousel-previous]');
     const next = section.querySelector<HTMLButtonElement>('[data-carousel-next]');
-    const toggle = section.querySelector<HTMLButtonElement>('[data-carousel-toggle]');
     const position = section.querySelector<HTMLElement>('[data-carousel-position]');
     const announcement = section.querySelector<HTMLElement>('[data-carousel-announcement]');
     if (!list || slides.length < 2 || !controls || !previous || !next || !position || !announcement) return;
@@ -108,130 +109,164 @@ function initialiseTestimonialCarousels(): void {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const listeners = new AbortController();
     const { signal } = listeners;
+    const blockers = new Set<string>();
     const visibility = new Map<HTMLElement, boolean>();
-    let frame: number | undefined;
-    let settleTimer: number | undefined;
+    let cards: CarouselGeometry['cards'] = [];
+    let animationFrame: number | undefined;
+    let updateFrame: number | undefined;
+    let manualTimer: number | undefined;
     let requestedLeft: number | undefined;
-    let automaticScroll = false;
-    let togglePointerIntent: boolean | undefined;
+    let lastTick: number | undefined;
+    let lastUiUpdate = 0;
+    let restUntil = 0;
+    let offset = list.scrollLeft;
+    let direction: -1 | 1 = 1;
+    let stopped = false;
+    let disposed = false;
 
-    const measure = (): CarouselGeometry => {
+    const geometry = (): CarouselGeometry => ({
+      scrollLeft: list.scrollLeft,
+      width: list.clientWidth,
+      scrollWidth: list.scrollWidth,
+      cards,
+    });
+    const measureCards = () => {
       const viewportLeft = list.getBoundingClientRect().left + list.clientLeft;
       const scrollLeft = list.scrollLeft;
-      return {
-        scrollLeft,
-        width: list.clientWidth,
-        scrollWidth: list.scrollWidth,
-        cards: slides.map(slide => {
-          const rect = slide.getBoundingClientRect();
-          return { start: rect.left - viewportLeft + scrollLeft, end: rect.right - viewportLeft + scrollLeft };
-        }),
-      };
+      cards = slides.map(slide => {
+        const rect = slide.getBoundingClientRect();
+        return { start: rect.left - viewportLeft + scrollLeft, end: rect.right - viewportLeft + scrollLeft };
+      });
+      offset = list.scrollLeft;
     };
-
+    const canMove = () => !disposed && !stopped && !reducedMotion.matches && !blockers.size;
+    const stopFrame = () => {
+      if (animationFrame !== undefined) window.cancelAnimationFrame(animationFrame);
+      animationFrame = undefined;
+      lastTick = undefined;
+    };
+    const drift = (now: number) => {
+      animationFrame = undefined;
+      if (!canMove()) return;
+      const elapsed = lastTick === undefined ? 0 : Math.min((now - lastTick) / 1000, .05);
+      lastTick = now;
+      const maximum = Math.max(0, list.scrollWidth - list.clientWidth);
+      if (now >= restUntil && maximum > SCROLL_TOLERANCE) {
+        offset = Math.max(0, Math.min(maximum, offset + direction * TESTIMONIAL_SCROLL_SPEED * elapsed));
+        list.scrollLeft = offset;
+        if (offset >= maximum || offset <= 0 && direction === -1) {
+          // A brief rest and reversal avoids an abrupt rewind or duplicated links.
+          direction = direction === 1 ? -1 : 1;
+          restUntil = now + 4000;
+        }
+      }
+      if (now - lastUiUpdate >= 160) {
+        lastUiUpdate = now;
+        update();
+      }
+      animationFrame = window.requestAnimationFrame(drift);
+    };
+    const syncMotion = () => {
+      const moving = canMove();
+      section.dataset.carouselMoving = String(moving);
+      if (reducedMotion.matches) list.removeAttribute('aria-keyshortcuts');
+      else list.setAttribute('aria-keyshortcuts', stopped ? 'Enter' : 'Escape');
+      if (moving && animationFrame === undefined) {
+        offset = list.scrollLeft;
+        lastTick = undefined;
+        animationFrame = window.requestAnimationFrame(drift);
+      } else if (!moving) stopFrame();
+    };
+    const block = (reason: string, blocked: boolean) => {
+      if (blockers.has(reason) === blocked) return;
+      if (blocked) blockers.add(reason);
+      else blockers.delete(reason);
+      syncMotion();
+    };
     const update = () => {
-      frame = undefined;
-      const state = getCarouselState(measure());
+      updateFrame = undefined;
+      const state = getCarouselState(geometry());
       previous.disabled = state.atStart;
       next.disabled = state.atEnd;
       position.textContent = visibleRange(state.visible, slides.length);
-      const fits = state.maximum <= SCROLL_TOLERANCE;
-      rotation.setBlocked('fits', fits);
-      if (toggle) toggle.hidden = fits;
-      if (requestedLeft !== undefined && Math.abs(state.left - requestedLeft) <= SCROLL_TOLERANCE) clearRequested();
+      block('fits', state.maximum <= SCROLL_TOLERANCE);
+      if (requestedLeft !== undefined && Math.abs(state.left - requestedLeft) <= SCROLL_TOLERANCE) requestedLeft = undefined;
       slides.forEach((slide, index) => {
         const visible = state.visible.includes(index);
         if (visibility.get(slide) === visible) return;
         visibility.set(slide, visible);
-        // Media owners may stop playback here. The carousel never loads providers.
         slide.dispatchEvent(new CustomEvent('testimonial:visibilitychange', { bubbles: true, detail: { visible } }));
       });
     };
     const scheduleUpdate = () => {
-      if (frame === undefined) frame = window.requestAnimationFrame(update);
+      if (updateFrame === undefined && animationFrame === undefined) updateFrame = window.requestAnimationFrame(update);
     };
-    const clearRequested = () => { requestedLeft = undefined; automaticScroll = false; };
+    const holdAfterInteraction = () => {
+      block('manual', true);
+      if (manualTimer !== undefined) window.clearTimeout(manualTimer);
+      // Give touch and scrollbar users time to read before the quiet drift resumes.
+      manualTimer = window.setTimeout(() => { manualTimer = undefined; block('manual', false); }, 20_000);
+    };
     const interruptScroll = () => {
       if (requestedLeft !== undefined) list.scrollTo({ left: list.scrollLeft, behavior: 'instant' });
-      clearRequested();
-      scheduleUpdate();
+      requestedLeft = undefined;
+      offset = list.scrollLeft;
     };
-
-    const navigate = (direction: -1 | 1, automatic = false) => {
-      const geometry = measure();
-      const reference = requestedLeft ?? geometry.scrollLeft;
-      const target = automatic
-        ? getCarouselAutomaticTarget({ ...geometry, scrollLeft: reference })
-        : getCarouselTarget({ ...geometry, scrollLeft: reference }, direction);
-      if (Math.abs(target - reference) <= SCROLL_TOLERANCE) return;
+    const navigate = (step: -1 | 1) => {
+      holdAfterInteraction();
+      const current = geometry();
+      const reference = requestedLeft ?? current.scrollLeft;
+      const target = getCarouselTarget({ ...current, scrollLeft: reference }, step);
       requestedLeft = target;
-      automaticScroll = automatic;
-      // Loop directly to the first card instead of animating a long rewind.
-      list.scrollTo({ left: target, behavior: reducedMotion.matches || (automatic && target < reference) ? 'instant' : 'smooth' });
-      if (!automatic) {
-        const destination = getCarouselState({ ...geometry, scrollLeft: target });
-        announcement.textContent = `Testimonials ${visibleRange(destination.visible, slides.length)}.`;
-      }
+      list.scrollTo({ left: target, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      const destination = getCarouselState({ ...current, scrollLeft: target });
+      announcement.textContent = `Testimonials ${visibleRange(destination.visible, slides.length)}.`;
       scheduleUpdate();
     };
-
-    const rotation = createCarouselRotation(() => {
-      syncDialogPause();
-      if (!document.hidden && !document.querySelector('dialog[data-testimonial-story][open]')) navigate(1, true);
-    }, (callback, delay) => {
-      const timer = window.setTimeout(callback, delay);
-      return () => window.clearTimeout(timer);
-    }, Boolean(toggle) && !reducedMotion.matches);
-    const renderToggle = () => {
-      if (!toggle) return;
-      toggle.textContent = rotation.enabled ? 'Pause' : 'Play';
-      toggle.setAttribute('aria-label', rotation.enabled ? 'Pause automatic testimonial scrolling' : 'Play automatic testimonial scrolling');
-    };
-    const pause = () => {
-      rotation.setEnabled(false);
-      if (automaticScroll) interruptScroll();
-      renderToggle();
-    };
-    const block = (reason: string, blocked: boolean) => {
-      rotation.setBlocked(reason, blocked);
-      if (blocked && automaticScroll) interruptScroll();
-    };
-    const syncDialogPause = () => {
-      const open = Boolean(document.querySelector('dialog[data-testimonial-story][open]'));
-      block('dialog', open);
-      if (open) interruptScroll();
-    };
+    const interact = () => { holdAfterInteraction(); interruptScroll(); };
+    const syncDialogPause = () => block('dialog', Boolean(document.querySelector('dialog[data-testimonial-story][open]')));
     const syncDocumentVisibility = () => block('document', document.hidden);
-    const interact = () => { pause(); interruptScroll(); };
 
-    previous.addEventListener('click', () => { pause(); navigate(-1); }, { signal });
-    next.addEventListener('click', () => { pause(); navigate(1); }, { signal });
-    toggle?.addEventListener('pointerdown', () => { togglePointerIntent = rotation.enabled; }, { signal });
-    toggle?.addEventListener('pointercancel', () => { togglePointerIntent = undefined; }, { signal });
-    toggle?.addEventListener('keydown', () => { togglePointerIntent = undefined; }, { signal });
-    toggle?.addEventListener('click', () => {
-      // Pointer focus can pause before click. Honor the action shown on press.
-      const wasEnabled = togglePointerIntent ?? rotation.enabled;
-      togglePointerIntent = undefined;
-      if (wasEnabled) pause();
-      else {
-        rotation.setBlocked('hover', false);
-        rotation.setEnabled(true);
-        renderToggle();
-      }
-    }, { signal });
-    section.addEventListener('pointerenter', () => block('hover', true), { passive: true, signal });
-    section.addEventListener('pointerleave', () => block('hover', false), { passive: true, signal });
-    section.addEventListener('focusin', pause, { signal });
-    list.addEventListener('scroll', () => {
-      scheduleUpdate();
-      if (settleTimer !== undefined) window.clearTimeout(settleTimer);
-      settleTimer = window.setTimeout(clearRequested, 180);
+    previous.addEventListener('click', () => navigate(-1), { signal });
+    next.addEventListener('click', () => navigate(1), { signal });
+    section.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') block('hover', true);
     }, { passive: true, signal });
-    list.addEventListener('scrollend', clearRequested, { signal });
+    section.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'touch') block('hover', false);
+    }, { passive: true, signal });
+    section.addEventListener('focusin', () => block('focus', true), { signal });
+    section.addEventListener('focusout', () => {
+      queueMicrotask(() => { if (!disposed) block('focus', section.contains(document.activeElement)); });
+    }, { signal });
+    list.addEventListener('scroll', scheduleUpdate, { passive: true, signal });
+    list.addEventListener('scrollend', () => { requestedLeft = undefined; scheduleUpdate(); }, { signal });
     list.addEventListener('pointerdown', interact, { passive: true, signal });
     list.addEventListener('wheel', interact, { passive: true, signal });
-    list.addEventListener('keydown', interact, { signal });
+    section.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        stopped = true;
+        interruptScroll();
+        syncMotion();
+        announcement.textContent = 'Automatic testimonial movement paused.';
+        return;
+      }
+      if (event.target !== list) return;
+      if (event.key === 'Enter' && stopped && !reducedMotion.matches) {
+        event.preventDefault();
+        stopped = false;
+        syncMotion();
+        announcement.textContent = 'Automatic testimonial movement will resume when focus leaves this area.';
+      } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        navigate(event.key === 'ArrowRight' ? 1 : -1);
+      } else if (event.key === 'Home' || event.key === 'End') {
+        event.preventDefault();
+        interact();
+        list.scrollTo({ left: event.key === 'Home' ? 0 : list.scrollWidth - list.clientWidth, behavior: 'instant' });
+        scheduleUpdate();
+      }
+    }, { signal });
 
     const inViewport = () => {
       const bounds = list.getBoundingClientRect();
@@ -248,45 +283,43 @@ function initialiseTestimonialCarousels(): void {
     if (document.body) dialogObserver?.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
     document.addEventListener('visibilitychange', syncDocumentVisibility, { signal });
     document.addEventListener('play', event => {
-      if (event.target instanceof HTMLVideoElement && event.target.closest('[data-testimonial-media]')) pause();
+      if (event.target instanceof HTMLVideoElement && event.target.closest('[data-testimonial-media]')) holdAfterInteraction();
     }, { capture: true, signal });
-    window.addEventListener('pagehide', () => block('document', true), { signal });
-    window.addEventListener('pageshow', syncDocumentVisibility, { signal });
+    window.addEventListener('pagehide', () => block('page', true), { signal });
+    window.addEventListener('pageshow', () => { block('page', false); syncDocumentVisibility(); }, { signal });
 
-    const resized = () => { interruptScroll(); rotation.restart(); };
+    const resized = () => { measureCards(); update(); syncMotion(); };
     const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(resized);
     observer?.observe(list);
     slides.forEach(slide => observer?.observe(slide));
     window.addEventListener('resize', resized, { passive: true, signal });
-    reducedMotion.addEventListener('change', () => {
-      if (reducedMotion.matches) {
-        pause();
-        interruptScroll();
-      }
-    }, { signal });
+    reducedMotion.addEventListener('change', syncMotion, { signal });
 
     document.addEventListener('astro:before-swap', () => {
-      rotation.dispose();
+      disposed = true;
+      stopFrame();
       listeners.abort();
       observer?.disconnect();
       viewportObserver?.disconnect();
       dialogObserver?.disconnect();
-      if (frame !== undefined) window.cancelAnimationFrame(frame);
-      if (settleTimer !== undefined) window.clearTimeout(settleTimer);
+      if (updateFrame !== undefined) window.cancelAnimationFrame(updateFrame);
+      if (manualTimer !== undefined) window.clearTimeout(manualTimer);
       delete section.dataset.carouselReady;
+      delete section.dataset.carouselMoving;
     }, { once: true, signal });
 
     section.dataset.carouselReady = 'true';
     section.classList.add('testimonials-carousel-ready');
     section.setAttribute('aria-roledescription', 'carousel');
     controls.hidden = false;
-    block('hover', section.matches(':hover'));
+    measureCards();
+    block('hover', window.matchMedia('(hover: hover)').matches && section.matches(':hover'));
+    block('focus', section.contains(document.activeElement));
     block('offscreen', !inViewport());
     syncDocumentVisibility();
     syncDialogPause();
-    if (section.contains(document.activeElement)) pause();
-    renderToggle();
     update();
+    syncMotion();
   });
 }
 
