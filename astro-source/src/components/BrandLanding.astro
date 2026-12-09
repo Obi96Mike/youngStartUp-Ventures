@@ -95,7 +95,7 @@ const benefits = [
 </script>
 
 <style>
-  .brand-landing { --brand-muted: #c5c9cb; --brand-line: #3c4247; --brand-charcoal: #1c2024; --brand-graphite: #282d33; --brand-feature-gradient: linear-gradient(125deg, #19232f 0%, #243139 58%, #1d3638 100%); --brand-card-gradient: linear-gradient(145deg, #202831 0%, #26343a 100%); --brand-panel-gradient: linear-gradient(130deg, #1d252d 0%, #1f3235 100%); background: #111312; }
+  .brand-landing { --brand-muted: #c5c9cb; --brand-line: #3c4247; --brand-charcoal: #1c2024; --brand-graphite: #282d33; --brand-light-gradient: linear-gradient(135deg, #fff 0%, #f5f8ff 32%, #e7efff 68%, #e9f7ff 100%); --brand-feature-gradient: linear-gradient(125deg, #19232f 0%, #243139 58%, #1d3638 100%); --brand-card-gradient: linear-gradient(145deg, #202831 0%, #26343a 100%); --brand-panel-gradient: linear-gradient(130deg, #1d252d 0%, #1f3235 100%); background: #111312; }
   .brand-container { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
   .brand-section { padding-block: var(--home-section-space, clamp(68px, 7.3vw, 112px)); }
   .brand-section h2 { max-width: 760px; margin: 0 0 var(--home-copy-gap, 26px); font-size: clamp(2.3rem, 4.15vw, 3.85rem); line-height: 1.09; font-weight: 550; letter-spacing: -.055em; text-wrap: balance; }
@@ -117,7 +117,7 @@ const benefits = [
   .brand-photo { margin: 0; }
   .brand-photo img { width: 100%; object-fit: cover; }
 
-  .brand-section.brand-light { --bg: #f3f1ec; --surface: #e8e6e0; --surface-2: #dedfd9; --text: #111312; --muted: #4d5456; --soft: #4d5456; --line: #c7cbc7; --focus: #8e1726; --accent: #8e1726; --brand-muted: #4d5456; --brand-line: #c7cbc7; color-scheme: light; color: var(--text); background: var(--bg); }
+  .brand-section.brand-light { --bg: #eef4ff; --surface: #e1ebfb; --surface-2: #d6e4f8; --text: #111312; --muted: #4d5456; --soft: #4d5456; --line: #c5d2e6; --focus: #8e1726; --accent: #8e1726; --brand-muted: #4d5456; --brand-line: #c5d2e6; color-scheme: light; color: var(--text); background: var(--brand-light-gradient); }
   .brand-section.brand-light h2, .brand-section.brand-light h3, .brand-section.brand-light .brand-intro, .brand-section.brand-light .text-link { color: #111312; }
   .brand-section.brand-light .text-link:hover { color: #8e1726; }
   .brand-light :global(:focus-visible) { outline-color: #8e1726; }
@@ -181,6 +181,8 @@ const benefits = [
   @media (prefers-contrast: more), (forced-colors: active) {
     .investors-section :global(.person-profile-card), .brand-updates :global(.lead-panel), .homepage-preview-updates { background-image: none; }
   }
+  @media (prefers-contrast: more) { .brand-landing { --brand-light-gradient: #edf4ff; } }
+  @media (forced-colors: active) { .brand-landing { --brand-light-gradient: Canvas; } }
 
   @media (max-width: 1050px) {
     .brand-section-head, .benefits-layout, .startup-layout, .faq-layout, .closing-layout { gap: var(--home-column-gap, 40px); }
