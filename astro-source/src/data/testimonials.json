@@ -665,7 +665,8 @@
           "provider": "linkedin",
           "url": "https://www.linkedin.com/posts/youngstartup-ventures_activity-7536416135378812928-KUpX",
           "previewImage": "/images/testimonials/nyvs26-jack-liu-linkedin.jpg",
-          "transcript": null
+          "transcript": null,
+          "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536147408645304320"
         },
         "reelFit": "contain"
       }
@@ -718,7 +719,8 @@
           "provider": "linkedin",
           "url": "https://www.linkedin.com/posts/youngstartup-ventures_activity-7531070417906659329-Vvul",
           "previewImage": "/images/testimonials/nyvs26-margaret-seeley-linkedin.jpg",
-          "transcript": null
+          "transcript": null,
+          "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7529543654622027776"
         },
         "reelFit": "cover"
       }
@@ -770,7 +772,8 @@
           "provider": "linkedin",
           "url": "https://www.linkedin.com/posts/fiercely-shop_fiercely-virtualtryon-fashiontech-activity-7529222276316151808-zHtc",
           "previewImage": "/images/testimonials/nyvs26-fiercely-linkedin.jpg",
-          "transcript": null
+          "transcript": null,
+          "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:share:7529222274936291328"
         },
         "reelFit": "cover"
       }

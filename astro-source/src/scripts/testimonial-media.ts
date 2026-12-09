@@ -1,4 +1,4 @@
-import { isYouTubeVideoId } from '../lib/testimonials.ts';
+import { isLinkedInEmbedUrl, isYouTubeVideoId } from '../lib/testimonials.ts';
 
 /** A validated ID is the only visitor-independent input to the embed URL. */
 export function getYouTubeEmbedUrl(videoId: unknown): string | null {
@@ -147,10 +147,43 @@ export function initialiseTestimonialMedia(root: Document): () => void {
     const status = container.querySelector<HTMLElement>('[data-story-player-status]');
     if (status) status.hidden = true;
   };
+  const resetLinkedIn = (container: HTMLElement) => {
+    container.querySelector<HTMLElement>('[data-story-linkedin-player]')?.replaceChildren();
+    container.removeAttribute('aria-busy');
+    const error = container.querySelector<HTMLElement>('[data-story-linkedin-error]');
+    if (error) error.hidden = true;
+  };
   const stopStory = (dialog: HTMLDialogElement) => {
     playback.stopWithin(owner => owner instanceof Node && dialog.contains(owner));
     pauseNative(dialog);
     dialog.querySelectorAll<HTMLElement>('[data-story-youtube]').forEach(resetYouTube);
+    dialog.querySelectorAll<HTMLElement>('[data-story-linkedin]').forEach(resetLinkedIn);
+  };
+  const startLinkedIn = (container: HTMLElement): boolean => {
+    const player = container.querySelector<HTMLElement>('[data-story-linkedin-player]');
+    const src = container.dataset.linkedinEmbed;
+    if (!player || !isLinkedInEmbedUrl(src) || root.hidden) return false;
+    if (player.querySelector('iframe')) return true;
+    playback.start(container, () => resetLinkedIn(container));
+    const iframe = root.createElement('iframe');
+    iframe.src = src;
+    iframe.title = container.dataset.postTitle?.trim() || 'Full LinkedIn testimonial';
+    iframe.allow = 'autoplay; encrypted-media; fullscreen';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    container.setAttribute('aria-busy', 'true');
+    const error = container.querySelector<HTMLElement>('[data-story-linkedin-error]');
+    if (error) error.hidden = true;
+    iframe.addEventListener('load', () => {
+      if (player.contains(iframe)) container.removeAttribute('aria-busy');
+    }, { once: true });
+    iframe.addEventListener('error', () => {
+      if (!player.contains(iframe)) return;
+      playback.stop(container);
+      if (error) error.hidden = false;
+    }, { once: true });
+    player.replaceChildren(iframe);
+    return true;
   };
   const startYouTube = (container: HTMLElement, focusPlayer = false): boolean => {
     const player = container.querySelector<HTMLElement>('[data-story-player]');
@@ -192,6 +225,11 @@ export function initialiseTestimonialMedia(root: Document): () => void {
   const startStory = (dialog: HTMLDialogElement) => {
     updateNavigation(dialog);
     if (root.hidden) return;
+    const linkedin = dialog.querySelector<HTMLElement>('[data-story-linkedin]');
+    if (linkedin) {
+      startLinkedIn(linkedin);
+      return;
+    }
     const youtube = dialog.querySelector<HTMLElement>('[data-story-youtube]');
     if (youtube) {
       startYouTube(youtube);
@@ -240,6 +278,12 @@ export function initialiseTestimonialMedia(root: Document): () => void {
     if (event.target.closest('[data-story-close]')) {
       event.preventDefault();
       session.close();
+      return;
+    }
+    const linkedinRetry = event.target.closest<HTMLButtonElement>('[data-story-linkedin-retry]');
+    const linkedin = linkedinRetry?.closest<HTMLElement>('[data-story-linkedin]');
+    if (linkedin && startLinkedIn(linkedin)) {
+      event.preventDefault();
       return;
     }
     const direction = event.target.closest('[data-story-previous]') ? 'previous' : event.target.closest('[data-story-next]') ? 'next' : null;

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import {
-  isLocalMediaPath, isSocialPostUrl, isYouTubeVideoId, matchesTestimonial, publishedTestimonials, selectTestimonials,
+  canOpenTestimonial, isLinkedInEmbedUrl, isLocalMediaPath, isSocialPostUrl, isYouTubeVideoId, matchesTestimonial, publishedTestimonials, selectTestimonials,
   testimonialSearchEntry, validateTestimonialFeed,
   type Testimonial, type TestimonialSocialProvider,
 } from '../src/lib/testimonials.ts';
@@ -253,6 +253,42 @@ const youtube = {
   kind: 'youtube', videoId: 'Abcde_12-45', poster: '/images/testimonials/example-poster.webp',
   captionsAvailable: true, transcript: null,
 };
+
+test('only exact original LinkedIn post embeds are allowed, without redirect or compact-preview parameters', () => {
+  for (const type of ['ugcPost', 'share']) {
+    assert.equal(isLinkedInEmbedUrl(`https://www.linkedin.com/embed/feed/update/urn:li:${type}:7536147408645304320`), true);
+  }
+  for (const value of [
+    null, '', 'https://example.com/embed/feed/update/urn:li:share:7536147408645304320',
+    'https://www.linkedin.com.evil.example/embed/feed/update/urn:li:share:7536147408645304320',
+    'https://www.linkedin.com/embed/feed/update/urn:li:activity:7536416135378812928',
+    'https://www.linkedin.com/embed/feed/update/urn:li:share:7536147408645304320?collapsed=1',
+    'https://www.linkedin.com/embed/feed/update/urn:li:share:7536147408645304320#fragment',
+    'javascript:alert(1)', 'https://www.linkedin.com@evil.example/embed/feed/update/urn:li:share:7536147408645304320',
+  ]) assert.equal(isLinkedInEmbedUrl(value), false, String(value));
+});
+
+test('text and unsupported social cards cannot open a media popup', () => {
+  const record = structuredClone(originalAccounts[0]);
+  record.media.external = null;
+  record.media.video = null;
+  assert.equal(canOpenTestimonial(record), false, 'A portrait alone must not make a text testimonial clickable.');
+  record.media.external = { ...youtube, kind: 'youtube' };
+  assert.equal(canOpenTestimonial(record), true);
+  record.media.external = { kind: 'social', provider: 'linkedin', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7536416135378812928', previewImage: youtube.poster };
+  assert.equal(canOpenTestimonial(record), false, 'A reviewed post permalink alone is not an embed.');
+  record.media.external.embedUrl = 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536147408645304320';
+  assert.equal(canOpenTestimonial(record), true);
+  record.media.external.provider = 'instagram';
+  assert.equal(canOpenTestimonial(record), false);
+});
+
+test('the feed rejects an embed on another social provider and rejects an unreviewed embed URL shape', () => {
+  const social = { kind: 'social', provider: 'linkedin', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7536416135378812928', previewImage: youtube.poster, embedUrl: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536147408645304320' };
+  assert.doesNotThrow(() => validateTestimonialFeed(feedWithExternal(social)));
+  assert.throws(() => validateTestimonialFeed(feedWithExternal({ ...social, embedUrl: social.url })), /verified full LinkedIn post URL/);
+  assert.throws(() => validateTestimonialFeed(feedWithExternal({ ...social, provider: 'instagram', url: 'https://www.instagram.com/p/AbCd123/' })), /verified full LinkedIn post URL/);
+});
 
 function feedWithExternal(external: unknown): any {
   const data = structuredClone(seed);

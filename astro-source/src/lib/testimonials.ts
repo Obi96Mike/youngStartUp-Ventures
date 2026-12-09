@@ -48,8 +48,10 @@ export type TestimonialExternalMedia = {
 } | {
   kind: 'social';
   provider: TestimonialSocialProvider;
-  /** Exact reviewed permalink; render as an outbound link, never an embed. */
+  /** Exact reviewed public permalink retained as the source attribution. */
   url: string;
+  /** Verified original LinkedIn post embed, rather than its repost activity ID. */
+  embedUrl?: string;
   previewImage: string;
   transcript?: string | null;
 };
@@ -175,6 +177,17 @@ function isLocalImage(value: unknown): value is string {
 
 export function isYouTubeVideoId(value: unknown): value is string {
   return typeof value === 'string' && /^[A-Za-z0-9_-]{11}$/.test(value);
+}
+
+/** Full original posts only: no arbitrary hosts, redirects or collapsed previews. */
+export function isLinkedInEmbedUrl(value: unknown): value is string {
+  return typeof value === 'string' && /^https:\/\/www\.linkedin\.com\/embed\/feed\/update\/urn:li:(?:ugcPost|share):[0-9]{10,22}$/.test(value);
+}
+
+export function canOpenTestimonial(record: Testimonial): boolean {
+  const external = record.media.external;
+  return Boolean(record.media.video || external?.kind === 'youtube' ||
+    (external?.kind === 'social' && external.provider === 'linkedin' && isLinkedInEmbedUrl(external.embedUrl)));
 }
 
 const socialHosts: Record<TestimonialSocialProvider, readonly string[]> = {
@@ -319,6 +332,7 @@ export function validateTestimonialFeed(value: unknown): TestimonialFeed {
       } else {
         requireValue(typeof external.provider === 'string' && Object.hasOwn(socialProviderLabels, external.provider), `${id}: unsupported social provider`);
         requireValue(isSocialPostUrl(external.url, external.provider as TestimonialSocialProvider), `${id}: social media requires an HTTPS post or video URL on the selected provider`);
+        requireValue(external.embedUrl === undefined || (external.provider === 'linkedin' && isLinkedInEmbedUrl(external.embedUrl)), `${id}: embedded social media requires a verified full LinkedIn post URL`);
         requireValue(isLocalImage(external.previewImage), `${id}: social preview requires a local image`);
         requireValue(external.transcript === undefined || nullableText(external.transcript), `${id}: social transcript must be text or null when supplied`);
       }

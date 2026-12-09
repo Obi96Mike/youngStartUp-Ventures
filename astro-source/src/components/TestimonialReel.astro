@@ -6,7 +6,7 @@ const { record, source, dialogId } = Astro.props;
 const story = testimonialPresentation(record, source);
 const portrait = record.media.portrait;
 const isCompanyProfile = record.displayName === record.organisationAsPublished && !story.sample;
-const externalStory = !!(story.social || story.youtube || story.native);
+const externalStory = Boolean(dialogId);
 ---
 <article
   class:list={['story-reel', { 'story-reel--video': story.hasVideo, 'story-reel--linked': externalStory }]}
@@ -44,28 +44,28 @@ const externalStory = !!(story.social || story.youtube || story.native);
 </article>
 
 <style>
-  .story-reel { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 416px; overflow: hidden; color: #111312; text-decoration: none; border: 1px solid #cad5e5; border-radius: 16px; background: linear-gradient(150deg, #fff 0%, #fcfdff 55%, #f0f5fd 100%); box-shadow: 0 12px 35px rgb(31 53 86 / 7%); transition: border-color .2s, box-shadow .2s; }
+  .story-reel { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 416px; overflow: hidden; color-scheme: dark; color: #f5f6f8; text-decoration: none; border: 1px solid #4d535e; border-radius: 16px; background: linear-gradient(150deg, #30343a 0%, #282c32 65%, #24282e 100%); box-shadow: 0 12px 35px rgb(20 29 43 / 15%); transition: border-color .2s, box-shadow .2s; }
   .story-reel-panel { position: relative; isolation: isolate; flex: 1 0 auto; min-height: 280px; overflow: hidden; }
   .story-reel-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 28px 28px 24px; }
-  .story-quote-mark { flex-shrink: 0; color: var(--brand-red); margin-bottom: 20px; }
-  .story-summary-label { margin-bottom: 20px; font-size: var(--type-meta); font-weight: 500; line-height: 1.5; color: var(--brand-red); }
+  .story-quote-mark { flex-shrink: 0; color: var(--brand-red-on-dark); margin-bottom: 20px; }
+  .story-summary-label { margin-bottom: 20px; font-size: var(--type-meta); font-weight: 500; line-height: 1.5; color: var(--brand-red-on-dark); }
   .story-reel-quote { margin: 0; padding: 0; border: 0; }
-  .story-reel-quote p, .story-reel-summary { margin: 0; font-size: var(--type-body); font-weight: 400; line-height: 1.65; letter-spacing: normal; color: #222a33; overflow-wrap: anywhere; }
+  .story-reel-quote p, .story-reel-summary { margin: 0; font-size: var(--type-body); font-weight: 400; line-height: 1.65; letter-spacing: normal; color: #f5f6f8; overflow-wrap: anywhere; }
   .story-reel-quote p::after { content: '”'; }
-  .story-reel-media { flex-basis: 320px; background: #17121a; }
+  .story-reel-media { flex-basis: 320px; background: #202328; }
   .story-reel-image { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: 50% 40%; transition: transform .5s cubic-bezier(.2,.65,.3,1); }
   .story-reel-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(3 7 12 / 10%), transparent 40%, rgb(14 7 13 / 50%) 100%); }
   .story-sample-label { position: absolute; z-index: 2; top: 16px; right: 16px; font-size: var(--type-meta); line-height: 1.4; color: #fff; padding: 6px 8px; background: rgb(6 10 16 / 80%); border: 1px solid rgb(255 255 255 / 30%); border-radius: 4px; }
-  .story-reel-attribution { display: flex; align-items: center; gap: 14px; min-height: 96px; margin: 0 28px 24px; padding-top: 20px; border-top: 1px solid #d4deeb; }
-  .story-profile-picture { display: grid; place-items: center; width: 52px; height: 52px; flex: 0 0 52px; border-radius: 50%; overflow: hidden; color: var(--brand-red); border: 1px solid #c6cfdf; background: linear-gradient(135deg, rgb(var(--brand-red-rgb) / 9%), #edf3fc); font-size: var(--type-body); font-weight: 600; }
+  .story-reel-attribution { display: flex; align-items: center; gap: 14px; min-height: 96px; margin: 0 28px 24px; padding-top: 20px; border-top: 1px solid #505660; }
+  .story-profile-picture { display: grid; place-items: center; width: 52px; height: 52px; flex: 0 0 52px; border-radius: 50%; overflow: hidden; color: var(--brand-red-on-dark); border: 1px solid #626a77; background: #2b2e34; font-size: var(--type-body); font-weight: 600; }
   .story-profile-picture img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
   .story-profile-picture--company { background: #fff; }
   .story-profile-picture--company img { object-fit: contain; }
   .story-profile-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-  .story-profile-text h3 { display: block; margin: 0; font-size: var(--type-body); line-height: 1.4; letter-spacing: normal; font-weight: 600; color: #111312; text-wrap: initial; }
-  .story-company { display: block; margin: 3px 0 0; font-size: var(--type-label); line-height: 1.5; color: #4d5456; }
-  .story-profile-note { margin: 3px 0 0; font-size: var(--type-meta); line-height: 1.5; color: #5b6572; }
-  .story-reel--linked:hover { border-color: var(--brand-red); box-shadow: 0 14px 40px rgb(31 53 86 / 13%); }
+  .story-profile-text h3 { display: block; margin: 0; font-size: var(--type-body); line-height: 1.4; letter-spacing: normal; font-weight: 600; color: #fff; text-wrap: initial; }
+  .story-company { display: block; margin: 3px 0 0; font-size: var(--type-label); line-height: 1.5; color: #d1d5dc; }
+  .story-profile-note { margin: 3px 0 0; font-size: var(--type-meta); line-height: 1.5; color: #bdc4ce; }
+  .story-reel--linked:hover { border-color: var(--brand-red); box-shadow: 0 14px 40px rgb(20 29 43 / 22%); }
   .story-reel--linked:hover .story-reel-image { transform: scale(1.035); }
   .story-reel-trigger { position: absolute; inset: 0; z-index: 3; display: block; width: 100%; height: 100%; border: 0; border-radius: inherit; padding: 0; background: transparent; color: inherit; cursor: pointer; }
   .story-reel:has(.story-reel-trigger:focus-visible) { outline: 3px solid var(--brand-red); outline-offset: 5px; }

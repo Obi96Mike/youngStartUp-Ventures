@@ -42,7 +42,14 @@
       "portraitNote": "No verified individual headshot was exposed. The post image shows multiple people at registration; no specific person was identified from appearance.",
       "attributionNote": "Retain the original author for reposts. Fiercely is a company attribution, not a named individual testimonial.",
       "recommendedActionLabel": "Read on LinkedIn",
-      "sourceAccessLimitations": "Web-search open could not retrieve the link, but an ordinary public HTTP GET returned the visible post and metadata. LinkedIn may change public availability and requires sign-in for some interactions."
+      "sourceAccessLimitations": "Web-search open could not retrieve the link, but an ordinary public HTTP GET returned the visible post and metadata. LinkedIn may change public availability and requires sign-in for some interactions.",
+      "nativeEmbed": {
+        "url": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536147408645304320",
+        "checkedAt": "2026-12-09",
+        "httpStatus": 200,
+        "originalPost": true,
+        "evidence": "Original post URN extracted from the public source HTML. The unauthenticated embed response contains the matching original author, post and images; CSP frame-ancestors permits embedding. Full post text stays within the native iframe."
+      }
     },
     {
       "suppliedSourceUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7531070417906659329",
@@ -101,6 +108,13 @@
         "sourceBytesUnchanged": true,
         "visuallyInspected": true,
         "identityEvidence": "Official LOULOU Who We Are page directly pairs the exact named Headshot_Margaret.jpg with the Margaret Seeley biography."
+      },
+      "nativeEmbed": {
+        "url": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7529543654622027776",
+        "checkedAt": "2026-12-09",
+        "httpStatus": 200,
+        "originalPost": true,
+        "evidence": "Original post URN extracted from the public source HTML. The unauthenticated embed response contains the matching original author, post and images; CSP frame-ancestors permits embedding. Full post text stays within the native iframe."
       }
     },
     {
@@ -157,6 +171,13 @@
         "bytes": 1614,
         "sha256": "3ee8e960d7ae02564f078c7555f940a5f89e43f5e0f7164f02c9b6f49fc39ab2",
         "altered": false
+      },
+      "nativeEmbed": {
+        "url": "https://www.linkedin.com/embed/feed/update/urn:li:share:7529222274936291328",
+        "checkedAt": "2026-12-09",
+        "httpStatus": 200,
+        "originalPost": true,
+        "evidence": "Original post URN extracted from the public source HTML. The unauthenticated embed response contains the matching original author, post and images; CSP frame-ancestors permits embedding. Full post text stays within the native iframe."
       }
     }
   ]

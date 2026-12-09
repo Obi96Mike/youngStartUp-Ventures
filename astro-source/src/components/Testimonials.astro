@@ -3,7 +3,7 @@ import rawFeed from '../data/testimonials.json';
 import TestimonialReel from './TestimonialReel.astro';
 import TestimonialStoryDialog from './TestimonialStoryDialog.astro';
 import {
-  audienceLabels, themeLabels, publishedTestimonials, selectTestimonials,
+  audienceLabels, themeLabels, publishedTestimonials, selectTestimonials, canOpenTestimonial,
   testimonialSearchEntry, validateTestimonialFeed,
   type TestimonialPlacement,
 } from '../lib/testimonials';
@@ -93,7 +93,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
       <p class="testimonials-count" id={`${id}-count`} data-testimonials-count role="status" aria-live="polite" aria-atomic="true">{records.length} stories</p>
     </>}
 
-    {canCarousel && <p id={`${id}-instructions`} class="sr-only">Testimonials scroll slowly and automatically. Hover or focus this area to pause. Press Escape to stop movement, or Enter to resume after leaving this area. Explore with Previous, Next, horizontal scrolling or the arrow keys.</p>}
+    {canCarousel && <p id={`${id}-instructions`} class="sr-only">Testimonials move slowly and automatically. Hover over a card or use keyboard focus to pause. Swipe or scroll horizontally to browse. With the cards focused, use the Left and Right Arrow keys, Home or End. Press Escape to stop movement, or Enter to resume after leaving the cards.</p>}
     <ul
       id={`${id}-list`}
       class:list={['testimonials-list', { 'testimonials-directory-list': directory, 'testimonials-horizontal': canCarousel }]}
@@ -115,24 +115,17 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
           data-testimonials-themes={directory ? search.themes.join(' ') : undefined}
           data-testimonials-source={directory ? search.collection : undefined}
         >
-          <TestimonialReel record={record} source={source} dialogId={record.media.external || record.media.video ? `${id}-story-${record.id}` : undefined} />
+          <TestimonialReel record={record} source={source} dialogId={canOpenTestimonial(record) ? `${id}-story-${record.id}` : undefined} />
         </li>;
       })}
     </ul>
 
-    {records.filter(record => record.media.external || record.media.video).map(record => {
+    {records.filter(canOpenTestimonial).map(record => {
       const source = feed.sourceCollections.find(item => item.id === record.sourcePageEventId)!;
       return <TestimonialStoryDialog record={record} source={source} dialogId={`${id}-story-${record.id}`} />;
     })}
 
-    {canCarousel && <div class="testimonials-toolbar">
-      <div class="testimonial-carousel-controls" data-carousel-controls hidden>
-        <p class="testimonial-carousel-position" data-carousel-position>1 of {records.length}</p>
-        <button class="testimonial-arrow" type="button" data-carousel-previous aria-label="Previous testimonial" aria-controls={`${id}-list`}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="testimonial-arrow" type="button" data-carousel-next aria-label="Next testimonial" aria-controls={`${id}-list`}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m10 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <p class="sr-only" data-carousel-announcement role="status" aria-live="polite" aria-atomic="true"></p>
-      </div>
-    </div>}
+    {canCarousel && <p class="sr-only" data-carousel-announcement role="status" aria-live="polite" aria-atomic="true"></p>}
     {directory && <p class="testimonials-empty" data-testimonials-empty hidden>No stories match these filters. Try another name or topic, or use Clear filters to see every story.</p>}
     {directory && <div class="testimonials-foot">
       <p class="proof-note">Community accounts and media published by YSV or shared by participants; affiliations are as published. These stories do not confirm participation in an upcoming summit. Individual experiences do not guarantee investment outcomes.</p>
@@ -160,15 +153,10 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
   .testimonials-heading-accent { display: inline; color: var(--brand-red); }
   .testimonials-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 7px 0 26px; margin: 0; list-style: none; align-items: stretch; }
   .testimonials-list > li { display: flex; min-width: 0; padding: 0; margin: 0; scroll-snap-align: start; }
-  .testimonials-horizontal { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: clamp(400px, 31vw, 440px); gap: 24px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--brand-red) transparent; }
+  .testimonials-horizontal { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: clamp(400px, 31vw, 440px); gap: 24px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .testimonials-horizontal::-webkit-scrollbar { display: none; }
   .testimonials-carousel-ready .testimonials-horizontal { scroll-snap-type: none; scroll-behavior: auto; }
   .testimonials-horizontal:focus-visible { outline-offset: 7px; }
-  .testimonials-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 14px; }
-  .testimonial-carousel-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; max-width: 100%; margin-left: auto; }
-  .testimonial-carousel-position { margin: 0 12px 0 0; color: #4d5456; font-size: var(--type-label); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .testimonial-arrow { display: grid; place-items: center; min-height: 44px; min-width: 44px; padding: 10px; border: 1px solid var(--brand-red); border-radius: 7px; color: var(--brand-red); background: rgb(255 255 255 / 65%); font-size: var(--type-control); font-weight: 600; line-height: 1.25; transition: background .15s, border-color .15s, color .15s; }
-  .testimonial-arrow:hover:not(:disabled) { background: var(--brand-red); border-color: var(--brand-red); color: #fff; }
-  .testimonial-arrow:disabled { cursor: default; opacity: .35; }
   .testimonials-foot { margin-top: 26px; }
   .testimonials-foot .proof-note { margin: 0; max-width: 920px; font-size: var(--type-label); line-height: 1.6; }
   .testimonials-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 1.5rem; margin-bottom: 1.75rem; }
@@ -199,18 +187,12 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
     .testimonials-all-link { margin-top: 20px; }
     .testimonials-list { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .testimonials-horizontal { grid-template-columns: none; grid-auto-columns: 100%; }
-    .testimonials-toolbar { align-items: flex-start; flex-wrap: wrap; gap: 20px; }
-    .testimonial-carousel-position { margin-right: 6px; }
-    .testimonial-carousel-controls { margin-left: 0; }
     .testimonials-filters { grid-template-columns: minmax(0, 1fr); }
     .testimonials-filters > * { grid-column: 1; }
   }
-  @media (prefers-reduced-motion: reduce) { .testimonial-arrow { transition: none; } }
   @media (forced-colors: active) {
     .testimonials-section { color: CanvasText; background: Canvas; border-color: CanvasText; }
-    .testimonials-heading-accent, .testimonial-carousel-position { color: CanvasText; }
+    .testimonials-heading-accent { color: CanvasText; }
     .testimonials-all-link, .testimonials-all-link:hover { color: LinkText; }
-    .testimonial-arrow, .testimonial-arrow:hover:not(:disabled) { color: ButtonText; background: ButtonFace; border-color: ButtonText; }
-    .testimonials-horizontal { scrollbar-color: auto; }
   }
 </style>

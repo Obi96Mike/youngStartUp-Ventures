@@ -99,12 +99,8 @@ function initialiseTestimonialCarousels(): void {
     if (section.dataset.carouselReady === 'true') return;
     const list = section.querySelector<HTMLElement>('[data-carousel-list]');
     const slides = list ? [...list.querySelectorAll<HTMLElement>('[data-carousel-slide]')] : [];
-    const controls = section.querySelector<HTMLElement>('[data-carousel-controls]');
-    const previous = section.querySelector<HTMLButtonElement>('[data-carousel-previous]');
-    const next = section.querySelector<HTMLButtonElement>('[data-carousel-next]');
-    const position = section.querySelector<HTMLElement>('[data-carousel-position]');
     const announcement = section.querySelector<HTMLElement>('[data-carousel-announcement]');
-    if (!list || slides.length < 2 || !controls || !previous || !next || !position || !announcement) return;
+    if (!list || slides.length < 2 || !announcement) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const listeners = new AbortController();
@@ -186,9 +182,6 @@ function initialiseTestimonialCarousels(): void {
     const update = () => {
       updateFrame = undefined;
       const state = getCarouselState(geometry());
-      previous.disabled = state.atStart;
-      next.disabled = state.atEnd;
-      position.textContent = visibleRange(state.visible, slides.length);
       block('fits', state.maximum <= SCROLL_TOLERANCE);
       if (requestedLeft !== undefined && Math.abs(state.left - requestedLeft) <= SCROLL_TOLERANCE) requestedLeft = undefined;
       slides.forEach((slide, index) => {
@@ -226,24 +219,37 @@ function initialiseTestimonialCarousels(): void {
     const interact = () => { holdAfterInteraction(); interruptScroll(); };
     const syncDialogPause = () => block('dialog', Boolean(document.querySelector('dialog[data-testimonial-story][open]')));
     const syncDocumentVisibility = () => block('document', document.hidden);
+    const isCarouselInteraction = (target: EventTarget | null) => target instanceof Node
+      && list.contains(target);
+    const syncHoverPause = () => block('hover', window.matchMedia('(hover: hover)').matches
+      && list.matches(':hover'));
+    // A touch or mouse activation can leave DOM focus behind after closing a
+    // story. Only keyboard-visible focus should hold the row indefinitely.
+    const syncFocusPause = () => block('focus', list.matches(':focus-visible')
+      || Boolean(list.querySelector(':focus-visible')));
 
-    previous.addEventListener('click', () => navigate(-1), { signal });
-    next.addEventListener('click', () => navigate(1), { signal });
-    section.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'touch') block('hover', true);
+    list.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') syncHoverPause();
     }, { passive: true, signal });
-    section.addEventListener('pointerleave', event => {
-      if (event.pointerType !== 'touch') block('hover', false);
+    list.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'touch') syncHoverPause();
     }, { passive: true, signal });
-    section.addEventListener('focusin', () => block('focus', true), { signal });
+    list.addEventListener('pointerdown', () => {
+      queueMicrotask(() => { if (!disposed) syncFocusPause(); });
+    }, { passive: true, signal });
+    section.addEventListener('focusin', syncFocusPause, { signal });
     section.addEventListener('focusout', () => {
-      queueMicrotask(() => { if (!disposed) block('focus', section.contains(document.activeElement)); });
+      queueMicrotask(() => { if (!disposed) syncFocusPause(); });
     }, { signal });
     list.addEventListener('scroll', scheduleUpdate, { passive: true, signal });
     list.addEventListener('scrollend', () => { requestedLeft = undefined; scheduleUpdate(); }, { signal });
     list.addEventListener('pointerdown', interact, { passive: true, signal });
     list.addEventListener('wheel', interact, { passive: true, signal });
     section.addEventListener('keydown', event => {
+      // Escape belongs to an open dialog, not to the row behind it. Treating
+      // that key as a carousel pause leaves auto motion stopped after closing.
+      if (!(event.target instanceof Element) || event.target.closest('dialog') || !isCarouselInteraction(event.target)) return;
+      syncFocusPause();
       if (event.key === 'Escape') {
         stopped = true;
         interruptScroll();
@@ -311,10 +317,9 @@ function initialiseTestimonialCarousels(): void {
     section.dataset.carouselReady = 'true';
     section.classList.add('testimonials-carousel-ready');
     section.setAttribute('aria-roledescription', 'carousel');
-    controls.hidden = false;
     measureCards();
-    block('hover', window.matchMedia('(hover: hover)').matches && section.matches(':hover'));
-    block('focus', section.contains(document.activeElement));
+    syncHoverPause();
+    syncFocusPause();
     block('offscreen', !inViewport());
     syncDocumentVisibility();
     syncDialogPause();
