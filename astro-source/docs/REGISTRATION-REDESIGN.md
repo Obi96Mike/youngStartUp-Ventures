@@ -49,6 +49,8 @@ Implemented the light registration page, three audience tabs, three pass cards p
 
 The header ticket action retains `/events/vsw27/registration/`. The registration page omits the duplicate summit announcement and offers a direct jump from the compact introduction to the category selector. Other pages retain the announcement.
 
+The follow-up visual refinement separates the page into distinct black and white areas: a nearly white hero, neutral pricing background, white Silver and Platinum cards, solid charcoal Gold cards, a dark savings strip, a black comparison section containing a white comparison table, contrasting black presentation and white partnership panels, and a white FAQ. Brand-red actions remain #D70026. White-on-red labels and local light text tokens keep the charcoal cards readable; only the hero retains a faint blue tint.
+
 Browser review covered 320, 390, 768, 1024 and 1440-pixel frames; desktop card alignment, readable mobile content, internal comparison scrolling, tab keyboard navigation, Escape and focus restoration, the expandable date schedule, category-specific dialog data, and category-specific comparison actions were checked. No document-level horizontal overflow was observed. Brand action red was verified as `rgb(215, 0, 38)` and cards as white. Dynamic comparison fee text retains the 16px label token.
 
 Astro build and type checking completed with zero errors or warnings. Twenty focused registration, event-content and event-lifecycle tests passed. The official checkout links and page content were verified; no purchase, attendee submission or payment test was performed.
