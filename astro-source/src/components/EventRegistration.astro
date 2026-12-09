@@ -1,0 +1,298 @@
+---
+import type { Summit } from '../data/site';
+import EventNav from './EventNav.astro';
+import {
+  registrationCategories, registrationTiers, registrationSchedule,
+  registrationPricingMeta, registrationBenefitRows,
+} from '../data/registration-pricing';
+
+interface Props { event: Summit; }
+const { event } = Astro.props;
+const money = (value: number) => `$${value.toLocaleString('en-US')}`;
+const scheduleDate = (date: string) => new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
+const firstCategory = registrationCategories[0];
+const highlights = {
+  silver: registrationTiers[0].benefits,
+  gold: registrationTiers[1].benefits.slice(5),
+  platinum: registrationTiers[2].benefits.slice(10),
+};
+const categoryTitle = { startups: 'Startup passes', investors: 'Investor passes', general: 'General attendee passes' };
+const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in registration.';
+---
+
+<div class="registration-page" data-registration>
+  <section class="registration-hero" aria-labelledby="registration-title">
+    <div class="registration-shell registration-hero-grid">
+      <div class="registration-intro">
+        <a class="registration-back" href={`/events/${event.id}/`}>{event.name}</a>
+        <h1 id="registration-title">Get your<br />summit pass.</h1>
+        <p>Two days of ideas, introductions and opportunity. Choose your Venture Summit West pass and join us in Silicon Valley.</p>
+        <a class="button registration-hero-action" href="#ticket-options">Choose your pass</a>
+      </div>
+      <div class="registration-event">
+        {event.heroLogo && <img src={event.heroLogo.src} alt={event.shortName} width={event.heroLogo.width} height={event.heroLogo.height} />}
+        <div class="registration-event-facts">
+          <p><strong>{event.dates}</strong></p>
+          <p>{event.venue}<br /><span>{event.navigationLocation ?? event.city}</span></p>
+        </div>
+        <a href={`/events/${event.id}/venue/`}>Plan your visit</a>
+      </div>
+    </div>
+  </section>
+
+  <EventNav event={event} />
+
+  <section class="registration-tickets" id="tickets" aria-labelledby="tickets-title">
+    <div class="registration-shell">
+      <div class="registration-section-heading">
+        <div><h2 id="tickets-title">Choose your pass.</h2><p>Find the right access for you and your team.</p></div>
+        <a href="#compare-passes" class="registration-text-link">Compare all benefits</a>
+      </div>
+
+      <div class="registration-savings">
+        <p><strong>Save $400.</strong> Super Early Bird pricing</p>
+        <span>Through <time datetime="2027-03-25">March 25, 2027</time></span>
+      </div>
+      <details class="registration-schedule-details"><summary>View registration dates<span aria-hidden="true"></span></summary>
+      <ol class="registration-schedule" aria-label="Published registration deadlines for 2027">
+        {registrationSchedule.map((stage, index) => <li class:list={{ 'schedule-current': index === 0 }}>
+          <strong>{stage.label}</strong>
+          {stage.endDate ? <time datetime={stage.endDate}><span class="sr-only">Through </span>{scheduleDate(stage.endDate)}, 2027</time> : <span>{stage.displayDate}</span>}
+        </li>)}
+      </ol>
+      </details>
+
+      <nav class="registration-category-tabs" id="ticket-options" aria-label="Attendee categories" data-registration-tabs>
+        {registrationCategories.map(category => <a href={`#tickets-${category.id}`} id={`category-${category.id}`} data-category-tab={category.id}>{category.label === 'General' ? 'General Attendees' : category.label}</a>)}
+      </nav>
+
+      {registrationCategories.map(category => <section id={`tickets-${category.id}`} class="registration-category" data-category-panel={category.id} aria-labelledby={`category-heading-${category.id}`}>
+        <div class="registration-category-heading"><h3 id={`category-heading-${category.id}`}>{categoryTitle[category.id]}</h3><p>{category.description}</p></div>
+        <div class="registration-cards">
+          {category.passes.map(pass => <article class:list={['registration-card', { 'registration-card-featured': pass.featured }]} data-registration-card={`${category.id}-${pass.id}`} data-pass-price={money(pass.price)} data-pass-quantity={pass.quantityLabel} data-pass-category={category.label}>
+            <div class="registration-card-topline"><span>{pass.quantityLabel}</span>{pass.featured && <strong>Most popular</strong>}</div>
+            <h4 data-pass-title>{pass.name}</h4>
+            <p class="registration-card-description">{pass.description}</p>
+            <div class="registration-price"><strong>{money(pass.price)}</strong><del><span class="sr-only">Full price </span>{money(pass.fullPrice)}</del></div>
+            <p class="registration-price-unit">{pass.unit} <span>+ fees</span></p>
+            <a class="button registration-card-cta" href={category.checkoutUrl} data-registration-select={pass.id} data-registration-audience={category.id}>Choose {pass.id === 'platinum' ? 'Platinum' : pass.name}</a>
+            <div class="registration-card-benefits">
+              <p class="registration-inclusion-title">{pass.id === 'silver' ? 'Your summit essentials' : pass.id === 'gold' ? 'Everything in Silver, plus' : 'Everything in Gold, plus'}</p>
+              <ul data-pass-highlights>{highlights[pass.id].map(benefit => <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9" /></svg><span>{benefit}</span></li>)}</ul>
+            </div>
+          </article>)}
+        </div>
+      </section>)}
+      <p class="registration-price-note">{feeNote} Prices checked <time datetime={registrationPricingMeta.checkedOn}>10 December 2026</time>.</p>
+    </div>
+  </section>
+
+  <section class="registration-comparison" id="compare-passes" aria-labelledby="comparison-title">
+    <div class="registration-shell">
+      <div class="registration-section-heading"><div><h2 id="comparison-title">Every detail. Side by side.</h2><p>The same pass benefits apply across all three attendee categories.</p></div><a href="#ticket-options" class="registration-text-link">Choose your category</a></div>
+      <p class="registration-table-hint">Scroll across to compare all three passes.</p>
+      <div class="registration-table-wrap" role="region" aria-label="Pass benefits comparison, scrollable on smaller screens" tabindex="0">
+        <table class="registration-table">
+          <caption class="sr-only">Venture Summit West 2027 pass benefits and prices for <span data-comparison-category>Startups</span>. Additional fees apply.</caption>
+          <thead><tr><th scope="col"><span data-comparison-category>Startups</span><span class="table-header-detail">What's included</span></th>{firstCategory.passes.map(pass => <th scope="col" class:list={{ 'comparison-featured': pass.featured }}><span>{pass.name}</span><span class="table-header-price" data-comparison-price={pass.id}>{money(pass.price)} <small>+ fees</small></span></th>)}</tr></thead>
+          <tbody>{registrationBenefitRows.map(row => <tr><th scope="row">{row.label}</th>{registrationTiers.map(tier => <td class:list={{ 'comparison-featured': tier.featured }}>{row[tier.id] === 'Included' ? <span class="registration-included"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9" /></svg><span class="sr-only">Included</span></span> : row[tier.id] === 'Not listed' ? <span class="registration-unlisted"><span aria-hidden="true">—</span><span class="sr-only">Not listed as an included benefit</span></span> : row[tier.id]}</td>)}</tr>)}</tbody>
+          <tfoot><tr><th scope="row">Find your place at the summit</th>{firstCategory.passes.map(pass => <td><a class="button" href={firstCategory.checkoutUrl} data-registration-select={pass.id} data-registration-audience="startups" data-comparison-select>Choose {pass.id === 'platinum' ? 'Platinum' : pass.name}</a></td>)}</tr></tfoot>
+        </table>
+      </div>
+      <p class="registration-comparison-note">A dash means the benefit is not listed for that pass. Matchmaking gives you access to request meetings; each meeting depends on the other participant’s acceptance and availability.</p>
+    </div>
+  </section>
+
+  <section class="registration-next-steps" aria-label="More ways to participate">
+    <div class="registration-shell registration-next-grid">
+      <div class="registration-present">
+        <h2>Want to take<br />the stage?</h2>
+        <p>Put your company forward as a Top Innovator. Apply to present your startup to the venture community.</p>
+        <a class="button" href={`/events/${event.id}/apply/`}>Apply to Present</a>
+        <span>Presentation applications are separate from attendance passes.</span>
+      </div>
+      <div class="registration-partner">
+        <h2>Be part of<br />what comes next.</h2>
+        <p>Connect your organisation with founders and investors through Venture Summit West partnership opportunities.</p>
+        <a class="button registration-button-dark" href={`/events/${event.id}/partners/`}>Become a Partner</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="registration-faq" aria-labelledby="registration-faq-title">
+    <div class="registration-shell registration-faq-grid">
+      <div><h2 id="registration-faq-title">A few things<br />to know.</h2><p>Questions about your pass?</p><a class="registration-text-link" href="https://youngstartup.com/contact-us">Contact the team</a></div>
+      <div class="registration-questions">
+        <details><summary>Which pass is right for me?<span aria-hidden="true"></span></summary><div><p>Silver covers the core summit programme: workshops, startup pitches, panels and networking breaks. Gold adds the event app, digital guide, matchmaking, opening reception and email support. Platinum includes Gold benefits for three attendees, with earlier networking access, main-stage VIP seating and priority email support.</p></div></details>
+        <details><summary>Is the Platinum price for one person or three?<span aria-hidden="true"></span></summary><div><p>The Platinum Package price includes three attendees. Silver and Gold prices are per ticket, for one attendee. Additional fees apply.</p></div></details>
+        <details><summary>Do I need to present to attend?<span aria-hidden="true"></span></summary><div><p>No. You can attend with a summit pass. If you want your company considered for a presentation, <a href={`/events/${event.id}/apply/`}>apply separately as a Top Innovator</a>. Buying an attendance pass does not secure a presentation slot.</p></div></details>
+        <details><summary>How does matchmaking work?<span aria-hidden="true"></span></summary><div><p>Gold and Platinum include access to the event app and matchmaking service. Create your profile, discover relevant attendees and request meetings. Platinum provides networking access seven days before Gold holders. Meetings depend on mutual acceptance and availability.</p></div></details>
+        <details><summary>Where do I complete my booking?<span aria-hidden="true"></span></summary><div><p>Choose your attendee category and pass here, then continue to youngStartup’s official registration. You’ll confirm the ticket type, quantity, attendee details and final amount there before paying.</p></div></details>
+        <details><summary>What about fees, cancellations and transfers?<span aria-hidden="true"></span></summary><div><p>The prices shown are before additional fees. Review the final amount and the applicable cancellation and transfer terms in official registration before completing your order. For an existing booking, use your confirmation or <a href="https://youngstartup.com/contact-us">contact the team</a>.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="registration-dialog" data-registration-dialog aria-labelledby="registration-dialog-title" aria-describedby="registration-dialog-note">
+    <button class="registration-dialog-close" type="button" data-registration-close aria-label="Close pass selection" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 12" /></svg></button>
+    <p class="registration-dialog-category" data-dialog-category>Startups</p>
+    <h2 id="registration-dialog-title" data-dialog-title>Your summit pass</h2>
+    <div class="registration-dialog-price"><strong data-dialog-price></strong><span>+ fees</span></div>
+    <p class="registration-dialog-quantity" data-dialog-quantity></p>
+    <dl class="registration-dialog-event"><div><dt>Event</dt><dd>{event.name}</dd></div><div><dt>When</dt><dd>{event.dates}</dd></div><div><dt>Where</dt><dd>{event.venue}<br />{event.navigationLocation ?? event.city}</dd></div></dl>
+    <p id="registration-dialog-note">Continue to official registration to confirm this pass, your attendee details and the final total.</p>
+    <a class="button" data-dialog-continue href={firstCategory.checkoutUrl}>Continue to registration</a>
+    <button class="registration-dialog-back" type="button" data-registration-close>Keep comparing</button>
+  </dialog>
+</div>
+
+<script src="../scripts/registration-pricing.ts"></script>
+
+<style>
+  .registration-page { --text: #111312; --muted: #4d5456; --soft: #252a2c; --line: #d5d9df; --surface: #f4f6f8; --surface-2: #eaf0f6; --accent: var(--brand-red); --focus: var(--brand-red); color: var(--text); color-scheme: light; background: #fff; }
+  .registration-shell { width: 100%; max-width: 1720px; margin-inline: auto; padding-inline: var(--page-gutter, 36px); }
+  .registration-hero { padding-block: 64px 56px; background: linear-gradient(135deg,#fff 0%,#f5f8ff 32%,#e7efff 68%,#e9f7ff 100%); }
+  .registration-hero-grid { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(300px,.8fr); gap: 64px; align-items: center; }
+  .registration-back { display: inline-block; font-size: var(--type-label); font-weight: 500; margin-bottom: 24px; text-underline-offset: 5px; }
+  .registration-intro h1 { font-size: var(--type-page); line-height: 1.08; max-width: 18ch; margin-bottom: 24px; }
+  .registration-intro > p { font-size: var(--type-lead); max-width: 50ch; margin: 0; line-height: 1.55; color: var(--muted); }
+  .registration-hero-action { margin-top: 24px; }
+  .registration-event { color: #fff; background: radial-gradient(ellipse at 100% 100%,rgb(var(--brand-red-rgb)/.18),transparent 75%),#151718; padding: 32px; border-radius: 8px; border: 1px solid #2a2c2e; }
+  .registration-event > img { width: 260px; max-width: 100%; height: auto; margin-bottom: 28px; }
+  .registration-event-facts { padding-top: 24px; border-top: 1px solid #48494b; }
+  .registration-event-facts p { margin: 0 0 14px; font-size: var(--type-body); line-height: 1.5; }
+  .registration-event-facts p:last-child { margin-bottom: 0; color: #dce0e2; }
+  .registration-event > a { display: inline-block; font-size: var(--type-label); margin-top: 20px; color: #fff; min-height: 30px; }
+  .registration-page :global(.event-nav) { background: #fff; border-color: var(--line); }
+  .registration-page :global(.event-nav .container) { max-width: 1720px; }
+  .registration-page :global(.event-nav a) { color: var(--muted); }
+  .registration-page :global(.event-nav a[aria-current]) { color: var(--text); border-color: var(--brand-red); }
+  .registration-tickets { padding-block: 72px 64px; background: linear-gradient(145deg,#fff 0%,#f5f8fc 55%,#eaf2ff 100%); }
+  .registration-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 32px; }
+  .registration-section-heading h2 { margin: 0 0 16px; font-size: var(--type-section); }
+  .registration-section-heading p { color: var(--muted); margin: 0; font-size: var(--type-body); }
+  .registration-text-link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--type-control); font-weight: 600; text-underline-offset: 6px; }
+  .registration-text-link:hover { color: var(--brand-red); }
+  .registration-savings { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 18px; }
+  .registration-savings p { margin: 0; font-size: var(--type-subhead); font-weight: 500; }
+  .registration-savings strong { color: var(--brand-red); font-weight: 650; }
+  .registration-savings > span { color: var(--muted); font-size: var(--type-label); }
+  .registration-schedule-details { margin: 0 0 28px; }
+  .registration-schedule-details > summary { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: var(--type-label); font-weight: 500; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 5px; }
+  .registration-schedule-details > summary::-webkit-details-marker { display: none; }
+  .registration-schedule-details > summary > span { border-right: 1.5px solid; border-bottom: 1.5px solid; width: 8px; height: 8px; transform: rotate(45deg); margin-top: -4px; }
+  .registration-schedule-details[open] > summary > span { transform: rotate(225deg); margin-top: 4px; }
+  .registration-schedule { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+  .registration-schedule li { margin: 0; padding: 18px 20px; border: 1px solid #d8dce3; background: rgb(255 255 255/.65); border-radius: 4px; }
+  .registration-schedule strong, .registration-schedule time, .registration-schedule li > span { display: block; font-size: var(--type-label); line-height: 1.5; }
+  .registration-schedule strong { margin-bottom: 3px; font-weight: 600; }
+  .registration-schedule time, .registration-schedule li > span { color: var(--muted); }
+  .registration-schedule .schedule-current { background: var(--text); border-color: var(--text); color: #fff; }
+  .registration-schedule .schedule-current time { color: #eceef0; }
+  .registration-category-tabs { display: inline-flex; padding: 5px; gap: 6px; border: 1px solid #d3d8df; background: #fff; border-radius: 6px; max-width: 100%; }
+  .registration-category-tabs a { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; padding: 10px 24px; font-weight: 600; font-size: var(--type-control); text-decoration: none; border-radius: 3px; line-height: 1.4; }
+  .registration-category-tabs a:hover { background: #f2f4f7; }
+  .registration-category-tabs a[aria-selected="true"] { background: var(--brand-red); color: #fff; }
+  .registration-category-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 28px; margin: 28px 0 24px; }
+  .registration-category-heading h3 { margin: 0; font-size: var(--type-card-title); }
+  .registration-category-heading p { margin: 0; font-size: var(--type-body); color: var(--muted); }
+  .registration-category + .registration-category { margin-top: 48px; }
+  [data-registration-ready] .registration-category + .registration-category { margin-top: 0; }
+  .registration-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; align-items: stretch; }
+  .registration-card { display: flex; flex-direction: column; min-width: 0; padding: 28px; background: #fff; border: 1px solid #cfd4dc; border-radius: 8px; box-shadow: 0 8px 24px rgb(15 30 50/.035); }
+  .registration-card-featured { border: 2px solid var(--brand-red); padding: 27px; }
+  .registration-card-topline { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 32px; font-size: var(--type-label); color: var(--muted); margin-bottom: 22px; }
+  .registration-card-topline strong { color: var(--brand-red); font-weight: 600; }
+  .registration-card h4 { font-size: var(--type-title); margin: 0 0 14px; line-height: 1.15; }
+  .registration-card-description { font-size: var(--type-body); line-height: 1.5; color: var(--muted); min-height: 4.5em; margin: 0 0 20px; }
+  .registration-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+  .registration-price > strong { font-size: var(--type-section); letter-spacing: -.045em; line-height: 1.1; font-weight: 650; }
+  .registration-price > del { color: #626970; font-size: var(--type-subhead); font-weight: 400; text-decoration-thickness: 1px; }
+  .registration-price-unit { font-size: var(--type-label); color: var(--muted); margin: 8px 0 24px; }
+  .registration-price-unit span { margin-left: 8px; }
+  .registration-card-cta { width: 100%; margin: 0 0 28px; }
+  .registration-card-benefits { border-top: 1px solid var(--line); padding-top: 24px; }
+  .registration-inclusion-title { font-size: var(--type-label); font-weight: 650; margin: 0 0 18px; }
+  .registration-card-benefits ul { list-style: none; margin: 0; padding: 0; }
+  .registration-card-benefits li { display: flex; align-items: start; gap: 12px; font-size: var(--type-body); line-height: 1.5; margin: 0 0 16px; padding: 0; }
+  .registration-card-benefits li:last-child { margin-bottom: 0; }
+  .registration-card-benefits svg, .registration-included svg { width: 20px; height: 20px; color: var(--brand-red); fill: none; stroke: currentColor; stroke-width: 1.8; flex: 0 0 20px; margin-top: 5px; }
+  .registration-price-note { color: var(--muted); font-size: var(--type-label); margin: 24px 0 0; max-width: 85ch; }
+  .registration-comparison { padding-block: 80px; background: #fff; }
+  .registration-comparison .registration-section-heading { margin-bottom: 32px; }
+  .registration-table-wrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 6px; overscroll-behavior-inline: contain; }
+  .registration-table { width: 100%; min-width: 740px; border-collapse: collapse; table-layout: fixed; font-size: var(--type-control); }
+  .registration-table th:first-child { width: 34%; text-align: left; }
+  .registration-table th, .registration-table td { padding: 18px 24px; vertical-align: middle; text-align: center; line-height: 1.5; border-bottom: 1px solid var(--line); }
+  .registration-table thead { background: #151718; color: #fff; }
+  .registration-table thead th { padding-block: 24px; font-size: var(--type-subhead); font-weight: 600; border-bottom: 0; }
+  .registration-table thead th:first-child { font-size: var(--type-label); font-weight: 500; }
+  .registration-table thead th.comparison-featured { box-shadow: inset 0 4px var(--brand-red); background: #242426; }
+  .table-header-detail { display: block; font-size: var(--type-subhead); font-weight: 600; margin-top: 8px; }
+  .table-header-price { display: block; font-size: var(--type-control); font-weight: 500; margin-top: 10px; color: #edf0f3; }
+  .table-header-price :global(small) { font-size: var(--type-label); font-weight: 400; }
+  .registration-table tbody th { font-weight: 500; }
+  .registration-table tbody tr:nth-child(even) { background: #f7f8fa; }
+  .registration-table tbody .comparison-featured { background: rgb(var(--brand-red-rgb)/.035); }
+  .registration-table tbody tr:last-child > * { border-bottom: 0; }
+  .registration-included { display: inline-flex; }
+  .registration-included svg { margin: 0; width: 22px; height: 22px; }
+  .registration-unlisted { color: #667079; }
+  .registration-table tfoot { border-top: 1px solid var(--line); background: #f4f6f8; }
+  .registration-table tfoot th, .registration-table tfoot td { border: 0; }
+  .registration-table tfoot .button { width: 100%; font-size: var(--type-label); min-height: 48px; padding: 12px 10px; }
+  .registration-table-hint { display: none; font-size: var(--type-label); color: var(--muted); margin-bottom: 16px; }
+  .registration-comparison-note { max-width: 90ch; font-size: var(--type-label); color: var(--muted); margin: 22px 0 0; }
+  .registration-next-steps { padding-block: 0 80px; background: #fff; }
+  .registration-next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .registration-present, .registration-partner { padding: 48px; border-radius: 8px; }
+  .registration-present { background: radial-gradient(ellipse at 100% 100%,rgb(var(--brand-red-rgb)/.16),transparent 70%),#151718; color: #fff; }
+  .registration-partner { border: 1px solid #cfd7e2; background: linear-gradient(135deg,#f7faff,#e7efff); }
+  .registration-next-grid h2 { font-size: var(--type-section); margin-bottom: 24px; }
+  .registration-next-grid p { max-width: 40ch; font-size: var(--type-body); margin-bottom: 28px; }
+  .registration-present p { color: #dce0e2; }
+  .registration-partner p { color: var(--muted); }
+  .registration-present > span { display: block; max-width: 38ch; font-size: var(--type-label); line-height: 1.55; color: #dce0e2; margin-top: 22px; }
+  .registration-button-dark { background: #151718; border-color: #151718; }
+  .registration-button-dark:hover { background: var(--brand-red); border-color: var(--brand-red); }
+  .registration-faq { border-top: 1px solid var(--line); padding-block: 80px 96px; background: #f7f9fc; }
+  .registration-faq-grid { display: grid; grid-template-columns: .8fr 1.35fr; gap: 72px; align-items: start; }
+  .registration-faq h2 { font-size: var(--type-section); margin-bottom: 24px; }
+  .registration-faq-grid > div > p { font-size: var(--type-body); color: var(--muted); margin-bottom: 12px; }
+  .registration-questions { border-top: 1px solid #bac2ca; }
+  .registration-questions details { border-bottom: 1px solid #cfd5dc; }
+  .registration-questions summary { display: flex; justify-content: space-between; gap: 24px; align-items: center; padding: 24px 0; cursor: pointer; list-style: none; font-size: var(--type-body); font-weight: 600; line-height: 1.5; }
+  .registration-questions summary::-webkit-details-marker { display: none; }
+  .registration-questions summary > span { position: relative; width: 16px; height: 16px; flex: 0 0 16px; }
+  .registration-questions summary > span::before, .registration-questions summary > span::after { content: ''; position: absolute; left: 0; top: 7px; width: 16px; height: 2px; background: currentColor; }
+  .registration-questions summary > span::after { transform: rotate(90deg); }
+  .registration-questions details[open] summary > span::after { transform: none; }
+  .registration-questions details > div { padding: 0 32px 24px 0; }
+  .registration-questions details p { margin: 0; color: var(--muted); font-size: var(--type-body); line-height: 1.65; }
+  .registration-questions a { color: var(--text); font-weight: 500; }
+  .registration-dialog { width: min(560px,calc(100% - 32px)); max-height: calc(100dvh - 40px); border: 1px solid #d3d9e1; border-radius: 10px; padding: 36px; background: #fff; color: #111312; overflow-y: auto; }
+  .registration-dialog::backdrop { background: rgb(8 13 20/.65); backdrop-filter: blur(10px); }
+  .registration-dialog-close { position: absolute; right: 16px; top: 16px; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #cfd4dc; border-radius: 50%; background: #fff; color: #111312; }
+  .registration-dialog-close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+  .registration-dialog-category { font-size: var(--type-label); margin: 0 52px 16px 0; color: #4d5456; }
+  .registration-dialog h2 { font-size: var(--type-title); margin: 0 32px 20px 0; }
+  .registration-dialog-price { display: flex; align-items: baseline; gap: 12px; }
+  .registration-dialog-price strong { font-size: var(--type-section); color: var(--brand-red); letter-spacing: -.04em; line-height: 1.15; }
+  .registration-dialog-price span { font-size: var(--type-label); color: #4d5456; }
+  .registration-dialog-quantity { font-size: var(--type-body); margin: 12px 0 24px; font-weight: 600; }
+  .registration-dialog-event { border-block: 1px solid #d5d9df; padding-block: 16px; margin: 0 0 24px; }
+  .registration-dialog-event > div { display: grid; grid-template-columns: 66px 1fr; gap: 16px; margin-block: 10px; font-size: var(--type-label); line-height: 1.5; }
+  .registration-dialog-event dt { color: #4d5456; }
+  .registration-dialog-event dd { margin: 0; }
+  #registration-dialog-note { font-size: var(--type-label); line-height: 1.6; color: #4d5456; margin: 0 0 24px; }
+  .registration-dialog > .button { width: 100%; }
+  .registration-dialog-back { display: block; margin: 12px auto 0; min-height: 44px; font-size: var(--type-label); color: #111312; border: 0; text-decoration: underline; text-underline-offset: 5px; }
+  @media (max-width: 1200px) { .registration-hero-grid { gap: 36px; } .registration-card { padding: 24px; } .registration-card-featured { padding: 23px; } .registration-cards { gap: 16px; } .registration-card h4 { font-size: var(--type-card-title); } .registration-card-description { min-height: 6em; } .registration-table th, .registration-table td { padding-inline: 18px; } }
+  @media (max-width: 1000px) { .registration-hero-grid { grid-template-columns: minmax(0,1fr) 280px; gap: 32px; } .registration-event { padding: 24px; } .registration-title-break { display: none; } .registration-faq-grid { gap: 40px; } .registration-present, .registration-partner { padding: 32px; } }
+  @media (max-width: 850px) { .registration-cards { grid-template-columns: 1fr; gap: 20px; } .registration-card, .registration-card-featured { padding: 28px; } .registration-card-description { min-height: 0; max-width: 55ch; } .registration-card h4 { font-size: var(--type-title); } .registration-card-topline { margin-bottom: 18px; } .registration-card-benefits ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 24px; } .registration-card-benefits li { margin: 0; } .registration-hero-grid { grid-template-columns: 1fr; } .registration-event { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; align-items: center; } .registration-event > img { margin: 0; width: 240px; } .registration-event-facts { border-top: 0; border-left: 1px solid #48494b; padding: 0 0 0 28px; grid-row: 1/3; grid-column: 2; } .registration-event > a { margin-top: 12px; } .registration-intro h1 { max-width: 22ch; } .registration-section-heading { align-items: start; flex-direction: column; gap: 16px; } .registration-faq-grid { grid-template-columns: 1fr; } .registration-table-hint { display: block; } }
+  @media (max-width: 700px) { .registration-hero { padding-block: 40px; } .registration-back { margin-bottom: 20px; } .registration-intro h1 { max-width: 18ch; } .registration-intro > p { font-size: var(--type-lead); } .registration-tickets { padding-block: 48px; } .registration-schedule { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-bottom: 28px; } .registration-schedule li { padding: 14px; } .registration-savings { gap: 8px; } .registration-savings p { font-size: var(--type-subhead); } .registration-category-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; gap: 3px; } .registration-category-tabs a { font-size: var(--type-label); min-height: 54px; padding: 9px 8px; text-align: center; } .registration-category-heading { margin-block: 24px 20px; gap: 8px; } .registration-category-heading h3 { width: 100%; } .registration-comparison { padding-block: 48px; } .registration-table { min-width: 680px; font-size: var(--type-label); } .registration-table th:first-child { width: 31%; } .registration-table th, .registration-table td { padding: 16px; } .registration-table thead th { font-size: var(--type-control); } .table-header-detail { font-size: var(--type-control); } .registration-next-steps { padding-bottom: 48px; } .registration-next-grid { grid-template-columns: 1fr; } .registration-faq { padding-block: 48px 64px; } }
+  @media (max-width: 480px) { .registration-shell { padding-inline: 20px; } .registration-event { padding: 24px; grid-template-columns: 1fr; gap: 20px; } .registration-event > img { width: 220px; } .registration-event-facts { grid-row: auto; grid-column: auto; border-left: 0; border-top: 1px solid #48494b; padding: 20px 0 0; } .registration-event > a { margin: 0; } .registration-card, .registration-card-featured { padding: 24px; } .registration-card-topline { font-size: var(--type-label); gap: 6px; } .registration-card-benefits ul { grid-template-columns: 1fr; } .registration-card h4 { font-size: var(--type-title); } .registration-price > strong { font-size: 3rem; } .registration-price > del { font-size: var(--type-control); } .registration-present, .registration-partner { padding: 28px; } .registration-dialog { padding: 28px 24px; } .registration-dialog h2 { margin-right: 20px; } }
+  @media (max-width: 700px) { .registration-hero { padding-block: 32px; } .registration-hero-grid { gap: 24px; } .registration-intro > p { font-size: var(--type-body); } .registration-event { grid-template-columns: minmax(72px,.7fr) minmax(0,1.3fr); padding: 20px; gap: 12px 16px; } .registration-event > img { width: 100%; max-width: 160px; margin: 0; } .registration-event-facts { grid-column: 2; grid-row: 1/3; padding: 0; border: 0; } .registration-event-facts p { font-size: var(--type-label); margin-bottom: 8px; } .registration-event > a { margin: 0; font-size: var(--type-meta); min-height: 30px; } .registration-schedule { margin-bottom: 0; } }
+  @media (prefers-reduced-motion: reduce) { .registration-page * { scroll-behavior: auto; } }
+  @media (forced-colors: active) { .registration-card-featured, .registration-category-tabs a[aria-selected="true"] { outline: 2px solid Highlight; } .registration-included svg { color: CanvasText; } }
+</style>

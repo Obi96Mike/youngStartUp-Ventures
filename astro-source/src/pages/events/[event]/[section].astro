@@ -9,6 +9,7 @@ import RecentWestInvestors from '../../../components/RecentWestInvestors.astro';
 import WestStartupSectors from '../../../components/WestStartupSectors.astro';
 import EventProgramme from '../../../components/EventProgramme.astro';
 import EventPassSelection from '../../../components/EventPassSelection.astro';
+import EventRegistration from '../../../components/EventRegistration.astro';
 import EventParticipants from '../../../components/EventParticipants.astro';
 import EventPartners from '../../../components/EventPartners.astro';
 import EventVenueGuidance from '../../../components/EventVenueGuidance.astro';
@@ -33,6 +34,7 @@ const upcoming = event ? isUpcoming(event) : false;
 const isWest = event?.id === 'vsw27';
 const unavailableState = event?.status === 'postponed' || event?.status === 'cancelled' ? event.status : null;
 const ended = Boolean(event && !upcoming && !unavailableState);
+const modernRegistration = section === 'registration' && upcoming && isWest && Boolean(offerSnapshot) && !unavailableState;
 if (!validPage) Astro.response.status = 404;
 
 const name = event?.name ?? 'Venture Summit';
@@ -85,13 +87,14 @@ const pastFaqs = [
 ];
 ---
 
-<BaseLayout title={validPage ? `${section === 'speakers' ? 'Investors & Speakers' : section.charAt(0).toUpperCase() + section.slice(1)} | ${name} | youngStartup Ventures` : 'Event page not found | youngStartup Ventures'} description={validPage ? unavailableState ? `${name} is ${unavailableState}. Find help with an existing booking or explore other summits.` : intros[section] : 'This event page could not be found. Explore the current Venture Summits.'} noindex={!validPage}>
+<BaseLayout title={validPage ? `${section === 'speakers' ? 'Investors & Speakers' : section.charAt(0).toUpperCase() + section.slice(1)} | ${name} | youngStartup Ventures` : 'Event page not found | youngStartup Ventures'} description={modernRegistration ? 'Choose your Venture Summit West 2027 pass. Compare startup, investor and general attendance, meeting access and team packages for May 18–19 in Silicon Valley.' : validPage ? unavailableState ? `${name} is ${unavailableState}. Find help with an existing booking or explore other summits.` : intros[section] : 'This event page could not be found. Explore the current Venture Summits.'} noindex={!validPage} hideBreadcrumbs={modernRegistration} wideHomepage={modernRegistration}>
   {event && validSection ? (
     <>
-      <PageHero title={unavailableState ? `${name} is ${unavailableState}` : pageTitles[section]} intro={unavailableState ? 'Find support for an existing booking or application, or explore other Venture Summits.' : intros[section]}>
+      {!modernRegistration && <><PageHero title={unavailableState ? `${name} is ${unavailableState}` : pageTitles[section]} intro={unavailableState ? 'Find support for an existing booking or application, or explore other Venture Summits.' : intros[section]}>
         {!unavailableState && <div class="event-facts"><p>{event.dates}</p><p>{event.venue} · {event.city}</p></div>}
       </PageHero>
-      <EventNav event={event} />
+      <EventNav event={event} /></>}
+      {modernRegistration && <EventRegistration event={event} />}
 
       {ended && <div class="container"><p class="notice"><strong>Past event.</strong> {event.name} has ended. Registration and presentation applications are closed. <a href="/summits/">Explore upcoming summits</a>.</p></div>}
 
@@ -121,7 +124,7 @@ const pastFaqs = [
 
       {!unavailableState && section === 'agenda' && content && <EventProgramme event={event} content={content} />}
 
-      {!unavailableState && section === 'registration' && (
+      {!unavailableState && section === 'registration' && !modernRegistration && (
         upcoming ? (
           <>
             {offerSnapshot ? <>

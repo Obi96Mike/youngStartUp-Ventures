@@ -24,7 +24,7 @@ export function summitNavigation(event: Summit) {
     { label: 'For Startups', href: links.startups },
     { label: 'Investors & Speakers', href: links.people },
     { label: 'Programme', href: links.agenda },
-    { label: 'Startup Passes', href: links.tickets },
+    { label: event.id === 'vsw27' ? 'Tickets & Pricing' : 'Startup Passes', href: links.tickets },
     { label: 'Venue & Travel', href: links.venue },
     { label: 'Partners', href: links.partners },
     { label: 'FAQs', href: links.faq },

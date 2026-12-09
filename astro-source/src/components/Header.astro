@@ -6,15 +6,16 @@ import SummitAnnouncement from './SummitAnnouncement.astro';
 const path = Astro.url.pathname;
 const featuredSummit = getFeaturedSummit();
 const ticketHref = featuredSummit ? `/events/${featuredSummit.id}/registration/` : '/summits/#updates';
-const ticketLabel = featuredSummit ? 'Get Startup Tickets' : 'Get Summit Updates';
+const ticketLabel = featuredSummit ? 'Get Tickets' : 'Get Summit Updates';
 const eventLinks = featuredSummit ? summitLinks(featuredSummit) : undefined;
 const summitHref = eventLinks?.overview;
 const applicationAction = getApplicationAction();
 const viewedEvent = getSummit(path.match(/^\/events\/([^/]+)(?:\/|$)/)?.[1]);
 const isCurrentEventOverview = Boolean(featuredSummit && path === `/events/${featuredSummit.id}/`);
+const isCurrentRegistration = Boolean(featuredSummit && path === `/events/${featuredSummit.id}/registration/`);
 const navState = (href: string) => path === href ? 'page' : (href === '/summits/' && viewedEvent) || path.startsWith(href) ? 'location' : undefined;
 ---
-{featuredSummit && <SummitAnnouncement event={featuredSummit} />}
+{featuredSummit && !isCurrentRegistration && <SummitAnnouncement event={featuredSummit} />}
 <header class:list={['site-header', { 'site-header-event': Boolean(viewedEvent) && !isCurrentEventOverview }]}>
   <div class="header-inner">
     <a href="/" class="wordmark" aria-label="youngStartup Ventures home"><img src="/images/ysv-wordmark.webp" alt="youngStartup Ventures" width="190" height="51" /></a>
@@ -25,7 +26,7 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
           <div class="summit-menu-panel">
             {featuredSummit && eventLinks && <>
               <a href={eventLinks.overview} class="summit-menu-feature"><strong>{featuredSummit.name}</strong><span>{featuredSummit.dates} · {featuredSummit.navigationLocation ?? featuredSummit.city}</span></a>
-              <div class="summit-menu-links"><a href={eventLinks.startups}>For startups</a><a href={eventLinks.people}>Investors &amp; speakers</a><a href={eventLinks.agenda}>Programme</a><a href={eventLinks.venue}>Venue &amp; travel</a><a href={eventLinks.tickets}>Startup passes</a><a href={eventLinks.apply}>Apply to present</a></div>
+              <div class="summit-menu-links"><a href={eventLinks.startups}>For startups</a><a href={eventLinks.people}>Investors &amp; speakers</a><a href={eventLinks.agenda}>Programme</a><a href={eventLinks.venue}>Venue &amp; travel</a><a href={eventLinks.tickets}>Tickets &amp; Pricing</a><a href={eventLinks.apply}>Apply to present</a></div>
             </>}
             <div class="summit-menu-footer"><a href="/summits/" aria-current={navState('/summits/')}>All Venture Summits</a><a href="/summits/past/" aria-current={navState('/summits/past/')}>Past summits</a></div>
           </div>
