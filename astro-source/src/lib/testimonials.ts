@@ -25,8 +25,41 @@ export interface TestimonialCollection {
   checkedAt: string;
 }
 
+export const socialProviderLabels = {
+  linkedin: 'LinkedIn',
+  instagram: 'Instagram',
+  facebook: 'Facebook',
+  vimeo: 'Vimeo',
+  tiktok: 'TikTok',
+} as const;
+export type TestimonialSocialProvider = keyof typeof socialProviderLabels;
+
+/** Third-party media is loaded only after an explicit visitor action. */
+export type TestimonialExternalMedia = {
+  kind: 'youtube';
+  videoId: string;
+  /** Local poster avoids a third-party thumbnail request on page load. */
+  poster: string;
+  captionsAvailable: boolean;
+  /** A supplied transcript, not a claim that the provider generates one. */
+  transcript: string | null;
+  /** Layout metadata verified from the source video, not its thumbnail. */
+  format?: 'portrait' | 'landscape';
+} | {
+  kind: 'social';
+  provider: TestimonialSocialProvider;
+  /** Exact reviewed permalink; render as an outbound link, never an embed. */
+  url: string;
+  previewImage: string;
+  transcript?: string | null;
+};
+
 export interface Testimonial {
   id: string;
+  /** Omission retains the original personal-testimonial behaviour. */
+  contentType?: 'testimonial' | 'event-video';
+  /** Illustrative UI content only; must remain visibly labelled as a sample. */
+  sampleProfile?: { name: string; company: string; role: string };
   personId: string;
   displayName: string;
   organisationAsPublished: string;
@@ -58,6 +91,8 @@ export interface Testimonial {
       captionLabel: string;
       transcript: string;
     } | null;
+    /** Optional for existing schemaVersion 1 feeds; exclusive with video. */
+    external?: TestimonialExternalMedia | null;
   };
 }
 
@@ -130,6 +165,62 @@ export function isLocalMediaPath(value: unknown): value is string {
   }
 }
 
+function isLocalImage(value: unknown): value is string {
+  return isLocalMediaPath(value) && /\.(avif|webp|png|jpe?g)$/i.test(value);
+}
+
+export function isYouTubeVideoId(value: unknown): value is string {
+  return typeof value === 'string' && /^[A-Za-z0-9_-]{11}$/.test(value);
+}
+
+const socialHosts: Record<TestimonialSocialProvider, readonly string[]> = {
+  linkedin: ['linkedin.com', 'www.linkedin.com'],
+  instagram: ['instagram.com', 'www.instagram.com'],
+  facebook: ['facebook.com', 'www.facebook.com', 'm.facebook.com'],
+  vimeo: ['vimeo.com', 'www.vimeo.com'],
+  tiktok: ['tiktok.com', 'www.tiktok.com'],
+};
+
+/**
+ * Accept provider permalinks, not profile pages, redirectors or embed URLs.
+ * Validation preserves the exact reviewed URL, including legitimate share tags.
+ * It checks the URL shape, not whether the post exists or permits reuse.
+ */
+export function isSocialPostUrl(value: unknown, provider: TestimonialSocialProvider): value is string {
+  if (typeof value !== 'string' || !value.startsWith('https://') || /[\u0000-\u0020\u007f\\]/.test(value)) return false;
+  if (!Object.hasOwn(socialHosts, provider)) return false;
+  try {
+    const url = new URL(value);
+    const authority = value.slice('https://'.length).split(/[/?#]/, 1)[0];
+    if (url.username || url.password || url.port || !socialHosts[provider].includes(authority)) return false;
+    if (url.hostname !== authority) return false;
+    const rawPath = value.slice('https://'.length + authority.length).split(/[?#]/, 1)[0];
+    const path = decodeURIComponent(rawPath);
+    if (/[\u0000-\u0020\u007f\\?#%]/.test(path) || path.includes('//') || /(?:^|\/)\.{1,2}(?:\/|$)/.test(path)) return false;
+    // Encoded separators can make a reviewed URL resolve to a different route.
+    if (/%2f|%5c/i.test(rawPath)) return false;
+    switch (provider) {
+      case 'linkedin':
+        return /^\/posts\/[^/]+\/?$/.test(path) || /^\/feed\/update\/urn:li:(?:activity|ugcPost|share):\d+\/?$/.test(path);
+      case 'instagram':
+        return /^\/(?:p|reel|tv)\/[A-Za-z0-9_-]+\/?$/.test(path);
+      case 'facebook':
+        return /^\/reel\/\d+\/?$/.test(path) ||
+          /^\/[^/]+\/(?:posts|videos)\/[A-Za-z0-9_-]+\/?$/.test(path) ||
+          (/^\/watch\/?$/.test(path) && /^\d+$/.test(url.searchParams.get('v') ?? '')) ||
+          (path === '/video.php' && /^\d+$/.test(url.searchParams.get('v') ?? ''));
+      case 'vimeo':
+        return /^\/\d+(?:\/[A-Za-z0-9]+)?\/?$/.test(path) ||
+          /^\/channels\/[^/]+\/\d+\/?$/.test(path) ||
+          /^\/groups\/[^/]+\/videos\/\d+\/?$/.test(path);
+      case 'tiktok':
+        return /^\/@[A-Za-z0-9_.]+\/video\/\d+\/?$/.test(path);
+    }
+  } catch {
+    return false;
+  }
+}
+
 function enumList(value: unknown, allowed: readonly string[], label: string): void {
   requireValue(Array.isArray(value) && value.length > 0, `${label} must be a non-empty list`);
   requireValue(value.every(item => typeof item === 'string' && allowed.includes(item)), `${label} contains an unknown value`);
@@ -160,6 +251,14 @@ export function validateTestimonialFeed(value: unknown): TestimonialFeed {
     const id = item.id;
     requireValue(!ids.has(id), `duplicate record ${id}`);
     ids.add(id);
+    requireValue(item.contentType === undefined || item.contentType === 'testimonial' || item.contentType === 'event-video', `${id}: unsupported content type`);
+    if (item.sampleProfile !== undefined) {
+      requireValue(item.contentType === 'event-video', `${id}: sample profiles are allowed only on event-video previews`);
+      const sampleProfile = object(item.sampleProfile, `${id}: sample profile`);
+      for (const field of ['name', 'company', 'role']) {
+        requireValue(nonblank(sampleProfile[field]), `${id}: sample profile ${field} must be nonblank text`);
+      }
+    }
     for (const field of ['personId', 'displayName', 'organisationAsPublished', 'sourceLocator']) {
       requireValue(nonblank(item[field]), `${id}: ${field} is required`);
     }
@@ -173,6 +272,7 @@ export function validateTestimonialFeed(value: unknown): TestimonialFeed {
     const text = object(item.text, `${id}: text`);
     requireValue(text.kind === 'excerpt' || text.kind === 'summary', `${id}: text kind must be excerpt or summary`);
     requireValue(nonblank(text.body), `${id}: visible text is required`);
+    requireValue(item.contentType !== 'event-video' || text.kind === 'summary', `${id}: an event video requires a summary, not a personal quotation`);
     enumList(item.audiences, Object.keys(audienceLabels), `${id}: audiences`);
     enumList(item.themes, Object.keys(themeLabels), `${id}: themes`);
     enumList(item.allowedPlacements, testimonialPlacements, `${id}: placements`);
@@ -196,6 +296,26 @@ export function validateTestimonialFeed(value: unknown): TestimonialFeed {
       requireValue(isLocalMediaPath(video.captionsSrc) && /\.vtt$/i.test(video.captionsSrc), `${id}: video captions are required`);
       requireValue(nonblank(video.captionLanguage) && nonblank(video.captionLabel), `${id}: caption language and label are required`);
       requireValue(nonblank(video.transcript), `${id}: video transcript is required`);
+    }
+    if (media.external !== undefined && media.external !== null) {
+      requireValue(media.video === null, `${id}: choose local video or external media, not both`);
+      const external = object(media.external, `${id}: external media`);
+      requireValue(external.kind === 'youtube' || external.kind === 'social', `${id}: unsupported external media kind`);
+      if (external.kind === 'youtube') {
+        requireValue(isYouTubeVideoId(external.videoId), `${id}: YouTube videoId must contain exactly 11 URL-safe characters`);
+        requireValue(isLocalImage(external.poster), `${id}: YouTube poster requires a local image`);
+        requireValue(typeof external.captionsAvailable === 'boolean', `${id}: YouTube captionsAvailable must be explicit`);
+        requireValue(nullableText(external.transcript), `${id}: YouTube transcript must be text or null`);
+        requireValue(external.format === undefined || external.format === 'portrait' || external.format === 'landscape', `${id}: YouTube format must be portrait or landscape when supplied`);
+        if (item.status === 'published') {
+          requireValue(external.captionsAvailable === true || nonblank(external.transcript), `${id}: published YouTube media requires captions or a transcript`);
+        }
+      } else {
+        requireValue(typeof external.provider === 'string' && Object.hasOwn(socialProviderLabels, external.provider), `${id}: unsupported social provider`);
+        requireValue(isSocialPostUrl(external.url, external.provider as TestimonialSocialProvider), `${id}: social media requires an HTTPS post or video URL on the selected provider`);
+        requireValue(isLocalImage(external.previewImage), `${id}: social preview requires a local image`);
+        requireValue(external.transcript === undefined || nullableText(external.transcript), `${id}: social transcript must be text or null when supplied`);
+      }
     }
   }
   return value as TestimonialFeed;

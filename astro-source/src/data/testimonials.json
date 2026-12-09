@@ -13,6 +13,30 @@
       "label": "New York Venture Summit 2025 testimonial collection",
       "url": "https://www.youngstartup.com/events/nyvs25/testimonials",
       "checkedAt": "2026-12-07"
+    },
+    {
+      "id": "ysv-youtube",
+      "label": "youngStartup Ventures on YouTube",
+      "url": "https://www.youtube.com/shorts/PM2013qxtwI",
+      "checkedAt": "2026-12-09"
+    },
+    {
+      "id": "nyvs26-linkedin-jack-liu",
+      "label": "New York Venture Summit 2026 — Jack Liu on LinkedIn",
+      "url": "https://www.linkedin.com/posts/youngstartup-ventures_activity-7536416135378812928-KUpX",
+      "checkedAt": "2026-12-09"
+    },
+    {
+      "id": "nyvs26-linkedin-margaret-seeley",
+      "label": "New York Venture Summit 2026 — Margaret Seeley on LinkedIn",
+      "url": "https://www.linkedin.com/posts/youngstartup-ventures_activity-7531070417906659329-Vvul",
+      "checkedAt": "2026-12-09"
+    },
+    {
+      "id": "nyvs26-linkedin-fiercely",
+      "label": "New York Venture Summit 2026 — Fiercely on LinkedIn",
+      "url": "https://www.linkedin.com/posts/fiercely-shop_fiercely-virtualtryon-fashiontech-activity-7529222276316151808-zHtc",
+      "checkedAt": "2026-12-09"
     }
   ],
   "records": [
@@ -502,6 +526,199 @@
       "media": {
         "portrait": null,
         "video": null
+      }
+    },
+    {
+      "id": "ysv-video-vsw26-youtube-01",
+      "contentType": "event-video",
+      "personId": "youngstartup-ventures",
+      "displayName": "Venture Summit West 2026",
+      "organisationAsPublished": "youngStartup Ventures",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "summary",
+        "body": "A look inside founder and investor networking at Venture Summit West 2026."
+      },
+      "sourcePageEventId": "ysv-youtube",
+      "sourceLocator": "YoungStartup Venture Summit West 2026 | Startup & VC Networking  #venturecapital  #entrepreneur",
+      "sourceCheckedAt": "2026-12-09",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": "Organiser-published event footage, rather than an individual testimonial.",
+      "audiences": [
+        "startups",
+        "investors"
+      ],
+      "themes": [
+        "learning-and-networking",
+        "investor-conversations"
+      ],
+      "allowedPlacements": [
+        "home"
+      ],
+      "featuredPriority": 15,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-09",
+      "media": {
+        "portrait": null,
+        "video": null,
+        "external": {
+          "kind": "youtube",
+          "videoId": "PM2013qxtwI",
+          "poster": "/images/testimonials/vsw26-youtube-short.jpg",
+          "captionsAvailable": true,
+          "transcript": null,
+          "format": "portrait"
+        }
+      },
+      "sampleProfile": {
+        "name": "Alex Morgan",
+        "company": "Northstar AI",
+        "role": "Founder & CEO"
+      }
+    },
+    {
+      "id": "ysv-t-jack-liu-linkedin-nyvs26",
+      "contentType": "testimonial",
+      "personId": "jack-liu",
+      "displayName": "Jack Liu",
+      "organisationAsPublished": "Rutgers Business School",
+      "roleAsPublished": "First-year Finance student",
+      "text": {
+        "kind": "excerpt",
+        "body": "Thank you to youngStartup Ventures and my fellow Rutgers volunteers for an enjoyable and insightful two days!"
+      },
+      "sourcePageEventId": "nyvs26-linkedin-jack-liu",
+      "sourceLocator": "LinkedIn post by Jack Liu, reposted by youngStartup Ventures",
+      "sourceCheckedAt": "2026-12-09",
+      "experienceEventId": "nyvs26",
+      "experienceDate": null,
+      "contextNote": "Volunteer reflection from the New York Venture Summit 2026.",
+      "audiences": [
+        "startups",
+        "investors"
+      ],
+      "themes": [
+        "learning-and-networking"
+      ],
+      "allowedPlacements": [
+        "home",
+        "event-overview",
+        "startups"
+      ],
+      "featuredPriority": 25,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-09",
+      "media": {
+        "portrait": null,
+        "video": null,
+        "external": {
+          "kind": "social",
+          "provider": "linkedin",
+          "url": "https://www.linkedin.com/posts/youngstartup-ventures_activity-7536416135378812928-KUpX",
+          "previewImage": "/images/testimonials/nyvs26-jack-liu-linkedin.jpg",
+          "transcript": null
+        }
+      }
+    },
+    {
+      "id": "ysv-t-margaret-seeley-linkedin-nyvs26",
+      "contentType": "testimonial",
+      "personId": "margaret-seeley",
+      "displayName": "Margaret Seeley",
+      "organisationAsPublished": "LOULOU AI Guest Concierge",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "excerpt",
+        "body": "It was a pleasure to be in those rooms with so many very talented founders and innovators…"
+      },
+      "sourcePageEventId": "nyvs26-linkedin-margaret-seeley",
+      "sourceLocator": "LinkedIn post by Margaret Seeley, reposted by youngStartup Ventures",
+      "sourceCheckedAt": "2026-12-09",
+      "experienceEventId": "nyvs26",
+      "experienceDate": null,
+      "contextNote": "Reflection on presenting LOULOU as a 2026 Top Innovator.",
+      "audiences": [
+        "startups"
+      ],
+      "themes": [
+        "top-innovators",
+        "learning-and-networking"
+      ],
+      "allowedPlacements": [
+        "home",
+        "event-overview",
+        "startups"
+      ],
+      "featuredPriority": 18,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-09",
+      "media": {
+        "portrait": null,
+        "video": null,
+        "external": {
+          "kind": "social",
+          "provider": "linkedin",
+          "url": "https://www.linkedin.com/posts/youngstartup-ventures_activity-7531070417906659329-Vvul",
+          "previewImage": "/images/testimonials/nyvs26-margaret-seeley-linkedin.jpg",
+          "transcript": null
+        }
+      }
+    },
+    {
+      "id": "ysv-t-fiercely-linkedin-nyvs26",
+      "contentType": "testimonial",
+      "personId": "fiercely-company",
+      "displayName": "Fiercely",
+      "organisationAsPublished": "Fiercely",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "excerpt",
+        "body": "I was thrilled to share what we’ve built at Fiercely on stage today at New York Venture Summit…"
+      },
+      "sourcePageEventId": "nyvs26-linkedin-fiercely",
+      "sourceLocator": "LinkedIn post by Fiercely on the Fiercely company page",
+      "sourceCheckedAt": "2026-12-09",
+      "experienceEventId": "nyvs26",
+      "experienceDate": null,
+      "contextNote": "Company update from the New York Venture Summit 2026.",
+      "audiences": [
+        "startups"
+      ],
+      "themes": [
+        "participant-recommendation"
+      ],
+      "allowedPlacements": [
+        "home",
+        "event-overview",
+        "startups"
+      ],
+      "featuredPriority": 35,
+      "status": "published",
+      "reuseBasis": "organiser-approved-submission",
+      "permissionRecord": "The user supplied and authorized this LinkedIn source for the website in this conversation on 2026-12-09. No separate participant release is recorded.",
+      "reviewedAt": "2026-12-09",
+      "media": {
+        "portrait": {
+          "src": "/images/testimonials/fiercely-linkedin-logo.jpg",
+          "alt": "Fiercely company logo",
+          "width": 100,
+          "height": 100
+        },
+        "video": null,
+        "external": {
+          "kind": "social",
+          "provider": "linkedin",
+          "url": "https://www.linkedin.com/posts/fiercely-shop_fiercely-virtualtryon-fashiontech-activity-7529222276316151808-zHtc",
+          "previewImage": "/images/testimonials/nyvs26-fiercely-linkedin.jpg",
+          "transcript": null
+        }
       }
     }
   ]

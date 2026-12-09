@@ -29,9 +29,10 @@ function initialiseTestimonials(): void {
       entries.forEach(({ element, entry }) => {
         const match = matchesTestimonial(entry, filters);
         element.hidden = !match;
+        if (!match) element.dispatchEvent(new CustomEvent('testimonial:visibilitychange', { bubbles: true, detail: { visible: false } }));
         if (match) visible += 1;
       });
-      count.textContent = `Showing ${visible} of ${entries.length} ${entries.length === 1 ? 'account' : 'accounts'}`;
+      count.textContent = `Showing ${visible} of ${entries.length} ${entries.length === 1 ? 'story' : 'stories'}`;
       empty.hidden = visible !== 0;
     };
 

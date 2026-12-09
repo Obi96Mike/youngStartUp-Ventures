@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-12-09",
+  "suppliedSourceUrl": "https://www.youtube.com/shorts/PM2013qxtwI",
+  "metadataSourceUrl": "https://www.youtube.com/watch?v=PM2013qxtwI",
+  "oEmbedSourceUrl": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DPM2013qxtwI&format=json",
+  "videoId": "PM2013qxtwI",
+  "title": "YoungStartup Venture Summit West 2026 | Startup & VC Networking  #venturecapital  #entrepreneur",
+  "channelName": "Youngstartup Ventures Inc",
+  "channelUrl": "https://www.youtube.com/@youngStartup",
+  "durationSeconds": 57,
+  "publishedAt": "2026-07-08T06:32:56-07:00",
+  "videoAspectRatio": "9:16",
+  "aspectEvidence": {
+    "embed": {
+      "iframeUrl": "https://www.youtube.com/embed/PM2013qxtwI",
+      "width": 405,
+      "height": 720
+    },
+    "sourceRendition": {
+      "width": 1080,
+      "height": 1920
+    }
+  },
+  "playabilityStatus": {
+    "status": "OK",
+    "reason": null,
+    "playableInEmbed": true
+  },
+  "captionTracks": [
+    {
+      "name": {
+        "simpleText": "English (auto-generated)"
+      },
+      "languageCode": "en",
+      "kind": "asr",
+      "isTranslatable": true,
+      "vssId": "a.en"
+    }
+  ],
+  "captionAvailabilityNote": "The official player response lists an English auto-generated caption track. The caption-text request returned an empty body; transcript wording has not been verified.",
+  "transcript": null,
+  "attributionNote": "Publisher identified as Youngstartup Ventures Inc. The title and description do not identify an individual testimonial speaker. Use as an event-highlights video, not as a named personal testimonial.",
+  "thumbnailSourceUrl": "https://i.ytimg.com/vi/PM2013qxtwI/maxres2.jpg?sqp=-oaymwEoCIAKENAF8quKqQMcGADwAQH4AbYIgAKAD4oCDAgAEAEYZSBaKFEwDw==&rs=AOn4CLAV-86GgMlgAGfsA0RDmbQGJ_mNEw",
+  "thumbnailHttpStatus": 200,
+  "thumbnailLocalPath": "/images/testimonials/vsw26-youtube-short.jpg",
+  "thumbnailSize": {
+    "width": 1280,
+    "height": 720
+  },
+  "thumbnailBytes": 44053,
+  "thumbnailAltered": false
+}

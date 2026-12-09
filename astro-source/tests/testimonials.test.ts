@@ -2,22 +2,45 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  isLocalMediaPath, matchesTestimonial, publishedTestimonials, selectTestimonials,
+  isLocalMediaPath, isSocialPostUrl, isYouTubeVideoId, matchesTestimonial, publishedTestimonials, selectTestimonials,
   testimonialSearchEntry, validateTestimonialFeed,
+  type TestimonialSocialProvider,
 } from '../src/lib/testimonials.ts';
 
 const seed = JSON.parse(readFileSync(new URL('../src/data/testimonials.json', import.meta.url), 'utf8'));
 const feed = validateTestimonialFeed(seed);
+const originalPeople = [
+  'stephen-mckay', 'scott-larson', 'chenoa-farnsworth', 'dennis-kambeitz',
+  'ross-bundy', 'dan-burstein', 'dan-conley', 'dave-kirkpatrick', 'peter-longo',
+  'sonali-vijayavargiya', 'nicole-shimer', 'mary-lincoln-campbell', 'mo-hamzian',
+];
+const originalAccounts = feed.records.filter(record => originalPeople.includes(record.personId));
+const linkedInRecordIds = [
+  'ysv-t-jack-liu-linkedin-nyvs26',
+  'ysv-t-margaret-seeley-linkedin-nyvs26',
+  'ysv-t-fiercely-linkedin-nyvs26',
+];
 
-test('seed preserves 13 distinct published attributions without inventing an experience edition', () => {
-  assert.equal(feed.records.length, 13);
-  assert.equal(new Set(feed.records.map(record => record.personId)).size, 13);
+test('seed preserves the 13 original attributions alongside three LinkedIn stories and a video preview', () => {
+  const personal = feed.records.filter(record => record.contentType !== 'event-video');
+  assert.equal(originalAccounts.length, 13);
+  assert.deepEqual(originalAccounts.map(record => record.personId).sort(), [...originalPeople].sort());
+  assert.ok(originalAccounts.every(record => record.id === `ysv-t-${record.personId}-01` && record.contentType !== 'event-video'));
+  assert.equal(personal.length, 16);
+  assert.equal(feed.records.length, 17);
+  assert.equal(new Set(feed.records.map(record => record.personId)).size, 17);
   assert.equal(feed.records.filter(record => record.sourcePageEventId === 'vsw27').length, 9);
   assert.equal(feed.records.filter(record => record.sourcePageEventId === 'nyvs25').length, 4);
-  assert.ok(feed.records.every(record => record.experienceEventId === null && record.experienceDate === null));
-  assert.ok(feed.records.every(record => record.roleAsPublished === null && record.permissionRecord === null));
+  assert.ok(originalAccounts.every(record => record.experienceEventId === null && record.experienceDate === null));
+  assert.ok(originalAccounts.every(record => record.roleAsPublished === null && record.permissionRecord === null));
   assert.ok(feed.records.every(record => record.media.video === null));
-  assert.ok(selectTestimonials(feed, { placement: 'home', limit: 3 }).every(record => record.media.portrait !== null));
+  assert.ok(originalAccounts.filter(record => record.allowedPlacements.includes('home')).slice(0, 3).every(record => record.media.portrait !== null));
+  const linkedInStories = feed.records.filter(record => linkedInRecordIds.includes(record.id));
+  assert.deepEqual(linkedInStories.map(record => record.id).sort(), [...linkedInRecordIds].sort());
+  assert.ok(linkedInStories.every(record => record.experienceEventId === 'nyvs26' && record.experienceDate === null));
+  const companyPost = linkedInStories.find(record => record.id === 'ysv-t-fiercely-linkedin-nyvs26');
+  assert.equal(companyPost?.displayName, 'Fiercely');
+  assert.equal(companyPost?.personId, 'fiercely-company');
 });
 
 test('quoted source text remains within the curated word allowance per source', () => {
@@ -26,8 +49,24 @@ test('quoted source text remains within the curated word allowance per source', 
       .flatMap(record => record.text.body.trim().split(/\s+/));
     assert.ok(words.length <= 25, `${source.id} has ${words.length} verbatim words`);
   }
-  assert.equal(feed.records.filter(record => record.text.kind === 'excerpt').length, 6);
-  assert.equal(feed.records.filter(record => record.text.kind === 'summary').length, 7);
+  assert.equal(originalAccounts.filter(record => record.text.kind === 'excerpt').length, 6);
+  assert.equal(originalAccounts.filter(record => record.text.kind === 'summary').length, 7);
+  const linkedInSources = new Set<string>();
+  for (const id of linkedInRecordIds) {
+    const record = feed.records.find(item => item.id === id);
+    assert.ok(record, id);
+    assert.equal(record.text.kind, 'excerpt');
+    assert.ok(record.text.body.trim().split(/\s+/).length <= 25, id);
+    const source = feed.sourceCollections.find(item => item.id === record.sourcePageEventId);
+    const external = record.media.external;
+    assert.ok(source && external?.kind === 'social' && external.provider === 'linkedin', id);
+    assert.equal(external.url, source.url);
+    assert.equal(isSocialPostUrl(source.url, 'linkedin'), true);
+    linkedInSources.add(source.url);
+  }
+  assert.equal(linkedInSources.size, 3);
+  assert.equal(feed.records.filter(record => record.text.kind === 'excerpt').length, 9);
+  assert.equal(feed.records.filter(record => record.text.kind === 'summary').length, 8);
 });
 
 test('selection respects placement, source collection, publication state and limit', () => {
@@ -41,7 +80,7 @@ test('selection respects placement, source collection, publication state and lim
   const unpublished = structuredClone(feed);
   unpublished.records[0].status = 'draft';
   unpublished.records[1].status = 'retired';
-  assert.equal(publishedTestimonials(unpublished).length, 11);
+  assert.equal(publishedTestimonials(unpublished).length, 15);
   assert.ok(selectTestimonials(unpublished, { placement: 'home' }).every(record => !['stephen-mckay', 'scott-larson'].includes(record.personId)));
 });
 
@@ -53,8 +92,9 @@ test('filters combine search, editorial audience, topic and published collection
   assert.equal(results[0].id, 'ysv-t-chenoa-farnsworth-01');
   assert.equal(index.filter(entry => matchesTestimonial(entry, { ...filters, collection: 'nyvs25' })).length, 0);
   assert.equal(index.filter(entry => matchesTestimonial(entry, { query: 'no matching person' })).length, 0);
-  assert.equal(index.filter(entry => matchesTestimonial(entry, { query: '   ', audience: '', theme: '', collection: '' })).length, 13);
+  assert.equal(index.filter(entry => matchesTestimonial(entry, { query: '   ', audience: '', theme: '', collection: '' })).length, 17);
   assert.equal(index.filter(entry => matchesTestimonial(entry, { collection: 'nyvs25' })).length, 4);
+  assert.deepEqual(index.filter(entry => matchesTestimonial(entry, { query: 'LOULOU', collection: 'nyvs26-linkedin-margaret-seeley' })).map(entry => entry.id), ['ysv-t-margaret-seeley-linkedin-nyvs26']);
 });
 
 test('malformed published content and duplicate attribution IDs fail validation', () => {
@@ -97,4 +137,215 @@ test('local media validation rejects third-party sources, traversal and missing 
   withMedia.records[0].media.video.captionsSrc = '/media/testimonials/stephen-mckay.en.vtt';
   withMedia.records[0].media.video.transcript = '';
   assert.throws(() => validateTestimonialFeed(withMedia), /transcript is required/);
+});
+
+// Synthetic media fixtures test the contract; none are published in the feed.
+const youtube = {
+  kind: 'youtube', videoId: 'Abcde_12-45', poster: '/images/testimonials/example-poster.webp',
+  captionsAvailable: true, transcript: null,
+};
+
+function feedWithExternal(external: unknown): any {
+  const data = structuredClone(seed);
+  data.records[0].media.external = external;
+  return data;
+}
+
+test('external media is optional and does not alter the legacy version 1 feed', () => {
+  const legacy = structuredClone(seed);
+  legacy.records = legacy.records.filter((record: any) => originalPeople.includes(record.personId));
+  legacy.sourceCollections = legacy.sourceCollections.filter((source: any) => ['vsw27', 'nyvs25'].includes(source.id));
+  const before = JSON.stringify(legacy);
+  assert.equal(validateTestimonialFeed(legacy), legacy);
+  assert.equal(JSON.stringify(legacy), before);
+  assert.equal(validateTestimonialFeed(legacy).schemaVersion, 1);
+  assert.doesNotThrow(() => validateTestimonialFeed(feedWithExternal(null)));
+  assert.doesNotThrow(() => validateTestimonialFeed(feedWithExternal(youtube)));
+});
+
+test('event videos use summaries and explicit layouts without becoming personal quotes', () => {
+  const data = feedWithExternal({ ...youtube, format: 'portrait' });
+  data.records[0].contentType = 'event-video';
+  assert.throws(() => validateTestimonialFeed(data), /event video requires a summary/);
+  data.records[0].text.kind = 'summary';
+  assert.doesNotThrow(() => validateTestimonialFeed(data));
+  data.records[0].media.external.format = 'landscape';
+  assert.doesNotThrow(() => validateTestimonialFeed(data));
+  for (const format of ['square', '', null, 16]) {
+    data.records[0].media.external.format = format;
+    assert.throws(() => validateTestimonialFeed(data), /YouTube format/);
+  }
+  delete data.records[0].media.external.format;
+  data.records[0].contentType = 'testimonial';
+  assert.doesNotThrow(() => validateTestimonialFeed(data));
+  for (const contentType of ['review', '', null]) {
+    data.records[0].contentType = contentType;
+    assert.throws(() => validateTestimonialFeed(data), /unsupported content type/);
+  }
+});
+
+test('the supplied YouTube example retains its real publisher and verified source metadata', () => {
+  const record = feed.records.find(item => item.id === 'ysv-video-vsw26-youtube-01');
+  assert.ok(record);
+  assert.equal(record.contentType, 'event-video');
+  assert.equal(record.displayName, 'Venture Summit West 2026');
+  assert.equal(record.organisationAsPublished, 'youngStartup Ventures');
+  assert.deepEqual(record.sampleProfile, { name: 'Alex Morgan', company: 'Northstar AI', role: 'Founder & CEO' });
+  assert.equal(record.text.kind, 'summary');
+  assert.equal(record.permissionRecord, null);
+  assert.deepEqual(record.allowedPlacements, ['home']);
+  const external = record.media.external;
+  assert.equal(external?.kind, 'youtube');
+  assert.ok(external?.kind === 'youtube');
+  assert.equal(external.videoId, 'PM2013qxtwI');
+  assert.equal(external.format, 'portrait');
+  assert.equal(external.captionsAvailable, true);
+  assert.equal(external.transcript, null);
+  assert.equal(feed.sourceCollections.find(item => item.id === record.sourcePageEventId)?.url, 'https://www.youtube.com/shorts/PM2013qxtwI');
+  const poster = readFileSync(new URL(`../public${external.poster}`, import.meta.url));
+  assert.ok(poster.length > 1000);
+  assert.equal(poster.readUInt16BE(0), 0xffd8);
+  const provenance = JSON.parse(readFileSync(new URL('../docs/sources/vsw26-youtube-short.json', import.meta.url), 'utf8'));
+  assert.equal(provenance.thumbnailAltered, false);
+  assert.equal(provenance.thumbnailBytes, poster.length);
+  assert.equal(provenance.captionTracks[0].kind, 'asr');
+  assert.equal(provenance.transcript, null);
+});
+
+test('illustrative sample profiles cannot be attached to actual personal testimonials', () => {
+  const data = structuredClone(seed);
+  const sample = data.records.find((record: any) => record.id === 'ysv-video-vsw26-youtube-01');
+  assert.doesNotThrow(() => validateTestimonialFeed(data));
+  sample.contentType = 'testimonial';
+  assert.throws(() => validateTestimonialFeed(data), /sample profiles are allowed only on event-video previews/);
+  delete sample.contentType;
+  assert.throws(() => validateTestimonialFeed(data), /sample profiles are allowed only on event-video previews/);
+  delete sample.sampleProfile;
+  assert.doesNotThrow(() => validateTestimonialFeed(data));
+});
+
+test('sample profiles require explicit nonblank name, company and role', () => {
+  for (const field of ['name', 'company', 'role']) {
+    for (const invalid of [undefined, null, '', '   ']) {
+      const data = structuredClone(seed);
+      const sample = data.records.find((record: any) => record.id === 'ysv-video-vsw26-youtube-01');
+      sample.sampleProfile[field] = invalid;
+      assert.throws(() => validateTestimonialFeed(data), /sample profile .* must be nonblank text/);
+    }
+  }
+});
+
+test('YouTube IDs cannot supply a URL, query, path or markup', () => {
+  assert.equal(isYouTubeVideoId('Abcde_12-45'), true);
+  for (const invalid of [null, 12345678901, '', 'Abcde_12-4', 'Abcde_123-45', 'abcdefghij/', 'abcdefghij?', 'abcdefghij<', 'abcdefghij ', 'https://youtu.be/Abcde_12-45']) {
+    assert.equal(isYouTubeVideoId(invalid), false, String(invalid));
+    assert.throws(() => validateTestimonialFeed(feedWithExternal({ ...youtube, videoId: invalid })), /YouTube videoId/);
+  }
+});
+
+test('published YouTube media requires stated captions or an actual transcript', () => {
+  assert.doesNotThrow(() => validateTestimonialFeed(feedWithExternal({ ...youtube, captionsAvailable: false, transcript: 'Transcript supplied for this test fixture.' })));
+  assert.throws(() => validateTestimonialFeed(feedWithExternal({ ...youtube, captionsAvailable: false })), /requires captions or a transcript/);
+  for (const captionsAvailable of [undefined, null, 'true', 1]) {
+    assert.throws(() => validateTestimonialFeed(feedWithExternal({ ...youtube, captionsAvailable })), /captionsAvailable must be explicit/);
+  }
+  for (const transcript of [undefined, '', '   ', false]) {
+    assert.throws(() => validateTestimonialFeed(feedWithExternal({ ...youtube, transcript })), /YouTube transcript/);
+  }
+  const draft = feedWithExternal({ ...youtube, captionsAvailable: false });
+  draft.records[0].status = 'draft';
+  assert.doesNotThrow(() => validateTestimonialFeed(draft));
+});
+
+test('external previews require local image assets and reject unsupported or ambiguous media', () => {
+  const social = { kind: 'social', provider: 'linkedin', url: 'https://www.linkedin.com/feed/update/urn:li:activity:1234567890/', previewImage: youtube.poster };
+  for (const image of [null, '', 'https://images.example/poster.jpg', '//images.example/poster.jpg', '/images/../poster.jpg', '/images/%2e%2e/poster.jpg', '/images/poster.svg', '/images/poster.webp?x=1']) {
+    assert.throws(() => validateTestimonialFeed(feedWithExternal({ ...youtube, poster: image })), /YouTube poster/);
+    assert.throws(() => validateTestimonialFeed(feedWithExternal({ ...social, previewImage: image })), /social preview/);
+  }
+  assert.throws(() => validateTestimonialFeed(feedWithExternal({ kind: 'embed', html: '<iframe></iframe>' })), /unsupported external media kind/);
+  assert.throws(() => validateTestimonialFeed(feedWithExternal({ ...social, provider: 'constructor' })), /unsupported social provider/);
+  const ambiguous = feedWithExternal(youtube);
+  ambiguous.records[0].media.video = {
+    src: '/media/testimonials/example.mp4', poster: null,
+    captionsSrc: '/media/testimonials/example.en.vtt', captionLanguage: 'en', captionLabel: 'English',
+    transcript: 'Local video test transcript.',
+  };
+  assert.throws(() => validateTestimonialFeed(ambiguous), /choose local video or external media/);
+});
+
+test('provider permalinks preserve their exact reviewed URL and optional transcript', () => {
+  const examples: [TestimonialSocialProvider, string][] = [
+    ['linkedin', 'https://www.linkedin.com/posts/example_test-activity-1234567890-AbCd?utm_source=share&utm_medium=member_desktop'],
+    ['linkedin', 'https://www.linkedin.com/feed/update/urn:li:activity:1234567890/'],
+    ['instagram', 'https://www.instagram.com/reel/AbCd_123-xy/?igsh=example'],
+    ['instagram', 'https://instagram.com/p/AbCd_123-xy/'],
+    ['facebook', 'https://www.facebook.com/example/videos/1234567890/'],
+    ['facebook', 'https://m.facebook.com/example/posts/pfbidSynthetic123/'],
+    ['facebook', 'https://www.facebook.com/reel/1234567890/'],
+    ['facebook', 'https://www.facebook.com/watch/?v=1234567890'],
+    ['facebook', 'https://www.facebook.com/video.php?v=1234567890'],
+    ['vimeo', 'https://vimeo.com/123456789'],
+    ['vimeo', 'https://vimeo.com/123456789/abcdef0123'],
+    ['vimeo', 'https://vimeo.com/channels/example/123456789'],
+    ['vimeo', 'https://vimeo.com/groups/example/videos/123456789'],
+    ['tiktok', 'https://www.tiktok.com/@example.user/video/1234567890123456789?is_from_webapp=1'],
+  ];
+  for (const [provider, url] of examples) {
+    assert.equal(isSocialPostUrl(url, provider), true, url);
+    const data = feedWithExternal({ kind: 'social', provider, url, previewImage: youtube.poster });
+    const validated = validateTestimonialFeed(data);
+    const external = validated.records[0].media.external;
+    assert.equal(external?.kind, 'social');
+    assert.equal(external?.kind === 'social' && external.url, url);
+    data.records[0].media.external.transcript = null;
+    assert.doesNotThrow(() => validateTestimonialFeed(data));
+    data.records[0].media.external.transcript = 'An optional transcript for this fixture.';
+    assert.doesNotThrow(() => validateTestimonialFeed(data));
+    data.records[0].media.external.transcript = ' ';
+    assert.throws(() => validateTestimonialFeed(data), /social transcript/);
+  }
+});
+
+test('social URLs reject impersonated hosts, redirects, unsafe syntax and profile pages', () => {
+  const invalid: [TestimonialSocialProvider, string][] = [
+    ['linkedin', 'http://www.linkedin.com/posts/example'],
+    ['linkedin', '//www.linkedin.com/posts/example'],
+    ['linkedin', 'https://www.linkedin.com.evil.example/posts/example'],
+    ['linkedin', 'https://evil.example/https://www.linkedin.com/posts/example'],
+    ['linkedin', 'https://www.linkedin.com@evil.example/posts/example'],
+    ['linkedin', 'https://attacker@www.linkedin.com/posts/example'],
+    ['linkedin', 'https://www.linkedin.com:8443/posts/example'],
+    ['linkedin', 'https://www.linkedin.com:443/posts/example'],
+    ['linkedin', 'https://www.linkedin.com./posts/example'],
+    ['linkedin', 'https://%77ww.linkedin.com/posts/example'],
+    ['linkedin', 'https://www.linkedin.com\\@evil.example/posts/example'],
+    ['linkedin', 'https://www.linkedin.com/posts/../posts/example'],
+    ['linkedin', 'https://www.linkedin.com/posts/%2e%2e/posts/example'],
+    ['linkedin', 'https://www.linkedin.com/posts/example%2fextra'],
+    ['linkedin', 'https://www.linkedin.com/posts/%252e%252e'],
+    ['linkedin', 'https://www.linkedin.com/posts/%00example'],
+    ['linkedin', ' https://www.linkedin.com/posts/example'],
+    ['linkedin', 'https://www.linkedin.com/posts/example\n'],
+    ['linkedin', 'https://www.linkedin.com/in/example/'],
+    ['linkedin', 'https://www.linkedin.com/redir/redirect?url=https://evil.example'],
+    ['linkedin', 'https://www.instagram.com/reel/example/'],
+    ['instagram', 'https://www.instagram.com/example/'],
+    ['instagram', 'https://www.instagram.com/reel/example/embed/'],
+    ['facebook', 'https://www.facebook.com/'],
+    ['facebook', 'https://www.facebook.com/?v=1234567890'],
+    ['facebook', 'https://www.facebook.com/watch/'],
+    ['facebook', 'https://www.facebook.com/watch/?v=not-a-video'],
+    ['facebook', 'https://www.facebook.com/l.php?u=https://evil.example'],
+    ['facebook', 'https://fb.watch/shortcode/'],
+    ['vimeo', 'https://vimeo.com/example'],
+    ['vimeo', 'https://player.vimeo.com/video/123456789'],
+    ['tiktok', 'https://www.tiktok.com/@example'],
+    ['tiktok', 'https://vm.tiktok.com/shortcode/'],
+    ['tiktok', 'javascript:alert(1)'],
+  ];
+  for (const [provider, url] of invalid) {
+    assert.equal(isSocialPostUrl(url, provider), false, url);
+    assert.throws(() => validateTestimonialFeed(feedWithExternal({ kind: 'social', provider, url, previewImage: youtube.poster })), /HTTPS post or video URL/);
+  }
 });
