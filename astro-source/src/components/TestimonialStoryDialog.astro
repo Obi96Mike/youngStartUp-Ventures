@@ -45,13 +45,13 @@ const isCompanyProfile = record.displayName === record.organisationAsPublished &
 </dialog>
 
 <style>
-  .story-dialog { --bg: #100d12; --surface: #140e15; --text: #fff; --soft: #e9d4de; --muted: #cbbcc6; --line: #4a303b; --focus: #f4ce7d; color-scheme: dark; width: min(960px, calc(100vw - 40px)); max-width: none; max-height: calc(100dvh - 40px); margin: auto; padding: 0; border: 1px solid #6f394b; border-radius: 16px; color: #fff; background: #100d12; box-shadow: 0 25px 100px #0009; overflow: auto; overscroll-behavior: contain; }
+  .story-dialog { --bg: #100d12; --surface: #140e15; --text: #fff; --soft: #e9d4de; --muted: #cbbcc6; --line: #4a303b; --accent: var(--brand-red-on-dark); --focus: var(--brand-red-on-dark); color-scheme: dark; width: min(960px, calc(100vw - 40px)); max-width: none; max-height: calc(100dvh - 40px); margin: auto; padding: 0; border: 1px solid #6f394b; border-radius: 16px; color: #fff; background: #100d12; box-shadow: 0 25px 100px #0009; overflow: auto; overscroll-behavior: contain; }
   .story-dialog::backdrop { background: rgb(3 3 8 / 88%); backdrop-filter: blur(10px); }
   .story-topbar { position: sticky; z-index: 5; top: 0; display: flex; justify-content: flex-end; padding: 10px 16px; background: #140e15; border-bottom: 1px solid #4c323c; }
   .story-shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); position: relative; min-height: min(580px, calc(100dvh - 106px)); }
   .story-close { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 8px 14px; border: 1px solid #fff5; background: #130d17; color: white; border-radius: 5px; font-size: var(--type-label); }
   .story-close > span:first-child { font-size: var(--type-card-title); line-height: 1; }
-  .story-close:hover { background: #a01b36; border-color: #df6e87; }
+  .story-close:hover { background: var(--brand-red); border-color: var(--brand-red); }
   .story-media { min-width: 0; background: #050609; }
   .story-media--photo { display: grid; align-items: center; padding: 0; }
   .story-media--photo img { width: 100%; height: 100%; max-height: calc(100dvh - 106px); object-fit: contain; }
@@ -62,12 +62,12 @@ const isCompanyProfile = record.displayName === record.organisationAsPublished &
   .story-player :global(iframe), .story-media video { display: block; width: 100%; height: 100%; min-height: 280px; border: 0; object-fit: contain; }
   .story-player-poster { display: block; position: relative; padding: 0; border: 0; color: white; background: #050609; text-align: left; }
   .story-player-poster img { width: 100%; height: 100%; min-height: 280px; object-fit: contain; }
-  .story-player-poster > span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 14px 24px; background: #c91d41; border-radius: 6px; font-size: var(--type-control); font-weight: 600; white-space: nowrap; }
+  .story-player-poster > span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 14px 24px; background: var(--brand-red); border-radius: 6px; font-size: var(--type-control); font-weight: 600; white-space: nowrap; }
   .story-player-status { position: absolute; z-index: 2; inset: auto 16px 16px; padding: 12px 16px; margin: 0; background: #140e15ed; color: #fff; font-size: var(--type-label); line-height: 1.5; }
-  .story-detail { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 36px 32px 26px; background: radial-gradient(ellipse at 100% 0, #491323, transparent 75%), #140e15; }
+  .story-detail { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 36px 32px 26px; background: radial-gradient(ellipse at 100% 0, rgb(var(--brand-red-rgb) / 22%), transparent 75%), #140e15; }
   .story-provider { margin: 0 0 18px; color: #ffb8c6; font-size: var(--type-meta); font-weight: 600; }
   .story-detail h3 { font-size: var(--type-card-title); font-weight: 600; letter-spacing: -.025em; line-height: 1.25; color: #fff; margin: 0 0 6px; text-wrap: initial; }
-  .story-detail blockquote { margin: 0 0 28px; border-left: 2px solid #df4969; padding-left: 18px; }
+  .story-detail blockquote { margin: 0 0 28px; border-left: 2px solid var(--brand-red); padding-left: 18px; }
   .story-detail blockquote p, .story-summary { margin: 0; font-size: var(--type-lead); line-height: 1.65; color: #e9e3e7; }
   .story-summary { margin-bottom: 28px; }
   .story-identity { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; width: 100%; }
@@ -85,7 +85,7 @@ const isCompanyProfile = record.displayName === record.organisationAsPublished &
   .story-navigation { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; border-top: 1px solid #4a303b; padding-top: 20px; margin-top: auto; }
   .story-navigation button { padding: 10px 12px; min-height: 44px; border: 1px solid #78505e; border-radius: 5px; color: #fff; font-size: var(--type-label); }
   .story-navigation button:disabled { opacity: .35; cursor: default; }
-  .story-navigation button:hover:not(:disabled) { background: #84213b; border-color: #d87c93; }
+  .story-navigation button:hover:not(:disabled) { background: var(--brand-red); border-color: var(--brand-red); }
   .story-dialog--no-media { max-width: 650px; }
   .story-dialog--no-media .story-shell { grid-template-columns: 1fr; min-height: 380px; }
   .story-dialog--no-media .story-detail { padding: 36px 40px 30px; }

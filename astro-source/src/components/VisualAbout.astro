@@ -32,7 +32,7 @@ import { organisationImpactEvidence } from '../data/organisation-impact';
 </script>
 
 <style>
-  .about-impact { --impact-ink: #111312; --impact-muted: #4d5456; --impact-line: #afbcd0; --impact-accent: #d70026; --focus: #8e1726; color-scheme: light; color: var(--impact-ink); background: var(--brand-light-gradient, #eef4ff); padding-block: var(--home-compact-space, 80px); }
+  .about-impact { --impact-ink: #111312; --impact-muted: #4d5456; --impact-line: #afbcd0; --impact-accent: var(--brand-red); --focus: var(--brand-red); color-scheme: light; color: var(--impact-ink); background: var(--brand-light-gradient, #eef4ff); padding-block: var(--home-compact-space, 80px); }
   .impact-container { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); grid-template-areas: "heading description" "metrics metrics" "gallery gallery" "about about"; align-items: center; column-gap: 48px; width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
   .impact-intro { grid-area: heading; min-width: 0; }
   .impact-heading { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 32px; min-width: 0; max-width: none; margin: 0; }
@@ -45,7 +45,7 @@ import { organisationImpactEvidence } from '../data/organisation-impact';
   .impact-about-link > span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
   .impact-link-icon { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid #89918c; border-radius: 50%; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease; }
   .impact-about-link:focus-visible { outline-color: var(--focus); }
-  .impact-about-link:hover .impact-link-icon { color: #fff; background-color: #d70026; border-color: #d70026; }
+  .impact-about-link:hover .impact-link-icon { color: #fff; background-color: var(--brand-red); border-color: var(--brand-red); }
   @media (min-width: 1440px) {
     .impact-container { column-gap: 64px; }
     .impact-years { font-size: 10rem; }

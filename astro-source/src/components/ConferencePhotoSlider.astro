@@ -49,7 +49,7 @@ const { photos, id = 'ysv-conference-photos' } = Astro.props;
 <style>
   .conference-gallery { --photo-height: 320px; --photo-gap: 24px; --photo-duration: 150s; --photo-delay: 0s; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px 24px; min-width: 0; margin-top: 48px; }
   .photo-viewport { grid-row: 1; grid-column: 1 / -1; min-width: 0; width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: #737b77 #e3e4dd; }
-  .photo-viewport:focus-visible { outline: 3px solid var(--focus, #8e1726); outline-offset: 6px; }
+  .photo-viewport:focus-visible { outline: 3px solid var(--focus, var(--brand-red)); outline-offset: 6px; }
   .photo-track { display: flex; width: max-content; }
   .photo-group { display: flex; flex: 1 0 auto; justify-content: space-between; gap: var(--photo-gap); width: max-content; list-style: none; margin: 0; padding: 0 var(--photo-gap) 0 0; }
   .photo-slide { flex: 0 0 auto; width: calc(var(--photo-height) * 4 / 3); height: var(--photo-height); margin: 0; padding: 0; overflow: hidden; background: #e3e4dd; }

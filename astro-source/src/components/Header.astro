@@ -58,14 +58,14 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
     min-width: 144px;
     min-height: 52px;
     padding: 13px 24px;
-    background: #d70026;
-    border-color: #d70026;
+    background: var(--brand-red);
+    border-color: var(--brand-red);
     color: #fff;
     font-size: var(--type-control);
     font-weight: 700;
     white-space: nowrap;
   }
-  .header-ticket.button:hover { background: #b80021; border-color: #d70026; }
+  .header-ticket.button:hover { background: var(--brand-red-hover); border-color: var(--brand-red); }
   .summit-menu-item { position: relative; }
   .summit-menu summary { display: flex; align-items: center; gap: 9px; min-height: 44px; font-size: var(--type-control); font-weight: 500; color: var(--soft); cursor: pointer; list-style: none; }
   .summit-menu summary::-webkit-details-marker { display: none; }

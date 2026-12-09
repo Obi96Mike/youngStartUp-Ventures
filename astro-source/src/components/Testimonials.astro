@@ -148,7 +148,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
 </script>
 
 <style>
-  .testimonials-section { --bg: #eef4ff; --surface: #fff; --surface-2: #edf3fc; --text: #111312; --muted: #4d5456; --soft: #4d5456; --line: #c5d2e6; --accent: #8e1726; --focus: #8e1726; color-scheme: light; color: var(--text); border-color: var(--line); background: var(--brand-light-gradient, linear-gradient(135deg, #fff 0%, #f5f8ff 32%, #e7efff 68%, #e9f7ff 100%)); }
+  .testimonials-section { --bg: #eef4ff; --surface: #fff; --surface-2: #edf3fc; --text: #111312; --muted: #4d5456; --soft: #4d5456; --line: #c5d2e6; --accent: var(--brand-red); --focus: var(--brand-red); color-scheme: light; color: var(--text); border-color: var(--line); background: var(--brand-light-gradient, linear-gradient(135deg, #fff 0%, #f5f8ff 32%, #e7efff 68%, #e9f7ff 100%)); }
   .testimonials-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 40px; }
   .testimonials-intro { min-width: 0; margin-bottom: 40px; text-align: left; }
   .testimonials-layout .testimonials-intro { margin-bottom: 0; }
@@ -157,17 +157,17 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
   .testimonials-all-link { margin-top: 20px; font-size: var(--type-control); color: var(--text); }
   .testimonials-all-link:hover { color: var(--accent); }
   .testimonials-content { min-width: 0; }
-  .testimonials-heading-accent { display: inline; color: #8e1726; }
+  .testimonials-heading-accent { display: inline; color: var(--brand-red); }
   .testimonials-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 7px 0 26px; margin: 0; list-style: none; align-items: stretch; }
   .testimonials-list > li { display: flex; min-width: 0; padding: 0; margin: 0; scroll-snap-align: start; }
-  .testimonials-horizontal { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: clamp(400px, 31vw, 440px); gap: 24px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #a44058 transparent; }
+  .testimonials-horizontal { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: clamp(400px, 31vw, 440px); gap: 24px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--brand-red) transparent; }
   .testimonials-carousel-ready .testimonials-horizontal { scroll-snap-type: none; scroll-behavior: auto; }
   .testimonials-horizontal:focus-visible { outline-offset: 7px; }
   .testimonials-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 14px; }
   .testimonial-carousel-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; max-width: 100%; margin-left: auto; }
   .testimonial-carousel-position { margin: 0 12px 0 0; color: #4d5456; font-size: var(--type-label); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .testimonial-arrow { display: grid; place-items: center; min-height: 44px; min-width: 44px; padding: 10px; border: 1px solid #7c8b9f; border-radius: 7px; color: #242c3a; background: rgb(255 255 255 / 65%); font-size: var(--type-control); font-weight: 600; line-height: 1.25; transition: background .15s, border-color .15s, color .15s; }
-  .testimonial-arrow:hover:not(:disabled) { background: #8e1726; border-color: #8e1726; color: #fff; }
+  .testimonial-arrow { display: grid; place-items: center; min-height: 44px; min-width: 44px; padding: 10px; border: 1px solid var(--brand-red); border-radius: 7px; color: var(--brand-red); background: rgb(255 255 255 / 65%); font-size: var(--type-control); font-weight: 600; line-height: 1.25; transition: background .15s, border-color .15s, color .15s; }
+  .testimonial-arrow:hover:not(:disabled) { background: var(--brand-red); border-color: var(--brand-red); color: #fff; }
   .testimonial-arrow:disabled { cursor: default; opacity: .35; }
   .testimonials-foot { margin-top: 26px; }
   .testimonials-foot .proof-note { margin: 0; max-width: 920px; font-size: var(--type-label); line-height: 1.6; }

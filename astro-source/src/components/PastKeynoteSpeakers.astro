@@ -61,8 +61,8 @@ const currentEvent = getFeaturedSummit();
   .featured-speakers-context { margin: 12px 0 0; color: #4d5456; font-size: var(--type-body); line-height: 1.6; }
   .featured-event-link { display: inline-flex; align-items: center; gap: 18px; flex-shrink: 0; min-height: 48px; max-width: 25rem; padding-block: 10px; color: #111312; font-size: var(--type-body); font-weight: 600; line-height: 1.5; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
   .featured-event-link svg { flex-shrink: 0; }
-  .featured-event-link:hover { color: #8e1726; text-decoration-thickness: 2px; }
-  .featured-event-link:focus-visible { outline: 3px solid #8e1726; outline-offset: 5px; }
+  .featured-event-link:hover { color: var(--brand-red); text-decoration-thickness: 2px; }
+  .featured-event-link:focus-visible { outline: 3px solid var(--brand-red); outline-offset: 5px; }
   .past-keynote-scroller {
     min-width: 0;
     overflow-x: auto;
@@ -72,7 +72,7 @@ const currentEvent = getFeaturedSummit();
     scrollbar-width: thin;
     scrollbar-color: #737f90 #dce6f5;
   }
-  .past-keynote-scroller:focus-visible { outline: 3px solid #8e1726; outline-offset: 6px; border-radius: 12px; }
+  .past-keynote-scroller:focus-visible { outline: 3px solid var(--brand-red); outline-offset: 6px; border-radius: 12px; }
   .past-keynote-grid { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(280px, 26%, 440px); gap: 12px; list-style: none; margin: 0; padding: 0; }
   .past-keynote-grid > li { display: flex; margin: 0; padding: 0; min-width: 0; scroll-snap-align: start; }
   .past-keynote-card {
