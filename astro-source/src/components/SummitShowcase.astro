@@ -10,7 +10,6 @@ interface SummitCard {
   id: string;
   name: string;
   dateLabel: string;
-  shortDateLabel: string;
   startDate?: string;
   city: string;
   kind: 'upcoming' | 'past';
@@ -36,7 +35,7 @@ function locationPhoto(series: string) {
 }
 
 function cityLabel(location: string) {
-  const city = location.split(',')[0].trim();
+  const city = location.split(',')[0].split(' / ')[0].trim();
   return city === 'New York' ? 'New York City' : city;
 }
 
@@ -45,7 +44,7 @@ function registeredCard(summit: Summit, kind: SummitCard['kind']): SummitCard {
   const photo = locationPhoto(summit.shortName);
   return {
     id: summit.id, name: summit.name, dateLabel: summit.dates,
-    shortDateLabel: summit.dates.replace(`, ${summit.year}`, ''), startDate: summit.startDate,
+    startDate: summit.startDate,
     city: cityLabel(summit.navigationLocation ?? summit.city), kind,
     href: links.overview,
     actionHref: kind === 'upcoming' ? links.tickets : links.overview,
@@ -62,7 +61,6 @@ const archivedCards: SummitCard[] = legacySummits.filter(edition => !registeredI
   const photo = locationPhoto(edition.series);
   return {
     id: edition.id, name: edition.name, dateLabel: edition.dates ?? `${edition.year} edition`, startDate: edition.startDate,
-    shortDateLabel: edition.dates?.replace(`, ${edition.year}`, '') ?? `${edition.year} edition`,
     city: cityLabel(edition.region), kind: 'past',
     href: `/summits/past/#summit-${edition.id}`, actionHref: `/summits/past/#summit-${edition.id}`,
     action: 'View in archive', actionLabel: `View in archive: ${edition.name}`,
@@ -103,12 +101,11 @@ const cards = [...upcoming.map(summit => registeredCard(summit, 'upcoming')), ..
               loading="lazy" decoding="async" style={`object-position: ${card.position}`} />
           </div>
           <div class="summit-card-body">
-            <h3 id={`home-summit-${card.id}`}><a href={card.href}>
-              <span class="summit-card-location">{card.city}</span>{' '}
-              <span class="summit-card-name">{card.name}</span>
+            <h3 id={`home-summit-${card.id}`}><a href={card.href} aria-label={`${card.city}: ${card.name}`}>
+              <span class="summit-card-location">{card.city}</span>
             </a></h3>
             <div class="summit-card-date">
-              {card.startDate ? <time datetime={card.startDate} aria-label={card.dateLabel}>{card.shortDateLabel}</time> : <span>{card.shortDateLabel}</span>}
+              {card.startDate ? <time datetime={card.startDate}>{card.dateLabel}</time> : <span>{card.dateLabel}</span>}
               <span class="summit-state">{card.id === currentSummitId ? 'Next summit' : card.kind === 'upcoming' ? 'Upcoming summit' : 'Past summit'}</span>
             </div>
             <a class:list={['summit-card-action', { 'summit-ticket-action': card.id === currentSummitId }]}
@@ -132,31 +129,29 @@ const cards = [...upcoming.map(summit => registeredCard(summit, 'upcoming')), ..
   .showcase-all-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; flex-shrink: 0; min-height: 48px; padding-block: 10px; color: var(--showcase-text); font-size: 1.0625rem; font-weight: 550; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
   .showcase-all-link:hover { text-decoration-thickness: 2px; }
   .showcase-all-link svg { flex-shrink: 0; }
-  .summit-scroller { --summit-grid-gap: clamp(24px, 2.2vw, 32px); min-width: 0; overflow-x: auto; padding-bottom: 20px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #86919a #30373e; }
+  .summit-scroller { --summit-grid-gap: clamp(20px, 1.8vw, 28px); min-width: 0; overflow-x: auto; padding-bottom: 20px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #86919a #30373e; }
   .summit-scroller:focus-visible { outline: 3px solid #f4ce7d; outline-offset: 6px; }
-  .summit-grid { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(340px, calc((100% - 2 * var(--summit-grid-gap)) / 3), 400px); align-items: stretch; gap: var(--summit-grid-gap); min-width: 0; margin: 0; padding: 0; list-style: none; }
+  .summit-grid { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--summit-grid-gap)) / 3); align-items: stretch; gap: var(--summit-grid-gap); min-width: 0; margin: 0; padding: 0; list-style: none; }
   .summit-grid > li { display: flex; min-width: 0; margin: 0; padding: 0; scroll-snap-align: start; }
-  .summit-card { position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; min-width: 0; aspect-ratio: 4 / 5; min-height: 472px; overflow: hidden; border: 1px solid var(--showcase-line); border-radius: 3px; background: #111312; }
+  .summit-card { position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; min-width: 0; aspect-ratio: 4 / 5; min-height: 360px; overflow: hidden; border: 1px solid var(--showcase-line); border-radius: 3px; background: #111312; }
   .summit-card-current { border: 3px solid #d70026; }
   .summit-card-image { position: absolute; z-index: 0; inset: 0; overflow: hidden; background: #282d33; }
   .summit-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 350ms ease; }
-  .summit-card-body { position: relative; isolation: isolate; z-index: 1; display: flex; flex-direction: column; min-width: 0; margin-top: auto; padding: clamp(22px, 1.8vw, 30px); }
+  .summit-card-body { position: relative; isolation: isolate; z-index: 1; display: flex; flex-direction: column; min-width: 0; margin-top: auto; padding: 20px; }
   /* The fade begins above the content. Every text row has at least 80% dark
      backing, even when the photograph underneath is completely white. */
-  .summit-card-body::before { content: ''; position: absolute; z-index: -1; inset: -90px 0 0; pointer-events: none; background: linear-gradient(180deg, rgb(7 9 12 / 0) 0, rgb(7 9 12 / .8) 90px, rgb(7 9 12 / .97) 100%); }
+  .summit-card-body::before { content: ''; position: absolute; z-index: -1; inset: -56px 0 0; pointer-events: none; background: linear-gradient(180deg, rgb(7 9 12 / 0) 0, rgb(7 9 12 / .8) 56px, rgb(7 9 12 / .97) 100%); }
   .summit-card h3 { margin: 0; line-height: 1.2; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
   .summit-card h3 a { display: block; color: #fff; text-decoration: none; text-underline-offset: 5px; text-decoration-thickness: 1px; }
   .summit-card h3 a:hover { text-decoration: underline; }
-  .summit-card-location { display: block; color: #fff; font-size: clamp(2.35rem, 2.9vw, 3rem); font-weight: 750; line-height: 1.08; letter-spacing: -.04em; }
-  .summit-card-name { display: block; margin-top: 10px; font-size: clamp(1.8rem, 2vw, 2.2rem); font-weight: 550; line-height: 1.2; }
-  .summit-card-current .summit-card-name { font-weight: 650; }
-  .summit-card-date { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; min-height: 32px; margin-top: 18px; color: var(--showcase-muted); font-size: 1.1875rem; line-height: 1.5; }
-  .summit-state { font-size: .9375rem; font-weight: 550; }
+  .summit-card-location { display: block; color: #fff; font-size: clamp(1.5rem, 1.8vw, 1.75rem); font-weight: 750; line-height: 1.15; letter-spacing: -.03em; }
+  .summit-card-date { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 8px; color: var(--showcase-muted); font-size: .875rem; line-height: 1.5; }
+  .summit-state { font-size: .875rem; font-weight: 550; }
   .summit-card-current .summit-state { padding: 4px 8px; border-radius: 2px; background: #f3f1ec; color: #111312; font-weight: 700; }
-  .summit-card-action { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; margin-top: 22px; padding: 10px 0; border-top: 1px solid rgb(243 241 236 / .55); color: #fff; font-size: 1.0625rem; font-weight: 550; line-height: 1.5; text-decoration: none; text-underline-offset: 5px; transition: background-color 180ms ease, border-color 180ms ease; }
+  .summit-card-action { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; margin-top: 12px; padding: 8px 0; border-top: 1px solid rgb(243 241 236 / .55); color: #fff; font-size: .875rem; font-weight: 550; line-height: 1.5; text-decoration: none; text-underline-offset: 5px; transition: background-color 180ms ease, border-color 180ms ease; }
   .summit-card-action svg { flex-shrink: 0; }
   .summit-card-action:hover { text-decoration: underline; }
-  .summit-ticket-action { padding: 12px 16px; border: 1px solid #d70026; border-radius: 2px; background: #d70026; color: #fff; font-weight: 650; }
+  .summit-ticket-action { padding: 10px 14px; border: 1px solid #d70026; border-radius: 2px; background: #d70026; color: #fff; font-weight: 650; }
   .summit-ticket-action:hover { border-color: #b80021; background: #b80021; text-decoration: none; }
   .summit-showcase a:focus-visible { outline: 3px solid #f4ce7d; outline-offset: 5px; }
   .showcase-updates { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin-bottom: 32px; padding: 24px; border: 1px solid var(--showcase-line); }
@@ -165,26 +160,25 @@ const cards = [...upcoming.map(summit => registeredCard(summit, 'upcoming')), ..
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .summit-card:hover .summit-card-image img { transform: scale(1.025); }
   }
+  @media (min-width: 1280px) {
+    .summit-grid { grid-auto-columns: calc((100% - 3 * var(--summit-grid-gap)) / 4); }
+  }
   @media (max-width: 1200px) {
     .summit-scroller { overflow-x: visible; padding-bottom: 0; scroll-snap-type: none; }
     .summit-grid { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-    .summit-card-location { font-size: clamp(2.5rem, 4vw, 3rem); }
-    .summit-card-name { font-size: clamp(1.9rem, 3vw, 2.25rem); }
-    .summit-card-body { padding: 28px; }
+    .summit-card-body { padding: 22px; }
   }
   @media (max-width: 700px) {
     .showcase-heading { align-items: flex-start; flex-direction: column; gap: 16px; }
     .showcase-heading h2 { font-size: clamp(2.25rem, 6vw, 3.4rem); }
     .summit-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .summit-grid > li:nth-child(n + 3) { display: none; }
-    .summit-card-location { font-size: clamp(2.4rem, 8vw, 3rem); }
-    .summit-card-name { font-size: clamp(1.9rem, 6vw, 2.25rem); }
-    .summit-card-body { padding: 26px; }
+    .summit-card-location { font-size: 1.5rem; }
+    .summit-card-body { padding: 20px; }
   }
   @media (max-width: 520px) {
     .showcase-container { padding-inline: var(--page-gutter, 20px); }
     .showcase-heading h2 { font-size: 2.4rem; letter-spacing: -.05em; }
-    .summit-card-body { padding: 24px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .summit-card-image img, .summit-card-action { transition: none; }
