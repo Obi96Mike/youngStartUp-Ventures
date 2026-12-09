@@ -117,6 +117,42 @@ test('malformed published content and duplicate attribution IDs fail validation'
   }
 });
 
+test('editorial hooks are optional, bounded text independent of the source quotation', () => {
+  const data = structuredClone(seed);
+  const originalText = structuredClone(data.records[0].text);
+  delete data.records[0].hook;
+  const before = JSON.stringify(data);
+  assert.equal(validateTestimonialFeed(data), data);
+  assert.equal(JSON.stringify(data), before);
+  data.records[0].hook = 'a'.repeat(96);
+  assert.equal(validateTestimonialFeed(data).records[0].hook, data.records[0].hook);
+  assert.deepEqual(data.records[0].text, originalText);
+});
+
+test('editorial hooks reject blank, oversized and non-text values', () => {
+  for (const invalid of [null, false, 0, [], {}, { html: '<img src=x onerror=alert(1)>' }, new String('A headline'), '', ' \n\t ', 'a'.repeat(97)]) {
+    const data = structuredClone(seed);
+    data.records[0].hook = invalid;
+    assert.throws(() => validateTestimonialFeed(data), /hook must be nonblank text up to 96 characters/);
+  }
+});
+
+test('reel fit is optional and only accepts cover or contain', () => {
+  const data = structuredClone(seed);
+  delete data.records[0].media.reelFit;
+  const before = JSON.stringify(data);
+  assert.doesNotThrow(() => validateTestimonialFeed(data));
+  assert.equal(JSON.stringify(data), before);
+  for (const reelFit of ['cover', 'contain']) {
+    data.records[0].media.reelFit = reelFit;
+    assert.equal(validateTestimonialFeed(data).records[0].media.reelFit, reelFit);
+  }
+  for (const invalid of [null, false, 0, [], {}, '', 'fill', 'crop', 'Cover']) {
+    data.records[0].media.reelFit = invalid;
+    assert.throws(() => validateTestimonialFeed(data), /reelFit must be cover or contain/);
+  }
+});
+
 test('local media validation rejects third-party sources, traversal and missing captions', () => {
   for (const path of ['https://video.example/movie.mp4', '//video.example/movie.mp4', '/media/../private.mp4', '/media/%2e%2e/private.mp4', '/media/%252e%252e/private.mp4', '/media\\movie.mp4', '/media/movie.mp4?token=1']) {
     assert.equal(isLocalMediaPath(path), false, path);

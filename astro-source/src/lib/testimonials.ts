@@ -64,6 +64,8 @@ export interface Testimonial {
   displayName: string;
   organisationAsPublished: string;
   roleAsPublished: string | null;
+  /** Editorial headline, never part of the attributed quotation. */
+  hook?: string;
   text: { kind: 'excerpt' | 'summary'; body: string };
   /** The page on which the account is published; never an attendance claim. */
   sourcePageEventId: string;
@@ -82,6 +84,8 @@ export interface Testimonial {
   permissionRecord: string | null;
   reviewedAt: string;
   media: {
+    /** Reel preview fit; omitted values use cover. */
+    reelFit?: 'cover' | 'contain';
     portrait: { src: string; alt: string; width: number; height: number } | null;
     video: {
       src: string;
@@ -262,6 +266,7 @@ export function validateTestimonialFeed(value: unknown): TestimonialFeed {
     for (const field of ['personId', 'displayName', 'organisationAsPublished', 'sourceLocator']) {
       requireValue(nonblank(item[field]), `${id}: ${field} is required`);
     }
+    requireValue(item.hook === undefined || (nonblank(item.hook) && item.hook.length <= 96), `${id}: hook must be nonblank text up to 96 characters`);
     for (const field of ['roleAsPublished', 'experienceEventId', 'contextNote', 'permissionRecord']) {
       requireValue(nullableText(item[field]), `${id}: ${field} must be text or null`);
     }
@@ -283,6 +288,7 @@ export function validateTestimonialFeed(value: unknown): TestimonialFeed {
       requireValue(nonblank(item.permissionRecord), `${id}: approved submission needs an internal permission reference`);
     }
     const media = object(item.media, `${id}: media`);
+    requireValue(media.reelFit === undefined || media.reelFit === 'cover' || media.reelFit === 'contain', `${id}: reelFit must be cover or contain when supplied`);
     if (media.portrait !== null) {
       const portrait = object(media.portrait, `${id}: portrait`);
       requireValue(isLocalMediaPath(portrait.src) && /\.(avif|webp|png|jpe?g|gif)$/i.test(portrait.src), `${id}: portrait requires a local image`);

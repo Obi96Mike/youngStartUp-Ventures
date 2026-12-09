@@ -46,6 +46,7 @@
       "displayName": "Stephen McKay",
       "organisationAsPublished": "CIRQ+",
       "roleAsPublished": null,
+      "hook": "Potential investors. Real conversations.",
       "text": {
         "kind": "excerpt",
         "body": "We got to meet several potential investors."
@@ -79,7 +80,8 @@
           "width": 750,
           "height": 750
         },
-        "video": null
+        "video": null,
+        "reelFit": "cover"
       }
     },
     {
@@ -88,6 +90,7 @@
       "displayName": "Scott Larson",
       "organisationAsPublished": "Helios Wire Group",
       "roleAsPublished": null,
+      "hook": "The room makes the difference.",
       "text": {
         "kind": "excerpt",
         "body": "Blown away with the amount of investors."
@@ -120,7 +123,8 @@
           "width": 400,
           "height": 400
         },
-        "video": null
+        "video": null,
+        "reelFit": "cover"
       }
     },
     {
@@ -129,6 +133,7 @@
       "displayName": "Chenoa Farnsworth",
       "organisationAsPublished": "Blue Startups",
       "roleAsPublished": null,
+      "hook": "Two connections became investments.",
       "text": {
         "kind": "excerpt",
         "body": "We've invested in two startups we met at this event."
@@ -163,7 +168,8 @@
           "width": 640,
           "height": 427
         },
-        "video": null
+        "video": null,
+        "reelFit": "cover"
       }
     },
     {
@@ -535,6 +541,7 @@
       "displayName": "Venture Summit West 2026",
       "organisationAsPublished": "youngStartup Ventures",
       "roleAsPublished": null,
+      "hook": "Your next connection starts here.",
       "text": {
         "kind": "summary",
         "body": "A look inside founder and investor networking at Venture Summit West 2026."
@@ -556,7 +563,7 @@
       "allowedPlacements": [
         "home"
       ],
-      "featuredPriority": 15,
+      "featuredPriority": 5,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
@@ -571,7 +578,8 @@
           "captionsAvailable": true,
           "transcript": null,
           "format": "portrait"
-        }
+        },
+        "reelFit": "cover"
       },
       "sampleProfile": {
         "name": "Alex Morgan",
@@ -586,6 +594,7 @@
       "displayName": "Jack Liu",
       "organisationAsPublished": "Rutgers Business School",
       "roleAsPublished": "First-year Finance student",
+      "hook": "Behind the scenes. Inside the network.",
       "text": {
         "kind": "excerpt",
         "body": "Thank you to youngStartup Ventures and my fellow Rutgers volunteers for an enjoyable and insightful two days!"
@@ -622,7 +631,8 @@
           "url": "https://www.linkedin.com/posts/youngstartup-ventures_activity-7536416135378812928-KUpX",
           "previewImage": "/images/testimonials/nyvs26-jack-liu-linkedin.jpg",
           "transcript": null
-        }
+        },
+        "reelFit": "contain"
       }
     },
     {
@@ -632,6 +642,7 @@
       "displayName": "Margaret Seeley",
       "organisationAsPublished": "LOULOU AI Guest Concierge",
       "roleAsPublished": null,
+      "hook": "One pitch. A room full of possibility.",
       "text": {
         "kind": "excerpt",
         "body": "It was a pleasure to be in those rooms with so many very talented founders and innovators…"
@@ -668,7 +679,8 @@
           "url": "https://www.linkedin.com/posts/youngstartup-ventures_activity-7531070417906659329-Vvul",
           "previewImage": "/images/testimonials/nyvs26-margaret-seeley-linkedin.jpg",
           "transcript": null
-        }
+        },
+        "reelFit": "cover"
       }
     },
     {
@@ -678,6 +690,7 @@
       "displayName": "Fiercely",
       "organisationAsPublished": "Fiercely",
       "roleAsPublished": null,
+      "hook": "From building to the big stage.",
       "text": {
         "kind": "excerpt",
         "body": "I was thrilled to share what we’ve built at Fiercely on stage today at New York Venture Summit…"
@@ -718,7 +731,8 @@
           "url": "https://www.linkedin.com/posts/fiercely-shop_fiercely-virtualtryon-fashiontech-activity-7529222276316151808-zHtc",
           "previewImage": "/images/testimonials/nyvs26-fiercely-linkedin.jpg",
           "transcript": null
-        }
+        },
+        "reelFit": "cover"
       }
     }
   ]

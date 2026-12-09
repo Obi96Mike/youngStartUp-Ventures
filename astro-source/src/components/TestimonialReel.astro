@@ -1,0 +1,75 @@
+---
+import { testimonialPresentation } from '../lib/testimonial-presentation';
+import type { Testimonial, TestimonialCollection } from '../lib/testimonials';
+interface Props { record: Testimonial; source: TestimonialCollection; dialogId: string; }
+const { record, source, dialogId } = Astro.props;
+const story = testimonialPresentation(record, source);
+---
+<a
+  class:list={['story-reel', { 'story-reel--video': story.hasVideo, 'story-reel--text': !story.poster, 'story-reel--contain': story.fit === 'contain' }]}
+  href={story.sourceUrl}
+  data-story-open={dialogId}
+  aria-haspopup="dialog"
+  aria-controls={dialogId}
+  aria-label={story.hasVideo ? `Watch ${story.sample ? 'the sample video' : `${story.name}’s story`}: ${story.hook}` : `Read ${story.name}’s story: ${story.hook}`}
+>
+  {story.poster ? <img class="story-reel-image" src={story.poster} alt="" loading="lazy" decoding="async" width="720" height="1280" /> : <span class="story-reel-monogram" aria-hidden="true">{story.initials}</span>}
+  <span class="story-reel-shade" aria-hidden="true"></span>
+  <span class="story-reel-topline">
+    <span class="story-source">
+      {story.youtube ? <svg viewBox="0 0 28 20" width="23" height="17" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#ff2345"/><path d="m11 5 9 5-9 5Z" fill="white"/></svg>
+        : story.social?.provider === 'linkedin' ? <span class="story-linkedin-icon" aria-hidden="true">in</span>
+        : <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 15 12 4l8 11M4 20l8-11 8 11" fill="none" stroke="currentColor" stroke-width="2"/></svg>}
+      {story.provider}
+    </span>
+    {story.sample && <span class="story-sample-label">Video template</span>}
+  </span>
+  {story.hasVideo && <span class="story-reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25"><path d="m8 4 12 8-12 8Z" fill="currentColor"/></svg></span>}
+  <span class="story-reel-bottom">
+    <span class="story-reel-hook">{story.hook}</span>
+    <span class="story-reel-attribution">
+      {record.media.portrait && story.social?.provider === 'linkedin' && <img class="story-company-mark" src={record.media.portrait.src} width="44" height="44" alt="" loading="lazy" />}
+      <span><strong>{story.name}</strong><span class="story-company">{story.company === story.name ? 'Company story' : story.company}</span></span>
+    </span>
+    <span class="story-reel-action">
+      <span>{story.hasVideo ? 'Watch story' : 'Read story'}</span>
+      {story.sample ? <span class="story-reel-action-note">Sample profile</span>
+        : <span class="story-reel-action-note">{story.social ? 'From LinkedIn' : 'In their words'}</span>}
+    </span>
+  </span>
+</a>
+
+<style>
+  .story-reel { position: relative; isolation: isolate; display: block; width: 100%; aspect-ratio: 9 / 16; min-height: 440px; overflow: hidden; border-radius: 16px; background: #131922; color: #fff; text-decoration: none; border: 1px solid rgb(255 255 255 / 15%); transform: translateZ(0); box-shadow: 0 12px 35px rgb(0 0 0 / 16%); }
+  .story-reel-image { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: 50% 32%; transition: transform .5s cubic-bezier(.2,.65,.3,1); }
+  .story-reel-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgb(3 7 12 / 52%) 0%, transparent 25%, rgb(4 9 18 / 8%) 37%, rgb(5 10 18 / 76%) 64%, #080d15 90%); }
+  .story-reel-topline { position: absolute; z-index: 2; inset: 18px 18px auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .story-source { display: inline-flex; align-items: center; gap: 7px; color: white; font-size: .875rem; line-height: 1.2; font-weight: 550; text-shadow: 0 1px 8px #000; }
+  .story-linkedin-icon { display: grid; place-items: center; width: 21px; height: 21px; border-radius: 3px; background: #0a66c2; color: white; font: 750 17px Arial, sans-serif; letter-spacing: -.8px; }
+  .story-sample-label { font-size: .75rem; line-height: 1.3; color: #fff; padding: 5px 7px; background: rgb(6 10 16 / 65%); border: 1px solid rgb(255 255 255 / 25%); border-radius: 4px; }
+  .story-reel-play { display: grid; place-items: center; position: absolute; z-index: 2; top: 34%; left: 50%; transform: translate(-50%, -50%); width: 68px; height: 68px; border-radius: 50%; color: #fff; background: rgb(255 255 255 / 16%); border: 1px solid rgb(255 255 255 / 80%); backdrop-filter: blur(8px); padding-left: 3px; box-shadow: 0 5px 35px rgb(0 0 0 / 20%); transition: background .2s, transform .2s; }
+  .story-reel-bottom { position: absolute; z-index: 2; inset: auto 22px 20px; display: flex; flex-direction: column; }
+  .story-reel-hook { display: block; font-size: clamp(1.5rem, 2.05vw, 2rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.1; text-wrap: balance; margin-bottom: 26px; color: #fff; }
+  .story-reel-attribution { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+  .story-reel-attribution strong { display: block; font-size: 1rem; line-height: 1.3; font-weight: 650; color: white; }
+  .story-company { display: block; margin-top: 4px; font-size: .875rem; line-height: 1.45; color: #d3d7df; }
+  .story-company-mark { width: 36px; height: 36px; flex-shrink: 0; object-fit: contain; border-radius: 6px; background: #fff; }
+  .story-reel-action { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 15px; margin-top: 18px; border-top: 1px solid rgb(255 255 255 / 25%); color: #fff; font-size: .875rem; line-height: 1.4; font-weight: 600; }
+  .story-reel-action-note { font-size: .75rem; color: #b8c0cc; font-weight: 450; }
+  .story-reel--contain .story-reel-image { object-fit: contain; object-position: 50% 17%; }
+  .story-reel--contain .story-reel-shade { background: linear-gradient(180deg, rgb(8 13 21 / 20%) 0%, transparent 35%, rgb(8 13 21 / 85%) 58%, #080d15 83%); }
+  .story-reel--text { background: radial-gradient(ellipse at 100% 0, #4e1a2d, transparent 70%), linear-gradient(145deg, #222c3b, #10151d); }
+  .story-reel-monogram { position: absolute; top: 17%; left: 18px; color: rgb(255 255 255 / 8%); font-weight: 750; font-size: clamp(6rem, 14vw, 12rem); letter-spacing: -.1em; line-height: 1; }
+  .story-reel--text .story-reel-hook { font-size: clamp(1.375rem, 1.85vw, 1.875rem); }
+  .story-reel:hover { border-color: rgb(255 153 171 / 70%); }
+  .story-reel:hover .story-reel-image { transform: scale(1.045); }
+  .story-reel:hover .story-reel-play { background: #d9163f; border-color: #ff95ac; transform: translate(-50%, -50%) scale(1.07); }
+  .story-reel:focus-visible { outline: 3px solid #ffb4c1; outline-offset: 5px; }
+  @media (max-width: 580px) {
+    .story-reel { min-height: 440px; border-radius: 13px; }
+    .story-reel-hook { font-size: 1.7rem; margin-bottom: 22px; }
+    .story-reel-bottom { inset-inline: 20px; bottom: 18px; }
+    .story-reel-topline { inset: 16px 16px auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .story-reel-image, .story-reel-play { transition: none; } }
+</style>

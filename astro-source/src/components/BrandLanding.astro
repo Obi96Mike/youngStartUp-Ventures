@@ -51,7 +51,7 @@ const benefits = [
     </div>
   </section>
 
-  <div class="brand-testimonials"><Testimonials placement="home" limit={8} requireMedia={true} carousel={true} id="testimonials" title="What founders and investors say." intro="Experiences shared by the youngStartup Ventures community." /></div>
+  <div class="brand-testimonials"><Testimonials placement="home" limit={8} requireMedia={true} carousel={true} id="testimonials" title="Real people." accentTitle="Lasting connections." intro="Meet the people behind the possibilities. Watch their experiences and explore stories from the Venture Summit community." /></div>
 
   <section class="brand-section audience-section brand-light" id="who-attends" aria-labelledby="who-attends-heading">
     <div class="brand-container">
@@ -147,13 +147,13 @@ const benefits = [
   .investors-section :global(.person-profile-card) { background-color: #1c2024; background-image: var(--brand-card-gradient); border-color: #3c4247; border-radius: 2px; }
   .investors-section :global(.person-portrait) { background: #282d33; border-color: #3c4247; border-radius: 1px 1px 0 0; }
   .investor-proof-note { max-width: 920px; margin: 24px 0 0; }
-  .brand-testimonials { --text: #152b48; --muted: #4a617b; --soft: #405d7b; --line: #c9d9eb; --accent: #2458a1; background: var(--brand-light-gradient); color: var(--text); }
-  .brand-testimonials :global(.testimonials-section) { border-color: #d3e0ef; padding-block: var(--home-section-space, 88px); }
+  .brand-testimonials { --text: #fff; --muted: #d2bbc3; --soft: #dec6ce; --line: #663041; --accent: #ff9ab0; background: radial-gradient(ellipse at 100% 5%, rgb(176 16 53 / 43%), transparent 65%), linear-gradient(115deg, #090b10 0%, #1c0b13 46%, #510e23 100%); color: #fff; }
+  .brand-testimonials :global(.testimonials-section) { border-color: #672539; padding-block: var(--home-section-space, 88px); }
   .brand-testimonials :global(.container) { max-width: var(--page-shell-max, 1440px); padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
-  .brand-testimonials :global(.section-head) { align-items: start; gap: var(--home-column-gap, 52px); margin-bottom: var(--home-heading-gap, 42px); }
-  .brand-testimonials :global(.section-head h2) { max-width: 650px; font-size: clamp(2.3rem, 3.8vw, 3.5rem); line-height: 1.1; letter-spacing: -.05em; }
-  .brand-testimonials :global(.section-head p) { color: #4a617b; font-size: 1.0625rem; }
-  .brand-testimonials :global(.proof-note) { color: #536b84; }
+  .brand-testimonials :global(.section-head) { align-items: end; gap: var(--home-column-gap, 52px); margin-bottom: 44px; }
+  .brand-testimonials :global(.section-head h2) { max-width: 760px; font-size: clamp(2.8rem, 5.4vw, 5rem); font-weight: 570; line-height: .99; letter-spacing: -.065em; }
+  .brand-testimonials :global(.section-head p) { max-width: 350px; color: #e0c6d0; font-size: 1.0625rem; padding-bottom: 5px; }
+  .brand-testimonials :global(.proof-note) { color: #bda4b0; }
 
   .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--home-column-gap, clamp(40px, 7vw, 100px)); }
   .faq-layout > div > p { max-width: 370px; }
@@ -217,7 +217,7 @@ const benefits = [
     .investors-section :global(.person-cards-list.person-cards-four) { grid-template-columns: 1fr; }
     .brand-testimonials :global(.container) { padding-inline: var(--page-gutter, 20px); }
     .brand-testimonials :global(.testimonials-section) { padding-block: var(--home-section-space, 56px); }
-    .brand-testimonials :global(.section-head h2) { font-size: 2.4rem; }
+    .brand-testimonials :global(.section-head h2) { font-size: clamp(2.4rem, 10.5vw, 3.5rem); }
     .brand-faq :global(.faq-list summary) { font-size: 1rem; }
     .closing-copy h2 { font-size: 2.75rem; }
     .closing-copy .closing-updates-copy { margin-top: var(--home-content-gap, 26px); }

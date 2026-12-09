@@ -32,51 +32,127 @@ export function createTestimonialPlayback() {
   };
 }
 
+export function getTestimonialStoryNavigation(storyIds: readonly string[], currentId: string) {
+  const index = storyIds.indexOf(currentId);
+  return {
+    previous: index > 0 ? storyIds[index - 1] : null,
+    next: index >= 0 && index < storyIds.length - 1 ? storyIds[index + 1] : null,
+  };
+}
+
+interface StoryEffects<Story, Trigger> {
+  show: (story: Story) => boolean;
+  close: (story: Story) => void;
+  start: (story: Story) => void;
+  stop: (story: Story) => void;
+  restoreFocus: (trigger: Trigger) => void;
+}
+
+/** Keeps the original reel as the return target throughout story navigation. */
+export function createTestimonialStorySession<Story extends object, Trigger extends object>(effects: StoryEffects<Story, Trigger>) {
+  let current: Story | undefined;
+  let origin: Trigger | undefined;
+
+  const open = (story: Story, trigger?: Trigger): boolean => {
+    if (current === story) return true;
+    // Focus the new modal before closing the old one, so native close does not
+    // briefly restore focus to a reel and scroll the horizontal collection.
+    if (!effects.show(story)) return false;
+    const previous = current;
+    current = story;
+    if (trigger) origin = trigger;
+    if (previous) {
+      effects.stop(previous);
+      effects.close(previous);
+    }
+    effects.start(story);
+    return true;
+  };
+  const finish = (closeDialog: boolean, restoreFocus: boolean) => {
+    const previous = current;
+    const trigger = origin;
+    current = undefined;
+    origin = undefined;
+    if (!previous) return;
+    effects.stop(previous);
+    if (closeDialog) effects.close(previous);
+    if (restoreFocus && trigger) effects.restoreFocus(trigger);
+  };
+
+  return {
+    get current() { return current; },
+    open(story: Story, trigger: Trigger) { return open(story, trigger); },
+    navigate(story: Story) { return current ? open(story) : false; },
+    close(restoreFocus = true) { finish(true, restoreFocus); },
+    didClose(story: Story) {
+      // Native close events can arrive after a subsequent story has opened.
+      if (current === story) finish(false, true);
+    },
+    suspend() { if (current) effects.stop(current); },
+  };
+}
+
 /** Delegation supports both the current document and later Astro page content. */
 export function initialiseTestimonialMedia(root: Document): () => void {
   const playback = createTestimonialPlayback();
   const listeners = new AbortController();
   const { signal } = listeners;
 
-  const pauseNative = (scope: ParentNode, selector = 'video') => {
-    scope.querySelectorAll<HTMLVideoElement>(selector).forEach(video => {
+  const isPlainActivation = (event: MouseEvent) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+  const collectionOf = (element: Element) => element.closest<HTMLElement>('[data-testimonial-collection]');
+  const storyFor = (trigger: HTMLAnchorElement): HTMLDialogElement | null => {
+    const dialog = root.getElementById(trigger.dataset.storyOpen || '');
+    return dialog instanceof HTMLDialogElement && dialog.matches('[data-testimonial-story]') && collectionOf(dialog) === collectionOf(trigger) ? dialog : null;
+  };
+  const visibleStories = (dialog: HTMLDialogElement) => {
+    const collection = collectionOf(dialog);
+    const seen = new Set<string>();
+    return Array.from(collection?.querySelectorAll<HTMLAnchorElement>('[data-story-open]') || []).flatMap(trigger => {
+      // Offscreen reels remain eligible. Only filtering/display suppression
+      // excludes them; a modal's native inert background must not exclude them.
+      if (collectionOf(trigger) !== collection || trigger.closest('[hidden]') || !trigger.getClientRects().length) return [];
+      const story = storyFor(trigger);
+      if (!story || seen.has(story.id)) return [];
+      seen.add(story.id);
+      return [{ trigger, dialog: story }];
+    });
+  };
+  const updateNavigation = (dialog: HTMLDialogElement) => {
+    const navigation = getTestimonialStoryNavigation(visibleStories(dialog).map(story => story.dialog.id), dialog.id);
+    const previous = dialog.querySelector<HTMLButtonElement>('[data-story-previous]');
+    const next = dialog.querySelector<HTMLButtonElement>('[data-story-next]');
+    if (previous) previous.disabled = navigation.previous === null;
+    if (next) next.disabled = navigation.next === null;
+    return navigation;
+  };
+  const pauseNative = (scope: ParentNode) => {
+    scope.querySelectorAll<HTMLVideoElement>('video[data-story-native]').forEach(video => {
       if (!video.paused) video.pause();
     });
   };
-  const stopAll = () => {
-    playback.stop();
-    pauseNative(root, '[data-testimonial-media] video');
-  };
-
-  root.addEventListener('click', event => {
-    if (event.defaultPrevented || !(event.target instanceof Element)) return;
-    const close = event.target.closest<HTMLButtonElement>('[data-youtube-close]');
-    if (close) {
-      const container = close.closest<HTMLElement>('[data-testimonial-youtube]');
-      if (!container?.closest('[data-testimonial-media]')) return;
-      event.preventDefault();
-      if (playback.stop(container)) container.querySelector<HTMLAnchorElement>('[data-youtube-play]')?.focus({ preventScroll: true });
-      return;
-    }
-
-    const play = event.target.closest<HTMLAnchorElement>('[data-youtube-play]');
-    if (!play || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const container = play.closest<HTMLElement>('[data-testimonial-youtube]');
-    const player = container?.querySelector<HTMLElement>('[data-youtube-player]');
-    const closeButton = container?.querySelector<HTMLButtonElement>('[data-youtube-close]');
-    const src = getYouTubeEmbedUrl(container?.dataset.youtubeId);
-    if (!container?.closest('[data-testimonial-media]') || !player || !closeButton || !src) return;
-
-    event.preventDefault();
-    if (player.querySelector('iframe')) return;
-    playback.start(container, () => {
+  const resetYouTube = (container: HTMLElement) => {
+    const player = container.querySelector<HTMLElement>('[data-story-player]');
+    if (player) {
       player.replaceChildren();
       player.hidden = true;
-      closeButton.hidden = true;
-      play.hidden = false;
-    });
+    }
+    const poster = container.querySelector<HTMLAnchorElement>('[data-story-play]');
+    if (poster) poster.hidden = false;
+  };
+  const stopStory = (dialog: HTMLDialogElement) => {
+    playback.stopWithin(owner => owner instanceof Node && dialog.contains(owner));
+    pauseNative(dialog);
+    dialog.querySelectorAll<HTMLElement>('[data-story-youtube]').forEach(resetYouTube);
+  };
+  const startYouTube = (container: HTMLElement, focusPlayer = false): boolean => {
+    const player = container.querySelector<HTMLElement>('[data-story-player]');
+    const poster = container.querySelector<HTMLAnchorElement>('[data-story-play]');
+    const src = getYouTubeEmbedUrl(container.dataset.youtubeId);
+    if (!player || !poster || !src || root.hidden) return false;
+    if (player.querySelector('iframe')) return true;
+    playback.start(container, () => resetYouTube(container));
 
-    // Creating and attaching the iframe happens only after this explicit click.
+    // Opening a reel or activating its poster is the sole embed-loading gesture.
     const iframe = root.createElement('iframe');
     iframe.src = src;
     iframe.title = container.dataset.videoTitle?.trim() || 'Venture Summit video testimonial';
@@ -84,23 +160,104 @@ export function initialiseTestimonialMedia(root: Document): () => void {
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     iframe.allowFullscreen = true;
     player.replaceChildren(iframe);
-    play.hidden = true;
+    poster.hidden = true;
     player.hidden = false;
-    closeButton.hidden = false;
-    iframe.focus({ preventScroll: true });
+    if (focusPlayer) iframe.focus({ preventScroll: true });
+    return true;
+  };
+  const startStory = (dialog: HTMLDialogElement) => {
+    updateNavigation(dialog);
+    if (root.hidden) return;
+    const youtube = dialog.querySelector<HTMLElement>('[data-story-youtube]');
+    if (youtube) {
+      startYouTube(youtube);
+      return;
+    }
+    const video = dialog.querySelector<HTMLVideoElement>('video[data-story-native]');
+    if (video) {
+      playback.start(video, () => video.pause());
+      // A blocked/failed autoplay leaves the native controls available.
+      try { void video.play().catch(() => playback.release(video)); }
+      catch { playback.release(video); }
+    }
+  };
+  const session = createTestimonialStorySession<HTMLDialogElement, HTMLAnchorElement>({
+    show(dialog) {
+      if (!dialog.isConnected || typeof dialog.showModal !== 'function') return false;
+      try { dialog.showModal(); }
+      catch { return false; }
+      dialog.querySelector<HTMLButtonElement>('[data-story-close]')?.focus({ preventScroll: true });
+      return true;
+    },
+    close(dialog) { if (dialog.open) dialog.close(); },
+    start: startStory,
+    stop: stopStory,
+    restoreFocus(trigger) {
+      if (trigger.isConnected && !trigger.closest('[hidden]') && trigger.getClientRects().length) trigger.focus({ preventScroll: true });
+    },
+  });
+  const suspend = () => {
+    session.suspend();
+    playback.stop();
+    pauseNative(root);
+  };
+
+  root.addEventListener('click', event => {
+    if (event.defaultPrevented || !(event.target instanceof Element) || !isPlainActivation(event)) return;
+    const trigger = event.target.closest<HTMLAnchorElement>('[data-story-open]');
+    if (trigger) {
+      const dialog = storyFor(trigger);
+      if (dialog && session.open(dialog, trigger)) event.preventDefault();
+      return;
+    }
+    const dialog = event.target.closest<HTMLDialogElement>('dialog[data-testimonial-story]');
+    if (!dialog || dialog !== session.current || !dialog.open) return;
+
+    if (event.target.closest('[data-story-close]')) {
+      event.preventDefault();
+      session.close();
+      return;
+    }
+    const direction = event.target.closest('[data-story-previous]') ? 'previous' : event.target.closest('[data-story-next]') ? 'next' : null;
+    if (direction) {
+      event.preventDefault();
+      const targetId = updateNavigation(dialog)[direction];
+      const target = visibleStories(dialog).find(story => story.dialog.id === targetId);
+      if (target) session.navigate(target.dialog);
+      return;
+    }
+    const poster = event.target.closest<HTMLAnchorElement>('[data-story-play]');
+    const youtube = poster?.closest<HTMLElement>('[data-story-youtube]');
+    if (youtube && startYouTube(youtube, true)) {
+      event.preventDefault();
+      return;
+    }
+    if (event.target === dialog) {
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) session.close();
+    }
   }, { signal });
 
+  root.addEventListener('cancel', event => {
+    if (event.target !== session.current) return;
+    event.preventDefault();
+    session.close();
+  }, { capture: true, signal });
+  root.addEventListener('close', event => {
+    // Ignore a queued close event if fast navigation has reopened that dialog.
+    if (event.target instanceof HTMLDialogElement && !event.target.open) session.didClose(event.target);
+  }, { capture: true, signal });
+
   root.addEventListener('play', event => {
-    if (!(event.target instanceof HTMLVideoElement) || !event.target.closest('[data-testimonial-media]')) return;
+    if (!(event.target instanceof HTMLVideoElement) || !event.target.matches('[data-story-native]')) return;
     const video = event.target;
-    if (root.hidden) {
-      stopAll();
+    const dialog = video.closest<HTMLDialogElement>('dialog[data-testimonial-story]');
+    if (root.hidden || !dialog?.open || dialog !== session.current) {
       video.pause();
       return;
     }
     playback.start(video, () => video.pause());
   }, { capture: true, signal });
-
   const releaseNative = (event: Event) => {
     if (event.target instanceof HTMLVideoElement) playback.release(event.target);
   };
@@ -110,16 +267,20 @@ export function initialiseTestimonialMedia(root: Document): () => void {
   root.addEventListener('testimonial:visibilitychange', event => {
     if (!(event instanceof CustomEvent) || event.detail?.visible !== false || !(event.target instanceof Element)) return;
     const slide = event.target.closest<HTMLElement>('[data-carousel-slide], [data-testimonials-item]');
-    if (!slide) return;
-    playback.stopWithin(owner => owner instanceof Node && slide.contains(owner));
-    pauseNative(slide);
+    const dialog = session.current;
+    if (!slide || !dialog || collectionOf(slide) !== collectionOf(dialog)) return;
+    // Scrolling a reel outside the rail must not interrupt its open story.
+    // A filter hiding that story is different and closes its viewer.
+    if (!visibleStories(dialog).some(story => story.dialog === dialog)) session.close();
+    else updateNavigation(dialog);
   }, { signal });
-  root.addEventListener('visibilitychange', () => { if (root.hidden) stopAll(); }, { signal });
-  root.addEventListener('astro:before-swap', stopAll, { signal });
-  root.defaultView?.addEventListener('pagehide', stopAll, { signal });
+  root.addEventListener('visibilitychange', () => { if (root.hidden) suspend(); }, { signal });
+  root.addEventListener('astro:before-swap', () => { session.close(false); suspend(); }, { signal });
+  root.defaultView?.addEventListener('pagehide', suspend, { signal });
 
   return () => {
-    stopAll();
+    session.close(false);
+    suspend();
     listeners.abort();
   };
 }
