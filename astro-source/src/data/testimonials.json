@@ -253,12 +253,12 @@
       "organisationAsPublished": "Millenium Technology",
       "roleAsPublished": null,
       "text": {
-        "kind": "summary",
-        "body": "Dan highlights shared learning and new professional relationships."
+        "kind": "excerpt",
+        "body": "I have participated in numerous youngStartup conferences over the last decade, and always find them to be a highly interactive, multidimensional way to think out loud, learn, understand emerging trends, and network with the entrepreneurial community. Joe Benjamin and his youngStartup forums deserve the attention of those who seek to understand the early stage venture ecosystem."
       },
       "sourcePageEventId": "vsw27",
-      "sourceLocator": "Testimonial attributed to Dan Burstein",
-      "sourceCheckedAt": "2026-12-07",
+      "sourceLocator": "Full testimonial text supplied by the user; published YSV attribution corroborated as Dan Burstein / Millenium Technology",
+      "sourceCheckedAt": "2026-12-09",
       "experienceEventId": null,
       "experienceDate": null,
       "contextNote": null,
@@ -270,16 +270,23 @@
         "learning-and-networking"
       ],
       "allowedPlacements": [
+        "home",
         "investors"
       ],
-      "featuredPriority": 60,
+      "featuredPriority": 8,
       "status": "published",
-      "reuseBasis": "existing-ysv-publication",
-      "permissionRecord": null,
-      "reviewedAt": "2026-12-07",
+      "reuseBasis": "organiser-approved-submission",
+      "permissionRecord": "Exact testimonial text supplied by the user in this conversation on 2026-12-09 for the YSV website rebuild; see docs/sources/dan-burstein-user-supplied-quote.json. This records the supplied chat text and its authorized use, not a separate legal release.",
+      "reviewedAt": "2026-12-09",
       "media": {
-        "portrait": null,
-        "video": null
+        "portrait": {
+          "src": "/images/testimonials/dan-burstein.jpg",
+          "alt": "",
+          "width": 333,
+          "height": 500
+        },
+        "video": null,
+        "reelFit": "cover"
       }
     },
     {

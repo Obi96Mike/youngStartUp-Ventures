@@ -19,14 +19,13 @@ const story = testimonialPresentation(record, source);
       </video>}
     </div> : story.poster && <div class="story-media story-media--photo"><img src={story.poster} alt={record.media.portrait && !story.social ? story.name : `Image from the original ${story.provider} story`} loading="lazy" decoding="async" width="720" height="1280" /></div>}
     <div class="story-detail">
-      <p class="story-provider">{story.sample ? 'Sample profile · Video template' : story.provider}</p>
-      <h3 id={`${dialogId}-title`}>{story.hook}</h3>
-      {record.text.kind === 'excerpt' ? <blockquote cite={story.sourceUrl}><p>“{record.text.body}”</p></blockquote> : <p class="story-summary">{record.text.body}</p>}
+      {story.sample && <p class="story-provider">Sample profile · Video template</p>}
+      <h3 id={`${dialogId}-title`}>{story.name}</h3>
       <div class="story-identity">
-        <strong>{story.name}</strong>
-        <span>{story.company === story.name ? 'Company story' : story.company}</span>
+        <span>{story.company}</span>
         {story.role && <span class="story-role">{story.role}</span>}
       </div>
+      {record.text.kind === 'excerpt' ? <blockquote cite={story.sourceUrl}><p>“{record.text.body}”</p></blockquote> : <p class="story-summary">{record.text.body}</p>}
       {story.sample && <p class="story-context">Illustrative name and company for the video layout. The clip is supplied event footage.</p>}
       {!story.sample && record.contextNote && <p class="story-context">{record.contextNote}</p>}
       <a class="story-source-link" href={story.sourceUrl} target="_blank" rel="noopener noreferrer">{story.youtube ? 'Open on YouTube' : story.social ? `Read the full post on ${story.provider}` : 'Read the original testimonial'}<span class="sr-only"> (opens in a new tab)</span></a>
@@ -54,11 +53,11 @@ const story = testimonialPresentation(record, source);
   .story-player-poster > span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 15px 24px; background: #c91d41; border-radius: 40px; font-weight: 600; }
   .story-detail { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 76px 38px 26px; background: radial-gradient(ellipse at 100% 0, #491323, transparent 75%), #140e15; }
   .story-provider { margin: 0 0 18px; color: #ffb8c6; font-size: .8125rem; font-weight: 550; }
-  .story-detail h3 { font-size: clamp(1.75rem, 2.7vw, 2.6rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.08; color: #fff; margin: 0 0 28px; }
+  .story-detail h3 { font-size: clamp(1.75rem, 2.7vw, 2.6rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.08; color: #fff; margin: 0 0 8px; }
   .story-detail blockquote { margin: 0 0 28px; border-left: 2px solid #df4969; padding-left: 18px; }
   .story-detail blockquote p, .story-summary { margin: 0; font-size: 1.125rem; line-height: 1.65; color: #e9e3e7; }
   .story-summary { margin-bottom: 28px; }
-  .story-identity strong { display: block; font-size: 1.0625rem; color: #fff; font-weight: 650; }
+  .story-identity { margin-bottom: 28px; }
   .story-identity > span { display: block; font-size: .9375rem; line-height: 1.55; color: #d4cbd2; }
   .story-identity .story-role { font-size: .8125rem; margin-top: 4px; }
   .story-context { margin: 22px 0 0; font-size: .8125rem; line-height: 1.65; color: #bdaeba; }
@@ -86,7 +85,7 @@ const story = testimonialPresentation(record, source);
     .story-player-poster img { min-height: 0; }
     .story-detail, .story-dialog--no-media .story-detail { grid-row: 2; padding: 28px 24px 24px; }
     .story-dialog--no-media .story-detail { padding-top: 72px; }
-    .story-detail h3 { font-size: 2rem; margin-bottom: 22px; }
+    .story-detail h3 { font-size: 2rem; margin-bottom: 8px; }
     .story-navigation { margin-top: 30px; }
     .story-detail blockquote p, .story-summary { font-size: 1rem; }
   }

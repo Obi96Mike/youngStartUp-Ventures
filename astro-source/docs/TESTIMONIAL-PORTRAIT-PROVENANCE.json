@@ -58,6 +58,27 @@
       "visuallyInspected": true,
       "publicPath": "/images/testimonials/scott-larson.jpg",
       "rootVisuallyInspected": true
+    },
+    {
+      "personId": "dan-burstein",
+      "displayName": "Dan Burstein",
+      "sourcePageUrl": "https://mtvlp.com/2024/12/31/daniel-burstein/",
+      "sourceUrl": "https://mtvlp.com/wp-content/uploads/2024/07/team_burstein-2.jpg",
+      "publicPath": "/images/testimonials/dan-burstein.jpg",
+      "httpStatus": 200,
+      "contentType": "image/jpeg",
+      "width": 333,
+      "height": 500,
+      "bytes": 139066,
+      "sha256": "ed6db92e61f62df79566ae686f55bb6294444c9f44c5f559c564ff57b14f9aa2",
+      "format": "JPEG",
+      "sourceBytesUnchanged": true,
+      "evidence": "The official Millennium team page links this named Daniel Burstein biography. The biography calls him Dan Burstein and identifies him as a frequent youngStartup Venture Summit speaker and judge. The page directly publishes this photograph.",
+      "framingNote": "Portrait head-and-shoulders photograph, 333 x 500; the face is centered. The source file is unchanged.",
+      "frames": 1,
+      "checkedOn": "2026-12-09",
+      "visuallyInspected": true,
+      "historicalAttributionNote": "The modern company biography verifies the photograph only. The testimonial retains the historical YSV display name and organisation spelling and does not add a new role or attendance claim."
     }
   ]
 }

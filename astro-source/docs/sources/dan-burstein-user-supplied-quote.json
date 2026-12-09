@@ -1,0 +1,101 @@
+{
+  "checkedAt": "2026-12-09",
+  "recordId": "ysv-t-dan-burstein-01",
+  "origin": "user-message",
+  "suppliedAt": "2026-12-09",
+  "suppliedReferenceUrl": "https://youngstartup.com/testimonials",
+  "suppliedText": "I have participated in numerous youngStartup conferences over the last decade, and always find them to be a highly interactive, multidimensional way to think out loud, learn, understand emerging trends, and network with the entrepreneurial community. Joe Benjamin and his youngStartup forums deserve the attention of those who seek to understand the early stage venture ecosystem.",
+  "characterCount": 380,
+  "wordCount": 56,
+  "textSha256": "4438ce0264ac2cb2c55d5f2e6e09b0a7e34a9bf6545dc0ca48a9603c9295a149",
+  "attributionAsPublished": {
+    "displayName": "Dan Burstein",
+    "organisation": "Millenium Technology"
+  },
+  "attributionEvidence": [
+    {
+      "url": "https://www.youngstartup.com/events/nyvs25/testimonials",
+      "verification": "Official indexed page text contains the complete matching quote immediately followed by Dan Burstein and Millenium Technology."
+    },
+    {
+      "url": "https://www.youngstartup.com/events/vsw25/testimonials",
+      "verification": "Official indexed page text independently contains the complete matching quote with the same attribution."
+    },
+    {
+      "url": "https://www.youngstartup.com/events/vsw27/",
+      "verification": "Official indexed overview contains the shorter testimonial and the same published Dan Burstein / Millenium Technology attribution; the existing source collection remains unchanged."
+    }
+  ],
+  "referencePageAccessNote": "The exact supplied /testimonials URL returned the public JavaScript application shell to the web opener. The complete quote and attribution were corroborated through indexed official event testimonial pages.",
+  "reuseBasis": "organiser-approved-submission",
+  "permissionRecord": "Exact testimonial text supplied by the user in this conversation on 2026-12-09 for the YSV website rebuild; see docs/sources/dan-burstein-user-supplied-quote.json. This records the supplied chat text and its authorized use, not a separate legal release.",
+  "quoteBudgetScope": "Only this record and the exact suppliedText matching textSha256 are excluded from the externally retrieved quotation budget. This exception is based on the user supplying these words in chat. It does not exempt other records, other wording, or future approved submissions.",
+  "rightsNote": "No signed participant consent, copyright assignment or independent legal release is asserted.",
+  "experienceNote": "The quote does not identify a particular attended event edition or date. Existing experienceEventId and experienceDate remain null.",
+  "previousRecord": {
+    "id": "ysv-t-dan-burstein-01",
+    "personId": "dan-burstein",
+    "displayName": "Dan Burstein",
+    "organisationAsPublished": "Millenium Technology",
+    "roleAsPublished": null,
+    "text": {
+      "kind": "summary",
+      "body": "Dan highlights shared learning and new professional relationships."
+    },
+    "sourcePageEventId": "vsw27",
+    "sourceLocator": "Testimonial attributed to Dan Burstein",
+    "sourceCheckedAt": "2026-12-07",
+    "experienceEventId": null,
+    "experienceDate": null,
+    "contextNote": null,
+    "audiences": [
+      "investors",
+      "startups"
+    ],
+    "themes": [
+      "learning-and-networking"
+    ],
+    "allowedPlacements": [
+      "investors"
+    ],
+    "featuredPriority": 60,
+    "status": "published",
+    "reuseBasis": "existing-ysv-publication",
+    "permissionRecord": null,
+    "reviewedAt": "2026-12-07",
+    "media": {
+      "portrait": null,
+      "video": null
+    }
+  },
+  "portrait": {
+    "sourcePageUrl": "https://mtvlp.com/2024/12/31/daniel-burstein/",
+    "sourceUrl": "https://mtvlp.com/wp-content/uploads/2024/07/team_burstein-2.jpg",
+    "publicPath": "/images/testimonials/dan-burstein.jpg",
+    "httpStatus": 200,
+    "contentType": "image/jpeg",
+    "width": 333,
+    "height": 500,
+    "bytes": 139066,
+    "sha256": "ed6db92e61f62df79566ae686f55bb6294444c9f44c5f559c564ff57b14f9aa2",
+    "format": "JPEG",
+    "sourceBytesUnchanged": true,
+    "identityEvidence": "The official Millennium team page links this named Daniel Burstein biography. The biography calls him Dan Burstein and identifies him as a frequent youngStartup Venture Summit speaker and judge. The page directly publishes this photograph.",
+    "framingNote": "Portrait head-and-shoulders photograph, 333 x 500; the face is centered. The source file is unchanged.",
+    "visuallyInspected": true,
+    "checkedOn": "2026-12-09",
+    "historicalAttributionNote": "The modern company biography verifies the photograph only. The testimonial retains the historical YSV display name and organisation spelling and does not add a new role or attendance claim."
+  },
+  "accessObservations": [
+    {
+      "url": "https://youngstartup.com/assets/media/testimonials/Dan_Burstein.png",
+      "httpStatus": 403,
+      "action": "Stopped after the ordinary public request; no retry or access workaround."
+    },
+    {
+      "url": "https://youngstartup.io/api/cwebsite/get_events",
+      "httpStatus": 403,
+      "action": "The user-authorized public endpoint returned 403 to an ordinary request. No bypass or retry was attempted."
+    }
+  ]
+}

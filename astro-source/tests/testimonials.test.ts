@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import {
   isLocalMediaPath, isSocialPostUrl, isYouTubeVideoId, matchesTestimonial, publishedTestimonials, selectTestimonials,
   testimonialSearchEntry, validateTestimonialFeed,
-  type TestimonialSocialProvider,
+  type Testimonial, type TestimonialSocialProvider,
 } from '../src/lib/testimonials.ts';
 
 const seed = JSON.parse(readFileSync(new URL('../src/data/testimonials.json', import.meta.url), 'utf8'));
@@ -20,6 +21,19 @@ const linkedInRecordIds = [
   'ysv-t-margaret-seeley-linkedin-nyvs26',
   'ysv-t-fiercely-linkedin-nyvs26',
 ];
+const suppliedDanQuote = JSON.parse(readFileSync(new URL('../docs/sources/dan-burstein-user-supplied-quote.json', import.meta.url), 'utf8'));
+const suppliedDanQuoteHash = '4438ce0264ac2cb2c55d5f2e6e09b0a7e34a9bf6545dc0ca48a9603c9295a149';
+
+/** Only the exact quote supplied in chat qualifies; approval alone is insufficient. */
+function isExactUserSuppliedDanQuote(record: Testimonial): boolean {
+  return record.id === 'ysv-t-dan-burstein-01' &&
+    suppliedDanQuote.recordId === record.id && suppliedDanQuote.origin === 'user-message' &&
+    suppliedDanQuote.textSha256 === suppliedDanQuoteHash &&
+    record.text.kind === 'excerpt' && record.text.body === suppliedDanQuote.suppliedText &&
+    createHash('sha256').update(record.text.body).digest('hex') === suppliedDanQuoteHash &&
+    record.reuseBasis === 'organiser-approved-submission' &&
+    record.permissionRecord === suppliedDanQuote.permissionRecord;
+}
 
 test('seed preserves the 13 original attributions alongside three LinkedIn stories and a video preview', () => {
   const personal = feed.records.filter(record => record.contentType !== 'event-video');
@@ -32,7 +46,8 @@ test('seed preserves the 13 original attributions alongside three LinkedIn stori
   assert.equal(feed.records.filter(record => record.sourcePageEventId === 'vsw27').length, 9);
   assert.equal(feed.records.filter(record => record.sourcePageEventId === 'nyvs25').length, 4);
   assert.ok(originalAccounts.every(record => record.experienceEventId === null && record.experienceDate === null));
-  assert.ok(originalAccounts.every(record => record.roleAsPublished === null && record.permissionRecord === null));
+  assert.ok(originalAccounts.every(record => record.roleAsPublished === null));
+  assert.ok(originalAccounts.filter(record => record.personId !== 'dan-burstein').every(record => record.permissionRecord === null));
   assert.ok(feed.records.every(record => record.media.video === null));
   assert.ok(originalAccounts.filter(record => record.allowedPlacements.includes('home')).slice(0, 3).every(record => record.media.portrait !== null));
   const linkedInStories = feed.records.filter(record => linkedInRecordIds.includes(record.id));
@@ -43,14 +58,14 @@ test('seed preserves the 13 original attributions alongside three LinkedIn stori
   assert.equal(companyPost?.personId, 'fiercely-company');
 });
 
-test('quoted source text remains within the curated word allowance per source', () => {
+test('externally retrieved quotes remain within the curated word allowance per source', () => {
   for (const source of feed.sourceCollections) {
-    const words = feed.records.filter(record => record.sourcePageEventId === source.id && record.text.kind === 'excerpt')
+    const words = feed.records.filter(record => record.sourcePageEventId === source.id && record.text.kind === 'excerpt' && !isExactUserSuppliedDanQuote(record))
       .flatMap(record => record.text.body.trim().split(/\s+/));
     assert.ok(words.length <= 25, `${source.id} has ${words.length} verbatim words`);
   }
-  assert.equal(originalAccounts.filter(record => record.text.kind === 'excerpt').length, 6);
-  assert.equal(originalAccounts.filter(record => record.text.kind === 'summary').length, 7);
+  assert.equal(originalAccounts.filter(record => record.text.kind === 'excerpt').length, 7);
+  assert.equal(originalAccounts.filter(record => record.text.kind === 'summary').length, 6);
   const linkedInSources = new Set<string>();
   for (const id of linkedInRecordIds) {
     const record = feed.records.find(item => item.id === id);
@@ -65,8 +80,55 @@ test('quoted source text remains within the curated word allowance per source', 
     linkedInSources.add(source.url);
   }
   assert.equal(linkedInSources.size, 3);
-  assert.equal(feed.records.filter(record => record.text.kind === 'excerpt').length, 9);
-  assert.equal(feed.records.filter(record => record.text.kind === 'summary').length, 8);
+  assert.equal(feed.records.filter(record => record.text.kind === 'excerpt').length, 10);
+  assert.equal(feed.records.filter(record => record.text.kind === 'summary').length, 7);
+});
+
+test('the exact user-supplied Dan quote has a record-specific, evidenced budget exception', () => {
+  const record = feed.records.find(item => item.id === 'ysv-t-dan-burstein-01');
+  assert.ok(record);
+  assert.equal(isExactUserSuppliedDanQuote(record), true);
+  assert.equal(suppliedDanQuote.suppliedReferenceUrl, 'https://youngstartup.com/testimonials');
+  assert.equal(suppliedDanQuote.suppliedAt, '2026-12-09');
+  assert.equal(suppliedDanQuote.characterCount, 380);
+  assert.equal(record.text.body.length, 380);
+  assert.equal(record.text.body.trim().split(/\s+/).length, suppliedDanQuote.wordCount);
+  assert.equal(record.displayName, 'Dan Burstein');
+  assert.equal(record.organisationAsPublished, 'Millenium Technology');
+  assert.equal(record.sourcePageEventId, suppliedDanQuote.previousRecord.sourcePageEventId);
+  assert.equal(record.experienceEventId, null);
+  assert.equal(record.experienceDate, null);
+  assert.deepEqual(feed.records.filter(isExactUserSuppliedDanQuote).map(item => item.id), [record.id]);
+  for (const change of [
+    (item: Testimonial) => { item.id = 'ysv-t-stephen-mckay-01'; },
+    (item: Testimonial) => { item.text.body = item.text.body.replace('numerous', 'many'); },
+    (item: Testimonial) => { item.text.kind = 'summary'; },
+    (item: Testimonial) => { item.reuseBasis = 'existing-ysv-publication'; },
+    (item: Testimonial) => { item.permissionRecord = 'Approved for publication.'; },
+  ]) {
+    const changed: Testimonial = structuredClone(record);
+    change(changed);
+    assert.equal(isExactUserSuppliedDanQuote(changed), false);
+  }
+});
+
+test('Dan has a verified official portrait and featured text stays within the 380-character limit', () => {
+  const record = feed.records.find(item => item.id === 'ysv-t-dan-burstein-01');
+  assert.ok(record?.media.portrait);
+  assert.equal(record.featuredPriority, 8);
+  assert.ok(record.allowedPlacements.includes('home') && record.allowedPlacements.includes('investors'));
+  assert.equal(record.media.portrait.src, suppliedDanQuote.portrait.publicPath);
+  assert.equal(record.media.portrait.width, suppliedDanQuote.portrait.width);
+  assert.equal(record.media.portrait.height, suppliedDanQuote.portrait.height);
+  assert.equal(suppliedDanQuote.portrait.sourcePageUrl, 'https://mtvlp.com/2024/12/31/daniel-burstein/');
+  assert.equal(suppliedDanQuote.portrait.sourceBytesUnchanged, true);
+  const portrait = readFileSync(new URL(`../public${record.media.portrait.src}`, import.meta.url));
+  assert.equal(portrait.readUInt16BE(0), 0xffd8);
+  assert.equal(portrait.length, suppliedDanQuote.portrait.bytes);
+  assert.equal(createHash('sha256').update(portrait).digest('hex'), suppliedDanQuote.portrait.sha256);
+  const featured = selectTestimonials(feed, { placement: 'home', limit: 8 });
+  assert.deepEqual(featured.slice(0, 3).map(item => item.id), ['ysv-video-vsw26-youtube-01', record.id, 'ysv-t-stephen-mckay-01']);
+  assert.ok(featured.every(item => item.text.body.length <= 380));
 });
 
 test('selection respects placement, source collection, publication state and limit', () => {

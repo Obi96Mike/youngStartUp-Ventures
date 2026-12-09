@@ -2,15 +2,15 @@
 
 ## What is implemented
 
-One versioned collection at `src/data/testimonials.json` supplies the public directory and contextual blocks. The first release contains **13 distinct attributed accounts**: nine published on the [Venture Summit West 2027 overview](https://www.youngstartup.com/events/vsw27/) and four selected from the [New York Venture Summit 2025 testimonial collection](https://www.youngstartup.com/events/nyvs25/testimonials). These sources were checked on 7 December 2026.
+One versioned collection at `src/data/testimonials.json` supplies the public directory and contextual blocks. It now contains **17 stories**: the 13 original attributed accounts, three supplied LinkedIn accounts and one supplied organiser video with a clearly labelled illustrative profile. The original accounts comprise nine published on the [Venture Summit West 2027 overview](https://www.youngstartup.com/events/vsw27/) and four selected from the [New York Venture Summit 2025 testimonial collection](https://www.youngstartup.com/events/nyvs25/testimonials), initially checked on 7 December 2026.
 
-Six records contain short exact excerpts. Seven contain original editorial summaries, visibly identified as summaries and rendered without quotation marks or blockquote semantics. Combined exact excerpts stay within 25 words per source page. The published source accounts include direct recommendation wording from Stephen McKay and Mary Lincoln Campbell; no recommendation service or rating is implied.
+The current collection contains ten exact excerpts and seven editorial summaries. Summaries render without quotation marks or blockquote semantics. Externally retrieved excerpts stay within 25 words per source page. The one specific exception is Dan Burstein's exact 380-character testimonial, supplied directly by the user in chat and documented with its exact text and SHA-256. The exception does not apply to other records or merely approved submissions. See [the supplied-text provenance](sources/dan-burstein-user-supplied-quote.json).
 
 This is a local content feed, not a live scraper or connected CMS. Content is rendered into HTML, so all published accounts and original source links remain available when JavaScript is unavailable. JavaScript progressively adds labelled search and audience, topic and publication-collection filters, a polite result count, reset and an empty state. Filters classify relevance, not the author's current occupation.
 
 ## Truthful attribution
 
-The user's instruction authorises reusing existing published YSV content for this YSV rebuild. Seed records therefore use `reuseBasis: "existing-ysv-publication"`. Their `permissionRecord` is **null**: the rebuild has no newly collected consent form or signed permission evidence to claim. The initial seed import added no headshots, job titles, star ratings or new outcomes. Later portrait additions require a documented name-to-image source match and a verified local file; they do not establish a new role or event attendance.
+The user's instruction authorises reusing existing published YSV content for this YSV rebuild. Most original records retain `reuseBasis: "existing-ysv-publication"` and a null `permissionRecord`. Dan's updated record uses `organiser-approved-submission` with a truthful reference to the exact text the user supplied in chat; this records the supplied text and its authorized use, not a separate legal release. The initial seed import added no headshots, job titles, star ratings or new outcomes. Later portrait additions require a documented name-to-image source match and a verified local file; they do not establish a new role or event attendance.
 
 `sourcePageEventId` records where the account is published. It must never populate `experienceEventId` or `experienceDate` automatically. All 13 original experience editions and dates remain null. A West 2027 publication does not turn an older account into a West 2027 result, an upcoming attendee endorsement or a confirmed investor meeting. Dave Kirkpatrick's longer historical account refers to a New York summit; its edition remains unverified and the directory states this context.
 
@@ -36,14 +36,16 @@ Use one instance per page, or provide distinct `id` values for multiple instance
 
 The dedicated `/testimonials/` route uses `<Testimonials directory />` and imports `src/scripts/testimonials.ts`. Directory mode ignores placement and limit and renders every published record. `/testimonials/?collection=vsw27` preselects the publication filter when JavaScript is available; all accounts remain available without it. Query values not represented in the source collection options are ignored. Search data contains only public text and editorial tags; private permission references are never rendered to the client.
 
-The homepage defaults to Stephen McKay, Scott Larson and Chenoa Farnsworth. The West overview defaults to Stephen McKay, Chenoa Farnsworth and Dennis Kambeitz. Selection follows `featuredPriority`, permitted placement and publication state, rather than duplicating quotations inside page templates.
+The homepage selects up to eight stories in priority order: the supplied video example, Dan Burstein, Stephen McKay, Margaret Seeley, Scott Larson, Jack Liu, Chenoa Farnsworth and Fiercely. The video example remains explicitly labelled as a sample profile; no personal endorsement is attributed to its fictional identity. The West overview defaults to Stephen McKay, Chenoa Farnsworth and Dennis Kambeitz. Selection follows `featuredPriority`, permitted placement and publication state, rather than duplicating quotations inside page templates.
+
+Cards visibly include a photo or designed initials treatment, name, published company or affiliation, and the actual account. Their text display is capped at 380 characters excluding decorative quotation marks; longer accounts are shortened at a word boundary and remain complete in the expanded dialog. Source-provider labels stay off the cards, with original source links available inside the dialog. Video uses the same card structure with a play control. See [TESTIMONIAL-MEDIA.md](TESTIMONIAL-MEDIA.md) for the current renderer and playback lifecycle.
 
 ## Add or update an account
 
 1. Match the person and account against existing IDs. Carousel duplicates are one account. Preserve a stable `personId` and distinct account `id`.
 2. Check the source's name, company, wording and immediate attribution together. Do not attach text to a person by proximity in a truncated snippet.
 3. Add or verify the source collection URL and check date. Keep actual experience edition/date null unless independently established.
-4. Choose `text.kind: "excerpt"` for exact source words or `"summary"` for a concise original paraphrase. A summary must describe the account without pretending to be the author's exact words. Keep source excerpts within the applicable usage allowance.
+4. Choose `text.kind: "excerpt"` for exact source words or `"summary"` for a concise original paraphrase. A summary must describe the account without pretending to be the author's exact words. Keep source excerpts within the applicable usage allowance. The fixed user-supplied exception is evidenced for Dan's exact text only; an approval flag or permission note alone does not bypass the external-quotation allowance. A short source quote does not need padding to reach the 380-character display maximum.
 5. Select editorial `audiences`, `themes` and `allowedPlacements`. Assign a `featuredPriority` number; smaller numbers come first. These fields control relevance, not current roles.
 6. Set `status: "draft"` while preparing the record. The same required attribution fields apply to drafts so the collection remains structurally valid. Only `published` entries appear. Set `retired` to remove an account from every public placement while retaining provenance.
 7. For a newly collected account use `reuseBasis: "organiser-approved-submission"` and a private internal `permissionRecord` reference before publishing. Keep personal email addresses and permission documents outside the public JSON. Record permission scope, media usage, known summit context and withdrawal process in the editorial system.
@@ -87,7 +89,7 @@ For an optional local video, place the approved files in `public/media/testimoni
 }
 ```
 
-The examples do not assert that those files exist. `poster` can remain null. Supported video formats are MP4 and WebM; caption tracks use WebVTT. Paths must be root-relative public assets, with no external URL, query string or traversal. Video rendering uses native controls, `preload="none"`, no autoplay and a visible transcript disclosure. No third-party video player or additional tracking is introduced.
+The examples do not assert that those files exist. `poster` can remain null. Supported video formats are MP4 and WebM; caption tracks use WebVTT. Paths must be root-relative public assets, with no external URL, query string or traversal. Local video uses native controls and `preload="none"`, starts only after the visitor opens its story, and keeps the transcript available. External YouTube and social-post media have their separate contracts in [TESTIMONIAL-MEDIA.md](TESTIMONIAL-MEDIA.md).
 
 Caption and transcript presence is enforced, but their accuracy needs human review. Check keyboard playback, speech/music/speaker identification, caption synchronisation and whether meaningful visual information needs audio description. Asset existence, actual dimensions, decoding and caption quality still need verification after you add files. Keep the written account usable if video playback fails. Avoid recording private information in captions or transcripts.
 
@@ -99,18 +101,20 @@ Testimonial visibility and progression to participation, application and registr
 
 ## Verification boundary
 
-The focused automated suite checks record provenance structure, seed count, excerpt allowance, publication/placement selection, combined filters and local-media rules. Manual screen-reader, browser, caption-quality and local-asset review remain release checks. The implementation does not certify WCAG conformance by itself.
+The focused automated suite checks record provenance structure, record count, the external excerpt allowance, the exact user-supplied Dan exception, publication/placement selection, combined filters and media rules. It also checks Dan's unchanged official portrait bytes and the featured accounts against the 380-character reference. Manual screen-reader, browser and caption-quality review remain release checks. The implementation does not certify WCAG conformance by itself.
 
 
 ## Homepage placement and future providers — 9 December 2026
 
-The homepage block is placed immediately after Why attend, with the heading “What founders and investors say.” It still selects the same three sourced records and keeps summary/excerpt distinctions. The full directory and its richer context remain at /testimonials/.
+The homepage block follows Why attend. It selects the eight stories described above, keeps summary/excerpt distinctions and accepts a designed initials treatment when no verified image is available. The full directory and its richer context remain at /testimonials/.
 
 `Testimonials.astro` accepts an optional `feed?: unknown` prop. It always passes that input through `validateTestimonialFeed`, and defaults to the existing local collection when omitted. This is a seam for a server-loaded feed from the organiser's testimonial application or CMS. It does not fetch a remote service and does not loosen provenance, permission or media validation.
 
 Trustpilot and other native review-provider records must not be forced into YSV's testimonial schema by inventing organisations or event affiliations. The separate contract and explicitly disabled provider configuration are in `src/lib/testimonial-integrations.ts`; activation requirements are recorded in [TESTIMONIAL-INTEGRATIONS.md](TESTIMONIAL-INTEGRATIONS.md). No Trustpilot connection, score, review count, widget, API key or background sync is active in this preview.
 
-## Portrait cards — 9 December 2026
+## Original portrait release — historical implementation note
+
+The following records the earlier three-portrait release. Its layout, featured count and validation totals have been superseded by the current card structure in [TESTIMONIAL-MEDIA.md](TESTIMONIAL-MEDIA.md). The original asset provenance remains valid. Dan's subsequent official Millennium portrait and the exact user-supplied text are recorded separately in [dan-burstein-user-supplied-quote.json](sources/dan-burstein-user-supplied-quote.json).
 
 The homepage treatment places the person's portrait beside the testimonial on larger screens and above it on mobile. The layout allows a portrait up to 224 pixels on desktop and 144 pixels on mobile; other testimonial placements use a compact 88-pixel portrait above the text. Stephen McKay, Scott Larson and Chenoa Farnsworth now have local portraits. The other ten records retain null portrait fields; no placeholder or unrelated face is rendered.
 
