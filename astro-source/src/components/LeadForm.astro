@@ -119,7 +119,7 @@ const messageLabel = kind === 'sponsor' ? 'Who do you want to reach, and what ar
 </script>
 
 <style>
-  .lead-panel { padding: clamp(1.35rem, 4vw, 3rem); background: #1a1d1b; border: 1px solid #737a72; border-radius: 4px; color: #f3f1ec; }
+  .lead-panel { container: lead-form / inline-size; padding: clamp(1.35rem, 4vw, 3rem); background: #1a1d1b; border: 1px solid #737a72; border-radius: 4px; color: #f3f1ec; }
   .lead-panel h2 { margin: 0 0 1.2rem; max-width: 24ch; font-size: var(--type-title); line-height: 1.16; letter-spacing: -.035em; }
   .lead-mode { border-left: 3px solid #737a72; padding: .8rem 1rem; background: #252925; font-size: var(--type-body); line-height: 1.6; margin: 0 0 1.4rem; }
   .lead-intro, .lead-required { color: #b9bdb6; line-height: 1.65; }
@@ -131,7 +131,7 @@ const messageLabel = kind === 'sponsor' ? 'Who do you want to reach, and what ar
   .lead-field-wide { grid-column: 1 / -1; }
   .lead-field label { font-size: var(--type-label); font-weight: 600; }
   .field-optional { color: #b9bdb6; font-size: var(--type-label); font-weight: 400; }
-  .lead-field input, .lead-field select, .lead-field textarea { width: 100%; min-height: 48px; padding: .7rem .85rem; color: #f3f1ec; background: #111312; border: 1px solid #737a72; border-radius: 3px; font: inherit; font-size: var(--type-body); box-sizing: border-box; }
+  .lead-field input, .lead-field select, .lead-field textarea { width: 100%; min-height: 48px; padding: .7rem .85rem; color: #f3f1ec; background: #111312; border: 1px solid #737a72; border-radius: 3px; font: inherit; font-size: var(--type-control); box-sizing: border-box; }
   .lead-field textarea { resize: vertical; min-height: 9rem; }
   .lead-field select { color-scheme: dark; }
   .lead-field input:focus-visible, .lead-field select:focus-visible, .lead-field textarea:focus-visible, .lead-check input:focus-visible { outline: 3px solid #f4ce7d; outline-offset: 3px; }
@@ -153,5 +153,6 @@ const messageLabel = kind === 'sponsor' ? 'Who do you want to reach, and what ar
   .lead-again { margin-top: .25rem; }
   [hidden] { display: none !important; }
   .form-honeypot, .form-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  @container lead-form (max-width: 34rem) { .lead-fields { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 620px) { .lead-fields { grid-template-columns: 1fr; } .lead-submit, .lead-again { width: 100%; } }
 </style>

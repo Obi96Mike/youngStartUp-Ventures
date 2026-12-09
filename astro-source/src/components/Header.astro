@@ -53,7 +53,7 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
   <noscript><nav class="no-script-navigation" aria-label="Site navigation">{navigation.map(item => <a href={item.href}>{item.label}</a>)}</nav></noscript>
 </header>
 <style>
-  .desktop-nav > ul > li > a { font-size: var(--type-body); }
+  .desktop-nav > ul > li > a { font-size: var(--type-control); }
   .header-ticket.button {
     min-width: 144px;
     min-height: 52px;
@@ -61,13 +61,13 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
     background: #d70026;
     border-color: #d70026;
     color: #fff;
-    font-size: var(--type-body);
+    font-size: var(--type-control);
     font-weight: 700;
     white-space: nowrap;
   }
   .header-ticket.button:hover { background: #b80021; border-color: #d70026; }
   .summit-menu-item { position: relative; }
-  .summit-menu summary { display: flex; align-items: center; gap: 9px; min-height: 44px; font-size: var(--type-body); font-weight: 500; color: var(--soft); cursor: pointer; list-style: none; }
+  .summit-menu summary { display: flex; align-items: center; gap: 9px; min-height: 44px; font-size: var(--type-control); font-weight: 500; color: var(--soft); cursor: pointer; list-style: none; }
   .summit-menu summary::-webkit-details-marker { display: none; }
   .nav-chevron { width: 7px; height: 7px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); }
   .summit-menu[open] .nav-chevron { transform: translateY(2px) rotate(225deg); }
@@ -75,17 +75,28 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
   .summit-menu-panel { position: absolute; top: calc(100% + 16px); left: -24px; width: 480px; padding: 28px; background: var(--surface); border: 1px solid #62695f; box-shadow: 0 16px 24px #0004; }
   .summit-menu-panel .summit-menu-feature { padding: 0 0 20px; border-bottom: 1px solid var(--line); text-decoration: none; }
   .summit-menu-feature strong { display: block; font-size: var(--type-subhead); color: var(--text); font-weight: 600; letter-spacing: -.02em; }
-  .summit-menu-feature span { display: block; margin-top: 6px; color: var(--muted); font-weight: 400; }
+  .summit-menu-feature span { display: block; margin-top: 6px; color: var(--muted); font-size: var(--type-label); font-weight: 400; }
   .summit-menu-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; padding-block: 12px; }
-  .summit-menu-panel .summit-menu-links a { min-height: 44px; padding: 11px 0; }
+  .summit-menu-panel .summit-menu-links a { min-height: 44px; padding: 11px 0; font-size: var(--type-control); }
   .summit-menu-footer { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-top: 8px; }
-  .summit-menu-panel .summit-menu-footer a { text-decoration: underline; min-height: 44px; font-size: var(--type-label); }
+  .summit-menu-panel .summit-menu-footer a { text-decoration: underline; min-height: 44px; font-size: var(--type-control); }
   .mobile-event-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin: -6px 0 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-  .mobile-menu .mobile-event-links a { font-size: var(--type-body); min-height: 44px; padding: 8px 0; color: var(--soft); }
+  .mobile-menu .mobile-event-links a { font-size: var(--type-control); min-height: 44px; padding: 8px 0; color: var(--soft); }
+  .mobile-menu .menu-close, .mobile-menu-bottom .button, .mobile-menu-bottom .text-link { font-size: var(--type-control); }
   .no-script-navigation { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 12px var(--page-gutter, 20px); border-top: 1px solid var(--line); }
-  .no-script-navigation a { display: inline-flex; align-items: center; min-height: 44px; }
+  .no-script-navigation a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--type-control); }
   @media(min-width: 1101px) { .no-script-navigation { display: none; } }
+  @media(min-width: 1101px) and (max-width: 1250px) {
+    .header-inner { gap: 20px; }
+    .desktop-nav > ul { gap: 18px; }
+  }
   @media(max-width: 520px) {
-    .header-ticket.button { min-width: 0; min-height: 44px; padding: 10px; font-size: var(--type-body); }
+    .header-ticket.button { min-width: 0; min-height: 44px; padding: 10px; font-size: var(--type-control); }
+  }
+  @media(max-width: 360px) {
+    .header-inner { padding-inline: 16px; gap: 8px; }
+    .wordmark img { width: 132px; }
+    .header-actions { gap: 6px; }
+    .header-ticket.button { padding-inline: 8px; }
   }
 </style>

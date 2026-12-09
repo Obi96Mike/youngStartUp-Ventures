@@ -62,7 +62,7 @@ const intro = event
   .summit-hero[data-video-ready] .summit-hero-video { opacity: 1; }
   .summit-hero-shade { background: rgb(0 0 0 / 66%); }
   .summit-hero-content { width: 100%; max-width: var(--page-shell-max, 1600px); padding-inline: var(--page-gutter, clamp(24px, 5vw, 88px)); padding-block: var(--home-hero-inset, clamp(68px, 6.5vw, 112px)) var(--home-copy-gap, 22px); display: flex; flex-direction: column; justify-content: space-between; gap: var(--home-content-gap, 52px); }
-  .summit-hero-copy { max-width: 1160px; }
+  .summit-hero-copy { min-width: 0; max-width: 1160px; }
   .summit-hero h1 { font-size: var(--type-hero); line-height: 1.15; letter-spacing: -.03em; font-weight: 600; margin: 0 0 var(--home-copy-gap, 32px); max-width: 1160px; text-wrap: initial; }
   .summit-hero h1 span { display: block; }
   .summit-hero-event { margin-bottom: 22px; }
@@ -71,12 +71,12 @@ const intro = event
   .summit-hero-facts span + span { padding-left: 24px; border-left: 1px solid #a6aaa5; }
   .summit-hero-intro { max-width: 640px; margin: 0; font-size: var(--type-lead); line-height: 1.65; color: #f3f1ec; }
   .summit-hero-actions { margin-top: var(--home-content-gap, 30px); gap: var(--home-button-gap, 14px); align-items: stretch; }
-  .summit-hero-actions .button { min-height: 56px; min-width: 170px; padding: 16px 28px; font-size: var(--type-body); border-radius: 2px; background: #d70026; border-color: #d70026; }
+  .summit-hero-actions .button { min-height: 56px; min-width: 170px; padding: 16px 28px; font-size: var(--type-control); border-radius: 2px; background: #d70026; border-color: #d70026; }
   .summit-hero-actions .button:hover { background: #b80021; border-color: #b80021; }
   .summit-hero-actions .button-secondary { background: rgb(17 19 18 / 55%); border-color: #d8dcd4; }
   .summit-hero-actions .button-secondary:hover { background: #282d33; border-color: #fff; }
   .summit-hero-bottom { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
-  .hero-video-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; min-height: 44px; border: 1px solid #8e958f; border-radius: 2px; color: #f3f1ec; background: rgb(17 19 18 / 70%); font-size: var(--type-label); white-space: nowrap; }
+  .hero-video-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; min-height: 44px; border: 1px solid #8e958f; border-radius: 2px; color: #f3f1ec; background: rgb(17 19 18 / 70%); font-size: var(--type-control); line-height: 1.3; white-space: nowrap; }
   .hero-video-toggle:hover { background: #282d33; border-color: #f3f1ec; }
   .event-hero-countdown { margin-top: 12px; max-width: 360px; }
   .hero-featured-summit { display: grid; grid-template-columns: minmax(0,1fr) minmax(280px,360px); align-items: center; gap: 24px 40px; max-width: 1050px; border-top: 1px solid #a6aaa5; padding-top: var(--home-copy-gap, 22px); margin-top: var(--home-content-gap, 36px); }
@@ -95,5 +95,11 @@ const intro = event
   @media(min-width: 1700px) { .summit-hero-content { max-width: none; padding-inline: var(--page-gutter, 7vw); } }
   @media(max-width: 900px) { .summit-hero { min-height: 700px; } .summit-hero h1 { font-size: var(--type-hero); } .summit-hero-content { padding-top: var(--home-hero-inset, 64px); gap: var(--home-content-gap, 44px); } .summit-hero-facts { display: grid; gap: 5px; } .summit-hero-facts span + span { padding-left: 0; border: 0; } }
   @media(max-width: 600px) { .summit-hero { min-height: 700px; } .summit-hero-content { padding: var(--home-hero-inset, 46px) var(--page-gutter, 24px) var(--home-copy-gap, 18px); gap: var(--home-content-gap, 36px); } .summit-hero h1 { font-size: var(--type-hero); letter-spacing: -.03em; line-height: 1.15; margin-bottom: var(--home-copy-gap, 27px); } .summit-hero-name { font-size: var(--type-card-title); } .summit-hero-event { margin-bottom: 18px; } .summit-hero-intro { font-size: var(--type-lead); line-height: 1.65; } .summit-hero-actions { gap: var(--home-button-gap, 10px); margin-top: var(--home-content-gap, 24px); } .summit-hero-actions .button { min-width: 0; flex: 1 1 135px; padding: 14px 16px; } .summit-hero-bottom { align-items: center; } .summit-hero-shade { background: rgb(0 0 0 / 68%); } }
+  @media(max-width: 700px) {
+    .summit-hero h1 { max-width: none; line-height: 1.08; text-wrap: balance; }
+    .summit-hero h1 span { display: inline; }
+    .summit-hero-intro { max-width: 36ch; font-size: var(--type-body); line-height: 1.6; }
+  }
+  @media(max-width: 520px) { .summit-hero-actions .button { flex-basis: 100%; width: 100%; } }
   @media(max-width: 360px) { .summit-hero-content { padding-inline: var(--page-gutter, 20px); } .summit-hero-actions .button { flex-basis: 100%; } .summit-hero-bottom { align-items: flex-end; } }
 </style>
