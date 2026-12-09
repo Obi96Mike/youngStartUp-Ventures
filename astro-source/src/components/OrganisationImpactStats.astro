@@ -25,20 +25,20 @@ const { animate = false } = Astro.props;
 <style>
   .impact-stats { container-type: inline-size; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 44px); margin: 0; }
   .impact-stat { min-width: 0; display: grid; grid-template-areas: 'value' 'label'; grid-template-rows: auto auto; align-content: start; gap: 14px; padding-top: 26px; border-top: 1px solid var(--impact-line, var(--line)); }
-  .impact-stat dt { grid-area: label; color: var(--impact-muted, var(--muted)); font-size: 1.0625rem; font-weight: 500; line-height: 1.4; }
-  .impact-stat dd { grid-area: value; margin: 0; color: var(--impact-ink, var(--text)); font-size: clamp(2rem, 5vw, 5.5rem); font-size: clamp(2rem, 5cqw, 5.5rem); font-weight: 570; font-variant-numeric: lining-nums; line-height: 1.05; letter-spacing: -.065em; white-space: nowrap; }
+  .impact-stat dt { grid-area: label; color: var(--impact-muted, var(--muted)); font-size: var(--type-body); font-weight: 500; line-height: 1.4; }
+  .impact-stat dd { grid-area: value; margin: 0; color: var(--impact-ink, var(--text)); font-size: var(--type-page); font-size: var(--type-page); font-weight: 600; font-variant-numeric: lining-nums; line-height: 1.15; letter-spacing: -.03em; white-space: nowrap; }
   .impact-plus { color: var(--impact-accent, var(--accent)); font-size: .65em; vertical-align: .17em; margin-left: .03em; }
   .impact-number { display: inline-grid; font-variant-numeric: lining-nums tabular-nums; vertical-align: baseline; }
   .impact-number-reserve, .impact-number-display { grid-area: 1 / 1; text-align: right; }
   .impact-number-reserve { visibility: hidden; }
   @media (max-width: 991px) {
     .impact-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; }
-    .impact-stat dd { font-size: clamp(2rem, 7vw, 4.75rem); font-size: clamp(2rem, 7cqw, 4.75rem); }
+    .impact-stat dd { font-size: var(--type-page); font-size: var(--type-page); }
   }
   @media (max-width: 600px) {
     .impact-stats { gap: 28px 20px; }
     .impact-stat { padding-top: 20px; gap: 10px; }
-    .impact-stat dd { font-size: clamp(2rem, 8vw, 4.75rem); font-size: clamp(2rem, 8cqw, 4.75rem); }
-    .impact-stat dt { font-size: .9375rem; }
+    .impact-stat dd { font-size: var(--type-page); font-size: var(--type-page); }
+    .impact-stat dt { font-size: var(--type-body); }
   }
 </style>

@@ -106,8 +106,8 @@ const rows = vcLogoRows;
     max-width: 780px;
     margin: 0;
     color: #f3f1ec;
-    font-size: clamp(2rem, 3.7vw, 3.35rem);
-    font-weight: 560;
+    font-size: var(--type-section);
+    font-weight: 600;
     line-height: 1.12;
     letter-spacing: -.025em;
   }
@@ -180,7 +180,7 @@ const rows = vcLogoRows;
   .vc-logo-group > li.vc-logo-name-lockup { gap: 8px; }
   .vc-logo-name-lockup .vc-logo-artwork { width: 36px; height: 36px; flex: 0 0 36px; }
   .vc-logo-name-lockup img { width: 36px; height: 36px; flex: 0 0 36px; }
-  .vc-logo-name { color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+  .vc-logo-name { color: #fff; font-size: var(--type-body); font-weight: 600; line-height: 1.2; white-space: nowrap; }
 
   /* Equal groups include their trailing gap and each fills at least one viewport. */
   .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-viewport {
@@ -268,7 +268,7 @@ const rows = vcLogoRows;
     }
     .vc-logo-name-lockup .vc-logo-artwork,
     .vc-logo-name-lockup img { width: 28px; height: 28px; flex-basis: 28px; }
-    .vc-logo-name { font-size: .9375rem; }
+    .vc-logo-name { font-size: var(--type-body); }
   }
 
   /* Also enforce the motion preference before or without JavaScript updates. */

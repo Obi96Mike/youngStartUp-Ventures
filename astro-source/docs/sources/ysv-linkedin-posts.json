@@ -81,10 +81,27 @@
         "altered": false,
         "alt": "Margaret Seeley at the New York Venture Summit, wearing a Margaret Seeley / LOULOU name badge"
       },
-      "portraitNote": "The guest-page profile avatar is a generic placeholder. The authentic post photograph includes a readable name badge, confirming Margaret Seeley / LOULOU. It can be used as the poster; a separate headshot was not retrieved.",
+      "portraitNote": "The LinkedIn guest-page profile avatar was a generic placeholder. A separate authentic headshot was subsequently verified on LOULOU's named Who We Are biography and downloaded unchanged. The LinkedIn post photograph remains source media rather than the circular profile image.",
       "attributionNote": "Retain the original author for reposts. Fiercely is a company attribution, not a named individual testimonial.",
       "recommendedActionLabel": "Read on LinkedIn",
-      "sourceAccessLimitations": "Web-search open could not retrieve the link, but an ordinary public HTTP GET returned the visible post and metadata. LinkedIn may change public availability and requires sign-in for some interactions."
+      "sourceAccessLimitations": "Web-search open could not retrieve the link, but an ordinary public HTTP GET returned the visible post and metadata. LinkedIn may change public availability and requires sign-in for some interactions.",
+      "profilePortrait": {
+        "sourcePageUrl": "https://www.loulou.ai/who-we-are",
+        "sourceUrl": "https://images.squarespace-cdn.com/content/v1/6913642475078111422f1c3e/76ba78d3-3847-4749-a1ac-7caa5088b3aa/Headshot_Margaret.jpg",
+        "publicPath": "/images/testimonials/margaret-seeley.jpg",
+        "httpStatus": 200,
+        "contentType": "image/jpeg",
+        "width": 585,
+        "height": 813,
+        "bytes": 69830,
+        "sha256": "97f494a6a84ebff6d5537c3eb7ca67bf3cff0d5c6ffdbfca8f1c28f5d5148fc9",
+        "format": "JPEG",
+        "frames": 1,
+        "checkedOn": "2026-12-09",
+        "sourceBytesUnchanged": true,
+        "visuallyInspected": true,
+        "identityEvidence": "Official LOULOU Who We Are page directly pairs the exact named Headshot_Margaret.jpg with the Margaret Seeley biography."
+      }
     },
     {
       "suppliedSourceUrl": "https://lnkd.in/p/gS2mWV5Z",

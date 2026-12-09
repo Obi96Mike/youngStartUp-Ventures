@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getCarouselState, getCarouselTarget, type CarouselGeometry } from '../src/scripts/testimonial-carousel.ts';
+import {
+  createCarouselRotation,
+  getCarouselAutomaticTarget,
+  getCarouselState,
+  getCarouselTarget,
+  TESTIMONIAL_ROTATION_DELAY,
+  type CarouselGeometry,
+} from '../src/scripts/testimonial-carousel.ts';
 
 const row: CarouselGeometry = {
   scrollLeft: 0,
@@ -69,4 +76,152 @@ test('only fully outside cards lose visibility and fractional edge offsets do no
   assert.equal(getCarouselState({ ...row, scrollLeft: -4 }).atStart, true);
   assert.equal(getCarouselState({ ...row, scrollLeft: 879.5 }).atEnd, true);
   assert.deepEqual(getCarouselState({ ...row, width: 0 }).visible, []);
+});
+
+function fakeClock() {
+  let now = 0;
+  let nextId = 0;
+  const jobs = new Map<number, { at: number; callback: () => void }>();
+  const callbacks: Array<() => void> = [];
+  return {
+    callbacks,
+    get pending() { return jobs.size; },
+    schedule(callback: () => void, delay: number) {
+      const id = ++nextId;
+      jobs.set(id, { at: now + delay, callback });
+      callbacks.push(callback);
+      return () => { jobs.delete(id); };
+    },
+    advance(milliseconds: number) {
+      const end = now + milliseconds;
+      while (true) {
+        const next = [...jobs].sort((a, b) => a[1].at - b[1].at)[0];
+        if (!next || next[1].at > end) break;
+        const [id, job] = next;
+        now = job.at;
+        jobs.delete(id);
+        job.callback();
+      }
+      now = end;
+    },
+  };
+}
+
+test('automatic rotation advances one actual card and loops only after the end of a long row', () => {
+  const longRow: CarouselGeometry = {
+    ...row,
+    scrollWidth: 6380,
+    cards: Array.from({ length: 20 }, (_, index) => ({ start: index * 320, end: index * 320 + 300 })),
+  };
+  assert.equal(getCarouselAutomaticTarget(longRow), 320);
+  assert.equal(getCarouselAutomaticTarget({ ...longRow, scrollLeft: 5440 }), 5680);
+  const end = { ...longRow, scrollLeft: 5680 };
+  assert.equal(getCarouselAutomaticTarget(end), 0);
+  assert.equal(getCarouselTarget(end, 1), 5680, 'Manual Next must remain at the end.');
+  assert.equal(getCarouselAutomaticTarget({ ...row, width: 1600, scrollWidth: 1600 }), 0);
+});
+
+test('automatic rotation waits a full reading interval and keeps only one future timer', () => {
+  const clock = fakeClock();
+  let advances = 0;
+  createCarouselRotation(() => advances++, clock.schedule);
+  assert.equal(clock.pending, 1);
+  clock.advance(TESTIMONIAL_ROTATION_DELAY - 1);
+  assert.equal(advances, 0);
+  clock.advance(1);
+  assert.equal(advances, 1);
+  assert.equal(clock.pending, 1);
+  clock.advance(TESTIMONIAL_ROTATION_DELAY);
+  assert.equal(advances, 2);
+  assert.equal(clock.pending, 1);
+});
+
+test('hover, hidden-tab, offscreen, and dialog blockers each suspend and restart a full interval', () => {
+  for (const reason of ['hover', 'document', 'offscreen', 'dialog']) {
+    const clock = fakeClock();
+    let advances = 0;
+    const rotation = createCarouselRotation(() => advances++, clock.schedule);
+    clock.advance(4000);
+    rotation.setBlocked(reason, true);
+    assert.equal(clock.pending, 0, reason);
+    clock.advance(TESTIMONIAL_ROTATION_DELAY * 5);
+    assert.equal(advances, 0, reason);
+    rotation.setBlocked(reason, false);
+    clock.advance(TESTIMONIAL_ROTATION_DELAY - 1);
+    assert.equal(advances, 0, reason);
+    clock.advance(1);
+    assert.equal(advances, 1, reason);
+    rotation.dispose();
+  }
+});
+
+test('clearing one blocker cannot resume rotation while another still applies', () => {
+  const clock = fakeClock();
+  let advances = 0;
+  const rotation = createCarouselRotation(() => advances++, clock.schedule);
+  rotation.setBlocked('hover', true);
+  rotation.setBlocked('dialog', true);
+  rotation.setBlocked('hover', false);
+  clock.advance(TESTIMONIAL_ROTATION_DELAY * 2);
+  assert.equal(advances, 0);
+  assert.equal(clock.pending, 0);
+  rotation.setBlocked('dialog', false);
+  clock.advance(TESTIMONIAL_ROTATION_DELAY);
+  assert.equal(advances, 1);
+});
+
+test('focus or manual pauses stay paused through pointer exit, visibility changes, and resize until Play', () => {
+  const clock = fakeClock();
+  let advances = 0;
+  const rotation = createCarouselRotation(() => advances++, clock.schedule);
+  rotation.setEnabled(false);
+  rotation.setBlocked('hover', true);
+  rotation.setBlocked('document', true);
+  rotation.setBlocked('hover', false);
+  rotation.setBlocked('document', false);
+  rotation.restart();
+  clock.advance(TESTIMONIAL_ROTATION_DELAY * 3);
+  assert.equal(rotation.enabled, false);
+  assert.equal(advances, 0);
+  assert.equal(clock.pending, 0);
+  rotation.setEnabled(true);
+  clock.advance(TESTIMONIAL_ROTATION_DELAY);
+  assert.equal(advances, 1);
+});
+
+test('reduced-motion or missing-toggle initialization stays manual until explicitly enabled', () => {
+  const clock = fakeClock();
+  let advances = 0;
+  const rotation = createCarouselRotation(() => advances++, clock.schedule, false);
+  clock.advance(TESTIMONIAL_ROTATION_DELAY * 2);
+  assert.equal(advances, 0);
+  assert.equal(clock.pending, 0);
+  assert.equal(getCarouselTarget(row, 1), 320, 'Manual navigation remains available.');
+  rotation.setEnabled(true);
+  clock.advance(TESTIMONIAL_ROTATION_DELAY);
+  assert.equal(advances, 1);
+});
+
+test('resize restarts reading time and cancellation makes stale timer callbacks harmless', () => {
+  const clock = fakeClock();
+  let advances = 0;
+  const rotation = createCarouselRotation(() => advances++, clock.schedule);
+  clock.advance(TESTIMONIAL_ROTATION_DELAY - 1000);
+  const stale = clock.callbacks[0]!;
+  rotation.restart();
+  stale();
+  assert.equal(advances, 0);
+  assert.equal(clock.pending, 1);
+  clock.advance(TESTIMONIAL_ROTATION_DELAY - 1);
+  assert.equal(advances, 0);
+  clock.advance(1);
+  assert.equal(advances, 1);
+  rotation.dispose();
+  clock.callbacks.at(-1)!();
+  rotation.setEnabled(true);
+  rotation.setBlocked('hover', false);
+  rotation.restart();
+  clock.advance(TESTIMONIAL_ROTATION_DELAY * 2);
+  assert.equal(advances, 1);
+  assert.equal(clock.pending, 0);
 });

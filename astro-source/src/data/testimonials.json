@@ -6,13 +6,13 @@
       "id": "vsw27",
       "label": "Venture Summit West 2027 overview",
       "url": "https://www.youngstartup.com/events/vsw27/",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-09"
     },
     {
       "id": "nyvs25",
       "label": "New York Venture Summit 2025 testimonial collection",
       "url": "https://www.youngstartup.com/events/nyvs25/testimonials",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-09"
     },
     {
       "id": "ysv-youtube",
@@ -195,6 +195,7 @@
         "investor-conversations"
       ],
       "allowedPlacements": [
+        "home",
         "event-overview",
         "startups"
       ],
@@ -216,11 +217,11 @@
       "roleAsPublished": null,
       "text": {
         "kind": "summary",
-        "body": "Ross describes investor introductions and a personal fundraising experience."
+        "body": "Ross describes meeting prospective investors at the summit and says the programme helped him close funding."
       },
       "sourcePageEventId": "vsw27",
       "sourceLocator": "Testimonial attributed to Ross Bundy",
-      "sourceCheckedAt": "2026-12-07",
+      "sourceCheckedAt": "2026-12-09",
       "experienceEventId": null,
       "experienceDate": null,
       "contextNote": null,
@@ -240,7 +241,7 @@
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "media": {
         "portrait": null,
         "video": null
@@ -297,11 +298,11 @@
       "roleAsPublished": null,
       "text": {
         "kind": "summary",
-        "body": "Dan describes access to relationships within the capital community."
+        "body": "Dan recommends the summit to entrepreneurs who want to connect with potential investors and explore funding opportunities."
       },
       "sourcePageEventId": "vsw27",
       "sourceLocator": "Testimonial attributed to Dan Conley",
-      "sourceCheckedAt": "2026-12-07",
+      "sourceCheckedAt": "2026-12-09",
       "experienceEventId": null,
       "experienceDate": null,
       "contextNote": null,
@@ -312,13 +313,14 @@
         "capital-connections"
       ],
       "allowedPlacements": [
+        "home",
         "startups"
       ],
       "featuredPriority": 70,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "media": {
         "portrait": null,
         "video": null
@@ -332,11 +334,11 @@
       "roleAsPublished": null,
       "text": {
         "kind": "summary",
-        "body": "Dave recounts an EnTouch financing connection through the summit."
+        "body": "Dave credits a connection at the summit with leading to SJF Ventures’ role as lead investor in EnTouch Controls’ Series B financing."
       },
       "sourcePageEventId": "vsw27",
       "sourceLocator": "Testimonial attributed to Dave Kirkpatrick",
-      "sourceCheckedAt": "2026-12-07",
+      "sourceCheckedAt": "2026-12-09",
       "experienceEventId": null,
       "experienceDate": null,
       "contextNote": "An expanded historical account refers to a New York summit; the edition is not verified.",
@@ -348,6 +350,7 @@
         "capital-connections"
       ],
       "allowedPlacements": [
+        "home",
         "investors",
         "alumni"
       ],
@@ -355,7 +358,7 @@
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "media": {
         "portrait": null,
         "video": null
@@ -369,11 +372,11 @@
       "roleAsPublished": null,
       "text": {
         "kind": "summary",
-        "body": "Peter highlights promising companies and the investor community."
+        "body": "Peter praises the combination of strong presenting companies and a large investor community, describing the summit as a particularly valuable gathering."
       },
       "sourcePageEventId": "vsw27",
       "sourceLocator": "Testimonial attributed to Peter Longo",
-      "sourceCheckedAt": "2026-12-07",
+      "sourceCheckedAt": "2026-12-09",
       "experienceEventId": null,
       "experienceDate": null,
       "contextNote": null,
@@ -384,13 +387,14 @@
         "company-discovery"
       ],
       "allowedPlacements": [
+        "home",
         "investors"
       ],
       "featuredPriority": 90,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "media": {
         "portrait": null,
         "video": null
@@ -404,11 +408,11 @@
       "roleAsPublished": null,
       "text": {
         "kind": "summary",
-        "body": "Sonali describes investments in companies from past Top Innovator programmes."
+        "body": "Sonali describes the summit as a place to make investment connections and names three past Top Innovator companies that Augment Ventures invested in: RayVio, Fluid Screen and Iteros."
       },
       "sourcePageEventId": "vsw27",
       "sourceLocator": "Testimonial attributed to Sonali Vijayavargiya",
-      "sourceCheckedAt": "2026-12-07",
+      "sourceCheckedAt": "2026-12-09",
       "experienceEventId": null,
       "experienceDate": null,
       "contextNote": null,
@@ -421,6 +425,7 @@
         "capital-connections"
       ],
       "allowedPlacements": [
+        "home",
         "startups",
         "alumni"
       ],
@@ -428,7 +433,7 @@
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "media": {
         "portrait": null,
         "video": null
@@ -457,6 +462,7 @@
         "company-discovery"
       ],
       "allowedPlacements": [
+        "home",
         "investors"
       ],
       "featuredPriority": 110,
@@ -493,6 +499,7 @@
         "participant-recommendation"
       ],
       "allowedPlacements": [
+        "home",
         "investors"
       ],
       "featuredPriority": 120,
@@ -513,11 +520,11 @@
       "roleAsPublished": null,
       "text": {
         "kind": "summary",
-        "body": "Mo encourages entrepreneurs to broaden their investor connections."
+        "body": "Mo recommends the summit to entrepreneurs who want to meet new venture capital investors and broaden the network of people who could support their fundraising."
       },
       "sourcePageEventId": "nyvs25",
       "sourceLocator": "Testimonial attributed to Mo Hamzian",
-      "sourceCheckedAt": "2026-12-07",
+      "sourceCheckedAt": "2026-12-09",
       "experienceEventId": null,
       "experienceDate": null,
       "contextNote": null,
@@ -529,13 +536,14 @@
         "participant-recommendation"
       ],
       "allowedPlacements": [
+        "home",
         "startups"
       ],
       "featuredPriority": 130,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "media": {
         "portrait": null,
         "video": null
@@ -570,7 +578,7 @@
       "allowedPlacements": [
         "home"
       ],
-      "featuredPriority": 5,
+      "featuredPriority": 1000,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
@@ -624,7 +632,7 @@
         "event-overview",
         "startups"
       ],
-      "featuredPriority": 25,
+      "featuredPriority": 210,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
@@ -672,13 +680,18 @@
         "event-overview",
         "startups"
       ],
-      "featuredPriority": 18,
+      "featuredPriority": 200,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
       "reviewedAt": "2026-12-09",
       "media": {
-        "portrait": null,
+        "portrait": {
+          "src": "/images/testimonials/margaret-seeley.jpg",
+          "alt": "Margaret Seeley",
+          "width": 585,
+          "height": 813
+        },
         "video": null,
         "external": {
           "kind": "social",
@@ -719,7 +732,7 @@
         "event-overview",
         "startups"
       ],
-      "featuredPriority": 35,
+      "featuredPriority": 220,
       "status": "published",
       "reuseBasis": "organiser-approved-submission",
       "permissionRecord": "The user supplied and authorized this LinkedIn source for the website in this conversation on 2026-12-09. No separate participant release is recorded.",
@@ -740,6 +753,116 @@
           "transcript": null
         },
         "reelFit": "cover"
+      }
+    },
+    {
+      "id": "ysv-t-cora-leibig-01",
+      "personId": "cora-leibig",
+      "displayName": "Cora Leibig",
+      "organisationAsPublished": "Chromatic 3D Materials",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "summary",
+        "body": "Cora credits the investors she met at the Venture Summit, and introductions through those relationships, with helping her company complete an oversubscribed investment round."
+      },
+      "sourcePageEventId": "nyvs25",
+      "sourceLocator": "Testimonial attributed to Cora Leibig",
+      "sourceCheckedAt": "2026-12-09",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "startups"
+      ],
+      "themes": [
+        "capital-connections"
+      ],
+      "allowedPlacements": [
+        "home",
+        "startups",
+        "alumni"
+      ],
+      "featuredPriority": 140,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-09",
+      "media": {
+        "portrait": null,
+        "video": null
+      }
+    },
+    {
+      "id": "ysv-t-daniel-ellis-01",
+      "personId": "daniel-ellis",
+      "displayName": "Daniel Ellis",
+      "organisationAsPublished": "InRoad Ventures",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "summary",
+        "body": "Daniel values the summit as a concentrated way to explore investment opportunities and build relationships, with deal flow and networking gathered in one place."
+      },
+      "sourcePageEventId": "nyvs25",
+      "sourceLocator": "Testimonial attributed to Daniel Ellis",
+      "sourceCheckedAt": "2026-12-09",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "investors"
+      ],
+      "themes": [
+        "company-discovery",
+        "learning-and-networking"
+      ],
+      "allowedPlacements": [
+        "home",
+        "investors"
+      ],
+      "featuredPriority": 150,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-09",
+      "media": {
+        "portrait": null,
+        "video": null
+      }
+    },
+    {
+      "id": "ysv-t-samantha-scott-01",
+      "personId": "samantha-scott",
+      "displayName": "Samantha Scott",
+      "organisationAsPublished": "Junebrain",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "summary",
+        "body": "Samantha describes using the summit to schedule meetings and connect with potential investors for the funding round her company was pursuing."
+      },
+      "sourcePageEventId": "nyvs25",
+      "sourceLocator": "Testimonial attributed to Samantha Scott",
+      "sourceCheckedAt": "2026-12-09",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "startups"
+      ],
+      "themes": [
+        "investor-conversations"
+      ],
+      "allowedPlacements": [
+        "home",
+        "startups"
+      ],
+      "featuredPriority": 160,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-09",
+      "media": {
+        "portrait": null,
+        "video": null
       }
     }
   ]

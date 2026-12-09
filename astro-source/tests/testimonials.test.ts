@@ -35,16 +35,16 @@ function isExactUserSuppliedDanQuote(record: Testimonial): boolean {
     record.permissionRecord === suppliedDanQuote.permissionRecord;
 }
 
-test('seed preserves the 13 original attributions alongside three LinkedIn stories and a video preview', () => {
+test('seed preserves the 13 original attributions with three added YSV accounts, three LinkedIn stories and a video preview', () => {
   const personal = feed.records.filter(record => record.contentType !== 'event-video');
   assert.equal(originalAccounts.length, 13);
   assert.deepEqual(originalAccounts.map(record => record.personId).sort(), [...originalPeople].sort());
   assert.ok(originalAccounts.every(record => record.id === `ysv-t-${record.personId}-01` && record.contentType !== 'event-video'));
-  assert.equal(personal.length, 16);
-  assert.equal(feed.records.length, 17);
-  assert.equal(new Set(feed.records.map(record => record.personId)).size, 17);
+  assert.equal(personal.length, 19);
+  assert.equal(feed.records.length, 20);
+  assert.equal(new Set(feed.records.map(record => record.personId)).size, 20);
   assert.equal(feed.records.filter(record => record.sourcePageEventId === 'vsw27').length, 9);
-  assert.equal(feed.records.filter(record => record.sourcePageEventId === 'nyvs25').length, 4);
+  assert.equal(feed.records.filter(record => record.sourcePageEventId === 'nyvs25').length, 7);
   assert.ok(originalAccounts.every(record => record.experienceEventId === null && record.experienceDate === null));
   assert.ok(originalAccounts.every(record => record.roleAsPublished === null));
   assert.ok(originalAccounts.filter(record => record.personId !== 'dan-burstein').every(record => record.permissionRecord === null));
@@ -81,7 +81,7 @@ test('externally retrieved quotes remain within the curated word allowance per s
   }
   assert.equal(linkedInSources.size, 3);
   assert.equal(feed.records.filter(record => record.text.kind === 'excerpt').length, 10);
-  assert.equal(feed.records.filter(record => record.text.kind === 'summary').length, 7);
+  assert.equal(feed.records.filter(record => record.text.kind === 'summary').length, 10);
 });
 
 test('the exact user-supplied Dan quote has a record-specific, evidenced budget exception', () => {
@@ -126,8 +126,15 @@ test('Dan has a verified official portrait and featured text stays within the 38
   assert.equal(portrait.readUInt16BE(0), 0xffd8);
   assert.equal(portrait.length, suppliedDanQuote.portrait.bytes);
   assert.equal(createHash('sha256').update(portrait).digest('hex'), suppliedDanQuote.portrait.sha256);
-  const featured = selectTestimonials(feed, { placement: 'home', limit: 8 });
-  assert.deepEqual(featured.slice(0, 3).map(item => item.id), ['ysv-video-vsw26-youtube-01', record.id, 'ysv-t-stephen-mckay-01']);
+  const featured = selectTestimonials(feed, { placement: 'home', limit: 24 });
+  assert.deepEqual(featured.map(item => item.id), [
+    record.id, 'ysv-t-stephen-mckay-01', 'ysv-t-scott-larson-01', 'ysv-t-chenoa-farnsworth-01',
+    'ysv-t-dennis-kambeitz-01', 'ysv-t-ross-bundy-01', 'ysv-t-dan-conley-01', 'ysv-t-dave-kirkpatrick-01',
+    'ysv-t-peter-longo-01', 'ysv-t-sonali-vijayavargiya-01', 'ysv-t-nicole-shimer-01', 'ysv-t-mary-lincoln-campbell-01',
+    'ysv-t-mo-hamzian-01', 'ysv-t-cora-leibig-01', 'ysv-t-daniel-ellis-01', 'ysv-t-samantha-scott-01',
+    'ysv-t-margaret-seeley-linkedin-nyvs26', 'ysv-t-jack-liu-linkedin-nyvs26', 'ysv-t-fiercely-linkedin-nyvs26',
+    'ysv-video-vsw26-youtube-01',
+  ]);
   assert.ok(featured.every(item => item.text.body.length <= 380));
 });
 
@@ -142,7 +149,7 @@ test('selection respects placement, source collection, publication state and lim
   const unpublished = structuredClone(feed);
   unpublished.records[0].status = 'draft';
   unpublished.records[1].status = 'retired';
-  assert.equal(publishedTestimonials(unpublished).length, 15);
+  assert.equal(publishedTestimonials(unpublished).length, 18);
   assert.ok(selectTestimonials(unpublished, { placement: 'home' }).every(record => !['stephen-mckay', 'scott-larson'].includes(record.personId)));
 });
 
@@ -154,8 +161,8 @@ test('filters combine search, editorial audience, topic and published collection
   assert.equal(results[0].id, 'ysv-t-chenoa-farnsworth-01');
   assert.equal(index.filter(entry => matchesTestimonial(entry, { ...filters, collection: 'nyvs25' })).length, 0);
   assert.equal(index.filter(entry => matchesTestimonial(entry, { query: 'no matching person' })).length, 0);
-  assert.equal(index.filter(entry => matchesTestimonial(entry, { query: '   ', audience: '', theme: '', collection: '' })).length, 17);
-  assert.equal(index.filter(entry => matchesTestimonial(entry, { collection: 'nyvs25' })).length, 4);
+  assert.equal(index.filter(entry => matchesTestimonial(entry, { query: '   ', audience: '', theme: '', collection: '' })).length, 20);
+  assert.equal(index.filter(entry => matchesTestimonial(entry, { collection: 'nyvs25' })).length, 7);
   assert.deepEqual(index.filter(entry => matchesTestimonial(entry, { query: 'LOULOU', collection: 'nyvs26-linkedin-margaret-seeley' })).map(entry => entry.id), ['ysv-t-margaret-seeley-linkedin-nyvs26']);
 });
 

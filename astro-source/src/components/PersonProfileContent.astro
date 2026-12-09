@@ -25,9 +25,9 @@ const Heading = headingLevel === 3 ? 'h3' : 'h4';
 <style>
   .profile-content { min-width: 0; }
   .profile-content p { color: var(--soft); overflow-wrap: anywhere; }
-  .profile-content :is(h3, h4) { margin: 1.75rem 0 .65rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -.02em; }
-  .profile-context { padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); font-size: .9375rem; }
-  .profile-content .profile-unavailable, .profile-content .profile-source { color: var(--muted); font-size: .875rem; line-height: 1.65; }
+  .profile-content :is(h3, h4) { margin: 1.75rem 0 .65rem; font-size: var(--type-subhead); font-weight: 600; letter-spacing: -.02em; }
+  .profile-context { padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); font-size: var(--type-label); }
+  .profile-content .profile-unavailable, .profile-content .profile-source { color: var(--muted); font-size: var(--type-label); line-height: 1.65; }
   .profile-content .profile-company-name { font-weight: 600; color: var(--text); margin-bottom: 1rem; }
   .profile-company-link { gap: .75rem; max-width: 100%; text-align: left; }
   .profile-company-link + .profile-source { margin-top: 1rem; }

@@ -38,18 +38,18 @@ const links = summitLinks(event);
   .application-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); gap: 72px; align-items: start; }
   .application-stages { list-style: none; padding: 0; margin: 32px 0; }
   .application-stages li { padding: 24px 0; border-top: 1px solid var(--line); margin: 0; }
-  .application-stages h3 { font-size: 1.4rem; }
+  .application-stages h3 { font-size: var(--type-card-title); }
   .application-stages p { color: var(--soft); margin: 0; }
   .application-action { padding: 32px; background: var(--surface); border-top: 3px solid var(--accent); }
-  .application-action h2 { font-size: 1.9rem; }
+  .application-action h2 { font-size: var(--type-title); }
   .application-action p { color: var(--soft); overflow-wrap: anywhere; }
   .application-action > .button { display: flex; margin: 28px 0 16px; }
-  .application-action .application-handoff { font-size: .9375rem; color: var(--muted); }
+  .application-action .application-handoff { font-size: var(--type-body); color: var(--muted); }
   .application-preview { padding-top: 20px; border-top: 1px solid var(--line); margin-top: 24px; }
-  .application-preview summary { min-height: 44px; cursor: pointer; font-size: .9375rem; }
-  .application-preview p { font-size: .9375rem; }
+  .application-preview summary { min-height: 44px; cursor: pointer; font-size: var(--type-body); }
+  .application-preview p { font-size: var(--type-body); }
   .application-alternative { display: flex; justify-content: space-between; align-items: center; gap: 36px; }
-  .application-alternative h2 { font-size: 2rem; }
+  .application-alternative h2 { font-size: var(--type-title); }
   .application-alternative p { margin: 0; color: var(--muted); }
   .application-alternative > .button { flex-shrink: 0; }
   @media(max-width: 800px) { .application-layout { grid-template-columns: 1fr; gap: 32px; } .application-alternative { flex-direction: column; align-items: flex-start; } }

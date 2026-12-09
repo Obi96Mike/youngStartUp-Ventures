@@ -1,121 +1,85 @@
 # Testimonial photos, video and social posts
 
-The editorial feed keeps `schemaVersion: 1`. Existing records need no migration: `media.portrait` and `media.video` retain their original shapes, while `media.external`, the editorial `hook` and `media.reelFit` are optional. Omitting `external` or setting it to `null` keeps the record's photo-and-text media choice. The renderer presents every selected account as a testimonial card with an associated detail dialog.
+The editorial feed keeps `schemaVersion: 1`. Types and validation live in `src/lib/testimonials.ts`. The collection currently contains **20 stories**: 16 attributed accounts from published YSV pages, three supplied LinkedIn accounts and one supplied organiser video with an explicitly labelled sample profile. Ten records contain checked excerpts and ten contain editorial summaries. Synthetic media examples remain confined to tests.
 
-The types and validation live in `src/lib/testimonials.ts`. The collection has 17 stories: the 13 original accounts, three supplied LinkedIn stories and one supplied YouTube video used as a working preview for future individual videos. Synthetic media examples remain confined to tests.
+## Current cards and links
 
-`contentType` can be omitted or set to `testimonial` for personal or attributed company accounts. The supplied organiser footage uses `event-video` and `text.kind: 'summary'`. Its source display name identifies the event, not a testimonial speaker. Future videos of actual individuals should use their own verified identity and `contentType: 'testimonial'`.
+The homepage presents text-first cards in a horizontal slider, with a red-to-near-black section background. Each text card shows the **complete stored testimonial**, followed by a circular verified portrait or initials, the person's name and the published company or affiliation. Cards grow to fit the text. LinkedIn accounts use this same layout; their post photographs do not fill the card. Text and attribution use the site's shared typography scale.
 
-For the working template, the user explicitly authorized an illustrative profile: **Alex Morgan, Founder & CEO, Northstar AI**. This is fictional UI content stored separately in `sampleProfile: { name, company, role }`. The reel must visibly show both **Video template** and **Sample profile**; the dialog labels it **Sample profile · Video template** and explains that the clip is supplied event footage. The actual source title, publisher and video metadata remain unchanged, and no personal quote is attributed to the sample. Validation allows `sampleProfile` only on `event-video` records and requires all three fields to be nonblank.
+Checked excerpts use quotation semantics. Editorial summaries remain unquoted and must be visibly distinguishable from a person's exact words. The user's **380-character** reference, excluding decorative quotation marks, guides the current editorial selection; it is not a runtime truncation or line-clamp rule. A short authentic quote stays short. Existing curated ellipses remain source excerpts, rather than evidence of a hidden full account in this interface.
 
-## Current testimonial card and dialog behaviour
-
-The homepage uses portrait-style testimonial cards in a horizontal filmstrip, with a red-to-near-black section background outside the cards. Each card visibly includes a photo or poster where available, a profile avatar or initials, the person's name, company or published affiliation, and the actual testimonial excerpt or summary. Height is flexible so the written account has room; cards are not forced into a fixed 9:16 frame. The number of visible cards changes with the viewport, and phones show a swipeable row with a glimpse of the next card. The directory reuses the cards in a responsive grid and retains search and filters. Records without a photo receive a designed initials treatment and remain eligible for the homepage.
-
-The testimonial body is the main written content on the card. Exact excerpts receive quotation marks, while summaries remain ordinary prose. The visible body is capped at **380 characters**, excluding decorative quotation marks, matching the user's supplied reference quote. The display helper shortens longer text at a word boundary; the complete stored account remains available in the dialog. The limit is a maximum, so short source quotations remain short and unchanged.
-
-LinkedIn and other provider labels or logos do not appear on the cards. Source attribution and provider links remain in the expanded story view. YouTube and local-video cards use the same photo/profile/name/company/text layout, with a play control for actual video. The sample-profile and video-template labels remain visible because they explain the illustrative identity rather than the source provider.
-
-A normal click opens the selected story in a native HTML `<dialog>` above the page. Photo and LinkedIn stories show their authentic image, editorial hook, checked quotation or summary, name and company, relevant context and original source link. Checked excerpts appear in quotation marks inside a blockquote; summaries remain ordinary prose. **Read the full post on LinkedIn** opens the original post. The dialog contains the curated account, and the source link provides access to the full original publication.
-
-Video cards open the same dialog and start playback following that visitor action. YouTube loads its privacy-enhanced player only at that point; local videos use native controls, captions and a play attempt that leaves the controls available if the browser blocks playback. The player stays inside the dialog, so watching a video does not expand the card or change the row height. The **Open on YouTube** source link remains available, and a readable transcript appears only when actual transcript text has been supplied.
-
-Every reel remains a real source link. Without JavaScript, with an unavailable dialog API, or with a modified click, the source URL still works. Social stories do not load provider widgets, SDKs or embedded social players. Their reading action is distinct from the play control shown on genuine video reels.
-
-### Story navigation and playback lifecycle
-
-**Previous story** and **Next story** browse the stories currently included in the same collection after filtering. Reels that are merely offscreen in the horizontal row remain eligible; stories hidden by a filter do not. The buttons are disabled at the beginning and end rather than wrapping. Opening a different story stops the prior player while keeping the original reel as the session's return target.
-
-**Close**, **Escape** and a click on the backdrop close the viewer and stop playback. YouTube iframes are removed and their posters restored; native video is paused. Focus returns to the reel that originally opened the viewer, including after browsing several stories, provided that reel remains present and displayed. Returning focus does not scroll the row. If filtering removes the open story, its viewer closes; scrolling its reel out of view does not interrupt the open dialog.
-
-Hiding the page, leaving it or replacing its content stops active playback. Returning to a hidden-and-restored page does not automatically restart the video. Playback remains limited to one active story.
-
-## Editorial hooks and reel image fit
-
-Optional `hook` is a short editorial headline, separate from `text.body`. It must be a nonblank string of no more than 96 characters. It can introduce the expanded story, but the visible testimonial card must show the actual account rather than only this headline. Render a hook without quotation marks; it must not replace the checked quotation or imply that the author used the editorial wording. If `hook` is omitted, the presentation helper derives a short fallback from the existing body. The complete stored excerpt or summary remains in the dialog.
-
-Optional `media.reelFit` accepts `cover` or `contain`, with `cover` as the rendering default. It controls the card's preview image, not the source video's dimensions. Jack Liu's record uses `contain` to retain the context of the landscape registration-team photograph. The other seven featured cards use `cover`. Do not identify a particular person in Jack's group photograph as his portrait. Images in the story dialog use contained presentation so the original framing remains available.
-
-## User-supplied Dan Burstein reference
-
-The user supplied the complete **380-character, 56-word** testimonial and the reference URL `https://youngstartup.com/testimonials` in chat on 9 December 2026. Official YSV event testimonial collections corroborate its attribution to **Dan Burstein — Millenium Technology**, retaining that historical spelling. His existing record now contains the exact supplied text as an excerpt, with homepage priority **8** and its investors placement preserved. Its published collection remains `vsw27`; the quote does not establish an attended edition, and both experience fields remain null.
-
-The exact text, SHA-256, reference URL, corroborating official pages and prior record are stored in [dan-burstein-user-supplied-quote.json](sources/dan-burstein-user-supplied-quote.json). The curated external-quotation allowance excludes only that record with that exact text and hash. Other wording, records or approved submissions do not inherit the exception. `reuseBasis: 'organiser-approved-submission'` and the private `permissionRecord` truthfully identify the user-supplied chat text and its authorized use in this rebuild; they do not claim a separate legal release.
-
-Dan's real portrait is published by [Millennium's named Daniel Burstein biography](https://mtvlp.com/2024/12/31/daniel-burstein/), which also calls him Dan and identifies his youngStartup speaking and judging history. The directly linked [official photograph](https://mtvlp.com/wp-content/uploads/2024/07/team_burstein-2.jpg) was saved unchanged as `/images/testimonials/dan-burstein.jpg`: JPEG, 333 × 500, 139,066 bytes. The biography verifies the image association; it does not replace the testimonial's historical company label or add a new role. The legacy YSV image URL and the checked public YSV API returned HTTP 403; neither was bypassed or retried.
-
-## Media choices
-
-| Choice | Required fields | Behaviour the renderer must provide |
+| Card type | Visible content | Activation |
 | --- | --- | --- |
-| Photo and text | Existing portrait metadata, when a verified photo is available | Photo/profile, name, company and account are visible on the card. Activation opens the complete account and source link. Missing photos use initials. |
-| Local video | Existing `media.video`: local MP4/WebM, optional local poster, local VTT captions, caption language/label and transcript | The matching card adds a play control. Activation opens a dialog and starts video after the visitor's action. Native controls, captions and transcript remain available. No playback on page load. |
-| YouTube | `media.external.kind: 'youtube'`, `videoId`, local `poster`, explicit `captionsAvailable`, and `transcript` containing text or `null` | Local poster, profile, attribution and account are visible before playback. Activation opens the dialog and loads the player. The source link remains in the expanded view. |
-| Social post | `media.external.kind: 'social'`, `provider`, exact reviewed `url`, and local `previewImage`; optional `transcript` | Card shows the authentic image, profile/initials, name, company and checked excerpt or summary. Its dialog includes the source link. Provider labels stay off the card, and no social widget loads. |
+| Ordinary YSV text account | Full excerpt or summary, then circular portrait/initials, name and company | Noninteractive article; no text dialog or implied click target |
+| External social account | The same full-text and attribution layout | Native link directly to the reviewed original post in a new tab |
+| YouTube or local video | Poster with a play icon, then circular profile/initials, name and company | Native link directly to the original video or local media file in a new tab |
 
-A portrait may accompany either video type. A record cannot contain both a local `media.video` and `media.external`; choose one primary media source. Multiple different sources should be reviewed as separate editorial records when that is warranted.
+Provider names and logos do not label the card fronts. Linked cards have accessible names identifying the original destination and the new tab. There are no intermediate story dialogs, inline players, provider widgets, social SDKs or automatic video playback. Video links take visitors to the actual source player; they do not expand the card or change the slider's height. No “Watch” or “Read” caption accompanies the play icon.
 
-## Add an individual video or social story
+A video's stored editorial summary and source metadata remain in the feed, but its card shows the poster and attribution only. The current video is a working **Video template**, using organiser footage. The user explicitly authorized the fictional **Alex Morgan, Founder & CEO, Northstar AI** profile stored separately in `sampleProfile`. Both **Video template** and **Sample profile** remain visible. No personal quote is attributed to that identity, and the actual event title, publisher and video metadata remain unchanged.
 
-1. Add the exact source URL to `sourceCollections`, or reuse its existing collection. Record the source label and the date it was checked. Keep the person's published name, company and role accurate; a company post should retain company attribution when no individual author is identified.
-2. Add a record with its own ID, source reference, review date and real reuse basis. Set `contentType: 'testimonial'`. Use `excerpt` only for checked quotation wording, keeping the combined excerpts from one source within 25 words; otherwise write a clearly identified summary. Do not infer an attendance date or create a participant release.
-3. Add a concise editorial `hook` when useful, keeping it separate from the verified quote. A hook may describe the experience but must not invent funding outcomes, a person's role or a claim absent from the source.
-4. Add one media option from the table below. Keep the existing `media.portrait` field for a verified personal photo or an identified company logo, and use `null` when neither is available. Choose `media.reelFit: 'contain'` when preserving the complete preview image matters; otherwise use the `cover` default.
-5. Choose `allowedPlacements`, `featuredPriority` and publication status, then run the focused tests. Lower priority numbers appear earlier. The current homepage accepts records without media and selects up to eight cards; their profile treatment uses initials until a verified image is available. Other component instances may opt into `requireMedia`.
+The directory reuses the same card structure in a responsive grid and retains search and filters. Source collection labels identify where an account was published, not which edition a person attended.
 
-| Individual story source | Fields to supply |
+## Slider order and automatic movement
+
+The homepage accepts up to **24 records**, including accounts without a portrait. All 20 current records are eligible: the original 13 YSV text accounts, three added YSV accounts, the three supplied social accounts, then the video template. The video has priority **1000**, so it stays last. Lower priority values sort first within the collection.
+
+The slider advances every **12 seconds** and exposes **Pause / Play**, Previous and Next controls. It pauses for reading and interaction: pointer hover temporarily blocks movement, while focus, pointer interaction, wheel input, arrow-key use and manual navigation stop automatic progression until Play is chosen. Movement also pauses when the slider is offscreen or the page is hidden, including while the visitor views an external video in another tab. Reduced-motion preferences are respected. Swipe, horizontal scrolling and manual controls remain available.
+
+## Authentic profile images
+
+Margaret Seeley's circular avatar is the exact named photograph published beside her biography on [LOULOU's Who We Are page](https://www.loulou.ai/who-we-are). The unmodified [official JPEG](https://images.squarespace-cdn.com/content/v1/6913642475078111422f1c3e/76ba78d3-3847-4749-a1ac-7caa5088b3aa/Headshot_Margaret.jpg) is saved as `/images/testimonials/margaret-seeley.jpg`, **585 × 813**, **69,830 bytes**. Its image association does not change the testimonial's historical organisation or add a job title.
+
+Jack Liu retains initials because no verified individual portrait was available. Do not crop an unidentified face from his registration-team photograph. Fiercely retains its verified company logo and company attribution; do not assign an individual author. Existing verified portraits for Stephen McKay, Scott Larson, Chenoa Farnsworth and Dan Burstein remain unchanged. Exact URLs, hashes, dimensions and identity evidence are in [the portrait provenance](TESTIMONIAL-PORTRAIT-PROVENANCE.json) and [LinkedIn source record](sources/ysv-linkedin-posts.json).
+
+## Editorial hooks and image-fit metadata
+
+Optional `hook` is a nonblank editorial headline of at most 96 characters, separate from `text.body`. It is not a quotation and must not replace the actual testimonial. The current text-first cards do not use it as their visible testimonial body.
+
+Optional `media.reelFit` accepts `cover` or `contain`, with `cover` as the metadata default. It is retained for media presentation; it does not turn a post image into a profile portrait. Jack's `contain` value records the need to preserve his group photograph's context. The current text cards do not display those large preview images.
+
+## Source text and current expansion
+
+The user supplied Dan Burstein's complete **380-character, 56-word** testimonial and the reference URL `https://youngstartup.com/testimonials` in chat on 9 December 2026. Official YSV testimonial collections corroborate **Dan Burstein — Millenium Technology**, retaining that historical spelling. His exact text, hash, prior record and permission reference are recorded in [the supplied-text provenance](sources/dan-burstein-user-supplied-quote.json). Only that exact user-supplied text qualifies for its record-specific external-quotation allowance exception; an approval field alone is insufficient. This evidence records the supplied chat text and authorized rebuild use, not a separate legal release.
+
+Dan's real portrait comes from [Millennium's named biography](https://mtvlp.com/2024/12/31/daniel-burstein/), which directly publishes [the photograph](https://mtvlp.com/wp-content/uploads/2024/07/team_burstein-2.jpg). The unchanged local JPEG is **333 × 500**, **139,066 bytes**. His published collection remains `vsw27`; publication does not establish an attended edition or date.
+
+The three added accounts are **Cora Leibig — Chromatic 3D Materials**, **Daniel Ellis — InRoad Ventures**, and **Samantha Scott — Junebrain**. Official YSV testimonial and startup pages verify their attribution and source meaning. They use original editorial summaries, null unverified roles/dates and initials where no portrait has been checked. Six existing summaries were clarified from their official sources, while every exact excerpt stayed unchanged. The exact main testimonials URL returned a JavaScript shell to the web opener and HTTP 403 to an ordinary request; this is a sourced selection from accessible official collections, not a verified complete import of that main page. See [the expansion provenance](sources/testimonial-expansion-2026-12-09.json).
+
+## Media data contract
+
+`contentType` can be omitted or set to `testimonial` for personal or attributed company accounts. Organiser footage uses `event-video` with `text.kind: 'summary'`. Validation permits `sampleProfile` only on `event-video` and requires its name, company and role to be nonblank. Future videos of real individuals should use their verified identities and `contentType: 'testimonial'`, without a sample profile.
+
+| Media choice | Fields |
 | --- | --- |
-| YouTube | `media.video: null`; `media.external` with `kind: 'youtube'`, the actual 11-character `videoId`, a downloaded local `poster`, checked `captionsAvailable`, actual `transcript` or `null`, and `format: 'portrait'` or `'landscape'` based on the source video |
-| Local video | `media.external: null`; `media.video` with local MP4/WebM `src`, preferably a local `poster`, a local VTT `captionsSrc`, `captionLanguage`, `captionLabel` and the full `transcript` |
-| Social post | `media.video: null`; `media.external` with `kind: 'social'`, supported `provider`, exact source `url`, local `previewImage`, and an optional supplied `transcript` |
+| Portrait | `media.portrait`: local path, accurate alt text, observed width and height; use `null` when no verified image is available |
+| Local video | `media.video`: local MP4/WebM, optional local poster, local VTT captions, caption language/label and actual transcript |
+| YouTube | `media.external`: `kind: 'youtube'`, actual 11-character `videoId`, local `poster`, checked `captionsAvailable`, actual `transcript` or `null`, optional observed `format` |
+| Social post | `media.external`: `kind: 'social'`, supported `provider`, exact reviewed permalink, local `previewImage`, optional actual `transcript` |
 
-The current YouTube example demonstrates the player, portrait layout and labelled sample-profile area. When an actual individual video arrives, create its real testimonial record with the correct video, attribution and source, and remove `sampleProfile`. The sample's name, company and role are not evidence about anyone in the current footage.
+A portrait may accompany either video type or a social post. A record cannot contain both `media.video` and `media.external`. The stored social preview remains evidence and available media even though the current text-first card does not show it.
 
-## YouTube fields
+YouTube IDs accept only 11 ASCII letters, digits, hyphens or underscores—not a URL or embed snippet. Posters and social preview images must be root-relative local AVIF, WebP, PNG or JPEG paths. YouTube `format` is `portrait` or `landscape`; verify the video itself, since a thumbnail may have a different aspect ratio. Published video metadata requires checked captions or a nonblank transcript. That structural check does not prove that a provider still serves the video or captions.
 
-`videoId` must contain exactly 11 ASCII letters, digits, hyphens or underscores. A complete URL, HTML fragment, query string or embed snippet is not accepted. The renderer can construct its player URL from the validated ID, using its fixed player origin.
+Supported social providers are `linkedin`, `instagram`, `facebook`, `vimeo` and `tiktok`. The reviewed HTTPS permalink must use an allowed provider hostname and a supported post/video route. Generic profile pages, shortlinks, redirect endpoints, embedded HTML, credentials, explicit ports, deceptive hostnames, control characters and traversal are rejected. Resolve share links before adding them. Validation preserves the exact reviewed URL, including legitimate share parameters; a valid URL shape is not evidence of the account's truth or permission.
 
-`poster` must be a root-relative local AVIF, WebP, PNG or JPEG path. Remote YouTube thumbnails are not requested on page load.
+## Add or update a story
 
-Optional `format` is either `portrait` or `landscape`. Verify it against the actual video dimensions; a landscape thumbnail does not establish a landscape video.
-
-`captionsAvailable` is a boolean recording whether captions have been checked. `transcript` is the actual supplied transcript or `null`; it is not a claim that YouTube generates one. Published media must have captions available or a nonblank transcript. A draft may retain `captionsAvailable: false` and `transcript: null` while that review is incomplete. The other required fields still apply to drafts.
-
-These metadata checks do not establish that the video exists, permits embedding or has usable captions. Confirm those details when reviewing the actual media.
-
-## Social post fields
-
-Supported provider values and display names are exported as `socialProviderLabels`: `linkedin`, `instagram`, `facebook`, `vimeo` and `tiktok`.
-
-| Provider | Accepted source routes |
-| --- | --- |
-| LinkedIn | A post under `/posts/` or a feed update identified by an activity, UGC post or share URN |
-| Instagram | `/p/`, `/reel/` or `/tv/` followed by the post identifier |
-| Facebook | A reel, account post, account video, or a watch/video.php URL containing a numeric video ID |
-| Vimeo | A numeric video URL, optionally with its unlisted hash; channel or group video permalinks |
-| TikTok | An account's `/video/` URL with a numeric video ID |
-
-The URL must use HTTPS and an explicitly allowed provider hostname. Generic home/profile pages, shortened links, redirect endpoints, embed URLs, credentials, explicit ports, deceptive hostnames, control characters and path traversal are rejected. Resolve short share links to the original post before adding them.
-
-Validation returns the exact reviewed source URL unchanged, including legitimate tracking or share parameters. A valid URL shape does not prove the post exists or establish reuse rights. Preserve the record's existing attribution, source and review fields and record only permission information that actually exists.
-
-`previewImage` requires a local AVIF, WebP, PNG or JPEG. `transcript` may be omitted or `null`; if supplied as text, it must be nonblank. A normal social-reel activation opens the local story dialog, which includes a link to the original provider. The reel's source-link fallback remains intact. Opening the story does not load the provider's scripts or player.
-
-## Exports and checks
-
-The added exports are `TestimonialExternalMedia`, `TestimonialSocialProvider`, `socialProviderLabels`, `isYouTubeVideoId` and `isSocialPostUrl`. Continue passing an incoming feed through `validateTestimonialFeed` before selection or rendering.
-
-Run the focused contract checks with:
+1. Match the real author, organisation and wording against the original source. Add its exact URL to `sourceCollections`, with a check date. A company post stays attributed to the company if no individual author is established.
+2. Use `excerpt` only for checked source words within the applicable allowance; otherwise write an explicitly identified original summary. Do not infer an attended edition, role, result or participant release.
+3. Preserve the complete approved body in `text.body`. Hooks remain separate editorial metadata. Add a verified portrait or retain `null`; never substitute an unidentified face.
+4. Add one valid media choice, publication state, relevant placements, priority and truthful reuse evidence. Keep video after the text accounts. New stories are drafts until their content and sources have been checked.
+5. Run the focused contract tests and review the final name/company/text association. A future individual video should replace the sample with its actual speaker, company and source, not reinterpret the organiser footage as a personal endorsement.
 
 ```sh
 node --test tests/testimonials.test.ts
 ```
 
-The synthetic test fixtures stay in the test file. They cover legacy compatibility, bounded nonblank editorial hooks, accepted reel-fit values, YouTube identifiers and accessibility metadata, local image requirements, exact permalink preservation, provider URL rejection and mutually exclusive media choices. Feed checks also verify Dan's exact supplied-text exception, portrait bytes and featured account lengths against the 380-character reference.
+The existing checks cover the collection's counts and order, original attributions, quotation allowance, Dan's exact supplied-text exception, safe media fields, nonblank hooks and allowed fit values. Current featured bodies fit within the 380-character editorial reference; the renderer still displays each stored body in full.
 
 ## Supplied Venture Summit West video
 
-The user supplied [this YouTube Short](https://www.youtube.com/shorts/PM2013qxtwI). The [official watch page](https://www.youtube.com/watch?v=PM2013qxtwI) and [official oEmbed response](https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DPM2013qxtwI&format=json) were fetched successfully on 9 December 2026.
+The user supplied [this YouTube Short](https://www.youtube.com/shorts/PM2013qxtwI). The official watch page and oEmbed response were fetched on 9 December 2026. Exact source title spacing, thumbnail URL, fetch status and player metadata are in [the source record](sources/vsw26-youtube-short.json).
 
 | Field | Verified metadata |
 | --- | --- |
@@ -123,11 +87,11 @@ The user supplied [this YouTube Short](https://www.youtube.com/shorts/PM2013qxtw
 | Published title | YoungStartup Venture Summit West 2026 \| Startup & VC Networking #venturecapital #entrepreneur |
 | Publisher | Youngstartup Ventures Inc, through [the youngStartup channel](https://www.youtube.com/@youngStartup) |
 | Duration | 57 seconds |
-| Video layout | Portrait, 9:16; the player response includes 1080 × 1920 renditions and a 405 × 720 embed |
-| Embedding | The fetched player response reports `status: 'OK'` and `playableInEmbed: true` |
-| Captions | The official player response lists English auto-generated captions, `kind: 'asr'` |
-| Transcript | None supplied; the timed-text request returned an empty body, so the transcript wording was not verified |
-| Local poster | `/images/testimonials/vsw26-youtube-short.jpg`; original JPEG, 1280 × 720, 44,053 bytes, downloaded without alteration |
-| Content treatment | Working **Video template** using organiser footage and an editorial summary, with a separately labelled fictional sample profile; no actual person is identified as its testimonial speaker |
+| Video layout | Portrait, 9:16; observed renditions include 1080 × 1920 and a 405 × 720 embed |
+| Provider metadata | The fetched player response reported `status: 'OK'` and `playableInEmbed: true`; the current card links directly to YouTube |
+| Captions | Official player response listed English auto-generated captions, `kind: 'asr'` |
+| Transcript | No verified transcript text; the timed-text response was empty |
+| Local poster | `/images/testimonials/vsw26-youtube-short.jpg`; unchanged JPEG, 1280 × 720, 44,053 bytes |
+| Treatment | Labelled Video template / Sample profile using organiser footage; no real person is identified as its testimonial speaker |
 
-The exact title spacing, original thumbnail URL, fetch status and metadata are recorded in [the source record](sources/vsw26-youtube-short.json). The preview image has a portrait montage within a wider thumbnail; the video itself remains portrait. The preview record has priority 5, followed by Dan Burstein at 8 and Stephen McKay at 10, and is eligible for the homepage only. Its short editorial summary stays visible on the card; **Your next connection starts here.** remains a separate editorial hook. The six other real featured excerpts remain unchanged, including the three LinkedIn accounts. Their cards show the actual text, and their expanded views retain the original source links.
+The thumbnail contains a portrait montage inside a wider frame; the video itself is portrait. The record is homepage-only at priority **1000**. Its stored summary and **Your next connection starts here.** editorial hook remain metadata; the card displays the poster, play icon and visibly labelled illustrative profile.

@@ -97,42 +97,42 @@ const { event, snapshot } = Astro.props;
 
 <style>
   .pass-selection-intro { margin-bottom: 24px; }
-  .pass-price-note { color: var(--muted); font-size: .9375rem; max-width: 900px; margin-bottom: 32px; }
-  .selection-offer h3 { font-size: 2rem; margin-bottom: 20px; }
-  .selection-offer .selection-price { font-size: 2.65rem; line-height: 1.15; letter-spacing: -.045em; color: var(--text); margin: 0 0 18px; }
+  .pass-price-note { color: var(--muted); font-size: var(--type-body); max-width: 900px; margin-bottom: 32px; }
+  .selection-offer h3 { font-size: var(--type-card-title); margin-bottom: 20px; }
+  .selection-offer .selection-price { font-size: var(--type-title); line-height: 1.15; letter-spacing: -.03em; color: var(--text); margin: 0 0 18px; }
   .selection-quantity strong, .selection-quantity span { display: block; }
-  .selection-quantity strong { font-size: 1rem; color: var(--text); margin-bottom: 4px; }
-  .selection-quantity span { font-size: .875rem; }
-  .selection-offer > p { font-size: 1rem; }
+  .selection-quantity strong { font-size: var(--type-body); color: var(--text); margin-bottom: 4px; }
+  .selection-quantity span { font-size: var(--type-label); }
+  .selection-offer > p { font-size: var(--type-body); }
   .selection-offer ul { margin-top: 0; padding-left: 1.15rem; }
   .selection-offer li { padding-left: .2rem; margin-bottom: .65rem; }
   .selection-offer > .button { width: 100%; }
   .pass-review { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; margin-top: 64px; padding: 40px; border: 1px solid var(--line); background: var(--surface); }
   .pass-review-choice, .pass-review-detail { min-width: 0; }
-  .pass-review h2 { font-size: clamp(1.9rem, 3vw, 2.5rem); margin-bottom: 20px; }
-  .pass-review p { color: var(--muted); font-size: 1rem; }
+  .pass-review h2 { font-size: var(--type-title); margin-bottom: 20px; }
+  .pass-review p { color: var(--muted); font-size: var(--type-body); }
   .pass-radio-group { padding: 0; margin: 28px 0 20px; border: 0; min-width: 0; }
-  .pass-radio-group legend { padding: 0; margin-bottom: 12px; font-size: 1rem; font-weight: 550; }
-  .pass-radio-option { display: flex; align-items: center; gap: 14px; min-height: 72px; border: 1px solid var(--line); padding: 14px 16px; cursor: pointer; font-size: 1rem; }
+  .pass-radio-group legend { padding: 0; margin-bottom: 12px; font-size: var(--type-body); font-weight: 600; }
+  .pass-radio-option { display: flex; align-items: center; gap: 14px; min-height: 72px; border: 1px solid var(--line); padding: 14px 16px; cursor: pointer; font-size: var(--type-body); }
   .pass-radio-option + .pass-radio-option { margin-top: 10px; }
   .pass-radio-option:has(input:checked) { border-color: var(--accent); background: var(--surface-2); }
   .pass-radio-option:focus-within { outline: 2px solid var(--focus); outline-offset: 4px; }
   .pass-radio-option input { margin: 0; }
   .pass-radio-option > span:nth-child(2) { flex: 1; min-width: 0; }
-  .pass-radio-option strong { display: block; font-size: 1rem; font-weight: 550; line-height: 1.4; }
-  .pass-radio-option > span > span { display: block; color: var(--muted); font-size: .875rem; margin-top: 4px; }
-  .pass-radio-price { color: var(--text); font-size: 1rem; font-weight: 550; }
-  .pass-review .pass-preview-note { font-size: .875rem; line-height: 1.65; margin-bottom: 0; }
+  .pass-radio-option strong { display: block; font-size: var(--type-body); font-weight: 600; line-height: 1.4; }
+  .pass-radio-option > span > span { display: block; color: var(--muted); font-size: var(--type-label); margin-top: 4px; }
+  .pass-radio-price { color: var(--text); font-size: var(--type-body); font-weight: 600; }
+  .pass-review .pass-preview-note { font-size: var(--type-label); line-height: 1.65; margin-bottom: 0; }
   .pass-review-detail { padding-left: 40px; border-left: 1px solid var(--line); }
-  .pass-review-detail h3 { font-size: 1.75rem; margin-bottom: 24px; }
-  .pass-review-detail h4 { margin: 28px 0 12px; font-size: 1rem; letter-spacing: 0; }
-  .pass-review-detail .text-link { min-height: 44px; display: inline-flex; align-items: center; font-size: .9375rem; }
+  .pass-review-detail h3 { font-size: var(--type-card-title); margin-bottom: 24px; }
+  .pass-review-detail h4 { margin: 28px 0 12px; font-size: var(--type-subhead); letter-spacing: 0; }
+  .pass-review-detail .text-link { min-height: 44px; display: inline-flex; align-items: center; font-size: var(--type-body); }
   .pass-selection-facts { margin: 0; }
   .pass-selection-facts > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .pass-selection-facts dt { color: var(--muted); font-size: .875rem; }
-  .pass-selection-facts dd { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
-  .pass-selection-facts dd span { display: block; color: var(--muted); font-size: .875rem; margin-top: 4px; }
-  .pass-selected-benefits { margin: 0 0 18px; color: var(--soft); padding-left: 1.15rem; font-size: 1rem; }
+  .pass-selection-facts dt { color: var(--muted); font-size: var(--type-label); }
+  .pass-selection-facts dd { margin: 0; font-size: var(--type-body); overflow-wrap: anywhere; }
+  .pass-selection-facts dd span { display: block; color: var(--muted); font-size: var(--type-label); margin-top: 4px; }
+  .pass-selected-benefits { margin: 0 0 18px; color: var(--soft); padding-left: 1.15rem; font-size: var(--type-body); }
   .pass-selected-benefits li { margin-bottom: .55rem; }
   @media(max-width: 1000px) { .pass-review { gap: 32px; padding: 32px; } .pass-review-detail { padding-left: 28px; } }
   @media(max-width: 760px) { .pass-review { grid-template-columns: 1fr; margin-top: 40px; gap: 28px; } .pass-review-detail { border-left: 0; border-top: 1px solid var(--line); padding: 28px 0 0; } }

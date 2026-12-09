@@ -24,9 +24,9 @@ const headings: Record<string, string> = { arrival: 'Arrival and check-in', trav
 
 <style>
   .venue-guidance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
-  .venue-guidance h3 { font-size: 1.6rem; margin: 0 0 1.5rem; }
+  .venue-guidance h3 { font-size: var(--type-card-title); margin: 0 0 1.5rem; }
   .venue-instruction { padding: 1.5rem 0; border-top: 1px solid var(--line); }
-  .venue-instruction h4 { font-size: 1.25rem; margin: 0 0 .75rem; }
+  .venue-instruction h4 { font-size: var(--type-subhead); margin: 0 0 .75rem; }
   .venue-instruction p { max-width: 65ch; }
   @media (max-width: 660px) { .venue-guidance { grid-template-columns: 1fr; } }
 </style>

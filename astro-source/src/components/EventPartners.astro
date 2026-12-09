@@ -25,11 +25,11 @@ const tiers = [...new Set(partners.map(partner => partner.tier))];
 
 <style>
   .partner-tier + .partner-tier { margin-top: 3.5rem; }
-  .partner-tier > h3 { font-size: 1.6rem; margin-bottom: 1.5rem; }
+  .partner-tier > h3 { font-size: var(--type-card-title); margin-bottom: 1.5rem; }
   .event-partner-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
   .event-partner-list > li { min-width: 0; border-top: 1px solid var(--line); padding-top: 1.5rem; }
   .event-partner-list img { max-width: min(100%, 240px); height: auto; max-height: 100px; object-fit: contain; object-position: left center; margin-bottom: 1.5rem; }
-  .event-partner-list h4 { font-size: 1.3rem; margin-bottom: .75rem; }
+  .event-partner-list h4 { font-size: var(--type-subhead); margin-bottom: .75rem; }
   .event-partner-list p { max-width: 65ch; }
   @media (max-width: 620px) { .event-partner-list { grid-template-columns: 1fr; } }
 </style>

@@ -1,0 +1,125 @@
+{
+  "checkedOn": "2026-12-09",
+  "purpose": "Expand the homepage with attributed YSV-published accounts while preserving exact excerpts and using explicit editorial summaries for newly included source content.",
+  "requestedReferenceUrl": "https://youngstartup.com/testimonials",
+  "referencePageAccess": {
+    "webOpen": "Public JavaScript application shell only.",
+    "ordinaryHttpGet": 403,
+    "retriesOrBypass": false,
+    "mainPageCompleteImportVerified": false
+  },
+  "localSourceAudit": "The checkout and current scratch contain the curated feed and provenance, but no original complete testimonial export was located. Prior build archives are generated rebuilds rather than evidence of a complete original main-page import.",
+  "sourceEvidence": [
+    {
+      "url": "https://www.youngstartup.com/events/nyvs25/testimonials",
+      "retrieval": "Official page content indexed by web search.",
+      "refs": [
+        "turn972643728search3",
+        "turn677197469search0"
+      ],
+      "verification": "Named testimonial blocks pair each added author with the published organisation and experience described by the summary."
+    },
+    {
+      "url": "https://www.youngstartup.com/events/nyvs25/startups",
+      "retrieval": "Official page content indexed by web search.",
+      "refs": [
+        "turn972643728search5"
+      ],
+      "verification": "Independent official audience-page publication corroborates the three added author, company and account associations."
+    },
+    {
+      "url": "https://www.youngstartup.com/events/vsw27/",
+      "retrieval": "Official overview content indexed by web search; existing curated source collection.",
+      "refs": [
+        "turn972643728search1"
+      ],
+      "verification": "Original account provenance retained for five expanded summaries; corroborating official overview source below."
+    },
+    {
+      "url": "https://www.youngstartup.com/events/vsw26/",
+      "retrieval": "Official overview content indexed by web search.",
+      "refs": [
+        "turn972643728search0"
+      ],
+      "verification": "Corroborates the existing original account associations and source meaning."
+    }
+  ],
+  "newRecords": [
+    {
+      "recordId": "ysv-t-cora-leibig-01",
+      "displayName": "Cora Leibig",
+      "organisationAsPublished": "Chromatic 3D Materials",
+      "sourcePageEventId": "nyvs25",
+      "textKind": "summary",
+      "textSha256": "ff850430afc072c257f461675dd625fba53dcbbf2b3968920b57b3dddff3e0e5",
+      "portraitStatus": "No verified local individual portrait added; use initials.",
+      "roleAndExperienceDate": "Not independently established; retained as null."
+    },
+    {
+      "recordId": "ysv-t-daniel-ellis-01",
+      "displayName": "Daniel Ellis",
+      "organisationAsPublished": "InRoad Ventures",
+      "sourcePageEventId": "nyvs25",
+      "textKind": "summary",
+      "textSha256": "0d834c08b76138019e915b9d0e853797aafed1725331437c4655d95f3c8ddc77",
+      "portraitStatus": "No verified local individual portrait added; use initials.",
+      "roleAndExperienceDate": "Not independently established; retained as null."
+    },
+    {
+      "recordId": "ysv-t-samantha-scott-01",
+      "displayName": "Samantha Scott",
+      "organisationAsPublished": "Junebrain",
+      "sourcePageEventId": "nyvs25",
+      "textKind": "summary",
+      "textSha256": "b4f2a03276315077fe1f8876c0f2afdd4f04e1535378e6240dfd34c45341cb6e",
+      "portraitStatus": "No verified local individual portrait added; use initials.",
+      "roleAndExperienceDate": "Not independently established; retained as null."
+    }
+  ],
+  "existingSummaryUpdates": [
+    {
+      "recordId": "ysv-t-ross-bundy-01",
+      "textKind": "summary",
+      "previousSummarySha256": "eaab2256c38e8a3c85e98524bccabc8da7692ae7e2dd825bba5e1cf71ddeda3c",
+      "updatedSummarySha256": "436ce1b3f0fcfcbe7fb9818581afaf999f4c3d91608626e40dce434c4b3d569c"
+    },
+    {
+      "recordId": "ysv-t-dan-conley-01",
+      "textKind": "summary",
+      "previousSummarySha256": "4e53d24f2fbe591e32d1ee61d23b6272b13a9336947f400cb22c5d1d06e59ee3",
+      "updatedSummarySha256": "fb9ff49fe540c762bb4d70adcc6494f1ca1fa2040c2e7d82d5ccc0557920620a"
+    },
+    {
+      "recordId": "ysv-t-dave-kirkpatrick-01",
+      "textKind": "summary",
+      "previousSummarySha256": "fa476e6dc38b0838bce0b1cf9bf1e5a031137fc7b0878178ab7a2591779788ba",
+      "updatedSummarySha256": "402e08004871b61bd7e41a9979f90ae20df86693ca76b3b483e83bb9716c2c3a"
+    },
+    {
+      "recordId": "ysv-t-peter-longo-01",
+      "textKind": "summary",
+      "previousSummarySha256": "983dde867daf1179ba35fc6a54ef657a4616749abbc01a73541a00d19e56bb7c",
+      "updatedSummarySha256": "dddd89414e434aa5d955a9aa7c6160c45593eee8e2198fa730a73772f9de2038"
+    },
+    {
+      "recordId": "ysv-t-sonali-vijayavargiya-01",
+      "textKind": "summary",
+      "previousSummarySha256": "227dd968aaabd6aac9b3f08db323c31f07c7979b15ac0bcfe09139521c5545f2",
+      "updatedSummarySha256": "9c16f9f3c36e2893822a03cf881ccf291f62f059a064fdbcd3695f9c23be9d07"
+    },
+    {
+      "recordId": "ysv-t-mo-hamzian-01",
+      "textKind": "summary",
+      "previousSummarySha256": "d4b2c83cc00db395ebf1910fe4868bea4d39849ab31a9dd31f91bb664761235e",
+      "updatedSummarySha256": "805225552cc6261a409f7687a872682840d1e55276b3f9750949a8bcc05bba4b"
+    }
+  ],
+  "exactExcerptHandling": "All ten existing exact excerpts remain unchanged, including the specific 380-character text supplied by the user. None of these summaries is rendered as a verbatim quote.",
+  "homeSelection": {
+    "eligibleRecords": 20,
+    "realAttributedAccounts": 19,
+    "labelledVideoTemplates": 1,
+    "order": "Original YSV text accounts, added YSV text accounts, three supplied social accounts, then the labelled YouTube template at priority 1000."
+  },
+  "rightsRecord": "Existing YSV publication reuse under the user-directed rebuild. No new participant release, current affiliation, attended edition or typical fundraising outcome is asserted."
+}

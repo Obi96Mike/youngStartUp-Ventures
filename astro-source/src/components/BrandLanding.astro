@@ -51,7 +51,7 @@ const benefits = [
     </div>
   </section>
 
-  <div class="brand-testimonials"><Testimonials placement="home" limit={8} carousel={true} id="testimonials" title="Real people." accentTitle="Lasting connections." intro="Hear from the founders, investors and people who make Venture Summits happen. Read their testimonials and watch their experiences." /></div>
+  <div class="brand-testimonials"><Testimonials placement="home" limit={24} carousel={true} id="testimonials" title="Real people." accentTitle="Lasting connections." intro="Hear from the founders, investors and people who make Venture Summits happen." /></div>
 
   <section class="brand-section audience-section brand-light" id="who-attends" aria-labelledby="who-attends-heading">
     <div class="brand-container">
@@ -98,22 +98,22 @@ const benefits = [
   .brand-landing { --brand-muted: #c5c9cb; --brand-line: #3c4247; --brand-charcoal: #1c2024; --brand-graphite: #282d33; --brand-light-gradient: linear-gradient(135deg, #fff 0%, #f5f8ff 32%, #e7efff 68%, #e9f7ff 100%); --brand-feature-gradient: linear-gradient(125deg, #19232f 0%, #243139 58%, #1d3638 100%); --brand-card-gradient: linear-gradient(145deg, #202831 0%, #26343a 100%); --brand-panel-gradient: linear-gradient(130deg, #1d252d 0%, #1f3235 100%); background: #111312; }
   .brand-container { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
   .brand-section { padding-block: var(--home-section-space, clamp(68px, 7.3vw, 112px)); }
-  .brand-section h2 { max-width: 760px; margin: 0 0 var(--home-copy-gap, 26px); font-size: clamp(2.3rem, 4.15vw, 3.85rem); line-height: 1.09; font-weight: 550; letter-spacing: -.055em; text-wrap: balance; }
-  .brand-section h3 { margin: 0 0 12px; font-size: 1.5rem; line-height: 1.22; letter-spacing: -.025em; font-weight: 550; }
-  .brand-section p { font-size: 1.0625rem; color: var(--brand-muted); line-height: 1.75; }
-  .brand-section .brand-intro { font-size: 1.1875rem; line-height: 1.7; color: #e3e4e1; }
-  .brand-section .brand-note { font-size: .9375rem; line-height: 1.65; }
+  .brand-section h2 { max-width: 760px; margin: 0 0 var(--home-copy-gap, 26px); font-size: var(--type-section); line-height: 1.15; font-weight: 600; letter-spacing: -.03em; text-wrap: balance; }
+  .brand-section h3 { margin: 0 0 12px; font-size: var(--type-card-title); line-height: 1.22; letter-spacing: -.025em; font-weight: 600; }
+  .brand-section p { font-size: var(--type-body); color: var(--brand-muted); line-height: 1.75; }
+  .brand-section .brand-intro { font-size: var(--type-lead); line-height: 1.7; color: #e3e4e1; }
+  .brand-section .brand-note { font-size: var(--type-label); line-height: 1.65; }
   .brand-section-head { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--home-column-gap, clamp(36px, 7vw, 110px)); align-items: end; margin-bottom: var(--home-heading-gap, 48px); }
   .brand-section-head h2, .brand-section-head p { margin-bottom: 0; }
   .brand-section-head p { max-width: 530px; }
   .brand-section-head > div > .text-link { margin-top: 16px; }
   .brand-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--home-button-gap, 16px) var(--home-copy-gap, 25px); margin-top: var(--home-content-gap, 28px); }
-  .brand-section .button { min-height: 52px; padding: 14px 23px; border-radius: 3px; font-size: 1rem; }
+  .brand-section .button { min-height: 52px; padding: 14px 23px; border-radius: 3px; font-size: var(--type-body); }
   .brand-section .button:not(.button-secondary), .brand-updates :global(.lead-submit) { border-color: #d70026; background: #d70026; color: #fff; }
   .brand-section .button:not(.button-secondary):hover, .brand-updates :global(.lead-submit:hover) { background: #b80021; border-color: #b80021; }
   .brand-section .button-secondary { border-color: #858b90; background: transparent; }
   .brand-section .button-secondary:hover { background: #282d33; border-color: #c5c9cb; }
-  .brand-section .text-link { color: #f3f1ec; min-height: 44px; display: inline-flex; align-items: center; font-size: 1rem; }
+  .brand-section .text-link { color: #f3f1ec; min-height: 44px; display: inline-flex; align-items: center; font-size: var(--type-body); }
   .brand-photo { margin: 0; }
   .brand-photo img { width: 100%; object-fit: cover; }
 
@@ -128,7 +128,7 @@ const benefits = [
   .benefit-disclosure { border-bottom: 1px solid var(--brand-line); }
   .benefit-disclosure summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; padding: 22px 0; color: inherit; cursor: pointer; list-style: none; }
   .benefit-disclosure summary::-webkit-details-marker { display: none; }
-  .benefit-disclosure summary h3 { margin: 0; font-size: 1.375rem; line-height: 1.4; }
+  .benefit-disclosure summary h3 { margin: 0; font-size: var(--type-subhead); line-height: 1.4; }
   .benefit-disclosure summary:hover h3, .benefit-disclosure[open] summary h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
   .benefit-symbol { position: relative; width: 16px; height: 16px; flex-shrink: 0; }
   .benefit-symbol::before, .benefit-symbol::after { content: ''; position: absolute; top: 7px; left: 0; width: 16px; height: 2px; background: currentColor; }
@@ -151,28 +151,28 @@ const benefits = [
   .brand-testimonials :global(.testimonials-section) { border-color: #672539; padding-block: var(--home-section-space, 88px); }
   .brand-testimonials :global(.container) { max-width: var(--page-shell-max, 1440px); padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
   .brand-testimonials :global(.section-head) { align-items: end; gap: var(--home-column-gap, 52px); margin-bottom: 44px; }
-  .brand-testimonials :global(.section-head h2) { max-width: 760px; font-size: clamp(2.8rem, 5.4vw, 5rem); font-weight: 570; line-height: .99; letter-spacing: -.065em; }
-  .brand-testimonials :global(.section-head p) { max-width: 350px; color: #e0c6d0; font-size: 1.0625rem; padding-bottom: 5px; }
+  .brand-testimonials :global(.section-head h2) { max-width: 760px; font-size: var(--type-section); font-weight: 600; line-height: 1.15; letter-spacing: -.03em; }
+  .brand-testimonials :global(.section-head p) { max-width: 350px; color: #e0c6d0; font-size: var(--type-body); padding-bottom: 5px; }
   .brand-testimonials :global(.proof-note) { color: #bda4b0; }
 
   .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--home-column-gap, clamp(40px, 7vw, 100px)); }
   .faq-layout > div > p { max-width: 370px; }
   .faq-links { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 24px; }
   .brand-faq :global(.faq-list), .brand-faq :global(.faq-list details) { border-color: var(--brand-line); }
-  .brand-faq :global(.faq-list summary) { font-size: 1.0625rem; padding-block: 24px; color: var(--text); }
-  .brand-faq :global(.faq-answer), .brand-faq :global(.faq-answer p) { font-size: 1rem; color: var(--brand-muted); }
+  .brand-faq :global(.faq-list summary) { font-size: var(--type-body); padding-block: 24px; color: var(--text); }
+  .brand-faq :global(.faq-answer), .brand-faq :global(.faq-answer p) { font-size: var(--type-body); color: var(--brand-muted); }
   .brand-faq :global(.faq-symbol::before), .brand-faq :global(.faq-symbol::after) { background: var(--text); }
   .brand-updates { background: var(--brand-graphite); border-top: 1px solid #48505a; }
   .closing-layout { display: grid; grid-template-columns: 1fr 1fr; gap: var(--home-column-gap, clamp(40px, 7vw, 100px)); align-items: start; }
   .closing-copy > p { max-width: 640px; }
-  .closing-copy h2 { max-width: 600px; font-size: clamp(2.8rem, 4.8vw, 4.6rem); }
-  .closing-copy .closing-updates-copy { margin: var(--home-content-gap, 34px) 0 0; max-width: 490px; font-size: 1rem; }
+  .closing-copy h2 { max-width: 600px; font-size: var(--type-section); }
+  .closing-copy .closing-updates-copy { margin: var(--home-content-gap, 34px) 0 0; max-width: 490px; font-size: var(--type-body); }
   .brand-updates :global(.lead-panel) { background-color: #1c2024; background-image: var(--brand-panel-gradient); border-color: #4b535b; margin: 0; }
-  .brand-updates :global(.lead-panel h2) { font-size: clamp(1.65rem, 2.4vw, 2.1rem); line-height: 1.2; }
+  .brand-updates :global(.lead-panel h2) { font-size: var(--type-title); line-height: 1.2; }
   .brand-updates :global(.lead-submit > span[aria-hidden]) { display: none; }
   .brand-updates :global(.lead-panel input), .brand-updates :global(.lead-panel select) { background: #111312; }
   .homepage-preview-updates { background-color: #1c2024; background-image: var(--brand-panel-gradient); border: 1px solid #4b535b; padding: var(--home-content-gap, clamp(28px, 4vw, 46px)); }
-  .homepage-preview-updates h3 { font-size: clamp(1.65rem,2.4vw,2.1rem); line-height: 1.2; }
+  .homepage-preview-updates h3 { font-size: var(--type-title); line-height: 1.2; }
   .homepage-preview-updates p { margin-bottom: 24px; }
 
   @media (prefers-contrast: more), (forced-colors: active) {
@@ -190,7 +190,7 @@ const benefits = [
   }
   @media (max-width: 800px) {
     .brand-section { padding-block: var(--home-section-space, 68px); }
-    .brand-section h2 { font-size: clamp(2.25rem, 6vw, 3.4rem); }
+    .brand-section h2 { font-size: var(--type-section); }
     .brand-section-head, .benefits-layout, .startup-layout, .faq-layout, .closing-layout { grid-template-columns: 1fr; gap: var(--home-content-gap, 30px); }
     .brand-section-head { margin-bottom: var(--home-heading-gap, 34px); }
     .brand-section-head p { max-width: 680px; }
@@ -200,15 +200,15 @@ const benefits = [
     .brand-testimonials :global(.testimonials-section) { padding-block: var(--home-section-space, 68px); }
     .brand-testimonials :global(.section-head) { gap: var(--home-copy-gap, 22px); }
     .faq-links { flex-direction: row; flex-wrap: wrap; gap: 4px 22px; margin-top: 10px; }
-    .closing-copy h2 { font-size: clamp(2.65rem, 7vw, 4rem); }
+    .closing-copy h2 { font-size: var(--type-section); }
     .closing-layout { gap: var(--home-content-gap, 38px); }
   }
   @media (max-width: 520px) {
     .brand-container { padding-inline: var(--page-gutter, 20px); }
     .brand-section { padding-block: var(--home-section-space, 56px); }
-    .brand-section h2 { font-size: 2.4rem; letter-spacing: -.05em; }
-    .brand-section h3 { font-size: 1.35rem; }
-    .brand-section p, .brand-section .brand-intro { font-size: 1rem; }
+    .brand-section h2 { font-size: var(--type-section); letter-spacing: -.03em; }
+    .brand-section h3 { font-size: var(--type-card-title); }
+    .brand-section p, .brand-section .brand-intro { font-size: var(--type-body); }
     .brand-section .brand-actions { flex-direction: column; align-items: stretch; gap: var(--home-button-gap, 12px); }
     .brand-section .brand-actions .text-link { align-self: flex-start; }
     .benefits-photo img { aspect-ratio: 1.2; }
@@ -217,9 +217,9 @@ const benefits = [
     .investors-section :global(.person-cards-list.person-cards-four) { grid-template-columns: 1fr; }
     .brand-testimonials :global(.container) { padding-inline: var(--page-gutter, 20px); }
     .brand-testimonials :global(.testimonials-section) { padding-block: var(--home-section-space, 56px); }
-    .brand-testimonials :global(.section-head h2) { font-size: clamp(2.4rem, 10.5vw, 3.5rem); }
-    .brand-faq :global(.faq-list summary) { font-size: 1rem; }
-    .closing-copy h2 { font-size: 2.75rem; }
+    .brand-testimonials :global(.section-head h2) { font-size: var(--type-section); }
+    .brand-faq :global(.faq-list summary) { font-size: var(--type-body); }
+    .closing-copy h2 { font-size: var(--type-section); }
     .closing-copy .closing-updates-copy { margin-top: var(--home-content-gap, 26px); }
   }
 </style>

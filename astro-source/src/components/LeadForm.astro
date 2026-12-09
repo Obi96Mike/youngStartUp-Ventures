@@ -120,30 +120,30 @@ const messageLabel = kind === 'sponsor' ? 'Who do you want to reach, and what ar
 
 <style>
   .lead-panel { padding: clamp(1.35rem, 4vw, 3rem); background: #1a1d1b; border: 1px solid #737a72; border-radius: 4px; color: #f3f1ec; }
-  .lead-panel h2 { margin: 0 0 1.2rem; max-width: 24ch; font-size: clamp(1.55rem, 3vw, 2.3rem); line-height: 1.16; letter-spacing: -.035em; }
-  .lead-mode { border-left: 3px solid #737a72; padding: .8rem 1rem; background: #252925; font-size: 1rem; line-height: 1.6; margin: 0 0 1.4rem; }
+  .lead-panel h2 { margin: 0 0 1.2rem; max-width: 24ch; font-size: var(--type-title); line-height: 1.16; letter-spacing: -.035em; }
+  .lead-mode { border-left: 3px solid #737a72; padding: .8rem 1rem; background: #252925; font-size: var(--type-body); line-height: 1.6; margin: 0 0 1.4rem; }
   .lead-intro, .lead-required { color: #b9bdb6; line-height: 1.65; }
-  .lead-required { font-size: .875rem; margin: 0 0 1rem; }
+  .lead-required { font-size: var(--type-label); margin: 0 0 1rem; }
   .lead-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .lead-fieldset:disabled { opacity: .75; }
   .lead-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.4rem; }
   .lead-field { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
   .lead-field-wide { grid-column: 1 / -1; }
-  .lead-field label { font-size: .9rem; font-weight: 600; }
-  .field-optional { color: #b9bdb6; font-size: .875rem; font-weight: 400; }
-  .lead-field input, .lead-field select, .lead-field textarea { width: 100%; min-height: 48px; padding: .7rem .85rem; color: #f3f1ec; background: #111312; border: 1px solid #737a72; border-radius: 3px; font: inherit; font-size: 1rem; box-sizing: border-box; }
+  .lead-field label { font-size: var(--type-label); font-weight: 600; }
+  .field-optional { color: #b9bdb6; font-size: var(--type-label); font-weight: 400; }
+  .lead-field input, .lead-field select, .lead-field textarea { width: 100%; min-height: 48px; padding: .7rem .85rem; color: #f3f1ec; background: #111312; border: 1px solid #737a72; border-radius: 3px; font: inherit; font-size: var(--type-body); box-sizing: border-box; }
   .lead-field textarea { resize: vertical; min-height: 9rem; }
   .lead-field select { color-scheme: dark; }
   .lead-field input:focus-visible, .lead-field select:focus-visible, .lead-field textarea:focus-visible, .lead-check input:focus-visible { outline: 3px solid #f4ce7d; outline-offset: 3px; }
   .lead-field [aria-invalid='true'] { border-color: #ffc3b7; }
-  .lead-field small { font-size: .875rem; line-height: 1.6; color: #b9bdb6; }
-  .field-error { color: #ffc3b7; font-size: .875rem; line-height: 1.5; }
+  .lead-field small { font-size: var(--type-label); line-height: 1.6; color: #b9bdb6; }
+  .field-error { color: #ffc3b7; font-size: var(--type-label); line-height: 1.5; }
   .field-error:empty { display: none; }
   .lead-check { display: grid; grid-template-columns: 24px 1fr; gap: .55rem .7rem; margin-top: 1.3rem; align-items: start; }
   .lead-check input { margin: .12rem 0 0; min-width: 24px; min-height: 24px; accent-color: #f3f1ec; }
-  .lead-check label { font-size: 1rem; line-height: 1.6; cursor: pointer; }
+  .lead-check label { font-size: var(--type-body); line-height: 1.6; cursor: pointer; }
   .lead-check .field-error { grid-column: 2; }
-  .lead-privacy, .lead-fallback { font-size: 1rem; color: #b9bdb6; line-height: 1.7; margin: 1.3rem 0; }
+  .lead-privacy, .lead-fallback { font-size: var(--type-body); color: #b9bdb6; line-height: 1.7; margin: 1.3rem 0; }
   .lead-panel a { color: #f3f1ec; text-decoration: underline; text-underline-offset: .2em; }
   .lead-submit { margin-top: .3rem; }
   .lead-submit:disabled { cursor: wait; }

@@ -39,7 +39,7 @@ const gridColumns = columns ?? (records.length >= 4 && records.length % 4 === 0 
   .person-cards-controls label { display: block; margin-bottom: .5rem; }
   .person-cards-controls input { min-width: 0; }
   .person-cards-controls button { min-height: 48px; }
-  .person-cards-count { color: var(--muted); font-size: .9375rem; margin: 0 0 1.5rem; }
+  .person-cards-count { color: var(--muted); font-size: var(--type-label); margin: 0 0 1.5rem; }
   .person-cards-list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 1.5rem; margin: 0; padding: 0; }
   .person-cards-list.person-cards-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .person-cards-list > li { margin: 0; padding: 0; min-width: 0; }
