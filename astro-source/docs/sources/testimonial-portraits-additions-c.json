@@ -1,0 +1,67 @@
+{
+  "checkedAt": "2026-12-09",
+  "purpose": "Verified additional Ross Bundy and Dan Conley portraits from independent published conference and speaker profiles. Image bytes are unchanged.",
+  "newPortraits": [
+    {
+      "personId": "ross-bundy",
+      "displayName": "Ross Bundy",
+      "organisationAsPublished": "CrisprQC",
+      "imageUrl": "https://a-us.storyblok.com/f/571151439874644/250x250/760a00f6af/ross-bundy-square-1754485767.jpg",
+      "sourcePageUrl": "https://www.bisnow.com/events/national/life-sciences/international-life-sciences-biotech-conference-9358",
+      "sourceType": "conference-speaker-profile",
+      "identityEvidence": "Bisnow conference speaker page labels the linked image Ross Bundy and pairs it with President and CEO, CRISPR QC. Its structured Person data supplies the same image URL.",
+      "resolvedImageUrl": "https://a-us.storyblok.com/f/571151439874644/250x250/760a00f6af/ross-bundy-square-1754485767.jpg",
+      "httpStatus": 200,
+      "contentType": "image/jpeg",
+      "format": "JPEG",
+      "width": 250,
+      "height": 250,
+      "bytes": 16720,
+      "sha256": "7d6ec92ae61b0c94dc16afa63eab734a6640669f7874953d19f9ce9927cc4eb0",
+      "publicPath": "/images/testimonials/ross-bundy.jpg",
+      "checkedAt": "2026-12-09",
+      "visuallyInspected": true,
+      "sourceBytesUnchanged": true,
+      "localImageEditing": false
+    },
+    {
+      "personId": "dan-conley",
+      "displayName": "Dan Conley",
+      "organisationAsPublished": "Angels + Life.Sci Investors NJAngels.net",
+      "imageUrl": "https://eventible-production.s3.amazonaws.com/speaker/image_urls/28373/dan-conley-6097.jpg",
+      "sourcePageUrl": "https://www.eventible.com/speakers/profile/dan-conley-6097",
+      "sourceType": "speaker-directory-profile",
+      "identityEvidence": "Eventible profile names Dan Conley and identifies OnCallCFO for Fundable Teams at Angels + Life.Sci Investors NJAngels.net; profile JSON names the same published imageUrl and lists Venture Summit West 2022.",
+      "resolvedImageUrl": "https://eventible-production.s3.amazonaws.com/speaker/image_urls/28373/dan-conley-6097.jpg",
+      "httpStatus": 200,
+      "contentType": "",
+      "format": "JPEG",
+      "width": 352,
+      "height": 352,
+      "bytes": 26854,
+      "sha256": "7c91408eda35ea6bd49f4c3468979738f1b1f5693d109ccbfd8e74dec035a095",
+      "publicPath": "/images/testimonials/dan-conley.jpg",
+      "checkedAt": "2026-12-09",
+      "visuallyInspected": true,
+      "sourceBytesUnchanged": true,
+      "localImageEditing": false
+    }
+  ],
+  "unavailable": [
+    {
+      "personId": "dan-conley",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "sourcePageUrl": "https://www.smartbusinessdealmakers.com/new-york/event-2024/committee/"
+    },
+    {
+      "personId": "dan-conley",
+      "sourcePageUrl": "https://entreuniv.org/dan-conley/",
+      "error": "HTTP Error 403: Forbidden; no further attempt"
+    },
+    {
+      "personId": "dan-conley",
+      "sourcePageUrl": "https://njangels.net/about-njangels/",
+      "error": "HTTP Error 403: Forbidden; no further attempt"
+    }
+  ]
+}

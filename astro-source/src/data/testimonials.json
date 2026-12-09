@@ -248,7 +248,12 @@
       "permissionRecord": null,
       "reviewedAt": "2026-12-09",
       "media": {
-        "portrait": null,
+        "portrait": {
+          "src": "/images/testimonials/ross-bundy.jpg",
+          "alt": "Ross Bundy",
+          "width": 250,
+          "height": 250
+        },
         "video": null
       }
     },
@@ -327,7 +332,12 @@
       "permissionRecord": null,
       "reviewedAt": "2026-12-09",
       "media": {
-        "portrait": null,
+        "portrait": {
+          "src": "/images/testimonials/dan-conley.jpg",
+          "alt": "Dan Conley",
+          "width": 352,
+          "height": 352
+        },
         "video": null
       }
     },
@@ -406,7 +416,12 @@
       "permissionRecord": null,
       "reviewedAt": "2026-12-09",
       "media": {
-        "portrait": null,
+        "portrait": {
+          "src": "/images/testimonials/peter-longo.jpg",
+          "alt": "Peter Longo",
+          "width": 300,
+          "height": 420
+        },
         "video": null
       }
     },
@@ -445,7 +460,12 @@
       "permissionRecord": null,
       "reviewedAt": "2026-12-09",
       "media": {
-        "portrait": null,
+        "portrait": {
+          "src": "/images/testimonials/sonali-vijayavargiya.webp",
+          "alt": "Sonali Vijayavargiya",
+          "width": 177,
+          "height": 177
+        },
         "video": null
       }
     },
@@ -481,7 +501,12 @@
       "permissionRecord": null,
       "reviewedAt": "2026-12-07",
       "media": {
-        "portrait": null,
+        "portrait": {
+          "src": "/images/testimonials/nicole-shimer.jpg",
+          "alt": "Nicole Shimer",
+          "width": 416,
+          "height": 416
+        },
         "video": null
       }
     },
@@ -853,7 +878,12 @@
       "permissionRecord": null,
       "reviewedAt": "2026-12-09",
       "media": {
-        "portrait": null,
+        "portrait": {
+          "src": "/images/testimonials/daniel-ellis.webp",
+          "alt": "Daniel Ellis",
+          "width": 300,
+          "height": 300
+        },
         "video": null
       }
     },

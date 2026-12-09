@@ -153,7 +153,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
   .testimonials-heading-accent { display: inline; color: var(--brand-red); }
   .testimonials-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 7px 0 26px; margin: 0; list-style: none; align-items: stretch; }
   .testimonials-list > li { display: flex; min-width: 0; padding: 0; margin: 0; scroll-snap-align: start; }
-  .testimonials-horizontal { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: clamp(400px, 31vw, 440px); gap: 24px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .testimonials-horizontal { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(100%, 400px); gap: 24px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
   .testimonials-horizontal::-webkit-scrollbar { display: none; }
   .testimonials-carousel-ready .testimonials-horizontal { scroll-snap-type: none; scroll-behavior: auto; }
   .testimonials-horizontal:focus-visible { outline-offset: 7px; }
@@ -173,20 +173,19 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
   @media (max-width: 1100px) {
     .testimonials-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .testimonials-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .testimonials-horizontal { grid-template-columns: none; grid-auto-columns: clamp(400px, 48vw, 440px); }
+    .testimonials-horizontal { grid-template-columns: none; }
     .testimonials-directory-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .testimonials-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .testimonials-collection, .testimonials-filter-note { grid-column: 1 / -1; }
     .testimonials-reset { justify-self: start; }
   }
   @media (max-width: 760px) { .testimonials-directory-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 700px) { .testimonials-horizontal { grid-auto-columns: 100%; } }
   @media (max-width: 580px) {
     .testimonials-intro { margin-bottom: 32px; }
     .testimonials-intro > p { margin-top: 20px; }
     .testimonials-all-link { margin-top: 20px; }
     .testimonials-list { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .testimonials-horizontal { grid-template-columns: none; grid-auto-columns: 100%; }
+    .testimonials-horizontal { grid-template-columns: none; }
     .testimonials-filters { grid-template-columns: minmax(0, 1fr); }
     .testimonials-filters > * { grid-column: 1; }
   }

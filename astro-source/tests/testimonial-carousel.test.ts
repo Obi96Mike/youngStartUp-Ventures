@@ -5,6 +5,7 @@ import {
   getCarouselAutomaticTarget,
   getCarouselState,
   getCarouselTarget,
+  getTestimonialDriftDistance,
   TESTIMONIAL_ROTATION_DELAY,
   type CarouselGeometry,
 } from '../src/scripts/testimonial-carousel.ts';
@@ -15,6 +16,24 @@ const row: CarouselGeometry = {
   scrollWidth: 1580,
   cards: [0, 320, 640, 960, 1280].map(start => ({ start, end: start + 300 })),
 };
+
+test('slow drift covers the same distance at normal and sparse foreground frame rates', () => {
+  for (const interval of [1000 / 60, 100, 500, 1000]) {
+    const frames = Math.round(10_000 / interval);
+    let distance = 0;
+    for (let frame = 1; frame <= frames; frame++) {
+      distance += getTestimonialDriftDistance((frame - 1) * interval, frame * interval);
+    }
+    assert.ok(Math.abs(distance - 80) < .00001, `${interval}ms frames should move 80px in 10 seconds, got ${distance}.`);
+  }
+});
+
+test('new or resumed drift does not catch up from a pause and a long stall stays bounded', () => {
+  assert.equal(getTestimonialDriftDistance(undefined, 60_000), 0);
+  assert.equal(getTestimonialDriftDistance(1000, 1000), 0);
+  assert.equal(getTestimonialDriftDistance(1000, 900), 0);
+  assert.equal(getTestimonialDriftDistance(1000, 61_000), 8);
+});
 
 test('a wide viewport reports all visible cards, including its partially visible next card', () => {
   const state = getCarouselState(row);

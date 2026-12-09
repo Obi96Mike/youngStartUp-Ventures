@@ -1,0 +1,66 @@
+{
+  "checkedAt": "2026-12-09",
+  "purpose": "Add verified individual portrait assets to existing testimonial cards.",
+  "newPortraits": [
+    {
+      "personId": "peter-longo",
+      "recordId": "ysv-t-peter-longo-01",
+      "displayName": "Peter Longo",
+      "organisationAsPublished": "Connecticut Innovations",
+      "sourcePageUrl": "https://www.ccsu.edu/business/deans-advisory-board",
+      "sourceType": "official-university-advisory-board",
+      "imageUrl": "https://www.ccsu.edu/sites/default/files/styles/coh_x_large/public/2025-07/peter-longo.jpg",
+      "httpStatus": 200,
+      "contentType": "image/jpeg",
+      "publicPath": "/images/testimonials/peter-longo.jpg",
+      "width": 300,
+      "height": 420,
+      "bytes": 15851,
+      "sha256": "dcb0aa01dfc7bc2d5b0da1ed804d39f9b6afffa4e90987d27d4b61bc24aaf65b",
+      "identityEvidence": "Central Connecticut State University School of Business Dean\u2019s Advisory Board page labels this image Portrait of Peter Longo and directly pairs it with Peter Longo, Senior Managing Director, Investments, Connecticut Innovations, Inc.",
+      "visuallyInspected": true,
+      "sourceBytesUnchanged": true,
+      "localImageEditing": false,
+      "suggestedObjectPosition": "50% 30%"
+    },
+    {
+      "personId": "sonali-vijayavargiya",
+      "recordId": "ysv-t-sonali-vijayavargiya-01",
+      "displayName": "Sonali Vijayavargiya",
+      "organisationAsPublished": "Augment Ventures",
+      "sourcePageUrl": "https://newenterpriseforum.org/events/how-to-impress-investors-with-your-startups-team",
+      "sourceType": "official-event-speaker-bio",
+      "imageUrl": "https://assets.jottful.com/images/crops/613/NjEzL2lNdXk3T0JFRFpYYldUYjI1N3I1WTF0TnVZOE01Mm9WMXhJY3loR1cuanBn/eyJmbSI6IndlYnAiLCJvciI6ImF1dG8iLCJxIjoiODAiLCJ3IjoiMTc3In0.webp?s=136018f49817888afb1827813b328c51",
+      "httpStatus": 200,
+      "contentType": "image/webp",
+      "publicPath": "/images/testimonials/sonali-vijayavargiya.webp",
+      "width": 177,
+      "height": 177,
+      "bytes": 4542,
+      "sha256": "48f9f92b1fe65f77571ac562887bc3b9ec3447332b42fad3980f08eb43b27cee",
+      "identityEvidence": "New Enterprise Forum\u2019s 16 September 2021 event speaker section places this photograph directly before Sonali Vijayavargiya, Founder & Managing Partner of Augment Ventures. The section links to Sonali\u2019s public profile and Augment Ventures.",
+      "visuallyInspected": true,
+      "sourceBytesUnchanged": true,
+      "localImageEditing": false,
+      "suggestedObjectPosition": "50% 30%"
+    }
+  ],
+  "unavailable": [
+    {
+      "personId": "ross-bundy",
+      "verifiedImageUrl": "https://youngstartup.io/storage/uploads/website_content/testimonials/Ross_Bundy_CrisprQC.png",
+      "sourcePageUrl": "https://www.youngstartup.com/events/vsw24/",
+      "status": 403,
+      "alternativeVerifiedImageUrl": "https://evonexus.org/wp-content/uploads/2022/05/Bundy-Ross-Headshot.png",
+      "alternativeStatus": 403
+    },
+    {
+      "personId": "dan-conley",
+      "verifiedImageUrl": "https://youngstartup.io/storage/uploads/website_content/testimonials/Dan_Conley_NJ_Angels.png",
+      "sourcePageUrl": "https://www.youngstartup.com/events/vsw24/",
+      "status": 403,
+      "alternativeVerifiedImageUrl": "https://ventureforum.net/wp-content/uploads/2025/06/1zQeVVXL-5bORXEPMWyWDaeR9MFafn9tZ.png"
+    }
+  ],
+  "scope": "Peter and Sonali portraits only. Ross and Dan research handed to sibling agent; their unavailable-source entries record attempts only."
+}

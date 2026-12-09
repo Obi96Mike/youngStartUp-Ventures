@@ -1,0 +1,67 @@
+{
+  "checkedAt": "2026-12-09",
+  "purpose": "Verified professional portraits for existing testimonial attributions; no quote, affiliation or author changes.",
+  "accessMethod": "Ordinary unauthenticated HTTPS GET to public pages and their directly published image URLs; no cookies, credential, user-agent substitution or access-control bypass.",
+  "portraits": [
+    {
+      "recordId": "ysv-t-daniel-ellis-01",
+      "displayName": "Daniel Ellis",
+      "sourceName": "Dan Ellis",
+      "sourcePageUrl": "https://www.humantelligence.com/",
+      "imageUrl": "https://www.humantelligence.com/images/teams/Dan-ellis.webp",
+      "publicPath": "/images/testimonials/daniel-ellis.webp",
+      "identityEvidence": "Humantelligence's official Advisors section directly pairs the Dan Ellis named biography, 'Investor & Advisor at InRoad Ventures' and this image with alt='Dan Ellis'. Independent event biography https://ventureforum.net/investor/dan-ellis/ names Dan Clay Ellis as Managing Partner at InRoad Ventures. The existing YSV source attributes its testimonial to Daniel Ellis, InRoad Ventures.",
+      "httpStatus": 200,
+      "contentType": "image/webp",
+      "width": 300,
+      "height": 300,
+      "bytes": 4986,
+      "sha256": "87ae30852a8ea81e9db19da185cd62946f53ee154d7a329dbcc65de02f4b8a5e",
+      "sourceBytesUnchanged": true,
+      "visuallyInspected": true,
+      "recommendedObjectPosition": "50% 50%"
+    },
+    {
+      "recordId": "ysv-t-nicole-shimer-01",
+      "displayName": "Nicole Shimer",
+      "sourcePageUrl": "https://www.forbes.com/profile/nicole-shimer/",
+      "imageUrl": "https://imageio.forbes.com/specials-images/imageserve/6371373702bd0923dd2144b5/0x0.jpg?format=jpg&crop=1212,1213,x514,y146,safe&height=416&width=416&fit=bounds",
+      "publicPath": "/images/testimonials/nicole-shimer.jpg",
+      "identityEvidence": "Forbes's named Nicole Shimer profile directly identifies her as Vice President, Insight Partners, credits 'Courtesy Nicole Shimer', and sets this URL as both og:image and the visible image with alt='profile image for Nicole Shimer'. Her official Insight Partners team biography independently verifies the named person and organisation. Role and affiliation on the testimonial remain as originally published.",
+      "corroboratingSourcePageUrl": "https://www.insightpartners.com/team/nicole-shimer/",
+      "httpStatus": 200,
+      "contentType": "image/jpeg",
+      "width": 416,
+      "height": 416,
+      "bytes": 24530,
+      "sha256": "1aff6fe50b87819bd784270a896019618ba65aff13c6704965825901e6c19fa4",
+      "sourceBytesUnchanged": true,
+      "visuallyInspected": true,
+      "recommendedObjectPosition": "50% 40%"
+    }
+  ],
+  "unresolved": [
+    {
+      "recordId": "ysv-t-jack-liu-linkedin-nyvs26",
+      "displayName": "Jack Liu",
+      "sourcePageUrl": "https://www.linkedin.com/in/jackjliu/",
+      "nativeEmbedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536147408645304320",
+      "finding": "The exact author profile returned HTTP 999. The public native embed returned 200 but exposed only four multi-person event photos and no individual avatar. Search results for other Jack Liu profiles cannot establish this exact person's identity. No portrait downloaded or guessed.",
+      "userConfirmedProfileUrl": "https://www.linkedin.com/in/jackjliu/",
+      "focusedPublicMetadataRecheck": {
+        "checkedAt": "2026-12-09",
+        "method": "Exact URL search, site-restricted exact profile search, and web open of the user-confirmed URL.",
+        "result": "The exact profile was not accessible via web open. Search returned similarly named but different profile URLs; none verified the exact /in/jackjliu/ profile or exposed a usable headshot for it.",
+        "downloaded": false,
+        "reason": "No publicly retrievable exact-profile image was returned. The existing ordinary HTTP check returned 999; no sign-in or access-control bypass attempted.",
+        "nextNeeded": "A user-supplied copy of this exact LinkedIn profile photo or an independently public direct image URL explicitly tied to this profile."
+      }
+    },
+    {
+      "recordId": "ysv-t-fiercely-linkedin-nyvs26",
+      "displayName": "Fiercely",
+      "nativeEmbedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:share:7529222274936291328",
+      "finding": "The original LinkedIn post is authored by the company Fiercely. YSV repost commentary mentions Cindy Ball, but that does not change the source's author attribution. Retain the verified company logo and company author; no individual portrait substituted."
+    }
+  ]
+}

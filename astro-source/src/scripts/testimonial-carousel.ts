@@ -94,6 +94,12 @@ function visibleRange(visible: number[], total: number): string {
 /** Slow drift keeps native scrolling available and never clones interactive cards. */
 export const TESTIMONIAL_SCROLL_SPEED = 8;
 
+/** Keep the same gentle speed on slower foreground devices without a large catch-up jump. */
+export function getTestimonialDriftDistance(previousTick: number | undefined, now: number): number {
+  if (previousTick === undefined) return 0;
+  return TESTIMONIAL_SCROLL_SPEED * Math.max(0, Math.min((now - previousTick) / 1000, 1));
+}
+
 function initialiseTestimonialCarousels(): void {
   document.querySelectorAll<HTMLElement>('[data-testimonial-carousel]').forEach(section => {
     if (section.dataset.carouselReady === 'true') return;
@@ -144,11 +150,11 @@ function initialiseTestimonialCarousels(): void {
     const drift = (now: number) => {
       animationFrame = undefined;
       if (!canMove()) return;
-      const elapsed = lastTick === undefined ? 0 : Math.min((now - lastTick) / 1000, .05);
+      const distance = getTestimonialDriftDistance(lastTick, now);
       lastTick = now;
       const maximum = Math.max(0, list.scrollWidth - list.clientWidth);
       if (now >= restUntil && maximum > SCROLL_TOLERANCE) {
-        offset = Math.max(0, Math.min(maximum, offset + direction * TESTIMONIAL_SCROLL_SPEED * elapsed));
+        offset = Math.max(0, Math.min(maximum, offset + direction * distance));
         list.scrollLeft = offset;
         if (offset >= maximum || offset <= 0 && direction === -1) {
           // A brief rest and reversal avoids an abrupt rewind or duplicated links.
@@ -217,7 +223,13 @@ function initialiseTestimonialCarousels(): void {
       scheduleUpdate();
     };
     const interact = () => { holdAfterInteraction(); interruptScroll(); };
-    const syncDialogPause = () => block('dialog', Boolean(document.querySelector('dialog[data-testimonial-story][open]')));
+    const syncDialogPause = () => {
+      block('dialog', Boolean(document.querySelector('dialog[data-testimonial-story][open]')));
+      // Opening or closing a top-layer dialog can change hover/focus without
+      // pointer movement. Reconcile both before the next animation frame.
+      syncHoverPause();
+      syncFocusPause();
+    };
     const syncDocumentVisibility = () => block('document', document.hidden);
     const isCarouselInteraction = (target: EventTarget | null) => target instanceof Node
       && list.contains(target);
