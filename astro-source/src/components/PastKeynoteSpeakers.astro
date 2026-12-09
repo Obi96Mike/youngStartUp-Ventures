@@ -1,11 +1,22 @@
 ---
 import { pastKeynoteSpeakers } from '../data/homepage-proof';
+import { getFeaturedSummit } from '../data/site';
+import { summitLinks } from '../data/navigation';
+
+const currentEvent = getFeaturedSummit();
 ---
 
 <section class="past-keynote-section" id="past-keynote-speakers" aria-labelledby="past-keynote-heading" data-past-keynote-section>
   <div class="past-keynote-container">
     <div class="past-keynote-heading">
-      <h2 id="past-keynote-heading">Past Keynote Speakers</h2>
+      <div>
+        <h2 id="past-keynote-heading">Featured Speakers</h2>
+        <p class="featured-speakers-context">A selection of speakers from previous Venture Summits.</p>
+      </div>
+      {currentEvent && <a class="featured-event-link" href={summitLinks(currentEvent).people} aria-label={`View speaker and VC updates for ${currentEvent.name}`}>
+        <span>View {currentEvent.id.toUpperCase()} speakers &amp; VC updates</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>}
     </div>
     <p id="past-keynote-scroll-instructions" class="sr-only">Scroll horizontally to see all seven speakers. With a keyboard, use the Left and Right Arrow keys when this area is focused.</p>
     <div class="past-keynote-scroller" role="region" aria-labelledby="past-keynote-heading" aria-describedby="past-keynote-scroll-instructions" tabindex="0">
@@ -44,8 +55,14 @@ import { pastKeynoteSpeakers } from '../data/homepage-proof';
     scroll-margin-top: var(--site-header-offset);
   }
   .past-keynote-container { width: 100%; min-width: 0; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
-  .past-keynote-heading { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid #ccd8ea; }
+  .past-keynote-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 40px; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid #ccd8ea; }
+  .past-keynote-heading > div { min-width: 0; }
   .past-keynote-heading h2 { margin: 0; color: #1b2448; font-size: clamp(2rem, 3.3vw, 3rem); font-weight: 600; line-height: 1.15; letter-spacing: -.045em; }
+  .featured-speakers-context { margin: 12px 0 0; color: #4d5456; font-size: 1rem; line-height: 1.6; }
+  .featured-event-link { display: inline-flex; align-items: center; gap: 18px; flex-shrink: 0; min-height: 48px; max-width: 25rem; padding-block: 10px; color: #1b2448; font-size: 1rem; font-weight: 550; line-height: 1.5; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+  .featured-event-link svg { flex-shrink: 0; }
+  .featured-event-link:hover { color: #3559a5; text-decoration-thickness: 2px; }
+  .featured-event-link:focus-visible { outline: 3px solid #3559a5; outline-offset: 5px; }
   .past-keynote-scroller {
     min-width: 0;
     overflow-x: auto;
@@ -104,7 +121,11 @@ import { pastKeynoteSpeakers } from '../data/homepage-proof';
   .past-keynote-company { color: inherit; font-weight: 500; }
   .past-keynote-logo { display: flex; align-items: center; justify-content: center; width: 138px; max-width: 100%; height: 44px; padding: 9px 12px; margin-top: auto; border-radius: 5px; background: #fff; }
   .past-keynote-logo svg { display: block; width: 114px; height: 26px; max-width: 100%; }
-  @media(width < 900px) { .past-keynote-grid { grid-auto-columns: clamp(280px, 43%, 360px); } }
+  @media(width < 900px) {
+    .past-keynote-grid { grid-auto-columns: clamp(280px, 43%, 360px); }
+    .past-keynote-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
+    .featured-event-link { max-width: 100%; }
+  }
   @media(width < 600px) {
     .past-keynote-heading { padding-bottom: 20px; margin-bottom: 20px; }
     .past-keynote-grid { grid-auto-columns: 84%; gap: 12px; }
@@ -123,7 +144,9 @@ import { pastKeynoteSpeakers } from '../data/homepage-proof';
     .past-keynote-card { border: 1px solid CanvasText; background: Canvas; }
     .past-keynote-portrait::before, .past-keynote-portrait::after { display: none; }
     .past-keynote-details { margin-top: 0; padding-top: 18px; }
-    .past-keynote-card h3, .past-keynote-affiliation, .past-keynote-heading h2 { color: CanvasText; }
+    .past-keynote-card h3, .past-keynote-affiliation, .past-keynote-heading h2, .featured-speakers-context { color: CanvasText; }
+    .featured-event-link { color: LinkText; }
+    .featured-event-link:focus-visible { outline-color: Highlight; }
     .past-keynote-logo { forced-color-adjust: none; background: #fff; }
     .past-keynote-scroller:focus-visible { outline-color: Highlight; }
     .past-keynote-scroller { scrollbar-color: auto; }
