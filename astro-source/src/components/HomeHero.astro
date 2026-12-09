@@ -6,9 +6,7 @@ interface Props { event?: Summit; featuredEvent?: Summit; }
 const { event, featuredEvent } = Astro.props;
 const links = event ? summitLinks(event) : undefined;
 const featuredLinks = featuredEvent ? summitLinks(featuredEvent) : undefined;
-const intro = event
-  ? 'Bring your startup into the venture community. Connect with investors, discover new perspectives and build relationships that can move your company forward.'
-  : 'youngStartup Ventures connects founders with venture capitalists, corporate investors and strategic partners via startup presentations, insights and networking.';
+const intro = 'Bring your startup into the venture community. Connect with investors, discover new perspectives and build relationships that can move your company forward.';
 ---
 <section class="summit-hero" aria-labelledby="hero-title" data-hero-media>
   <div class="summit-hero-media" aria-hidden="true">
@@ -24,7 +22,7 @@ const intro = event
         <p class="summit-hero-facts"><span>{event.dates}</span><span>{event.venue} · {event.navigationLocation ?? event.city}</span></p>
         <div class="event-hero-countdown"><SummitCountdown event={event} /></div>
       </div>}
-      <p class="summit-hero-intro">{intro}</p>
+      {event && <p class="summit-hero-intro">{intro}</p>}
       <div class="button-group summit-hero-actions">
         <a class="button" href={links?.tickets ?? featuredLinks?.tickets ?? '/summits/'}>{event ? 'Get tickets' : featuredEvent ? `Buy tickets for ${featuredEvent.id.toUpperCase()}` : 'Explore Venture Summits'}</a>
         <a class="button button-secondary" href={event ? links?.apply : featuredLinks?.partners ?? '/partners/'}>{event ? 'Apply to present' : 'Become a Partner'}</a>

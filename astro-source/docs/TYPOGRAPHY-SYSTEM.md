@@ -18,7 +18,7 @@ The values below assume the browser's default 16px root size. Implementation use
 | `--type-title` | 36px | 36px | 32px | Content subsections, pricing and countdown figures |
 | `--type-section` | 48px | 56px | 36px | Main section headings |
 | `--type-page` | 64px | 64px | 44px | Standard page titles and major numerical figures |
-| `--type-hero` | 72px | 80px | 48px | Primary homepage/event hero headings and the main years figure |
+| `--type-hero` | 72px | 80px | 48px | Primary homepage/event hero headings |
 
 At tablet widths of 701–1100px, the page and hero tokens step down to 56px and 64px; the other desktop reading values remain. Long mobile hero introductions use the 18px body role to keep the hierarchy practical. Display sizes change only at these shared breakpoints rather than growing independently in each component.
 
@@ -36,6 +36,6 @@ The existing weight system remains 400 for regular copy, 500 for medium emphasis
 
 The shared scale covers the homepage, organization sections, event pages, summit cards, speakers, testimonials, navigation, forms, signup, registration, FAQs, resources, directory and footer. Component CSS should select a token by the role of the text. It should not introduce a separate intermediate pixel size to compensate for a crowded layout; adjust width, wrapping or spacing instead.
 
-Deliberate exceptions are brand/summit wordmark styling, the impact figure's proportional `.65em` plus sign, and the 11pt print body. These do not define normal screen reading text.
+Deliberate exceptions are brand/summit wordmark styling, the impact statistics' proportional `.65em` plus sign, and the 11pt print body. The main `25+` history figure is a user-requested display exception at 128px, rising to 160px from 1440px and stepping down to 96px at 700px and below. Its adjacent statement and the relocated homepage introduction retain the shared heading and body roles. These exceptions do not define normal screen reading text.
 
 The benchmark is design evidence, not a claim that all text on either reference website is larger. Bits & Pretzels combines fluid sizing with very heavy display headings; Venture Atlanta's measured body and testimonial text provide direct reading-size comparisons. YSV deliberately uses 20px desktop body text to address the user's readability preference.
