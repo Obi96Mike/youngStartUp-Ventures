@@ -31,10 +31,10 @@ const intro = 'Bring your startup into the venture community. Connect with inves
       </div>}
       {event && <p class="summit-hero-intro">{intro}</p>}
       <div class="button-group summit-hero-actions">
-        <a class="button" href={links?.tickets ?? featuredLinks?.tickets ?? '/summits/'}>{event ? 'Get tickets' : featuredEvent ? `Buy tickets for ${featuredEvent.id.toUpperCase()}` : 'Explore Venture Summits'}</a>
+        <a class="button" href={links?.tickets ?? featuredLinks?.tickets ?? '/summits/'}>{event || featuredEvent ? 'Get Tickets' : 'Explore Venture Summits'}</a>
         <a class="button button-secondary" href={event ? links?.apply : featuredLinks?.partners ?? '/partners/'}>{event ? 'Apply to present' : 'Become a Partner'}</a>
       </div>
-      {featuredEvent && featuredLinks && <div class="hero-featured-summit">
+      {featuredEvent && featuredLinks && <div class="hero-featured-summit" role="group" aria-label={`${featuredEvent.name} event details`}>
         <div class:list={['hero-featured-details', { 'hero-featured-details-with-logo': Boolean(featuredEvent.heroLogo) }]}>
           {featuredEvent.heroLogo && <img class="hero-featured-logo" src={featuredEvent.heroLogo.src} alt="" width={featuredEvent.heroLogo.width} height={featuredEvent.heroLogo.height} decoding="async" />}
           <div class="hero-featured-copy">
@@ -104,11 +104,11 @@ const intro = 'Bring your startup into the venture community. Connect with inves
     .summit-hero h1 span { display: inline; }
     .summit-hero-intro { max-width: 36ch; font-size: var(--type-body); line-height: 1.6; }
     .summit-hero-home { min-height: 0; max-width: 560px; margin: 12px auto 24px; width: calc(100% - 24px); border-radius: 16px; }
-    .summit-hero-home .summit-hero-content { min-height: 44rem; padding: 7.5rem 20px 24px; }
+    .summit-hero-home .summit-hero-content { min-height: 48rem; padding: clamp(13rem, 56vw, 16rem) 20px 24px; justify-content: flex-end; }
     .summit-hero-home .summit-hero-copy { display: flex; flex-direction: column; justify-content: flex-end; }
     .summit-hero-home .summit-hero-visual { display: contents; }
     .summit-hero-home .summit-hero-media { position: absolute; inset: 0; z-index: -1; aspect-ratio: auto; border-radius: 0; }
-    .summit-hero-home .summit-hero-shade { display: block; background: linear-gradient(180deg, rgb(5 9 14 / 12%) 0%, rgb(5 9 14 / 58%) 14%, rgb(5 9 14 / 72%) 38%, rgb(5 9 14 / 88%) 72%, rgb(5 9 14 / 94%) 100%); }
+    .summit-hero-home .summit-hero-shade { display: block; background: linear-gradient(180deg, rgb(5 9 14 / 8%) 0%, rgb(5 9 14 / 12%) 16%, rgb(5 9 14 / 68%) 28%, rgb(5 9 14 / 88%) 62%, rgb(5 9 14 / 94%) 100%); }
     .summit-hero-home h1 { margin: 0; }
     .summit-hero-home .hero-video-toggle { right: 12px; top: 12px; bottom: auto; width: 44px; height: 44px; padding: 12px; }
     .summit-hero-home [data-video-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -117,10 +117,10 @@ const intro = 'Bring your startup into the venture community. Connect with inves
     .summit-hero-home .hero-featured-summit { margin-top: 24px; padding-top: 20px; gap: 20px; border-color: rgb(243 241 236 / 40%); }
     .summit-hero-home .hero-featured-details-with-logo { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .summit-hero-home .hero-featured-logo { width: 10rem; }
-    .summit-hero-home .hero-featured-name { font-size: var(--type-body); line-height: 1.4; margin-bottom: 6px; }
+    .summit-hero-home .hero-featured-name { display: none; }
     .summit-hero-home .hero-featured-facts { line-height: 1.5; }
   }
   @media(max-width: 520px) { .summit-hero-actions .button { flex-basis: 100%; width: 100%; } }
   @media(max-width: 360px) { .summit-hero-content { padding-inline: var(--page-gutter, 20px); } .summit-hero-actions .button { flex-basis: 100%; } }
-  @media(max-width: 360px) { .summit-hero-home .summit-hero-content { padding-inline: 16px; padding-top: 6rem; } .summit-hero-home h1 { font-size: var(--type-section); } }
+  @media(max-width: 360px) { .summit-hero-home .summit-hero-content { padding-inline: 16px; } .summit-hero-home h1 { font-size: var(--type-section); } }
 </style>
