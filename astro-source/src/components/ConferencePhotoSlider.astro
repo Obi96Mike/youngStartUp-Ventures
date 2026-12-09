@@ -39,7 +39,7 @@ const { photos, id = 'ysv-conference-photos' } = Astro.props;
       </ul>
     </div>
   </div>
-  <div class="photo-action"><slot /></div>
+  {Astro.slots.has('default') && <div class="photo-action"><slot /></div>}
 </div>
 
 <script>

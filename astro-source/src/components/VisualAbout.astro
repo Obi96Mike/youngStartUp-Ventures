@@ -16,14 +16,14 @@ import { organisationImpactEvidence } from '../data/organisation-impact';
 
     <div class="impact-metrics"><OrganisationImpactStats animate /></div>
 
-    <ConferencePhotoSlider photos={conferenceGalleryPhotos}>
-      <a class="impact-about-link" href="/about-us/">
-        <span>About us</span>
-        <span class="impact-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
-      </a>
-    </ConferencePhotoSlider>
+    <ConferencePhotoSlider photos={conferenceGalleryPhotos} />
 
     <p class="impact-description" data-home-enter>youngStartup Ventures connects founders with venture capitalists, corporate investors and strategic partners via startup presentations, insights and networking.</p>
+
+    <a class="impact-about-link" href="/about-us/">
+      <span>About us</span>
+      <span class="impact-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+    </a>
   </div>
 </section>
 
@@ -33,7 +33,7 @@ import { organisationImpactEvidence } from '../data/organisation-impact';
 
 <style>
   .about-impact { --impact-ink: #111312; --impact-muted: #4d5456; --impact-line: #afbcd0; --impact-accent: #d70026; --focus: #8e1726; color-scheme: light; color: var(--impact-ink); background: var(--brand-light-gradient, #eef4ff); padding-block: var(--home-compact-space, 80px); }
-  .impact-container { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); grid-template-areas: "heading description" "metrics metrics" "gallery gallery"; align-items: center; column-gap: 48px; width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
+  .impact-container { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); grid-template-areas: "heading description" "metrics metrics" "gallery gallery" "about about"; align-items: center; column-gap: 48px; width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
   .impact-intro { grid-area: heading; min-width: 0; }
   .impact-heading { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 32px; min-width: 0; max-width: none; margin: 0; }
   .impact-years { color: var(--impact-accent); font-size: 8rem; line-height: .95; letter-spacing: -.05em; font-weight: 600; white-space: nowrap; }
@@ -41,7 +41,7 @@ import { organisationImpactEvidence } from '../data/organisation-impact';
   .impact-description { grid-area: description; min-width: 0; max-width: 42ch; margin: 0; justify-self: end; color: var(--impact-muted); font-size: var(--type-body); line-height: 1.65; }
   .impact-metrics { grid-area: metrics; min-width: 0; margin-top: clamp(48px, 5vw, 80px); }
   .impact-container > :global(.conference-gallery) { grid-area: gallery; }
-  .impact-about-link { display: inline-flex; align-items: center; gap: 20px; min-height: 56px; color: var(--impact-ink); font-size: var(--type-body); font-weight: 600; text-decoration: none; }
+  .impact-about-link { grid-area: about; justify-self: end; display: inline-flex; align-items: center; gap: 20px; min-height: 56px; margin-top: 18px; color: var(--impact-ink); font-size: var(--type-body); font-weight: 600; text-decoration: none; }
   .impact-about-link > span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
   .impact-link-icon { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid #89918c; border-radius: 50%; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease; }
   .impact-about-link:focus-visible { outline-color: var(--focus); }
@@ -51,12 +51,13 @@ import { organisationImpactEvidence } from '../data/organisation-impact';
     .impact-years { font-size: 10rem; }
   }
   @media (max-width: 1200px) {
-    .impact-container { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "description" "metrics" "gallery"; }
+    .impact-container { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "description" "metrics" "gallery" "about"; }
     .impact-description { max-width: 65ch; margin-top: 32px; justify-self: start; }
   }
   @media (max-width: 700px) {
-    .impact-container { grid-template-areas: "heading" "metrics" "gallery" "description"; }
+    .impact-container { grid-template-areas: "heading" "metrics" "gallery" "description" "about"; }
     .impact-description { margin-top: 24px; }
+    .impact-about-link { justify-self: start; margin-top: 16px; }
     .impact-heading { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .impact-years { font-size: 6rem; }
     .impact-heading-text { max-width: 21ch; font-size: var(--type-section); }
