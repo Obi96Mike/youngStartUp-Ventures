@@ -1,0 +1,41 @@
+{
+  "recordId": "ysv-t-fiercely-linkedin-nyvs26",
+  "displayName": "Cindy Ball",
+  "personId": "cindy-ball",
+  "organisation": "Fiercely",
+  "userAuthorizedCardAttribution": true,
+  "userConfirmedProfileUrl": "https://www.linkedin.com/in/cindyball1/",
+  "scope": "Portrait and displayed identity explicitly requested by the user. Original company-authored LinkedIn testimonial post remains unchanged in the native popup.",
+  "asset": "/images/testimonials/cindy-ball.jpg",
+  "sourcePage": "https://www.microsoft.com/en-us/research/project/the-seattle-gigapixel-art-zoom/?lang=ko-kr",
+  "sourceImage": "https://www.microsoft.com/en-us/research/wp-content/uploads/2017/12/CindyBall.jpg",
+  "publisher": "Microsoft Research",
+  "httpStatus": 200,
+  "mimeType": "image/jpeg",
+  "width": 360,
+  "height": 360,
+  "bytes": 26736,
+  "sha256": "a42aa93b45bd1266d64b987d81f0464aa2e104ea2d9d9cbab149b4eef7d5b968",
+  "sourceBytesUnchanged": true,
+  "visuallyInspected": true,
+  "recommendedObjectPosition": "50% 30%",
+  "identityEvidence": [
+    {
+      "url": "https://www.microsoft.com/en-us/research/project/the-seattle-gigapixel-art-zoom/?lang=ko-kr",
+      "evidence": "The People section publishes this exact image with alt text Portrait of Cindy Ball beside her name and a link to https://www.linkedin.com/in/cindyball1/, exactly matching the user-confirmed profile. Historical role on this page: Program Manager, Oculus VR."
+    },
+    {
+      "url": "https://www.iferp.in/ai/keynote-speakers.php",
+      "evidence": "Named speaker card for Ms. Cindy Ball, Co-Founder, Fierce Inc, United States, includes the same portrait with a white background at https://www.iferp.in/ai/img/ai-ses-spk-9.jpg. Biography covers Microsoft and Meta XR experience, corroborating continuity of professional identity."
+    },
+    {
+      "url": "https://fiercely.shop/about-us",
+      "evidence": "Public search index of the company About page identifies Cindy Ball as CoFounder, CEO, with prior Microsoft and Meta experience. Ordinary direct fetch returned HTTP 403; no attempt to bypass it."
+    }
+  ],
+  "accessNotes": [
+    "Direct LinkedIn profile returned HTTP 999. The portrait was obtained from the publicly accessible Microsoft Research publication that links to the exact user-confirmed LinkedIn identity, without bypassing LinkedIn access controls.",
+    "The downloaded portrait is historical and is not claimed to be the current LinkedIn profile image."
+  ],
+  "verificationDate": "2026-12-09"
+}

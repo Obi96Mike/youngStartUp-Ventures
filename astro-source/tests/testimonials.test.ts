@@ -55,8 +55,9 @@ test('seed preserves the 13 original attributions with three added YSV accounts,
   assert.deepEqual(linkedInStories.map(record => record.id).sort(), [...linkedInRecordIds].sort());
   assert.ok(linkedInStories.every(record => record.experienceEventId === 'nyvs26' && record.experienceDate === null));
   const companyPost = linkedInStories.find(record => record.id === 'ysv-t-fiercely-linkedin-nyvs26');
-  assert.equal(companyPost?.displayName, 'Fiercely');
-  assert.equal(companyPost?.personId, 'fiercely-company');
+  assert.equal(companyPost?.displayName, 'Cindy Ball');
+  assert.equal(companyPost?.personId, 'cindy-ball');
+  assert.equal(companyPost?.organisationAsPublished, 'Fiercely');
 });
 
 test('YSV testimonials retain verified source words and social excerpts keep their source links', () => {

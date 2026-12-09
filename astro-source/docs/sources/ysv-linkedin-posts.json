@@ -154,8 +154,8 @@
         "altered": false,
         "alt": "A Fiercely presenter beside the New York Venture Summit lectern dated November 18 and 19, 2026"
       },
-      "portraitNote": "Use the verified company logo for attribution. The photograph is the authentic post image; do not assign an individual name solely from appearance or the contact email in the post.",
-      "attributionNote": "Retain the original author for reposts. Fiercely is a company attribution, not a named individual testimonial.",
+      "portraitNote": "The card now uses Cindy Ball’s verified individual portrait following the site owner’s explicit identification; the original company logo remains archived as source evidence.",
+      "attributionNote": "The original post is published by Fiercely. On 2026-12-10 the site owner explicitly confirmed Cindy Ball as the individual to display on the card, with Fiercely as the company. The popup retains the original company post and its native publisher attribution.",
       "recommendedActionLabel": "Read on LinkedIn",
       "sourceAccessLimitations": "Web-search open could not retrieve the link, but an ordinary public HTTP GET returned the visible post and metadata. LinkedIn may change public availability and requires sign-in for some interactions.",
       "resolvedShareUrl": "https://www.linkedin.com/posts/fiercely-virtualtryon-fashiontech-share-7529222274936291328-N5Z8/",
@@ -178,6 +178,15 @@
         "httpStatus": 200,
         "originalPost": true,
         "evidence": "Original post URN extracted from the public source HTML. The unauthenticated embed response contains the matching original author, post and images; CSP frame-ancestors permits embedding. Full post text stays within the native iframe."
+      },
+      "userConfirmedDisplayAttribution": {
+        "displayName": "Cindy Ball",
+        "organisation": "Fiercely",
+        "profileUrl": "https://www.linkedin.com/in/cindyball1/",
+        "confirmedAt": "2026-12-10",
+        "confirmationSource": "User instruction in this project conversation",
+        "portraitProvenance": "docs/sources/testimonial-cindy-ball-portrait.json",
+        "originalPublisherPreserved": true
       }
     }
   ]

@@ -753,8 +753,8 @@
     {
       "id": "ysv-t-fiercely-linkedin-nyvs26",
       "contentType": "testimonial",
-      "personId": "fiercely-company",
-      "displayName": "Fiercely",
+      "personId": "cindy-ball",
+      "displayName": "Cindy Ball",
       "organisationAsPublished": "Fiercely",
       "roleAsPublished": null,
       "hook": "From building to the big stage.",
@@ -767,7 +767,7 @@
       "sourceCheckedAt": "2026-12-09",
       "experienceEventId": "nyvs26",
       "experienceDate": null,
-      "contextNote": "Company update from the New York Venture Summit 2026.",
+      "contextNote": "Fiercely company update from the New York Venture Summit 2026. The site owner confirmed Cindy Ball as the person to display for this account.",
       "audiences": [
         "startups"
       ],
@@ -782,14 +782,14 @@
       "featuredPriority": 130,
       "status": "published",
       "reuseBasis": "organiser-approved-submission",
-      "permissionRecord": "The user supplied and authorized this LinkedIn source for the website in this conversation on 2026-12-09. No separate participant release is recorded.",
-      "reviewedAt": "2026-12-09",
+      "permissionRecord": "The user supplied and authorized the LinkedIn source on 2026-12-09, and explicitly requested Cindy Ball’s face and name with Fiercely as the company on 2026-12-10, providing https://www.linkedin.com/in/cindyball1/. No separate participant release is recorded.",
+      "reviewedAt": "2026-12-10",
       "media": {
         "portrait": {
-          "src": "/images/testimonials/fiercely-linkedin-logo.jpg",
-          "alt": "Fiercely company logo",
-          "width": 100,
-          "height": 100
+          "src": "/images/testimonials/cindy-ball.jpg",
+          "alt": "Cindy Ball",
+          "width": 360,
+          "height": 360
         },
         "video": null,
         "external": {
