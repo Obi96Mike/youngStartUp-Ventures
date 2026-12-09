@@ -34,7 +34,7 @@ const benefits = [
 
   <PastKeynoteSpeakers />
 
-  <section class="brand-section why-attend-section brand-light" id="why-attend" aria-labelledby="why-attend-heading">
+  <section class="brand-section why-attend-section" id="why-attend" aria-labelledby="why-attend-heading">
     <div class="brand-container">
       <div class="brand-section-head" data-home-enter><h2 id="why-attend-heading">Why attend a Venture Summit?</h2><p>Meet the venture community, raise your startup’s profile and learn from investor perspectives.</p></div>
       <div class="benefits-layout" id="meetings">
@@ -122,6 +122,7 @@ const benefits = [
   .brand-section.brand-light .text-link:hover { color: #8e1726; }
   .brand-light :global(:focus-visible) { outline-color: #8e1726; }
 
+  .why-attend-section { --brand-muted: #c5c9cb; --brand-line: #35383c; color-scheme: dark; color: #f3f1ec; background: #101113; border-block: 1px solid #292c30; }
   .benefits-layout { display: grid; grid-template-columns: 1.05fr 1fr; gap: var(--home-column-gap, clamp(36px, 7vw, 110px)); align-items: start; }
   .benefits-photo img { aspect-ratio: .92; max-height: 40rem; object-position: 54% center; }
   .benefits-list { border-top: 1px solid var(--brand-line); }
@@ -147,8 +148,8 @@ const benefits = [
   .investors-section :global(.person-profile-card) { background-color: #1c2024; background-image: var(--brand-card-gradient); border-color: #3c4247; border-radius: 2px; }
   .investors-section :global(.person-portrait) { background: #282d33; border-color: #3c4247; border-radius: 1px 1px 0 0; }
   .investor-proof-note { max-width: 920px; margin: 24px 0 0; }
-  .brand-testimonials { --text: #fff; --muted: #d2bbc3; --soft: #dec6ce; --line: #663041; --accent: #ff9ab0; background: radial-gradient(ellipse at 100% 5%, rgb(176 16 53 / 43%), transparent 65%), linear-gradient(115deg, #090b10 0%, #1c0b13 46%, #510e23 100%); color: #fff; }
-  .brand-testimonials :global(.testimonials-section) { border-color: #672539; padding-block: var(--home-section-space, 88px); }
+  .brand-testimonials { background: var(--brand-light-gradient); color: #111312; }
+  .brand-testimonials :global(.testimonials-section) { border-color: #c5d2e6; padding-block: var(--home-section-space, 88px); }
   .brand-testimonials :global(.container) { max-width: var(--page-shell-max, 1440px); padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
 
   .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--home-column-gap, clamp(40px, 7vw, 100px)); }

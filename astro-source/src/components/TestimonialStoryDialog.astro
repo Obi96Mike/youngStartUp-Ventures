@@ -45,7 +45,7 @@ const isCompanyProfile = record.displayName === record.organisationAsPublished &
 </dialog>
 
 <style>
-  .story-dialog { width: min(960px, calc(100vw - 40px)); max-width: none; max-height: calc(100dvh - 40px); margin: auto; padding: 0; border: 1px solid #6f394b; border-radius: 16px; color: #fff; background: #100d12; box-shadow: 0 25px 100px #0009; overflow: auto; overscroll-behavior: contain; }
+  .story-dialog { --bg: #100d12; --surface: #140e15; --text: #fff; --soft: #e9d4de; --muted: #cbbcc6; --line: #4a303b; --focus: #f4ce7d; color-scheme: dark; width: min(960px, calc(100vw - 40px)); max-width: none; max-height: calc(100dvh - 40px); margin: auto; padding: 0; border: 1px solid #6f394b; border-radius: 16px; color: #fff; background: #100d12; box-shadow: 0 25px 100px #0009; overflow: auto; overscroll-behavior: contain; }
   .story-dialog::backdrop { background: rgb(3 3 8 / 88%); backdrop-filter: blur(10px); }
   .story-topbar { position: sticky; z-index: 5; top: 0; display: flex; justify-content: flex-end; padding: 10px 16px; background: #140e15; border-bottom: 1px solid #4c323c; }
   .story-shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); position: relative; min-height: min(580px, calc(100dvh - 106px)); }
