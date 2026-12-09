@@ -10,11 +10,11 @@ Checked excerpts use quotation semantics. Editorial summaries remain unquoted an
 
 | Card type | Visible content | Activation |
 | --- | --- | --- |
-| Ordinary YSV text account | Full direct testimonial, then circular portrait/initials, name and company within one card | Noninteractive article; no text dialog or implied click target |
-| External social account | The same full-text and attribution layout | Native link directly to the reviewed original post in a new tab |
-| YouTube or local video | Clickable poster, then circular profile/initials, name and company within one card | Native link directly to the original video or local media file in a new tab |
+| Ordinary YSV text account | Full direct testimonial, then circular portrait/initials, name and company within one card | Noninteractive article; all text is already visible |
+| External social account | The same full-text and attribution layout | Accessible on-site popup containing the stored original post image, verified excerpt and profile |
+| YouTube or local video | Clickable poster, then circular profile/initials, name and company within one card | On-site dialog with an embedded YouTube or native video player |
 
-Provider names and logos do not label the card fronts. Linked cards have accessible names identifying the original destination and the new tab. There are no intermediate story dialogs, inline players, provider widgets, social SDKs or automatic video playback. Video links take visitors to the actual source player; they do not expand the card or change the slider's height. No visible play icon, “Watch” or “Read” caption appears on these cards.
+Provider names and logos do not label card fronts. Social and video cards have an overlay button with an accessible popup name; card activation never navigates away. LinkedIn content uses the previously verified local post image, exact excerpt and attribution, without a LinkedIn login wall or remote social SDK. It is a local presentation of that source content, not a claim to display every live comment or the complete post. YouTube loads its privacy-enhanced iframe only after the visitor opens the video. Closing, navigating away from or hiding the player unloads/stops it. Escape, the Close button and the backdrop dismiss the dialog; focus returns to the originating card. Previous/Next story controls stay within eligible popup stories. There is no external-navigation call to action in the viewer.
 
 A video's stored editorial summary and source metadata remain in the feed, but its card shows the poster and attribution only. The current video is a working **Video template**, using organiser footage. The user explicitly authorized the fictional **Alex Morgan, Founder & CEO, Northstar AI** profile stored separately in `sampleProfile`. Both **Video template** and **Sample profile** remain visible. No personal quote is attributed to that identity, and the actual event title, publisher and video metadata remain unchanged.
 
@@ -22,7 +22,7 @@ The directory reuses the same card structure in a responsive grid and retains se
 
 ## Slider order and automatic movement
 
-The homepage accepts up to **24 records**, including accounts without a portrait. All 20 current records are eligible: the original 13 YSV text accounts, three added YSV accounts, the three supplied social accounts, then the video template. The video has priority **1000**, so it stays last. Lower priority values sort first within the collection.
+The homepage accepts up to **24 records**, including accounts without a portrait. All 20 current records are eligible. The homepage leads with verified accounts about founder fundraising, investor meetings and investment connections. Broader investor/community accounts follow; the video template stays last. The video has priority **1000**, so it stays last. Lower priority values sort first within the collection.
 
 The slider moves continuously at **8 pixels per second**, more slowly than the VC logo rows. There is no Play/Pause button. Previous and Next controls and native swiping remain available. Hover and keyboard focus pause movement; touch or manual navigation gives a 20-second reading pause. Escape stops movement persistently, and Enter on the slider allows it to resume after focus leaves. It also pauses offscreen, in a hidden tab and with a reduced-motion preference. At either end the row rests for four seconds, then reverses gently without duplicated interactive cards. The full-width section heading appears above the row.
 
@@ -88,10 +88,10 @@ The user supplied [this YouTube Short](https://www.youtube.com/shorts/PM2013qxtw
 | Publisher | Youngstartup Ventures Inc, through [the youngStartup channel](https://www.youtube.com/@youngStartup) |
 | Duration | 57 seconds |
 | Video layout | Portrait, 9:16; observed renditions include 1080 × 1920 and a 405 × 720 embed |
-| Provider metadata | The fetched player response reported `status: 'OK'` and `playableInEmbed: true`; the current card links directly to YouTube |
+| Provider metadata | The fetched player response reported `status: 'OK'` and `playableInEmbed: true`; the current card opens an embedded YouTube player in an on-site dialog |
 | Captions | Official player response listed English auto-generated captions, `kind: 'asr'` |
 | Transcript | No verified transcript text; the timed-text response was empty |
 | Local poster | `/images/testimonials/vsw26-youtube-short.jpg`; unchanged JPEG, 1280 × 720, 44,053 bytes |
 | Treatment | Labelled Video template / Sample profile using organiser footage; no real person is identified as its testimonial speaker |
 
-The thumbnail contains a portrait montage inside a wider frame; the video itself is portrait. The record is homepage-only at priority **1000**. Its stored summary and **Your next connection starts here.** editorial hook remain metadata; the card displays a clickable poster and visibly labelled illustrative profile without a play overlay.
+The thumbnail contains a portrait montage inside a wider frame; the video itself is portrait. The record is homepage-only at priority **1000**. Its stored summary and **Your next connection starts here.** editorial hook remain metadata; the card displays a clickable poster and visibly labelled illustrative profile without a play overlay. Clicking opens the on-site video dialog.

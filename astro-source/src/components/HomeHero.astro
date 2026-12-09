@@ -15,7 +15,7 @@ const intro = 'Bring your startup into the venture community. Connect with inves
       <div class="summit-hero-visual">
         <div class="summit-hero-media" aria-hidden="true">
           <img class="summit-hero-poster" src="/images/startups-banner-desktop-B1huye5A.webp" alt="" width="1800" height="691" fetchpriority="high" decoding="async" />
-          <video id="summit-hero-video" class="summit-hero-video" muted loop playsinline preload="none" tabindex="-1" data-hero-video data-desktop="/media/ysv-hero-desktop.mp4" data-mobile={event ? '/media/ysv-hero-mobile.mp4' : '/media/ysv-hero-desktop.mp4'}></video>
+          <video id="summit-hero-video" class="summit-hero-video" muted loop playsinline preload="none" tabindex="-1" data-hero-video data-desktop="/media/ysv-hero-desktop.mp4" data-mobile="/media/ysv-hero-mobile.mp4"></video>
         </div>
         <div class="summit-hero-shade" aria-hidden="true"></div>
         <button class="hero-video-toggle" type="button" data-hero-toggle aria-controls="summit-hero-video" aria-label="Pause video" hidden>
@@ -103,15 +103,24 @@ const intro = 'Bring your startup into the venture community. Connect with inves
     .summit-hero h1 { max-width: none; line-height: 1.08; text-wrap: balance; }
     .summit-hero h1 span { display: inline; }
     .summit-hero-intro { max-width: 36ch; font-size: var(--type-body); line-height: 1.6; }
-    .summit-hero-home { min-height: 0; }
-    .summit-hero-home .summit-hero-content { padding-block: 2rem 2.5rem; }
-    .summit-hero-home .summit-hero-visual { position: relative; display: block; margin-top: 1.5rem; }
-    .summit-hero-home .summit-hero-media { position: relative; inset: auto; z-index: auto; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; }
-    .summit-hero-home .summit-hero-shade { display: none; }
-    .summit-hero-home .hero-video-toggle { right: 10px; bottom: 10px; width: 44px; height: 44px; padding: 12px; }
+    .summit-hero-home { min-height: 0; max-width: 560px; margin: 12px auto 24px; width: calc(100% - 24px); border-radius: 16px; }
+    .summit-hero-home .summit-hero-content { min-height: 44rem; padding: 7.5rem 20px 24px; }
+    .summit-hero-home .summit-hero-copy { display: flex; flex-direction: column; justify-content: flex-end; }
+    .summit-hero-home .summit-hero-visual { display: contents; }
+    .summit-hero-home .summit-hero-media { position: absolute; inset: 0; z-index: -1; aspect-ratio: auto; border-radius: 0; }
+    .summit-hero-home .summit-hero-shade { display: block; background: linear-gradient(180deg, rgb(5 9 14 / 12%) 0%, rgb(5 9 14 / 58%) 14%, rgb(5 9 14 / 72%) 38%, rgb(5 9 14 / 88%) 72%, rgb(5 9 14 / 94%) 100%); }
+    .summit-hero-home h1 { margin: 0; }
+    .summit-hero-home .hero-video-toggle { right: 12px; top: 12px; bottom: auto; width: 44px; height: 44px; padding: 12px; }
     .summit-hero-home [data-video-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .summit-hero-home .summit-hero-actions { margin-top: 1.5rem; }
+    .summit-hero-home .summit-hero-actions { margin-top: 24px; gap: 12px; }
+    .summit-hero-home .summit-hero-actions .button { min-height: 48px; padding-block: 11px; }
+    .summit-hero-home .hero-featured-summit { margin-top: 24px; padding-top: 20px; gap: 20px; border-color: rgb(243 241 236 / 40%); }
+    .summit-hero-home .hero-featured-details-with-logo { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .summit-hero-home .hero-featured-logo { width: 10rem; }
+    .summit-hero-home .hero-featured-name { font-size: var(--type-body); line-height: 1.4; margin-bottom: 6px; }
+    .summit-hero-home .hero-featured-facts { line-height: 1.5; }
   }
   @media(max-width: 520px) { .summit-hero-actions .button { flex-basis: 100%; width: 100%; } }
   @media(max-width: 360px) { .summit-hero-content { padding-inline: var(--page-gutter, 20px); } .summit-hero-actions .button { flex-basis: 100%; } }
+  @media(max-width: 360px) { .summit-hero-home .summit-hero-content { padding-inline: 16px; padding-top: 6rem; } .summit-hero-home h1 { font-size: var(--type-section); } }
 </style>

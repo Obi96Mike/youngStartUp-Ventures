@@ -48,6 +48,8 @@ interface StoryEffects<Story, Trigger> {
   restoreFocus: (trigger: Trigger) => void;
 }
 
+type StoryTrigger = HTMLButtonElement | HTMLAnchorElement;
+
 /** Keeps the original reel as the return target throughout story navigation. */
 export function createTestimonialStorySession<Story extends object, Trigger extends object>(effects: StoryEffects<Story, Trigger>) {
   let current: Story | undefined;
@@ -100,14 +102,14 @@ export function initialiseTestimonialMedia(root: Document): () => void {
 
   const isPlainActivation = (event: MouseEvent) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
   const collectionOf = (element: Element) => element.closest<HTMLElement>('[data-testimonial-collection]');
-  const storyFor = (trigger: HTMLAnchorElement): HTMLDialogElement | null => {
+  const storyFor = (trigger: StoryTrigger): HTMLDialogElement | null => {
     const dialog = root.getElementById(trigger.dataset.storyOpen || '');
     return dialog instanceof HTMLDialogElement && dialog.matches('[data-testimonial-story]') && collectionOf(dialog) === collectionOf(trigger) ? dialog : null;
   };
   const visibleStories = (dialog: HTMLDialogElement) => {
     const collection = collectionOf(dialog);
     const seen = new Set<string>();
-    return Array.from(collection?.querySelectorAll<HTMLAnchorElement>('[data-story-open]') || []).flatMap(trigger => {
+    return Array.from(collection?.querySelectorAll<StoryTrigger>('button[data-story-open], a[data-story-open]') || []).flatMap(trigger => {
       // Offscreen reels remain eligible. Only filtering/display suppression
       // excludes them; a modal's native inert background must not exclude them.
       if (collectionOf(trigger) !== collection || trigger.closest('[hidden]') || !trigger.getClientRects().length) return [];
@@ -136,8 +138,14 @@ export function initialiseTestimonialMedia(root: Document): () => void {
       player.replaceChildren();
       player.hidden = true;
     }
-    const poster = container.querySelector<HTMLAnchorElement>('[data-story-play]');
-    if (poster) poster.hidden = false;
+    const poster = container.querySelector<HTMLButtonElement>('[data-story-play]');
+    if (poster) {
+      poster.hidden = false;
+      poster.removeAttribute('aria-describedby');
+    }
+    container.removeAttribute('aria-busy');
+    const status = container.querySelector<HTMLElement>('[data-story-player-status]');
+    if (status) status.hidden = true;
   };
   const stopStory = (dialog: HTMLDialogElement) => {
     playback.stopWithin(owner => owner instanceof Node && dialog.contains(owner));
@@ -146,7 +154,7 @@ export function initialiseTestimonialMedia(root: Document): () => void {
   };
   const startYouTube = (container: HTMLElement, focusPlayer = false): boolean => {
     const player = container.querySelector<HTMLElement>('[data-story-player]');
-    const poster = container.querySelector<HTMLAnchorElement>('[data-story-play]');
+    const poster = container.querySelector<HTMLButtonElement>('[data-story-play]');
     const src = getYouTubeEmbedUrl(container.dataset.youtubeId);
     if (!player || !poster || !src || root.hidden) return false;
     if (player.querySelector('iframe')) return true;
@@ -159,6 +167,22 @@ export function initialiseTestimonialMedia(root: Document): () => void {
     iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     iframe.allowFullscreen = true;
+    container.setAttribute('aria-busy', 'true');
+    iframe.addEventListener('load', () => {
+      if (player.contains(iframe)) container.removeAttribute('aria-busy');
+    }, { once: true });
+    iframe.addEventListener('error', () => {
+      if (!player.contains(iframe)) return;
+      playback.stop(container);
+      const status = container.querySelector<HTMLElement>('[data-story-player-status]');
+      if (status) {
+        status.hidden = false;
+        poster.setAttribute('aria-describedby', status.id);
+      }
+    }, { once: true });
+    const status = container.querySelector<HTMLElement>('[data-story-player-status]');
+    if (status) status.hidden = true;
+    poster.removeAttribute('aria-describedby');
     player.replaceChildren(iframe);
     poster.hidden = true;
     player.hidden = false;
@@ -181,7 +205,7 @@ export function initialiseTestimonialMedia(root: Document): () => void {
       catch { playback.release(video); }
     }
   };
-  const session = createTestimonialStorySession<HTMLDialogElement, HTMLAnchorElement>({
+  const session = createTestimonialStorySession<HTMLDialogElement, StoryTrigger>({
     show(dialog) {
       if (!dialog.isConnected || typeof dialog.showModal !== 'function') return false;
       try { dialog.showModal(); }
@@ -204,7 +228,7 @@ export function initialiseTestimonialMedia(root: Document): () => void {
 
   root.addEventListener('click', event => {
     if (event.defaultPrevented || !(event.target instanceof Element) || !isPlainActivation(event)) return;
-    const trigger = event.target.closest<HTMLAnchorElement>('[data-story-open]');
+    const trigger = event.target.closest<StoryTrigger>('button[data-story-open], a[data-story-open]');
     if (trigger) {
       const dialog = storyFor(trigger);
       if (dialog && session.open(dialog, trigger)) event.preventDefault();
@@ -226,7 +250,7 @@ export function initialiseTestimonialMedia(root: Document): () => void {
       if (target) session.navigate(target.dialog);
       return;
     }
-    const poster = event.target.closest<HTMLAnchorElement>('[data-story-play]');
+    const poster = event.target.closest<HTMLButtonElement>('[data-story-play]');
     const youtube = poster?.closest<HTMLElement>('[data-story-youtube]');
     if (youtube && startYouTube(youtube, true)) {
       event.preventDefault();

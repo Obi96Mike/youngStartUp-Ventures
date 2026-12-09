@@ -1,6 +1,7 @@
 ---
 import rawFeed from '../data/testimonials.json';
 import TestimonialReel from './TestimonialReel.astro';
+import TestimonialStoryDialog from './TestimonialStoryDialog.astro';
 import {
   audienceLabels, themeLabels, publishedTestimonials, selectTestimonials,
   testimonialSearchEntry, validateTestimonialFeed,
@@ -114,10 +115,15 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
           data-testimonials-themes={directory ? search.themes.join(' ') : undefined}
           data-testimonials-source={directory ? search.collection : undefined}
         >
-          <TestimonialReel record={record} source={source} />
+          <TestimonialReel record={record} source={source} dialogId={record.media.external || record.media.video ? `${id}-story-${record.id}` : undefined} />
         </li>;
       })}
     </ul>
+
+    {records.filter(record => record.media.external || record.media.video).map(record => {
+      const source = feed.sourceCollections.find(item => item.id === record.sourcePageEventId)!;
+      return <TestimonialStoryDialog record={record} source={source} dialogId={`${id}-story-${record.id}`} />;
+    })}
 
     {canCarousel && <div class="testimonials-toolbar">
       <div class="testimonial-carousel-controls" data-carousel-controls hidden>
@@ -138,6 +144,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
 
 <script>
   import '../scripts/testimonial-carousel';
+  import '../scripts/testimonial-media';
 </script>
 
 <style>

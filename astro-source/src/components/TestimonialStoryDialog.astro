@@ -4,31 +4,40 @@ import type { Testimonial, TestimonialCollection } from '../lib/testimonials';
 interface Props { record: Testimonial; source: TestimonialCollection; dialogId: string; }
 const { record, source, dialogId } = Astro.props;
 const story = testimonialPresentation(record, source);
+const portrait = record.media.portrait;
+const isCompanyProfile = record.displayName === record.organisationAsPublished && !story.sample;
 ---
 <dialog id={dialogId} class:list={['story-dialog', { 'story-dialog--portrait': story.youtube?.format === 'portrait', 'story-dialog--no-media': !story.poster && !story.hasVideo }]} data-testimonial-story data-testimonial-media data-story-name={story.name} aria-labelledby={`${dialogId}-title`}>
+  <div class="story-topbar">
+    <button type="button" class="story-close" data-story-close aria-label="Close testimonial"><span aria-hidden="true">×</span><span>Close</span></button>
+  </div>
   <div class="story-shell">
-    <button type="button" class="story-close" data-story-close aria-label="Close story"><span aria-hidden="true">×</span><span>Close</span></button>
     {story.hasVideo ? <div class="story-media story-media--video">
       {story.youtube ? <div class="story-youtube" data-story-youtube data-youtube-id={story.youtube.videoId} data-video-title={`${story.name}${story.sample ? ' — sample profile' : ''}: ${story.hook}`}>
         <div class="story-player" data-story-player hidden></div>
-        <a class="story-player-poster" data-story-play href={story.sourceUrl} aria-label="Play this video"><img src={story.youtube.poster} alt="" width="1280" height="720" loading="lazy"/><span>Play video</span></a>
+        <button type="button" class="story-player-poster" data-story-play aria-label="Play video in this testimonial"><img src={story.youtube.poster} alt="" width="1280" height="720" loading="lazy"/><span>Play video</span></button>
+        <p id={`${dialogId}-player-status`} class="story-player-status" data-story-player-status role="status" hidden>The video could not load. Select Play video to try again.</p>
       </div> : story.native && <video data-story-native controls playsinline preload="none" poster={story.native.poster ?? undefined} aria-label={`${story.name}’s story`}>
         <source src={story.native.src} type={story.native.src.endsWith('.webm') ? 'video/webm' : 'video/mp4'} />
         <track kind="captions" src={story.native.captionsSrc} srclang={story.native.captionLanguage} label={story.native.captionLabel} default />
-        <a href={story.native.src}>Download the video</a>
+        Your browser does not support this video.
       </video>}
     </div> : story.poster && <div class="story-media story-media--photo"><img src={story.poster} alt={record.media.portrait && !story.social ? story.name : `Image from the original ${story.provider} story`} loading="lazy" decoding="async" width="720" height="1280" /></div>}
     <div class="story-detail">
       {story.sample && <p class="story-provider">Sample profile · Video template</p>}
-      <h3 id={`${dialogId}-title`}>{story.name}</h3>
       <div class="story-identity">
-        <span>{story.company}</span>
-        {story.role && <span class="story-role">{story.role}</span>}
+        <span class:list={['story-avatar', { 'story-avatar--company': isCompanyProfile }]} aria-hidden="true">
+          {portrait ? <img src={portrait.src} alt="" width={portrait.width} height={portrait.height} loading="lazy" decoding="async" /> : <span>{story.initials}</span>}
+        </span>
+        <div class="story-person">
+          <h3 id={`${dialogId}-title`}>{story.name}</h3>
+          <p class="story-company">{story.company}</p>
+          {story.role && <p class="story-role">{story.role}</p>}
+        </div>
       </div>
       {record.text.kind === 'excerpt' ? <blockquote cite={story.sourceUrl}><p>“{record.text.body}”</p></blockquote> : <p class="story-summary">{record.text.body}</p>}
       {story.sample && <p class="story-context">Illustrative name and company for the video layout. The clip is supplied event footage.</p>}
       {!story.sample && record.contextNote && <p class="story-context">{record.contextNote}</p>}
-      <a class="story-source-link" href={story.sourceUrl} target="_blank" rel="noopener noreferrer">{story.youtube ? 'Open on YouTube' : story.social ? `Read the full post on ${story.provider}` : 'Read the original testimonial'}<span class="sr-only"> (opens in a new tab)</span></a>
       {story.transcript && <details class="story-transcript"><summary>Read the transcript</summary><p>{story.transcript}</p></details>}
       <div class="story-navigation"><button type="button" data-story-previous>Previous story</button><button type="button" data-story-next>Next story</button></div>
     </div>
@@ -36,33 +45,40 @@ const story = testimonialPresentation(record, source);
 </dialog>
 
 <style>
-  .story-dialog { width: min(960px, calc(100vw - 40px)); max-width: none; max-height: calc(100dvh - 40px); margin: auto; padding: 0; border: 1px solid #4c323c; border-radius: 18px; color: #fff; background: #100d12; box-shadow: 0 25px 100px #0009; overflow: auto; overscroll-behavior: contain; }
+  .story-dialog { width: min(960px, calc(100vw - 40px)); max-width: none; max-height: calc(100dvh - 40px); margin: auto; padding: 0; border: 1px solid #6f394b; border-radius: 16px; color: #fff; background: #100d12; box-shadow: 0 25px 100px #0009; overflow: auto; overscroll-behavior: contain; }
   .story-dialog::backdrop { background: rgb(3 3 8 / 88%); backdrop-filter: blur(10px); }
-  .story-shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); position: relative; min-height: min(680px, calc(100dvh - 42px)); }
-  .story-close { display: flex; align-items: center; justify-content: center; gap: 9px; position: absolute; z-index: 5; right: 16px; top: 16px; min-height: 44px; padding: 8px 14px; border: 1px solid #fff5; background: #130d17e8; color: white; border-radius: 7px; font-size: var(--type-label); }
+  .story-topbar { position: sticky; z-index: 5; top: 0; display: flex; justify-content: flex-end; padding: 10px 16px; background: #140e15; border-bottom: 1px solid #4c323c; }
+  .story-shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); position: relative; min-height: min(580px, calc(100dvh - 106px)); }
+  .story-close { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 8px 14px; border: 1px solid #fff5; background: #130d17; color: white; border-radius: 5px; font-size: var(--type-label); }
   .story-close > span:first-child { font-size: var(--type-card-title); line-height: 1; }
   .story-close:hover { background: #a01b36; border-color: #df6e87; }
   .story-media { min-width: 0; background: #050609; }
   .story-media--photo { display: grid; align-items: center; padding: 0; }
-  .story-media--photo img { width: 100%; height: 100%; max-height: calc(100dvh - 42px); object-fit: contain; }
+  .story-media--photo img { width: 100%; height: 100%; max-height: calc(100dvh - 106px); object-fit: contain; }
   .story-media--video { display: flex; align-items: center; justify-content: center; }
+  .story-youtube { position: relative; }
   .story-youtube, .story-player, .story-player-poster { width: 100%; height: 100%; min-height: 280px; }
+  .story-dialog--portrait .story-media--video { height: min(680px, calc(100dvh - 106px)); }
   .story-player :global(iframe), .story-media video { display: block; width: 100%; height: 100%; min-height: 280px; border: 0; object-fit: contain; }
-  .story-player-poster { display: block; position: relative; color: white; text-decoration: none; }
-  .story-player-poster img { width: 100%; height: 100%; min-height: 380px; object-fit: contain; }
-  .story-player-poster > span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 15px 24px; background: #c91d41; border-radius: 40px; font-weight: 600; }
-  .story-detail { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 76px 38px 26px; background: radial-gradient(ellipse at 100% 0, #491323, transparent 75%), #140e15; }
+  .story-player-poster { display: block; position: relative; padding: 0; border: 0; color: white; background: #050609; text-align: left; }
+  .story-player-poster img { width: 100%; height: 100%; min-height: 280px; object-fit: contain; }
+  .story-player-poster > span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 14px 24px; background: #c91d41; border-radius: 6px; font-size: var(--type-control); font-weight: 600; white-space: nowrap; }
+  .story-player-status { position: absolute; z-index: 2; inset: auto 16px 16px; padding: 12px 16px; margin: 0; background: #140e15ed; color: #fff; font-size: var(--type-label); line-height: 1.5; }
+  .story-detail { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 36px 32px 26px; background: radial-gradient(ellipse at 100% 0, #491323, transparent 75%), #140e15; }
   .story-provider { margin: 0 0 18px; color: #ffb8c6; font-size: var(--type-meta); font-weight: 600; }
-  .story-detail h3 { font-size: var(--type-title); font-weight: 600; letter-spacing: -.03em; line-height: 1.2; color: #fff; margin: 0 0 8px; }
+  .story-detail h3 { font-size: var(--type-card-title); font-weight: 600; letter-spacing: -.025em; line-height: 1.25; color: #fff; margin: 0 0 6px; text-wrap: initial; }
   .story-detail blockquote { margin: 0 0 28px; border-left: 2px solid #df4969; padding-left: 18px; }
   .story-detail blockquote p, .story-summary { margin: 0; font-size: var(--type-lead); line-height: 1.65; color: #e9e3e7; }
   .story-summary { margin-bottom: 28px; }
-  .story-identity { margin-bottom: 28px; }
-  .story-identity > span { display: block; font-size: var(--type-label); line-height: 1.55; color: #d4cbd2; }
-  .story-identity .story-role { font-size: var(--type-meta); margin-top: 4px; }
-  .story-context { margin: 22px 0 0; font-size: var(--type-meta); line-height: 1.65; color: #bdaeba; }
-  .story-source-link { color: #ffd0d9; font-size: var(--type-label); line-height: 1.5; min-height: 44px; padding-top: 16px; margin-top: 12px; text-underline-offset: 5px; }
-  .story-source-link:hover { color: #fff; }
+  .story-identity { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; width: 100%; }
+  .story-avatar { display: grid; place-items: center; width: 64px; height: 64px; flex: 0 0 64px; overflow: hidden; border: 1px solid #b46b7f; border-radius: 50%; color: #ffe6ec; background: linear-gradient(135deg, #6a2540, #252337); font-size: var(--type-body); font-weight: 600; }
+  .story-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .story-avatar--company { background: #fff; }
+  .story-avatar--company img { object-fit: contain; }
+  .story-person { min-width: 0; overflow-wrap: anywhere; }
+  .story-company { margin: 0; font-size: var(--type-label); line-height: 1.5; color: #e9d4de; }
+  .story-role { margin: 4px 0 0; font-size: var(--type-meta); line-height: 1.5; color: #cbbcc6; }
+  .story-context { margin: 0 0 24px; font-size: var(--type-label); line-height: 1.6; color: #cbbcc6; }
   .story-transcript { width: 100%; margin-top: 16px; font-size: var(--type-label); color: #e9e3e7; }
   .story-transcript summary { min-height: 44px; padding-block: 10px; cursor: pointer; }
   .story-transcript p { white-space: pre-line; font-size: var(--type-body); line-height: 1.65; }
@@ -71,21 +87,21 @@ const story = testimonialPresentation(record, source);
   .story-navigation button:disabled { opacity: .35; cursor: default; }
   .story-navigation button:hover:not(:disabled) { background: #84213b; border-color: #d87c93; }
   .story-dialog--no-media { max-width: 650px; }
-  .story-dialog--no-media .story-shell { grid-template-columns: 1fr; min-height: 480px; }
-  .story-dialog--no-media .story-detail { padding: 76px 48px 30px; }
+  .story-dialog--no-media .story-shell { grid-template-columns: 1fr; min-height: 380px; }
+  .story-dialog--no-media .story-detail { padding: 36px 40px 30px; }
   @media (max-width: 700px) {
     .story-dialog { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); border-radius: 12px; }
     .story-shell { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-    .story-close { position: sticky; grid-row: 1; grid-column: 1; justify-self: end; align-self: start; top: 10px; margin: 10px 10px -54px 0; }
-    .story-media { grid-row: 1; grid-column: 1; }
-    .story-media--photo img { max-height: 58dvh; min-height: 250px; }
-    .story-media--video { min-height: 310px; }
-    .story-youtube, .story-player, .story-player-poster { height: 56.25vw; min-height: 260px; }
-    .story-dialog--portrait .story-youtube, .story-dialog--portrait .story-player, .story-dialog--portrait .story-player-poster { height: min(145vw, 76dvh); }
+    .story-topbar { padding: 8px 12px; }
+    .story-media--photo img { height: auto; max-height: 52dvh; min-height: 0; }
+    .story-media--video { height: max(240px, 56.25vw); min-height: 0; }
+    .story-dialog--portrait .story-media--video { height: min(130vw, 62dvh); min-height: 280px; }
+    .story-youtube, .story-player, .story-player-poster, .story-player :global(iframe), .story-media video { height: 100%; min-height: 0; }
     .story-player-poster img { min-height: 0; }
-    .story-detail, .story-dialog--no-media .story-detail { grid-row: 2; padding: 28px 24px 24px; }
-    .story-dialog--no-media .story-detail { padding-top: 72px; }
-    .story-detail h3 { font-size: var(--type-title); margin-bottom: 8px; }
+    .story-detail, .story-dialog--no-media .story-detail { padding: 24px 20px; }
+    .story-detail h3 { font-size: var(--type-subhead); }
+    .story-avatar { width: 56px; height: 56px; flex-basis: 56px; }
+    .story-identity { gap: 12px; }
     .story-navigation { margin-top: 30px; }
     .story-detail blockquote p, .story-summary { font-size: var(--type-body); }
   }

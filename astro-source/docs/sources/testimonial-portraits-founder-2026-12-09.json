@@ -1,0 +1,320 @@
+{
+  "checkedAt": "2026-12-09",
+  "purpose": "Add authentic named portrait assets and order the existing testimonial carousel around founder outcomes, investor access and financing.",
+  "scope": "Portrait metadata and featuredPriority only. All 20 records and verbatim testimonial bodies preserved.",
+  "summary": {
+    "newVerifiedPortraits": 6,
+    "existingPortraitAssetsPreserved": 6,
+    "personalTestimonialsWithPortraits": 11,
+    "companyLogoProfiles": 1,
+    "personalProfilesRetainingInitials": 7,
+    "videoExamples": 1
+  },
+  "newPortraits": [
+    {
+      "personId": "dennis-kambeitz",
+      "imageUrl": "https://www.ez-robot.com/uploads/1/2/6/9/126941806/published/dennis-headshot-cropped.jpg?1661235476",
+      "resolvedImageUrl": "https://www.ez-robot.com/uploads/1/2/6/9/126941806/published/dennis-headshot-cropped.jpg?1661235476",
+      "httpStatus": 200,
+      "contentType": "image/jpeg",
+      "format": "JPEG",
+      "width": 162,
+      "height": 181,
+      "bytes": 6067,
+      "sha256": "10679481d59b20227283fc128ee62844931935046fd5b383f93df8286d2829a1",
+      "displayName": "Dennis Kambeitz",
+      "organisationAsPublished": "EZ-Robot",
+      "sourcePageUrl": "https://www.ez-robot.com/ez-robot_team.html",
+      "sourceType": "official-company-team",
+      "publicPath": "/images/testimonials/dennis-kambeitz.jpg",
+      "identityEvidence": "The official EZ-Robot team page pairs its dennis-headshot-cropped.jpg image with Dennis Kambeitz - CEO.",
+      "checkedAt": "2026-12-09",
+      "visuallyInspected": true,
+      "sourceBytesUnchanged": true,
+      "localImageEditing": false
+    },
+    {
+      "personId": "dave-kirkpatrick",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/68792d0fdabdcf2fe54bb883/5f753b60-f67b-45d4-93db-10ebd9b5343f/dark-kirkpatrick.png",
+      "resolvedImageUrl": "https://images.squarespace-cdn.com/content/v1/68792d0fdabdcf2fe54bb883/5f753b60-f67b-45d4-93db-10ebd9b5343f/dark-kirkpatrick.png",
+      "httpStatus": 200,
+      "contentType": "image/png",
+      "format": "PNG",
+      "width": 281,
+      "height": 281,
+      "bytes": 128395,
+      "sha256": "c4308e2aa12278c38a2b4a378f5840230feb21d759bcf06e86aee1cd76fb3017",
+      "displayName": "Dave Kirkpatrick",
+      "organisationAsPublished": "SJF Ventures",
+      "sourcePageUrl": "https://sjfinstitute.org/about-us",
+      "sourceType": "official-affiliated-organization-bio",
+      "publicPath": "/images/testimonials/dave-kirkpatrick.png",
+      "identityEvidence": "SJF Institute pairs this image with Dave Kirkpatrick, Managing Director, SJF Ventures, Board Member.",
+      "checkedAt": "2026-12-09",
+      "visuallyInspected": true,
+      "sourceBytesUnchanged": true,
+      "localImageEditing": false
+    },
+    {
+      "personId": "mary-lincoln-campbell",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5424bd95e4b004e2d5991c91/1414886986120-Y6D6P1BO9DBMOHL5YBRL/image-asset.jpeg?format=300w",
+      "resolvedImageUrl": "https://images.squarespace-cdn.com/content/v1/5424bd95e4b004e2d5991c91/1414886986120-Y6D6P1BO9DBMOHL5YBRL/image-asset.jpeg?format=300w",
+      "httpStatus": 200,
+      "contentType": "image/jpeg",
+      "format": "JPEG",
+      "width": 300,
+      "height": 452,
+      "bytes": 55978,
+      "sha256": "b0bc739caa87363b17bc5505e2a6bb12cc69078d62ca732c3a26d5049e588e19",
+      "rendition": "300w responsive image URL published in the source page srcset; fetched bytes preserved without local editing",
+      "displayName": "Mary Lincoln Campbell",
+      "organisationAsPublished": "EDF Ventures",
+      "sourcePageUrl": "https://www.tappanhillventures.com/advisory",
+      "sourceType": "official-investment-firm-advisory-bio",
+      "publicPath": "/images/testimonials/mary-lincoln-campbell.jpg",
+      "identityEvidence": "Tappan Hill Ventures advisory page places this image directly before Mary Campbell, Managing Director and Founder, EDF Ventures; the accompanying biography names Mary Lincoln Campbell.",
+      "checkedAt": "2026-12-09",
+      "visuallyInspected": true,
+      "sourceBytesUnchanged": true,
+      "localImageEditing": false
+    },
+    {
+      "personId": "mo-hamzian",
+      "imageUrl": "https://kitcaster.com/wp-content/uploads/2021/09/Toms-FB-ads-16.png",
+      "resolvedImageUrl": "https://kitcaster.com/wp-content/uploads/2021/09/Toms-FB-ads-16.png",
+      "httpStatus": 200,
+      "contentType": "image/png",
+      "format": "PNG",
+      "width": 800,
+      "height": 800,
+      "bytes": 690383,
+      "sha256": "c591ead38445bcd370270bff4a652ed807f773fe2518dfcc6e5979a86661a246",
+      "displayName": "Mo Hamzian",
+      "organisationAsPublished": "VEL",
+      "sourcePageUrl": "https://kitcaster.com/mo-hamzian/",
+      "sourceType": "named-speaker-media-kit",
+      "publicPath": "/images/testimonials/mo-hamzian.png",
+      "identityEvidence": "The named Kitcaster speaker media kit places this image immediately above Mo Hamzian, CEO at VEL, Sloan Fellow.",
+      "checkedAt": "2026-12-09",
+      "visuallyInspected": true,
+      "sourceBytesUnchanged": true,
+      "localImageEditing": false
+    },
+    {
+      "personId": "cora-leibig",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/62867408725cbe43eb6b537f/4cd13763-aa7f-4e47-aff7-1d20f0d7673b/Screen+Shot+2024-01-30+at+4.49.02+PM.png?format=300w",
+      "resolvedImageUrl": "https://images.squarespace-cdn.com/content/v1/62867408725cbe43eb6b537f/4cd13763-aa7f-4e47-aff7-1d20f0d7673b/Screen+Shot+2024-01-30+at+4.49.02+PM.png?format=300w",
+      "httpStatus": 200,
+      "contentType": "image/png",
+      "format": "PNG",
+      "width": 300,
+      "height": 364,
+      "bytes": 38502,
+      "sha256": "d19bf08f921351e52eb625466476f523b14178443dc965235fa16433bd814c5b",
+      "rendition": "300w responsive image URL published in the source page srcset; fetched bytes preserved without local editing",
+      "displayName": "Cora Leibig",
+      "organisationAsPublished": "Chromatic 3D Materials",
+      "sourcePageUrl": "https://c3dmaterials.com/company",
+      "sourceType": "official-company-team",
+      "publicPath": "/images/testimonials/cora-leibig.png",
+      "identityEvidence": "The official Chromatic 3D Materials team section places this image directly before the heading Dr. Cora Leibig and CEO & FOUNDER.",
+      "checkedAt": "2026-12-09",
+      "visuallyInspected": true,
+      "sourceBytesUnchanged": true,
+      "localImageEditing": false
+    },
+    {
+      "personId": "samantha-scott",
+      "imageUrl": "https://static.wixstatic.com/media/0d31fb_0c4968b814534281b9987d1db054b1d3~mv2.png/v1/crop/x_0,y_80,w_1080,h_920/fill/w_290,h_247,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Untitled%20design.png",
+      "resolvedImageUrl": "https://static.wixstatic.com/media/0d31fb_0c4968b814534281b9987d1db054b1d3~mv2.png/v1/crop/x_0,y_80,w_1080,h_920/fill/w_290,h_247,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Untitled%20design.png",
+      "httpStatus": 200,
+      "contentType": "image/png",
+      "format": "PNG",
+      "width": 290,
+      "height": 247,
+      "bytes": 136082,
+      "sha256": "d92e94a4adee0e6736a09dbb880a9b1c2e5fc6131410230a637be48a1fd2bf2d",
+      "displayName": "Samantha Scott",
+      "organisationAsPublished": "Junebrain",
+      "sourcePageUrl": "https://www.junebrain.com/about",
+      "sourceType": "official-company-team",
+      "publicPath": "/images/testimonials/samantha-scott.png",
+      "identityEvidence": "The official JuneBrain Meet Our Team section places this image directly before Samantha Scott, PhD and Founder & CEO.",
+      "checkedAt": "2026-12-09",
+      "visuallyInspected": true,
+      "sourceBytesUnchanged": true,
+      "localImageEditing": false
+    }
+  ],
+  "notAdded": [
+    {
+      "personId": "ross-bundy",
+      "reason": "Named official and conference profiles found, but ordinary image downloads returned HTTP 403. Retain initials.",
+      "sourcesChecked": [
+        "https://crisprqc.com/about-us/",
+        "https://evonexus.org/ctshowcase-team-member/ross-bundy/",
+        "https://www.johnshufeldtmd.com/ross-bundy/"
+      ]
+    },
+    {
+      "personId": "sonali-vijayavargiya",
+      "reason": "Named official Augment and university profiles found, but ordinary image downloads returned HTTP 403. Retain initials.",
+      "sourcesChecked": [
+        "https://augmentventures.com/team/sonali-vijayavargiya",
+        "https://zli.umich.edu/people/sonali-vijayavargiya/"
+      ]
+    },
+    {
+      "personId": "dan-conley",
+      "reason": "Named conference profile found; ordinary portrait download returned HTTP 403. Retain initials.",
+      "sourcesChecked": [
+        "https://ventureforum.net/investor/dan-conley-2/",
+        "https://njangels.net/about-njangels/"
+      ]
+    },
+    {
+      "personId": "peter-longo",
+      "reason": "Named official bio found; ordinary portrait download returned HTTP 403. Retain initials.",
+      "sourcesChecked": [
+        "https://ctinnovations.com/member/peter-longo/"
+      ]
+    },
+    {
+      "personId": "nicole-shimer",
+      "reason": "Official profile did not provide a retrievable current portrait; retain initials.",
+      "sourcesChecked": [
+        "https://www.insightpartners.com/team/nicole-shimer/"
+      ]
+    },
+    {
+      "personId": "daniel-ellis",
+      "reason": "Named conference biography explicitly associates Dan Clay Ellis with InRoad Ventures, but ordinary portrait download returned HTTP 403. Retain initials.",
+      "sourcesChecked": [
+        "https://ventureforum.net/investor/dan-ellis/"
+      ]
+    },
+    {
+      "personId": "jack-liu",
+      "reason": "No verified individual portrait associated with the supplied testimonial. Do not identify anyone from the group photograph; retain initials.",
+      "sourcesChecked": []
+    }
+  ],
+  "homepagePriority": [
+    {
+      "personId": "stephen-mckay",
+      "featuredPriority": 10
+    },
+    {
+      "personId": "cora-leibig",
+      "featuredPriority": 20
+    },
+    {
+      "personId": "ross-bundy",
+      "featuredPriority": 30
+    },
+    {
+      "personId": "samantha-scott",
+      "featuredPriority": 40
+    },
+    {
+      "personId": "dave-kirkpatrick",
+      "featuredPriority": 50
+    },
+    {
+      "personId": "chenoa-farnsworth",
+      "featuredPriority": 60
+    },
+    {
+      "personId": "mo-hamzian",
+      "featuredPriority": 70
+    },
+    {
+      "personId": "sonali-vijayavargiya",
+      "featuredPriority": 80
+    },
+    {
+      "personId": "dan-conley",
+      "featuredPriority": 90
+    },
+    {
+      "personId": "scott-larson",
+      "featuredPriority": 100
+    },
+    {
+      "personId": "mary-lincoln-campbell",
+      "featuredPriority": 110
+    },
+    {
+      "personId": "margaret-seeley",
+      "featuredPriority": 120
+    },
+    {
+      "personId": "fiercely-company",
+      "featuredPriority": 130
+    },
+    {
+      "personId": "dennis-kambeitz",
+      "featuredPriority": 140
+    },
+    {
+      "personId": "peter-longo",
+      "featuredPriority": 150
+    },
+    {
+      "personId": "dan-burstein",
+      "featuredPriority": 160
+    },
+    {
+      "personId": "nicole-shimer",
+      "featuredPriority": 170
+    },
+    {
+      "personId": "daniel-ellis",
+      "featuredPriority": 180
+    },
+    {
+      "personId": "jack-liu",
+      "featuredPriority": 190
+    },
+    {
+      "personId": "youngstartup-ventures",
+      "featuredPriority": 1000
+    }
+  ],
+  "orderingRationale": "Lead with first-person founder accounts of potential investors, an oversubscribed round, funding and scheduled meetings. Follow with investor accounts of actual investments, founder access and useful preparation. Broader ecosystem praise and volunteer participation follow these founder-focused outcomes; the event video example remains last.",
+  "identityPolicy": "Identity comes from a named page or named media kit, never from face recognition. Photos do not imply a current title, a new testimonial, or attendance at an upcoming event. Published testimonial company labels remain unchanged.",
+  "preservedExistingAssetSha256": {
+    "public/images/testimonials/scott-larson.jpg": "30b923beb897aa2a7c31ab987a8235530adaf072345e02adcbf1c078b6ae259f",
+    "public/images/testimonials/fiercely-linkedin-logo.jpg": "3ee8e960d7ae02564f078c7555f940a5f89e43f5e0f7164f02c9b6f49fc39ab2",
+    "public/images/testimonials/chenoa-farnsworth.gif": "1616106ccca17568058663fe919ef01f279feb3f382a6eedec1a1f7a2f7227b8",
+    "public/images/testimonials/vsw26-youtube-short.jpg": "f8b7ae1b05ada9f2eaedf90e1da7b67f10da69fcc64375e6330d8c2c44daac80",
+    "public/images/testimonials/margaret-seeley.jpg": "97f494a6a84ebff6d5537c3eb7ca67bf3cff0d5c6ffdbfca8f1c28f5d5148fc9",
+    "public/images/testimonials/nyvs26-jack-liu-linkedin.jpg": "6d4af5b6178bb4267a7af7adbf9d43cc2a423f07d51f0cf2024e1db3665d1d80",
+    "public/images/testimonials/stephen-mckay.jpg": "72635898a12d9e4c2f1dd70226f9c0ed0b4b6edba1ad9e711fdf99b55dc5bcb0",
+    "public/images/testimonials/dan-burstein.jpg": "ed6db92e61f62df79566ae686f55bb6294444c9f44c5f559c564ff57b14f9aa2",
+    "public/images/testimonials/nyvs26-fiercely-linkedin.jpg": "a35ccb3bec8bd782460714f08a3311838712ce5ac994a10a12a1657fdb6b06b6",
+    "public/images/testimonials/nyvs26-margaret-seeley-linkedin.jpg": "f1b30045dab8c5502de2aff5bf8ecdd136ef1f4c6ac4e40df6e867aa784270ef"
+  },
+  "testimonialBodySha256": {
+    "ysv-t-stephen-mckay-01": "2fdbbbb6d50c1fe4766c5ef379af27d6b3a5f1e7a1416c3aa21925e62d1f1ebe",
+    "ysv-t-scott-larson-01": "afeefc930d00b32ad10124a9de1dc6a90e6dc9e682a1d3edd5ad36174ca1a38c",
+    "ysv-t-chenoa-farnsworth-01": "83a8aa7688eb92913b2220bd09e777db75b57b32e6f477bd114f285f11e3b91a",
+    "ysv-t-dennis-kambeitz-01": "78468a65fafeed55f6f30892f7772fc638a799e7a34a83a5489d57ef4124ecc0",
+    "ysv-t-ross-bundy-01": "c8015482ea5f43ca14c8f5c3e8f3033060aaf5cd4c2d786de2abb2cd24a23847",
+    "ysv-t-dan-burstein-01": "4438ce0264ac2cb2c55d5f2e6e09b0a7e34a9bf6545dc0ca48a9603c9295a149",
+    "ysv-t-dan-conley-01": "6044b0d04e3f972b5321794774506d9a49f0cb48506dab031c0413a44f35fc6c",
+    "ysv-t-dave-kirkpatrick-01": "709c8a92f8c887279f1ae89b8dcd4c5014309136bb93db78059e9528d0407f27",
+    "ysv-t-peter-longo-01": "88a86388f542edf6097c1734da0565d6a41ee6f5df6c539b9f06b15fd87e4099",
+    "ysv-t-sonali-vijayavargiya-01": "d671404ce1e2f40883e1c52de8101f3b1a36c751d9c4c18c61e5aa6f3b49f6ce",
+    "ysv-t-nicole-shimer-01": "16d223d6a562d8a589e1c6a3f9eb2d38837dd49a99156ba0354b67cef1dbfe1b",
+    "ysv-t-mary-lincoln-campbell-01": "624741ce2dc7aa965ba2a70169bb9686ff8293efd4dfc6f52a5c2edfb9920700",
+    "ysv-t-mo-hamzian-01": "34ea19a987adfca68fa1f0b56105b9f997d3f7c1508e745dd64078acf5c23667",
+    "ysv-video-vsw26-youtube-01": "97800a311b4314ac07fe0766728e83538ebe46353b8cee7536536ee3165f93c6",
+    "ysv-t-jack-liu-linkedin-nyvs26": "83f33c79ee98b677f8d2b18217ae1f7555b40493b0d3641744fdb536c34aee52",
+    "ysv-t-margaret-seeley-linkedin-nyvs26": "57264a9243d6f4d4f8044eeab430f9f0ede818b74015342c440cf6d0a87e8686",
+    "ysv-t-fiercely-linkedin-nyvs26": "b5f7a67a5e4577e76f039b89ed5ebd47e9e42009710aec30b28b7855cdf08e35",
+    "ysv-t-cora-leibig-01": "93add8878e472ef7a9253d80e4ce2a42bc41d41b2e6c285569b54bc4ca7cb691",
+    "ysv-t-daniel-ellis-01": "5a894ada77925a9aec29311e0710af16940dd7da854442f58281cde44b39d3cd",
+    "ysv-t-samantha-scott-01": "1b8129255c4e72ffdd4af8334776be892d08e20c70bc040a0c760e8c7e86b2fa"
+  }
+}

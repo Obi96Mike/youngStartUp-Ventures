@@ -1,20 +1,15 @@
 ---
 import { testimonialPresentation } from '../lib/testimonial-presentation';
 import type { Testimonial, TestimonialCollection } from '../lib/testimonials';
-interface Props { record: Testimonial; source: TestimonialCollection; }
-const { record, source } = Astro.props;
+interface Props { record: Testimonial; source: TestimonialCollection; dialogId?: string; }
+const { record, source, dialogId } = Astro.props;
 const story = testimonialPresentation(record, source);
 const portrait = record.media.portrait;
 const isCompanyProfile = record.displayName === record.organisationAsPublished && !story.sample;
 const externalStory = !!(story.social || story.youtube || story.native);
-const Card = externalStory ? 'a' : 'article';
 ---
-<Card
+<article
   class:list={['story-reel', { 'story-reel--video': story.hasVideo, 'story-reel--linked': externalStory }]}
-  href={externalStory ? story.native?.src ?? story.sourceUrl : undefined}
-  target={externalStory ? '_blank' : undefined}
-  rel={externalStory ? 'noopener noreferrer' : undefined}
-  aria-label={story.hasVideo ? `${story.name} — ${story.company}: original video (opens in a new tab)` : undefined}
 >
   {story.hasVideo ? <div class="story-reel-panel story-reel-media">
     {story.poster && <img class="story-reel-image" src={story.poster} alt="" loading="lazy" decoding="async" width="720" height="1280" />}
@@ -38,8 +33,15 @@ const Card = externalStory ? 'a' : 'article';
       {story.sample && <p class="story-profile-note">Sample profile</p>}
     </div>
   </div>
-  {externalStory && !story.hasVideo && <span class="sr-only">Original testimonial (opens in a new tab)</span>}
-</Card>
+  {externalStory && dialogId && <button
+    class="story-reel-trigger"
+    type="button"
+    data-story-open={dialogId}
+    aria-haspopup="dialog"
+    aria-controls={dialogId}
+    aria-label={story.hasVideo ? `Play ${story.sample ? 'the video template' : `${story.name}’s video`} on this page` : `View ${story.name}’s testimonial on this page`}
+  ><span class="sr-only">{story.hasVideo ? 'Open video' : 'Open testimonial'}</span></button>}
+</article>
 
 <style>
   .story-reel { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 416px; overflow: hidden; color: #fff; text-decoration: none; border: 1px solid rgb(255 255 255 / 20%); border-radius: 16px; background: radial-gradient(ellipse at 100% 0, rgb(131 31 58 / 40%), transparent 70%), linear-gradient(150deg, #24151d, #100e14); box-shadow: 0 12px 35px rgb(0 0 0 / 12%); transition: border-color .2s, box-shadow .2s; }
@@ -65,7 +67,9 @@ const Card = externalStory ? 'a' : 'article';
   .story-profile-note { margin: 3px 0 0; font-size: var(--type-meta); line-height: 1.5; color: #d3aebd; }
   .story-reel--linked:hover { border-color: #e188a0; box-shadow: 0 14px 40px rgb(0 0 0 / 24%); }
   .story-reel--linked:hover .story-reel-image { transform: scale(1.035); }
-  .story-reel:focus-visible { outline: 3px solid #ffb4c1; outline-offset: 5px; }
+  .story-reel-trigger { position: absolute; inset: 0; z-index: 3; display: block; width: 100%; height: 100%; border: 0; border-radius: inherit; padding: 0; background: transparent; color: inherit; cursor: pointer; }
+  .story-reel:has(.story-reel-trigger:focus-visible) { outline: 3px solid #ffb4c1; outline-offset: 5px; }
+  .story-reel-trigger:focus-visible { outline: 0; }
   @media (max-width: 700px) {
     .story-reel { border-radius: 13px; }
     .story-reel-copy { padding: 20px; }

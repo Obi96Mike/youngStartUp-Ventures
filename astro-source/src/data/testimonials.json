@@ -111,7 +111,7 @@
         "home",
         "startups"
       ],
-      "featuredPriority": 20,
+      "featuredPriority": 100,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
@@ -156,7 +156,7 @@
         "event-overview",
         "investors"
       ],
-      "featuredPriority": 30,
+      "featuredPriority": 60,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
@@ -199,13 +199,18 @@
         "event-overview",
         "startups"
       ],
-      "featuredPriority": 40,
+      "featuredPriority": 140,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
       "reviewedAt": "2026-12-07",
       "media": {
-        "portrait": null,
+        "portrait": {
+          "src": "/images/testimonials/dennis-kambeitz.jpg",
+          "alt": "",
+          "width": 162,
+          "height": 181
+        },
         "video": null
       }
     },
@@ -237,7 +242,7 @@
         "event-overview",
         "startups"
       ],
-      "featuredPriority": 50,
+      "featuredPriority": 30,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
@@ -274,7 +279,7 @@
         "home",
         "investors"
       ],
-      "featuredPriority": 8,
+      "featuredPriority": 160,
       "status": "published",
       "reuseBasis": "organiser-approved-submission",
       "permissionRecord": "Exact testimonial text supplied by the user in this conversation on 2026-12-09 for the YSV website rebuild; see docs/sources/dan-burstein-user-supplied-quote.json. This records the supplied chat text and its authorized use, not a separate legal release.",
@@ -316,7 +321,7 @@
         "home",
         "startups"
       ],
-      "featuredPriority": 70,
+      "featuredPriority": 90,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
@@ -354,13 +359,18 @@
         "investors",
         "alumni"
       ],
-      "featuredPriority": 80,
+      "featuredPriority": 50,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
       "reviewedAt": "2026-12-09",
       "media": {
-        "portrait": null,
+        "portrait": {
+          "src": "/images/testimonials/dave-kirkpatrick.png",
+          "alt": "",
+          "width": 281,
+          "height": 281
+        },
         "video": null
       }
     },
@@ -390,7 +400,7 @@
         "home",
         "investors"
       ],
-      "featuredPriority": 90,
+      "featuredPriority": 150,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
@@ -429,7 +439,7 @@
         "startups",
         "alumni"
       ],
-      "featuredPriority": 100,
+      "featuredPriority": 80,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
@@ -465,7 +475,7 @@
         "home",
         "investors"
       ],
-      "featuredPriority": 110,
+      "featuredPriority": 170,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
@@ -502,13 +512,18 @@
         "home",
         "investors"
       ],
-      "featuredPriority": 120,
+      "featuredPriority": 110,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
       "reviewedAt": "2026-12-09",
       "media": {
-        "portrait": null,
+        "portrait": {
+          "src": "/images/testimonials/mary-lincoln-campbell.jpg",
+          "alt": "",
+          "width": 300,
+          "height": 452
+        },
         "video": null
       }
     },
@@ -539,13 +554,18 @@
         "home",
         "startups"
       ],
-      "featuredPriority": 130,
+      "featuredPriority": 70,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
       "reviewedAt": "2026-12-09",
       "media": {
-        "portrait": null,
+        "portrait": {
+          "src": "/images/testimonials/mo-hamzian.png",
+          "alt": "",
+          "width": 800,
+          "height": 800
+        },
         "video": null
       }
     },
@@ -632,7 +652,7 @@
         "event-overview",
         "startups"
       ],
-      "featuredPriority": 210,
+      "featuredPriority": 190,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
@@ -680,7 +700,7 @@
         "event-overview",
         "startups"
       ],
-      "featuredPriority": 200,
+      "featuredPriority": 120,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
@@ -732,7 +752,7 @@
         "event-overview",
         "startups"
       ],
-      "featuredPriority": 220,
+      "featuredPriority": 130,
       "status": "published",
       "reuseBasis": "organiser-approved-submission",
       "permissionRecord": "The user supplied and authorized this LinkedIn source for the website in this conversation on 2026-12-09. No separate participant release is recorded.",
@@ -782,13 +802,18 @@
         "startups",
         "alumni"
       ],
-      "featuredPriority": 140,
+      "featuredPriority": 20,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
       "reviewedAt": "2026-12-09",
       "media": {
-        "portrait": null,
+        "portrait": {
+          "src": "/images/testimonials/cora-leibig.png",
+          "alt": "",
+          "width": 300,
+          "height": 364
+        },
         "video": null
       }
     },
@@ -819,7 +844,7 @@
         "home",
         "investors"
       ],
-      "featuredPriority": 150,
+      "featuredPriority": 180,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
@@ -855,13 +880,18 @@
         "home",
         "startups"
       ],
-      "featuredPriority": 160,
+      "featuredPriority": 40,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
       "reviewedAt": "2026-12-09",
       "media": {
-        "portrait": null,
+        "portrait": {
+          "src": "/images/testimonials/samantha-scott.png",
+          "alt": "",
+          "width": 290,
+          "height": 247
+        },
         "video": null
       }
     }
