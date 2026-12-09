@@ -15,7 +15,7 @@ document.querySelectorAll<HTMLElement>('[data-hero-media]').forEach(hero => {
 
   const updateControl = () => {
     const playing = !video.paused && !video.ended;
-    toggle.setAttribute('aria-label', playing ? 'Pause background video' : 'Play background video');
+    toggle.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
     label.textContent = playing ? 'Pause video' : 'Play video';
     playIcon.toggleAttribute('hidden', playing);
     pauseIcon.toggleAttribute('hidden', !playing);
