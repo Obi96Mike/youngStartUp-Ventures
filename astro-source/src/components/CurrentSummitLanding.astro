@@ -1,5 +1,6 @@
 ---
-import HomeHero from './HomeHero.astro';
+import AboutSummitVideo from './AboutSummitVideo.astro';
+import SummitCountdown from './SummitCountdown.astro';
 import SummitHighlights from './SummitHighlights.astro';
 import PersonCards from './PersonCards.astro';
 import Testimonials from './Testimonials.astro';
@@ -15,27 +16,66 @@ const { event } = Astro.props;
 const content = getLandingContent(event.id);
 const links = summitLinks(event);
 const sections = [
-  { label: 'Why attend', href: '#meetings' },
-  { label: 'Present your startup', href: '#startup-presentations' },
-  { label: 'Investors', href: '#community-investors' },
-  { label: 'Programme', href: '#programme' },
-  { label: 'Startup passes', href: '#participation' },
-  { label: 'Venue', href: '#venue' },
+  { label: 'The Experience', href: '#programme' },
+  { label: 'Who Should Attend', href: '#audiences' },
+  { label: 'Matchmaking', href: '#meetings' },
+  { label: 'Startup Showcase', href: '#startup-presentations' },
+  { label: 'Tickets', href: '#participation' },
+  { label: 'Venue & Travel', href: '#venue' },
+];
+const audiences = [
+  { title: 'Startup Founders', text: 'Raising a round? Hear what investors look for, compare notes with other founders, and apply to put your company on stage as a Top Innovator.', href: links.startups, action: 'Explore startup participation' },
+  { title: 'VCs and Angel Investors', text: 'See emerging companies present across seven sectors. Use the presentations to spot founders working in your investment areas and continue the conversation between sessions.', href: links.people, action: 'Explore investor participation' },
+  { title: 'Corporate Venture Teams', text: 'Look for technologies that fit your strategic priorities. Hear founders explain their products firsthand and meet teams you might invest in or work with.', href: '/investors/', action: 'Connect with the summit team' },
+  { title: 'Sponsors and Partners', text: 'Meet the founders and investors your organization serves. Explore ways to introduce your expertise and support the community at the West summit.', href: links.partners, action: 'Explore West partnerships' },
 ];
 ---
 
 <div class="current-summit-landing">
-  <HomeHero event={event} />
+  <section class="west-hero" aria-labelledby="west-title">
+    <div class="west-hero-copy">
+      <p class="west-date">{event.dates}</p>
+      <h1 id="west-title">{event.name}</h1>
+      <p class="west-location">{event.venue} · {event.city}</p>
+      <p class="west-intro">Spend two days in Silicon Valley with the founders building new companies and the investors backing them. Discover startups on stage, hear investors debate the market, and meet face to face between sessions.</p>
+      <div class="west-actions"><a class="button" href={links.tickets}>Get Tickets</a><a class="text-link" href="#programme">Explore the Summit</a></div>
+    </div>
+    <img class="west-hero-image" src="/images/venture-summit-west-networking.webp" alt="Attendees meeting on the floor at a previous Venture Summit West" width="2048" height="1365" fetchpriority="high" />
+  </section>
   <SummitHighlights items={content.highlights} eventName={event.name} />
 
   <nav class="landing-section-nav" aria-label="Explore this summit">
     <div class="landing-container"><ul>{sections.map(section => <li><a href={section.href}>{section.label}</a></li>)}</ul></div>
   </nav>
 
+  <section class="landing-section programme-section" id="programme" aria-labelledby="programme-heading">
+    <div class="landing-container">
+      <div class="experience-layout">
+        <div><h2 id="programme-heading">Inside Venture Summit West</h2>
+          <p class="landing-intro">A founder has a few minutes on stage to make the case for a company. An investor panel brings another perspective. Then the room opens up for the conversations those sessions start.</p>
+          <a class="text-link" href={links.agenda}>Explore the 2027 programme</a>
+        </div>
+        <figure class="recap"><AboutSummitVideo videoId="RnGcaDW2o7w" title="Venture Summit West 2026 highlights" poster="/images/about/venture-summit-west-2026-thumbnail.jpg" /><figcaption>Highlights from Venture Summit West 2026</figcaption></figure>
+      </div>
+      <div class="programme-formats">
+        {content.programme.formats.map(format => <article><h3>{format.title}</h3><p>{format.text}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="landing-section audience-section" id="audiences" aria-labelledby="audience-heading">
+    <div class="landing-container">
+      <h2 id="audience-heading">Who Should Attend?</h2>
+      <div class="audience-grid">{audiences.map(audience => <article>
+        <h3>{audience.title}</h3><p>{audience.text}</p><a class="text-link" href={audience.href}>{audience.action}</a>
+      </article>)}</div>
+    </div>
+  </section>
+
   <section class="landing-section meetings-section" id="meetings" aria-labelledby="meetings-heading">
     <div class="landing-container">
       <div class="landing-section-head">
-        <h2 id="meetings-heading">{content.meetings.title}</h2>
+        <h2 id="meetings-heading">One-on-One Meetings</h2>
         <p>{content.meetings.intro}</p>
       </div>
       <div class="meetings-layout">
@@ -57,7 +97,7 @@ const sections = [
   <section class="landing-section startup-section" id="startup-presentations" aria-labelledby="startup-presentations-heading">
     <div class="landing-container startup-layout">
       <div class="startup-copy">
-        <h2 id="startup-presentations-heading">{content.startups.title}</h2>
+        <h2 id="startup-presentations-heading">The Top Innovator Showcase</h2>
         <p class="landing-intro">{content.startups.intro}</p>
         <p>{content.startups.selection}</p>
         <div class="landing-actions">
@@ -66,9 +106,9 @@ const sections = [
         </div>
       </div>
       <div class="startup-sectors">
-        <h3>Innovation Across Industries.</h3>
+        <h3>Seven Sectors on Stage</h3>
         <ul>{event.sectors.map(sector => <li>{sector}</li>)}</ul>
-        <p>Find your place in the programme and introduce the technology you are building.</p>
+        <p><a class="text-link" href={links.startups + '#sectors'}>Explore sectors and specialisms</a></p>
       </div>
     </div>
   </section>
@@ -76,7 +116,7 @@ const sections = [
   <section class="landing-section investors-section" id="community-investors" aria-labelledby="community-investors-heading">
     <div class="landing-container">
       <div class="landing-section-head">
-        <h2 id="community-investors-heading">Meet the Venture Summit Community.</h2>
+        <h2 id="community-investors-heading">Meet the Venture Summit Community</h2>
         <div><p>Get to know investors listed for New York Venture Summit 2026, part of the wider youngStartup Ventures community.</p><a class="text-link" href={links.people}>Explore West 2027 investor information</a></div>
       </div>
       <PersonCards people={historicalInvestorProfiles} limit={4} columns={4} id="landing-investor-profiles" />
@@ -89,29 +129,12 @@ const sections = [
     <Testimonials placement="home" limit={3} id="testimonials" title="Connections That Stay With You." intro="Founders and investors share their experiences across the youngStartup Ventures community." />
   </div>
 
-  <section class="landing-section programme-section" id="programme" aria-labelledby="programme-heading">
-    <div class="landing-container">
-      <div class="landing-section-head">
-        <h2 id="programme-heading">{content.programme.title}</h2>
-        <p>{content.programme.intro}</p>
-      </div>
-      <figure class="landing-photo programme-photo">
-        <img src="/images/speakers-banner-desktop-DuADPB5Y.webp" alt="Panelists sharing perspectives on stage at a youngStartup Ventures event" width="1800" height="691" loading="lazy" decoding="async" />
-
-      </figure>
-      <div class="programme-formats">
-        {content.programme.formats.map(format => <article><h3>{format.title}</h3><p>{format.text}</p></article>)}
-      </div>
-      <div class="programme-footer"><a class="button button-secondary" href={links.agenda}>Explore the programme</a><p>Explore available programme information as sessions and participants are announced.</p></div>
-    </div>
-  </section>
-
   <section class="landing-section participation-section" id="participation" aria-labelledby="participation-heading">
     <div class="landing-container">
-      <div class="landing-section-head"><h2 id="participation-heading">Choose Your Way In.</h2><p>Join the summit programme with a startup pass, or apply for the opportunity to present your company.</p></div>
+      <div class="landing-section-head"><h2 id="participation-heading">Startup Passes and Presenter Applications</h2><p>Join the summit programme with a startup pass, or apply for the opportunity to present your company.</p></div>
       <div class="participation-layout">
         <article class="attend-path" aria-labelledby="attend-heading">
-          <h3 id="attend-heading">Attend the Summit.</h3>
+          <h3 id="attend-heading">Attend the Summit</h3>
           <p>Find the access that fits your plans for {event.shortName}. Compare the programme, networking and meeting benefits before choosing your pass.</p>
           <dl class="landing-pass-list">
             {content.passes.map(pass => <div><dt>{pass.name}</dt><dd>{pass.description}</dd></div>)}
@@ -119,7 +142,7 @@ const sections = [
           <a class="button" href={links.tickets}>Explore startup passes</a>
         </article>
         <article class="present-path" aria-labelledby="present-heading">
-          <h3 id="present-heading">Take the Stage.</h3>
+          <h3 id="present-heading">Take the Stage</h3>
           <p>Introduce your company through the Top Innovator presentation programme. Start with the application information and prepare your company details for review.</p>
           <ul class="presentation-points"><li>Explain what you are building and the market you serve.</li><li>Review the selection process and participation requirements.</li><li>Apply for your company to be considered.</li></ul>
           <p class="landing-note">Presentation opportunities are subject to selection. A pass and a presentation application serve different purposes.</p>
@@ -131,30 +154,20 @@ const sections = [
 
   <section class="landing-section venue-section" id="venue" aria-labelledby="venue-heading">
     <div class="landing-container venue-layout">
-      <div><h2 id="venue-heading">{content.venueTitle}</h2><p class="landing-intro">Bring your next conversation to {event.city}.</p><a class="text-link" href={links.venue}>Plan your visit</a></div>
+      <div><h2 id="venue-heading">Meet in Silicon Valley</h2><p class="landing-intro">Join us at the {event.venue} in {event.city}, on {event.dates}.</p><a class="text-link" href={links.venue}>Plan your visit</a></div>
       <div class="venue-details">
         <h3>{event.venue}</h3>
         <address>{event.address ?? event.city}</address>
-        <p class="venue-dates">{event.dates}</p>
+        <div class="venue-countdown"><SummitCountdown event={event} /></div>
         <p class="venue-guidance">Find the venue address, map and travel information together. Check access arrangements with the team before making plans.</p>
         <div class="landing-actions"><a class="button button-secondary" href={links.venue}>Venue &amp; travel</a><a class="text-link" href={links.calendar}>Add to calendar</a></div>
       </div>
     </div>
   </section>
 
-  <section class="landing-section community-section" aria-labelledby="community-heading">
-    <div class="landing-container community-layout">
-      <div><h2 id="community-heading">Built Around the Startup Community.</h2></div>
-      <div class="community-content">
-        <article><h3>youngStartup Ventures</h3><p>We bring founders, investors and potential partners together through Venture Summits. Company presentations, investor perspectives and opportunities to connect put emerging businesses at the centre of the conversation.</p><a class="text-link" href="/about-us/">Get to know youngStartup</a></article>
-        <article><h3>Connect Your Business With Founders and Investors.</h3><p>Partners bring services, expertise and opportunities to the venture community. Explore how your organisation can participate in {event.shortName}.</p><a class="text-link" href={links.partners}>Explore partnership opportunities</a></article>
-      </div>
-    </div>
-  </section>
-
   <section class="landing-section landing-faq" id="questions" aria-labelledby="questions-heading">
     <div class="landing-container faq-layout">
-      <div><h2 id="questions-heading">Before You Join Us.</h2><p>A few practical answers to help you plan your participation.</p><div class="faq-links"><a class="text-link" href={links.faq}>All summit FAQs</a><a class="text-link" href="/contact-us/">Contact the team</a></div></div>
+      <div><h2 id="questions-heading">Frequently Asked Questions</h2><p>A few practical answers to help you plan your participation.</p><div class="faq-links"><a class="text-link" href={links.faq}>All summit FAQs</a><a class="text-link" href="/contact-us/">Contact the team</a></div></div>
       <FAQ items={content.faqs} />
     </div>
   </section>
@@ -162,19 +175,45 @@ const sections = [
   <section class="landing-section landing-updates" id="updates" aria-labelledby="landing-closing-heading">
     <div class="landing-container closing-layout">
       <div class="closing-copy">
-        <h2 id="landing-closing-heading">Accelerate Your Capital Raise.</h2>
-        <p class="landing-intro">Your next step starts with a conversation. Join {event.name}, or put your company forward to present.</p>
+        <h2 id="landing-closing-heading">Join Us in Silicon Valley</h2>
+        <p class="landing-intro">Make your plans for {event.name}. Choose a pass for the two-day summit or apply to present your startup.</p>
         <p class="closing-event">{event.dates}<br />{event.venue}<br />{event.city}</p>
         <div class="landing-actions"><a class="button" href={links.tickets}>Explore startup passes</a><a class="button button-secondary" href={links.apply}>Apply to present</a></div>
         <p class="closing-updates-copy">Still making plans? Choose the summit announcements or application updates you would like to receive.</p>
       </div>
-      <LeadForm kind="updates" heading="Keep Up With the Summit." defaultEvent={event.id} defaultIntent="general" />
+      <LeadForm kind="updates" heading="Keep Up With the Summit" defaultEvent={event.id} defaultIntent="general" />
     </div>
   </section>
 </div>
 
 <style>
   .current-summit-landing { --landing-muted: #c5c9cb; --landing-line: #3c4247; --landing-charcoal: #1c2024; --landing-graphite: #282d33; background: #111312; }
+  .west-hero { max-width: 1600px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; color: #f7f5ef; }
+  .west-hero-copy { padding: clamp(42px, 5.5vw, 88px) clamp(24px, 4vw, 64px); align-self: center; }
+  .west-date { display: flex; align-items: center; gap: 12px; font-weight: 650; }
+  .west-date::before { content: ''; width: 36px; height: 3px; background: var(--brand-red); }
+  .west-hero h1 { max-width: 11ch; margin: 24px 0 18px; font-size: clamp(3rem, 5.8vw, 5.8rem); line-height: 1.02; letter-spacing: -.05em; text-wrap: balance; }
+  .west-location { font-weight: 600; line-height: 1.55; }
+  .west-intro { max-width: 48ch; color: #d0d3d4; line-height: 1.65; }
+  .west-hero-image { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 53% center; }
+  .west-actions { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin-top: 26px; }
+  .west-actions .button { background: var(--brand-red); border-color: var(--brand-red); color: white; }
+  .west-actions .button:hover { background: var(--brand-red-hover); }
+  .experience-layout { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: clamp(32px, 5vw, 80px); }
+  .recap { margin: 0; min-width: 0; }
+  .recap figcaption { margin-top: 10px; color: var(--landing-muted); font-size: var(--type-label); }
+  .current-summit-landing .audience-section { background: #e8f0f3; color: #161b20; }
+  .audience-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px clamp(28px, 6vw, 90px); }
+  .audience-grid article { border-top: 1px solid #9caaaf; padding-top: 25px; }
+  .audience-section .audience-grid p { max-width: 53ch; color: #39464c; margin: 0 0 9px; }
+  .audience-section .audience-grid a { color: #172027; }
+  .venue-countdown { max-width: 340px; margin-block: 24px; }
+  @media (max-width: 760px) {
+    .west-hero, .experience-layout { grid-template-columns: 1fr; }
+    .west-hero h1 { max-width: 16ch; }
+    .west-hero-image { height: clamp(200px, 44vw, 300px); object-position: center 34%; }
+  }
+  @media (max-width: 560px) { .audience-grid { grid-template-columns: 1fr; } }
   .landing-container { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: clamp(24px, 4vw, 64px); }
   .landing-section { padding-block: clamp(68px, 7.3vw, 112px); }
   .landing-section h2 { max-width: 760px; margin: 0 0 26px; font-size: var(--type-section); line-height: 1.15; font-weight: 600; letter-spacing: -.03em; text-wrap: balance; }
