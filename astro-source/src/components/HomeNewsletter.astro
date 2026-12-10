@@ -26,7 +26,12 @@ const audiences = ['Startup', 'Investor', 'Student', 'Corporate', 'Consultancy']
             <input id={`${id}-lastname`} name="lastname" type="text" autocomplete="family-name" maxlength="60" placeholder="Last name" aria-describedby={`${id}-lastname-error`} />
             <span id={`${id}-lastname-error`} class="newsletter-field-error" data-field-error="lastname"></span>
           </div>
-          <div class="newsletter-field">
+          <div class="newsletter-field newsletter-email">
+            <label for={`${id}-email`}>Corporate email address <span>(required)</span></label>
+            <input id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="you@company.com" aria-describedby={`${id}-email-error`} />
+            <span id={`${id}-email-error`} class="newsletter-field-error" data-field-error="email"></span>
+          </div>
+          <div class="newsletter-field newsletter-audience">
             <label for={`${id}-audience`}>Tell us who you are <span>(optional)</span></label>
             <div class="newsletter-select-wrap">
               <select id={`${id}-audience`} name="audience" aria-describedby={`${id}-audience-error`}>
@@ -35,11 +40,6 @@ const audiences = ['Startup', 'Investor', 'Student', 'Corporate', 'Consultancy']
               </select>
             </div>
             <span id={`${id}-audience-error`} class="newsletter-field-error" data-field-error="audience"></span>
-          </div>
-          <div class="newsletter-field newsletter-email">
-            <label for={`${id}-email`}>Corporate email address <span>(required)</span></label>
-            <input id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="you@company.com" aria-describedby={`${id}-email-error`} />
-            <span id={`${id}-email-error`} class="newsletter-field-error" data-field-error="email"></span>
           </div>
         </div>
         <div class="newsletter-bottom">
@@ -69,16 +69,17 @@ const audiences = ['Startup', 'Investor', 'Student', 'Corporate', 'Consultancy']
 
 <style>
   .home-newsletter { position: relative; color-scheme: dark; color: #fff; background: radial-gradient(ellipse at 100% 100%, rgb(215 0 38 / .13), transparent 65%), #101113; padding-block: var(--home-section-space, 112px); border-top: 1px solid #303136; border-bottom: 1px solid #303136; }
-  .newsletter-container { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
-  .newsletter-intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: var(--home-column-gap, 80px); align-items: end; }
+  .newsletter-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--home-column-gap, 80px); align-items: start; width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
+  .newsletter-intro { align-self: center; min-width: 0; }
   .newsletter-intro h2 { max-width: 24ch; margin: 0; font-size: var(--type-section); font-weight: 600; line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
   .newsletter-intro h2 span { color: var(--brand-red); white-space: nowrap; }
-  .newsletter-intro > p { max-width: 35ch; margin: 0 0 4px; font-size: var(--type-lead); line-height: 1.5; color: #e1e2e5; }
-  .newsletter-form { margin-top: var(--home-heading-gap, 48px); }
+  .newsletter-intro > p { max-width: 35ch; margin: 24px 0 0; font-size: var(--type-lead); line-height: 1.5; color: #e1e2e5; }
+  .newsletter-form { width: 100%; max-width: 640px; min-width: 0; margin: 0; justify-self: end; }
   .newsletter-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   .newsletter-fieldset:disabled { opacity: .65; }
-  .newsletter-fields { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, .9fr) minmax(0, 1.1fr) minmax(0, 1.3fr); gap: 20px; align-items: start; }
+  .newsletter-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
   .newsletter-field { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .newsletter-email, .newsletter-audience { grid-column: 1 / -1; }
   .newsletter-field label { font-size: var(--type-label); font-weight: 500; line-height: 1.5; color: #fff; }
   .newsletter-field label > span { font-size: var(--type-meta); color: #b9bdc4; font-weight: 400; white-space: nowrap; }
   .newsletter-field input, .newsletter-field select { width: 100%; min-height: 58px; padding: 15px 16px; border: 1px solid #85888e; border-radius: 3px; background: #fff; color: #111312; color-scheme: light; font: inherit; font-size: var(--type-control); line-height: 1.4; }
@@ -86,12 +87,13 @@ const audiences = ['Startup', 'Investor', 'Student', 'Corporate', 'Consultancy']
   .newsletter-select-wrap { position: relative; }
   .newsletter-select-wrap::after { content: ''; position: absolute; top: 24px; right: 18px; width: 8px; height: 8px; border-right: 2px solid #30343a; border-bottom: 2px solid #30343a; transform: rotate(45deg); pointer-events: none; }
   .newsletter-field select { appearance: none; padding-right: 44px; cursor: pointer; }
+  .newsletter-field select option { background: #fff; color: #111312; }
   .newsletter-field input:focus-visible, .newsletter-field select:focus-visible, .newsletter-consent input:focus-visible, .newsletter-submit:focus-visible, .newsletter-legal a:focus-visible { outline: 3px solid #ff718a; outline-offset: 4px; }
   .newsletter-field [aria-invalid='true'] { border: 2px solid #ff718a; }
   .newsletter-field-error { color: #ff9aab; font-size: var(--type-label); line-height: 1.5; }
   .newsletter-field-error:empty { display: none; }
-  .newsletter-bottom { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 40px; align-items: start; margin-top: 28px; }
-  .newsletter-notices { max-width: 960px; }
+  .newsletter-bottom { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 28px; }
+  .newsletter-notices { min-width: 0; }
   .newsletter-consent { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: start; gap: 6px 12px; }
   .newsletter-consent input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--brand-red); }
   .newsletter-consent label { font-size: var(--type-label); line-height: 1.6; color: #e1e2e5; cursor: pointer; }
@@ -109,9 +111,9 @@ const audiences = ['Startup', 'Investor', 'Student', 'Corporate', 'Consultancy']
   .newsletter-anchor { position: absolute; top: 0; scroll-margin-top: var(--site-header-offset); }
   .newsletter-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   [hidden] { display: none !important; }
-  @media (max-width: 1100px) { .newsletter-intro { gap: 40px; } .newsletter-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
-  @media (max-width: 800px) { .newsletter-intro { grid-template-columns: minmax(0, 1fr); gap: 24px; } .newsletter-intro h2 { max-width: 24ch; } .newsletter-intro > p { max-width: 45ch; } .newsletter-bottom { grid-template-columns: minmax(0, 1fr); gap: 24px; } .newsletter-submit { max-width: 240px; } }
-  @media (max-width: 600px) { .home-newsletter { padding-block: 64px; } .newsletter-form { margin-top: 32px; } .newsletter-fields { grid-template-columns: minmax(0, 1fr); gap: 20px; } .newsletter-intro h2 { text-wrap: initial; } .newsletter-intro > p { font-size: var(--type-body); } .newsletter-bottom { margin-top: 24px; } .newsletter-submit { max-width: none; width: 100%; } }
+  @media (max-width: 1100px) { .newsletter-container { gap: 40px; } }
+  @media (max-width: 1000px) { .newsletter-container { grid-template-columns: minmax(0, 1fr); gap: 40px; } .newsletter-intro { align-self: start; } .newsletter-intro > p { max-width: 45ch; } .newsletter-form { max-width: none; justify-self: stretch; } }
+  @media (max-width: 600px) { .home-newsletter { padding-block: 64px; } .newsletter-container { gap: 32px; } .newsletter-fields { grid-template-columns: minmax(0, 1fr); gap: 20px; } .newsletter-intro h2 { text-wrap: initial; } .newsletter-intro > p { font-size: var(--type-body); } .newsletter-bottom { margin-top: 24px; } }
   @media (prefers-contrast: more) { .home-newsletter { background-image: none; } .newsletter-legal, .newsletter-field label > span { color: #e1e2e5; } }
   @media (forced-colors: active) { .home-newsletter { background: Canvas; color: CanvasText; } .newsletter-intro h2 span { color: CanvasText; } .newsletter-select-wrap::after { border-color: CanvasText; } .newsletter-submit { border-color: ButtonText; } }
 </style>
