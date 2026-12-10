@@ -202,7 +202,9 @@ const audiences = [
   .benefit summary span { font-size: clamp(1.3rem,2vw,1.85rem); font-weight: 650; line-height: 1.12; max-width: 9ch; }
   .benefit summary i { position: absolute; top: 15px; right: 15px; border-radius: 50%; background: #fffcf7; color: #1b2026; width: 32px; height: 32px; text-align: center; font-style: normal; }
   .benefit[open] { background: #a70729; }
-  .benefit[open] summary { background: #a70729; min-height: 0; align-items: start; padding-bottom: 12px; }
+  .benefit:not([open]) summary { height: 100%; }
+  .benefit[open] summary::after { content: ""; position: absolute; inset: 0; z-index: 1; cursor: pointer; }
+  .benefit[open] summary { position: static; background: #a70729; min-height: 0; align-items: start; padding-bottom: 12px; }
   .benefit[open] summary img, .benefit[open] summary::before { visibility: hidden; }
   .benefit[open] summary span { font-size: 1.18rem; max-width: calc(100% - 32px); }
   .benefit[open] summary i { transform: rotate(90deg); }
