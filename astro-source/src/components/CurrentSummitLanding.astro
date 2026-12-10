@@ -60,12 +60,12 @@ const audiences = [
       <h2 id="recap-title">Why Attend?</h2>
       <p class="recap-intro">A pitch is the start of a conversation. At Venture Summit West, founders take the stage at the Top Innovator showcase, and <a class="text-link" href={links.people}>venture investors</a> share what they look for in a company. Spend two days in Silicon Valley getting to know the people behind the pitches, asking about your market, and finding out who you want to meet again.</p>
     </div>
-    <figure id="programme"><AboutSummitVideo videoId="RnGcaDW2o7w" title="Venture Summit West 2026 highlights" poster="/images/about/venture-summit-west-2026-thumbnail.jpg" /><figcaption>Venture Summit West 2026 Highlights</figcaption></figure>
+    <div class="recap-player" id="programme"><AboutSummitVideo playLabel="Play Recap" videoId="RnGcaDW2o7w" title="Venture Summit West 2026 highlights" poster="/images/about/venture-summit-west-2026-thumbnail.jpg" /></div>
   </div></section>
   <section class="venue-band band" id="venue" aria-labelledby="venue-title"><div class="shell venue-layout">
-    {/* CC0 1.0 venue photograph. Source: https://www.flickr.com/photos/dcoetzee/14059416390/ */}
+    {/* Public-domain USDA NAIP aerial photograph of the museum on North Shoreline Boulevard. Source: https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer */}
     <div class="venue-figure"><div class="venue-art">
-      <img src="/images/museum-entry-walkway.webp" width="683" height="683" alt="A covered walkway leading to the Computer History Museum entrance" loading="lazy" />
+      <img src="/images/computer-history-museum-aerial.webp" width="568" height="568" alt="Aerial view of the Computer History Museum and its curved west wing on North Shoreline Boulevard" loading="lazy" />
     </div></div>
     <div><p class="venue-label">Venue</p><h2 id="venue-title">{event.venue}</h2><address>{event.address}</address>
       <p>Silicon Valley history is right under your feet at the Computer History Museum. Inside the former Silicon Graphics headquarters, the lobby floor spells out the museum’s original mission in the pattern of a punched card. Join us here for two days of startup pitches and investor panels, with time between sessions to meet the people you’ve just heard on stage.</p>
@@ -209,11 +209,11 @@ const audiences = [
   .benefit[open] .benefit-answer { padding: 0 24px 16px; }
   .benefit-answer p { color: white; font-size: clamp(.92rem,1.3vw,1.08rem); line-height: 1.48; }
   .benefit:focus-within { outline: 3px solid var(--brand-red); outline-offset: 3px; }
-  .recap { --muted: #d9e1ea; --focus: #f4ce7d; background: #1c2024; color: #f3f1ec; }
-  .recap .text-link { color: #f4ce7d; }
-  .recap-label { margin: 0 0 12px; font-size: .9rem; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: #f4ce7d; }
+  .recap { --muted: #d9e1ea; --focus: var(--brand-red-on-dark); background: #1c2024; color: #f3f1ec; }
+  .recap .text-link { color: var(--brand-red-on-dark); }
+  .recap-label { margin: 0 0 12px; font-size: .9rem; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-red-on-dark); }
   .recap-intro { max-width: 64ch; margin-inline: auto; font-size: clamp(1.05rem,1.4vw,1.23rem); line-height: 1.6; }
-  .recap figure { max-width: 880px; margin-inline: auto; text-align: center; }
+  .recap-player { max-width: 880px; margin-inline: auto; text-align: center; }
   .startup-feature { background: #ae0828; color: white; }
   .startup-story { display: grid; grid-template-columns: 1fr 1fr; color: white; text-decoration: none; align-items: stretch; }
   .startup-story > div { align-self: center; padding: clamp(30px,5vw,75px) clamp(28px,5vw,70px) clamp(30px,5vw,75px) 0; }
@@ -225,7 +225,7 @@ const audiences = [
   .venue-figure { margin: 0; text-align: center; }
   .venue-art { isolation: isolate; position: relative; padding: 4% 6% 2% 12%; }
   .venue-art img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
-  .venue-art::before, .venue-art::after { content: ''; position: absolute; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 28% 20%,#fffcf2,#f3dc9a 72%,#dac88e); }
+  .venue-art::before, .venue-art::after { content: ''; position: absolute; aspect-ratio: 1; border-radius: 50%; background: var(--brand-red); }
   .venue-art::before { left: 0; top: 0; width: 32%; z-index: -1; }
   .venue-art::after { right: 3%; bottom: 1%; width: 12%; z-index: -1; }
   .venue-label { font-weight: 650; text-transform: uppercase; letter-spacing: .13em; font-size: .85rem; }
