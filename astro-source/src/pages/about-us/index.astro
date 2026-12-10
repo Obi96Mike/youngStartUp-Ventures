@@ -20,9 +20,9 @@ const pillars = [
   { title: 'Connection.', text: 'Make introductions, arrange meetings and build relationships that continue beyond the summit.', icon: 'connection' },
 ];
 const participation = [
-  { id: 'attend', title: 'Attend. Meet your venture community.', text: 'Put yourself in the room with founders, investors and potential partners. Discover new ideas, hear investor perspectives and start your next conversation.', image: assets.photos.networking, action: 'Get Your Ticket', href: ticketHref, dark: true },
-  { id: 'pitch', title: 'Pitch. Put your startup in focus.', text: 'Share what you are building with the people backing what comes next. Apply to be considered for a Top Innovator presentation at a Venture Summit.', image: assets.photos.presenting, action: 'Apply to Pitch', href: getApplicationAction().href, dark: false },
-  { id: 'sponsor', title: 'Sponsor. Be part of the connections.', text: 'Bring your organisation into the conversation. Connect with founders and investors through a partnership built around your expertise and the venture community.', image: assets.photos.conversation, action: 'Become a Sponsor', href: links?.partners ?? '/partners/', dark: true },
+  { id: 'attend', title: 'Attend. Meet Your Venture Community.', text: 'Put yourself in the room with founders, investors and potential partners. Discover new ideas, hear investor perspectives and start your next conversation.', image: assets.photos.networking, action: 'Get Your Ticket', href: ticketHref, dark: true },
+  { id: 'pitch', title: 'Pitch. Put Your Startup in Focus.', text: 'Share what you are building with the people backing what comes next. Apply to be considered for a Top Innovator presentation at a Venture Summit.', image: assets.photos.presenting, action: 'Apply to Pitch', href: getApplicationAction().href, dark: false },
+  { id: 'sponsor', title: 'Sponsor. Be Part of the Connections.', text: 'Bring your organisation into the conversation. Connect with founders and investors through a partnership built around your expertise and the venture community.', image: assets.photos.conversation, action: 'Become a Sponsor', href: links?.partners ?? '/partners/', dark: true },
 ];
 ---
 
@@ -31,7 +31,7 @@ const participation = [
     <section class="about-hero" aria-labelledby="about-title">
       <div class="about-container about-hero-opening">
         <div class="about-hero-copy">
-          <h1 id="about-title">Where innovation<br />meets <span>capital.</span></h1>
+          <h1 id="about-title">Where Innovation<br />Meets <span>Capital.</span></h1>
           <p>We bring founders, investors and big ideas together. Be part of the conversations shaping what comes next.</p>
           <div class="about-actions"><a class="button" href={ticketHref}>Get Your Ticket</a><a class="about-text-link" href="#our-story">Discover youngStartup</a></div>
         </div>
@@ -44,14 +44,14 @@ const participation = [
     <section class="about-story about-section" id="our-story" aria-labelledby="about-story-title">
       <div class="about-container">
         <div class="about-centered-intro">
-          <h2 id="about-story-title">What is youngStartup Ventures?</h2>
+          <h2 id="about-story-title">What Is youngStartup Ventures?</h2>
           <p>Since 1999, we have brought <strong>founders and investors together.</strong> Our Venture Summits connect emerging companies with venture capitalists, corporate investors and strategic partners through startup presentations, investor insights and networking.</p>
         </div>
         <div class="about-reel">
           <AboutSummitVideo videoId="RnGcaDW2o7w" title="Venture Summit West 2026 — youngStartup Ventures" poster="/images/about/venture-summit-west-2026-thumbnail.jpg" />
           <div class="about-film-caption"><span>Inside Venture Summit West 2026</span><span>3 min 33 sec</span></div>
         </div>
-        <div class="about-impact-heading"><p class="about-years">{organisationImpactEvidence.historyLabel}</p><h3>years connecting<br />founders and investors.</h3></div>
+        <div class="about-impact-heading"><p class="about-years">{organisationImpactEvidence.historyLabel}</p><h3>Years Connecting<br />Founders and Investors.</h3></div>
         <OrganisationImpactStats />
         <p class="about-impact-note">Across the youngStartup community.</p>
       </div>
@@ -59,7 +59,7 @@ const participation = [
 
     <section class="about-purpose about-section" aria-labelledby="about-purpose-title">
       <div class="about-container">
-        <div class="about-section-heading"><h2 id="about-purpose-title">More than an event.</h2><p>New perspectives. Relevant people. Room to move your business forward.</p></div>
+        <div class="about-section-heading"><h2 id="about-purpose-title">More Than an Event.</h2><p>New perspectives. Relevant people. Room to move your business forward.</p></div>
         <div class="about-purpose-grid">
           {pillars.map(pillar => <article class="about-purpose-card">
             <svg class="about-purpose-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -74,7 +74,7 @@ const participation = [
     </section>
 
     <section class="about-gallery about-section" aria-labelledby="about-gallery-title">
-      <div class="about-container about-section-heading"><h2 id="about-gallery-title">The summit, in pictures.</h2><p>A glimpse of the people and conversations that make youngStartup.</p></div>
+      <div class="about-container about-section-heading"><h2 id="about-gallery-title">The Summit, in Pictures.</h2><p>A glimpse of the people and conversations that make youngStartup.</p></div>
       <div class="about-gallery-strip" role="region" aria-label="Venture Summit photographs. Scroll horizontally to see all photos." tabindex="0">
         {gallery.map(photo => <figure><img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" style={`object-position:${photo.position}`} /></figure>)}
       </div>
@@ -98,7 +98,7 @@ const participation = [
 
     <section class="about-newsletter about-section" id="newsletter" aria-labelledby="about-newsletter-title">
       <div class="about-container about-newsletter-grid">
-        <div class="about-newsletter-copy"><h2 id="about-newsletter-title">Join over <span>300K</span><br />investors and innovators.</h2><p>Stay up to date with our events, news, deals and more.</p></div>
+        <div class="about-newsletter-copy"><h2 id="about-newsletter-title">Join Over <span>300K</span><br />Investors and Innovators.</h2><p>Stay up to date with our events, news, deals and more.</p></div>
         <AboutNewsletter />
       </div>
     </section>

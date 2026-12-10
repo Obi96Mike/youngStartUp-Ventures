@@ -9,7 +9,7 @@ const { event, snapshot } = Astro.props;
 <section class="section-tight pass-selection-section" aria-labelledby="startup-offers" data-pass-selector>
   <div class="container">
     <div class="section-head pass-selection-intro">
-      <h2 id="startup-offers">Choose how you attend.</h2>
+      <h2 id="startup-offers">Choose How You Attend.</h2>
       <p>Compare startup access, meeting tools and team options for {event.name}.</p>
     </div>
     <p class="pass-price-note">Published prices checked <time datetime={snapshot.source.checkedOn}>{formatContentDate(snapshot.source.checkedOn)}</time>. Prices are before additional fees; the final amount, currency and availability must be confirmed before any purchase.</p>
@@ -27,7 +27,7 @@ const { event, snapshot } = Astro.props;
 
     <div class="pass-review" id="pass-selection" aria-labelledby="pass-selection-heading">
       <div class="pass-review-choice">
-        <h2 id="pass-selection-heading">Review your selection.</h2>
+        <h2 id="pass-selection-heading">Review Your Selection.</h2>
         <p>Choose a pass to see its published access and attendee quantity together.</p>
         <fieldset class="pass-radio-group" aria-describedby="pass-selection-note">
           <legend>Startup pass</legend>
@@ -41,7 +41,7 @@ const { event, snapshot } = Astro.props;
       </div>
       <div class="pass-review-detail">
         <div class="pass-selection-empty" data-pass-empty>
-          <h3>Your attendance option</h3>
+          <h3>Your Attendance Option</h3>
           <p>Each pass has its own included access. Choose an option, then review the comparison below for the full breakdown.</p>
           <a class="text-link" href="#compare-passes">Compare all benefits</a>
         </div>
@@ -53,7 +53,7 @@ const { event, snapshot } = Astro.props;
             <div><dt>Attendees</dt><dd>{offer.quantityLabel}</dd></div>
             <div><dt>Published price</dt><dd><strong>{offer.price}</strong><span>{offer.unit}</span></dd></div>
           </dl>
-          <h4>Included with this option</h4>
+          <h4>Included With This Option</h4>
           <ul class="pass-selected-benefits">{offer.benefits.map(benefit => <li>{benefit}</li>)}</ul>
           <a class="text-link" href="#compare-passes">Compare all benefits</a>
         </div>)}

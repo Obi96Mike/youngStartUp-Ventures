@@ -65,3 +65,7 @@ Strengthen the existing homepage so visitors can identify who the summits serve,
 - Responsive iframe views at 390, 320 and 768 pixels showed no horizontal page overflow or clipped text in the changed sections. Body text is 18px on phone layouts and 20px on tablet/desktop.
 - Desktop keyboard activation and mobile pointer activation opened the FAQ and displayed its complete answer/link.
 - The five approved visual component files are unchanged. No new test suite was needed for this presentational change.
+
+## Subsequent Heading Style Pass
+
+The user subsequently requested Title Case across the site. The same homepage sections now use headings such as “Explore Our Venture Summits.”, “Real People. Lasting Connections.” and “25+ Years Connecting Founders and Investors.” The visual layouts and the five-W decisions above remain in place. See HEADING-STYLE.md for the authoring rule and verification.

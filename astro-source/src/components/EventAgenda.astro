@@ -10,7 +10,7 @@ const people = new Map(getConfirmedParticipants(content, event).map(person => [p
 
 {days.length > 0 && <section class="section agenda-section" aria-labelledby={`${id}-heading`}>
   <div class="container">
-    <div class="section-head"><h2 id={`${id}-heading`}>{event.name} programme</h2><p>All session times are in {content.timezoneLabel}. Check the access information for each session and your participation option.</p></div>
+    <div class="section-head"><h2 id={`${id}-heading`}>{event.name} Programme</h2><p>All session times are in {content.timezoneLabel}. Check the access information for each session and your participation option.</p></div>
     {days.length > 1 && <nav class="agenda-days" aria-label="Programme days"><ul role="list">{days.map(day => <li><a class="text-link" href={`#${id}-${day.id}`}>{day.label || formatContentDate(day.date)}</a></li>)}</ul></nav>}
     {days.map(day => <section id={`${id}-${day.id}`} class="agenda-day" aria-labelledby={`${id}-${day.id}-heading`}>
       <h3 id={`${id}-${day.id}-heading`}>{day.label && <>{day.label} · </>}<time datetime={day.date}>{formatContentDate(day.date)}</time></h3>

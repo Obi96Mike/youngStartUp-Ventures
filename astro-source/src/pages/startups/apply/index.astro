@@ -10,12 +10,12 @@ const ticketAction = getTicketAction();
 ---
 
 <BaseLayout title="Apply to Present | youngStartup Ventures" description="Prepare your startup for a Venture Summit presentation application. Review the event, selection process, participation terms and account setup.">
-  <PageHero title="Apply to present at a Venture Summit" intro="Submit your startup for consideration as a Top Innovator. Choose your event, review its presentation terms and prepare your company profile." />
+  <PageHero title="Apply to Present at a Venture Summit" intro="Submit your startup for consideration as a Top Innovator. Choose your event, review its presentation terms and prepare your company profile." />
 
   <section class="section-tight" aria-labelledby="application-event">
     <div class="container split">
       <div>
-        <h2 id="application-event">{featuredSummit?.name ?? 'Find your next presentation opportunity'}</h2>
+        <h2 id="application-event">{featuredSummit?.name ?? 'Find Your Next Presentation Opportunity'}</h2>
         {featuredSummit ? <><p>{featuredSummit.dates} · {featuredSummit.city}</p><p>{featuredSummit.venue}</p><p><a class="button button-secondary" href={`/events/${featuredSummit.id}/apply/`}>Review This Summit’s Application Steps</a></p><p><a class="text-link" href={`/events/${featuredSummit.id}/`}>Explore this summit</a></p></> : <p>Explore upcoming summits or request presentation updates below.</p>}
       </div>
       <div class="prose">
@@ -30,44 +30,44 @@ const ticketAction = getTicketAction();
   <section class="section" aria-labelledby="before-application">
     <div class="container split">
       <div class="prose">
-        <h2 id="before-application">Before you apply</h2>
+        <h2 id="before-application">Before You Apply</h2>
         <p>Review the current event’s selection criteria and prepare the company information and presentation materials requested in the portal. Applying is the first step in the selection process.</p>
         <p>Use the requirements shown for your chosen event. The portal provides its required fields and any document-upload instructions.</p>
         <p>If you need help with your account or the application, contact <a href="mailto:topinnovators@youngstartup.com">topinnovators@youngstartup.com</a>.</p>
       </div>
       <ul class="rule-list">
-        <li><h3>Know your company’s story</h3><p>Be ready to explain the problem, the customer, your product, your progress and what you want to achieve through the summit.</p></li>
-        <li><h3>Check the event fit</h3><p>Review the sector, stage and other criteria for the selected summit. Ask the team if your company’s circumstances need clarification.</p></li>
-        <li><h3>Review the financial commitment</h3><p>Check any application charge separately from the cost of participating if selected. Review included tickets, additional attendees and the terms attached to a presentation package.</p></li>
-        <li><h3>Keep your information appropriate</h3><p>Read the portal’s privacy and submission terms before providing company material. Use the application’s instructions for document formats and handling.</p></li>
+        <li><h3>Know Your Company’s Story</h3><p>Be ready to explain the problem, the customer, your product, your progress and what you want to achieve through the summit.</p></li>
+        <li><h3>Check the Event Fit</h3><p>Review the sector, stage and other criteria for the selected summit. Ask the team if your company’s circumstances need clarification.</p></li>
+        <li><h3>Review the Financial Commitment</h3><p>Check any application charge separately from the cost of participating if selected. Review included tickets, additional attendees and the terms attached to a presentation package.</p></li>
+        <li><h3>Keep Your Information Appropriate</h3><p>Read the portal’s privacy and submission terms before providing company material. Use the application’s instructions for document formats and handling.</p></li>
       </ul>
     </div>
   </section>
 
   <section class="section" aria-labelledby="application-process">
     <div class="container">
-      <h2 id="application-process">What happens after you apply</h2>
+      <h2 id="application-process">What Happens After You Apply</h2>
       <ol class="rule-list">
-        <li><h3>Submit your company</h3><p>Choose the summit and provide the information requested in its application. Keep the acknowledgement or reference issued by the portal.</p></li>
-        <li><h3>The team reviews your application</h3><p>The selection process considers your company, development, commercial progress, market and relevance to the event’s investors.</p></li>
-        <li><h3>Review your presentation offer</h3><p>If selected, review the presentation terms, costs and package before confirming participation. An application acknowledgement is not a selection decision.</p></li>
-        <li><h3>Prepare for your summit</h3><p>Follow the instructions provided for your presentation and included activities. Check the programme, travel arrangements and any meeting-service access.</p></li>
+        <li><h3>Submit Your Company</h3><p>Choose the summit and provide the information requested in its application. Keep the acknowledgement or reference issued by the portal.</p></li>
+        <li><h3>The Team Reviews Your Application</h3><p>The selection process considers your company, development, commercial progress, market and relevance to the event’s investors.</p></li>
+        <li><h3>Review Your Presentation Offer</h3><p>If selected, review the presentation terms, costs and package before confirming participation. An application acknowledgement is not a selection decision.</p></li>
+        <li><h3>Prepare for Your Summit</h3><p>Follow the instructions provided for your presentation and included activities. Check the programme, travel arrangements and any meeting-service access.</p></li>
       </ol>
       <p><a class="text-link" href="/resources/">Read the summit preparation guides</a></p>
     </div>
   </section>
 
-  <Testimonials placement="startups" limit={2} title="Experiences from the startup community" />
+  <Testimonials placement="startups" limit={2} title="Experiences From the Startup Community" />
 
   <section class="section" aria-labelledby="application-other-routes">
     <div class="container grid-2">
       <div class="prose">
-        <h2 id="application-other-routes">Prefer to attend?</h2>
+        <h2 id="application-other-routes">Prefer to Attend?</h2>
         <p>You do not need to apply to present to explore startup attendance. Compare the available passes and choose the access that fits your plans.</p>
         <a class="button button-secondary" href={ticketAction.href}>{ticketAction.label}</a>
       </div>
       <div class="prose">
-        <h2>Looking for a past application?</h2>
+        <h2>Looking for a Past Application?</h2>
         <p class="notice">New York Venture Summit 2026 presentation applications are closed.</p>
         <p>For an existing application, contact application support with your company name and application reference. For a future presentation opportunity, review the <a href="/summits/">upcoming summits</a>.</p>
         <a class="text-link" href="/contact-us/#contact-support">Get application support</a>
@@ -77,7 +77,7 @@ const ticketAction = getTicketAction();
 
   <section class="section" id="application-updates">
     <div class="container">
-      <LeadForm kind="updates" heading="Hear about presentation opportunities" defaultEvent={featuredSummit?.id ?? 'general'} defaultIntent="application" />
+      <LeadForm kind="updates" heading="Hear About Presentation Opportunities" defaultEvent={featuredSummit?.id ?? 'general'} defaultIntent="application" />
     </div>
   </section>
 </BaseLayout>

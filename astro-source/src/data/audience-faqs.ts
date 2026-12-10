@@ -84,7 +84,7 @@ export const audienceFaqs: FaqAudience[] = [
   },
   {
     "id": "founders",
-    "label": "Startup founders",
+    "label": "Startup Founders",
     "intro": "Explore attendance, company presentations and preparation for your next raise.",
     "questions": [
       {
@@ -212,7 +212,7 @@ export const audienceFaqs: FaqAudience[] = [
   },
   {
     "id": "partners",
-    "label": "Partners & sponsors",
+    "label": "Partners & Sponsors",
     "intro": "Reach the startup and investment community through a relevant partnership.",
     "questions": [
       {

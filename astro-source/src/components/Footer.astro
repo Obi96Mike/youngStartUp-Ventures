@@ -15,10 +15,10 @@ const featuredSummit = getFeaturedSummit();
     </nav>
   </div>
   <div class="container footer-links">
-    <div><h2>Take part</h2><a href={ticketHref}>{ticketLabel}</a><a href={applicationAction.href}>{applicationAction.label}</a><a href="/investors/">Investor participation</a><a href="/partners/">Partner with us</a></div>
+    <div><h2>Take Part</h2><a href={ticketHref}>{ticketLabel}</a><a href={applicationAction.href}>{applicationAction.label}</a><a href="/investors/">Investor participation</a><a href="/partners/">Partner with us</a></div>
     <div><h2>Explore</h2>{featuredSummit && <a href={`/events/${featuredSummit.id}/`}>{featuredSummit.name}</a>}<a href="/summits/">All Venture Summits</a><a href="/resources/">Prepare for your summit</a><a href="/alumni/">Startup community</a></div>
     <div><h2>youngStartup</h2><a href="/about-us/">About us</a><a href="/testimonials/">Testimonials</a><a href="/media/">Media enquiries</a><a href="/contact-us/">Contact</a></div>
-    <div><h2>Here to help</h2><a href="/faq/">Frequently asked questions</a><a href="/accessibility/">Accessibility</a><a href="/signup/">Application account</a><a href="/contact-us/#contact-support">Application support</a><button class="footer-control" type="button" data-cookie-settings>Cookie settings</button></div>
+    <div><h2>Here to Help</h2><a href="/faq/">Frequently asked questions</a><a href="/accessibility/">Accessibility</a><a href="/signup/">Application account</a><a href="/contact-us/#contact-support">Application support</a><button class="footer-control" type="button" data-cookie-settings>Cookie settings</button></div>
   </div>
   <div class="container footer-bottom"><p>© {new Date().getFullYear()} youngStartup Ventures.</p><div><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/terms/">Terms</a></div></div>
 </footer>

@@ -12,7 +12,7 @@ const subscription = kind === 'updates' || kind === 'newsletter';
 const isLocal = process.env.YSV_FORM_MODE !== 'webhook';
 const id = `lead-${crypto.randomUUID()}`;
 const titles: Record<LeadKind, string> = {
-  contact: 'Talk to the team', sponsor: 'Discuss sponsorship opportunities', investor: 'Explore investor participation', updates: 'Get the updates you want', newsletter: 'Stay connected to the Venture Summit community',
+  contact: 'Talk to the Team', sponsor: 'Discuss Sponsorship Opportunities', investor: 'Explore Investor Participation', updates: 'Get the Updates You Want', newsletter: 'Stay Connected to the Venture Summit Community',
 };
 const buttons: Record<LeadKind, string> = {
   contact: 'Send enquiry', sponsor: 'Send sponsorship enquiry', investor: 'Send investor enquiry', updates: 'Request updates', newsletter: 'Request newsletter signup',

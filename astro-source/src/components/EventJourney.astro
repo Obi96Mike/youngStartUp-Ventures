@@ -9,10 +9,10 @@ const active = isUpcoming(event);
 ---
 {active && <section id={id} class:list={['section', 'event-journey', { 'event-journey-compact': compact }]} aria-labelledby={`${id}-title`}>
   <div class="container">
-    <div class="section-head"><h2 id={`${id}-title`}>Choose your way into {event.shortName}.</h2><p>Attend for the programme and conversations, or apply to put your company on stage.</p></div>
+    <div class="section-head"><h2 id={`${id}-title`}>Choose Your Way Into {event.shortName}.</h2><p>Attend for the programme and conversations, or apply to put your company on stage.</p></div>
     <div class="journey-choices">
       <article class="journey-choice">
-        <h3>Attend and make connections.</h3>
+        <h3>Attend and Make Connections.</h3>
         <p>Meet the venture community, hear investor perspectives and explore the companies building what comes next.</p>
         <ol class="journey-sequence">
           <li><a href={links.people}>Explore the investor community</a><span>Read profiles and their event context.</span></li>
@@ -22,7 +22,7 @@ const active = isUpcoming(event);
         <a class="button" href={links.tickets} data-journey="startup-attendance" data-event-id={event.id}>Compare Startup Passes</a>
       </article>
       <article class="journey-choice">
-        <h3>Present your startup.</h3>
+        <h3>Present Your Startup.</h3>
         <p>Apply for consideration as a Top Innovator and introduce your company to investors and potential partners.</p>
         <ol class="journey-sequence">
           <li><a href={links.startups}>Review the startup programme</a><span>Explore the sectors and your company’s fit.</span></li>

@@ -10,17 +10,17 @@ const links = summitLinks(event);
 {active ? <>
   <section class="section" aria-labelledby="application-route"><div class="container application-layout">
     <div>
-      <h2 id="application-route">Your route to a Top Innovator presentation.</h2>
+      <h2 id="application-route">Your Route to a Top Innovator Presentation.</h2>
       <p class="lead">Tell the story of your company and the opportunity you are building. Review the event criteria, prepare your company profile and explore the account setup below.</p>
       <ol class="application-stages">
-        <li><h3>Create an account</h3><p>Start with your contact details and account setup. The signup design is available here to review.</p></li>
-        <li><h3>Fill out your company profile</h3><p>Follow the portal’s fields and material instructions. Prepare a clear description of your product, customers and progress.</p></li>
-        <li><h3>Apply to present</h3><p>If applications are available, select <strong>{event.name}</strong> in your account. Review the current terms and submit the information requested for that event.</p></li>
+        <li><h3>Create an Account</h3><p>Start with your contact details and account setup. The signup design is available here to review.</p></li>
+        <li><h3>Fill Out Your Company Profile</h3><p>Follow the portal’s fields and material instructions. Prepare a clear description of your product, customers and progress.</p></li>
+        <li><h3>Apply to Present</h3><p>If applications are available, select <strong>{event.name}</strong> in your account. Review the current terms and submit the information requested for that event.</p></li>
       </ol>
       <p class="muted">The selection team reviews applications. If you receive an offer, check the presentation package, included access and costs before confirming your participation.</p>
     </div>
     <aside class="application-action" aria-label="Start your presentation application">
-      <h2>Ready to introduce your company?</h2>
+      <h2>Ready to Introduce Your Company?</h2>
       <p>{event.name}<br />{event.dates}<br />{event.venue}</p>
       <a class="button" href="/signup/" data-journey="application-account" data-event-id={event.id}>Explore Account Setup</a>
       <p class="application-handoff">Account setup is a design preview. You can review the form here; it does not create an account or submit an application.</p>
@@ -29,11 +29,11 @@ const links = summitLinks(event);
     </aside>
   </div></section>
   <section class="section section-border"><div class="container split">
-    <div><h2>Prepare a clear application.</h2><p class="muted">Use the current requirements in the account portal as your checklist. These guides can help you organize your company story.</p><a class="text-link" href="/resources/company-introduction/">Prepare your company introduction</a></div>
-    <ul class="rule-list"><li><h3>Check the fit</h3><p>Review the <a href={links.startups}>startup programme and sectors</a>, along with the stage and other criteria shown for this edition.</p></li><li><h3>Understand the commitment</h3><p>Check any application charge separately from the selected-company presentation package, included tickets and additional attendees.</p></li><li><h3>Keep the next step clear</h3><p>Retain the portal’s acknowledgement. An acknowledgement confirms receipt, not selection or a ticket purchase.</p></li></ul>
+    <div><h2>Prepare a Clear Application.</h2><p class="muted">Use the current requirements in the account portal as your checklist. These guides can help you organize your company story.</p><a class="text-link" href="/resources/company-introduction/">Prepare your company introduction</a></div>
+    <ul class="rule-list"><li><h3>Check the Fit</h3><p>Review the <a href={links.startups}>startup programme and sectors</a>, along with the stage and other criteria shown for this edition.</p></li><li><h3>Understand the Commitment</h3><p>Check any application charge separately from the selected-company presentation package, included tickets and additional attendees.</p></li><li><h3>Keep the Next Step Clear</h3><p>Retain the portal’s acknowledgement. An acknowledgement confirms receipt, not selection or a ticket purchase.</p></li></ul>
   </div></section>
-  <section class="section-tight section-surface"><div class="container application-alternative"><div><h2>Want to attend without presenting?</h2><p>Explore the programme, meet the venture community and choose a pass for your startup.</p></div><a class="button button-secondary" href={links.tickets}>Compare Startup Passes</a></div></section>
-</> : <section class="section"><div class="container grid-2"><div class="prose"><h2>This application cycle has ended.</h2><p>New presentation applications for {event.name} are closed. Include your application reference when asking for help with a previous submission.</p><a class="button button-secondary" href="/contact-us/#contact-support">Get Application Support</a></div><div class="prose"><h2>Find your next presentation opportunity.</h2><p>Explore upcoming Venture Summits and the criteria published for the event you want to join.</p><a class="button" href="/summits/">Explore Upcoming Summits</a></div></div></section>}
+  <section class="section-tight section-surface"><div class="container application-alternative"><div><h2>Want to Attend Without Presenting?</h2><p>Explore the programme, meet the venture community and choose a pass for your startup.</p></div><a class="button button-secondary" href={links.tickets}>Compare Startup Passes</a></div></section>
+</> : <section class="section"><div class="container grid-2"><div class="prose"><h2>This Application Cycle Has Ended.</h2><p>New presentation applications for {event.name} are closed. Include your application reference when asking for help with a previous submission.</p><a class="button button-secondary" href="/contact-us/#contact-support">Get Application Support</a></div><div class="prose"><h2>Find Your Next Presentation Opportunity.</h2><p>Explore upcoming Venture Summits and the criteria published for the event you want to join.</p><a class="button" href="/summits/">Explore Upcoming Summits</a></div></div></section>}
 <style>
   .application-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); gap: 72px; align-items: start; }
   .application-stages { list-style: none; padding: 0; margin: 32px 0; }

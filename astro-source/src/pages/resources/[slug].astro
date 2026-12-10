@@ -26,7 +26,7 @@ const articleSchema = resource ? {
 } : undefined;
 ---
 
-<BaseLayout title={resource ? `${resource.title} | youngStartup Ventures` : 'Guide not found | youngStartup Ventures'} description={resource?.description ?? 'This guide could not be found. Explore the Venture Summit preparation resources.'} noindex={!resource} schema={articleSchema}>
+<BaseLayout title={resource ? `${resource.title} | youngStartup Ventures` : 'Guide Not Found | youngStartup Ventures'} description={resource?.description ?? 'This guide could not be found. Explore the Venture Summit preparation resources.'} noindex={!resource} schema={articleSchema}>
   {resource ? (
     <>
       <PageHero title={resource.title} intro={resource.intro}>
@@ -41,7 +41,7 @@ const articleSchema = resource ? {
         <div class="article-layout">
           <article class="prose" aria-label={resource.title}>
             <nav class="article-contents" aria-label="In this guide">
-              <h2>In this guide</h2>
+              <h2>In This Guide</h2>
               <ul>{resource.sections.map((section) => <li><a href={`#${section.id}`}>{section.title}</a></li>)}</ul>
             </nav>
             {resource.sections.map((section) => (
@@ -56,12 +56,12 @@ const articleSchema = resource ? {
           </article>
 
           <aside class="article-aside" aria-label="Related resources and next steps">
-            <h2>Your next step</h2>
+            <h2>Your Next Step</h2>
             <p>{nextAction?.description}</p>
             <a href={nextAction?.href}>{nextAction?.label}</a>
-            <h2>Related guides</h2>
+            <h2>Related Guides</h2>
             {resources.filter((item) => item.slug !== resource.slug).map((item) => <a href={`/resources/${item.slug}/`}>{item.title}</a>)}
-            <h2>Planning your participation?</h2>
+            <h2>Planning Your Participation?</h2>
             <a href={ticketAction.href}>{ticketAction.label}</a>
             <a href="/startups/apply/">Apply to present</a>
             <a href="/faq/">Venture Summit FAQs</a>
@@ -71,14 +71,14 @@ const articleSchema = resource ? {
 
       <section class="section section-border" aria-labelledby="guide-next-step">
         <div class="container split">
-          <div class="prose"><h2 id="guide-next-step">Choose your next step</h2><p>{nextAction?.description}</p></div>
+          <div class="prose"><h2 id="guide-next-step">Choose Your Next Step</h2><p>{nextAction?.description}</p></div>
           <div class="button-group"><a class="button" href={nextAction?.href}>{nextAction?.label}</a><a class="button button-secondary" href="/resources/">More Startup Guides</a></div>
         </div>
       </section>
     </>
   ) : (
     <>
-      <PageHero title="That guide could not be found" intro="The link may have changed, or the guide may no longer be available. Explore the current startup resources or find your next Venture Summit.">
+      <PageHero title="That Guide Could Not Be Found" intro="The link may have changed, or the guide may no longer be available. Explore the current startup resources or find your next Venture Summit.">
         <div class="button-group"><a class="button" href="/resources/">Explore Startup Resources</a><a class="button button-secondary" href="/summits/">Explore Summits</a></div>
       </PageHero>
     </>

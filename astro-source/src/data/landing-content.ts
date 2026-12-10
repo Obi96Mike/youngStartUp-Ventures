@@ -43,27 +43,27 @@ export const landingContent: Record<string, LandingContent> = {
       { value: '1:1', label: 'Matchmaking opportunities', detail: 'Profile, suggested matches and meeting requests with Gold and Platinum access.' },
     ],
     meetings: {
-      title: 'Make the right conversations happen.',
+      title: 'Make the Right Conversations Happen.',
       intro: 'Meet investors, other founders and potential partners with a clearer idea of who you want to connect with. Venture Summit West brings startup presentations, investor perspectives and networking into one programme.',
       steps: [
-        { title: 'Introduce your company', text: 'Build your profile in the matchmaking app so other participants can understand your business and what you are looking for.' },
-        { title: 'Explore relevant connections', text: 'Review suggested matches and discover investors, strategic partners and founders whose interests connect with yours.' },
-        { title: 'Request a conversation', text: 'Use the meeting tools to request in-person or virtual conversations. Plan around accepted invitations and the summit programme.' },
+        { title: 'Introduce Your Company', text: 'Build your profile in the matchmaking app so other participants can understand your business and what you are looking for.' },
+        { title: 'Explore Relevant Connections', text: 'Review suggested matches and discover investors, strategic partners and founders whose interests connect with yours.' },
+        { title: 'Request a Conversation', text: 'Use the meeting tools to request in-person or virtual conversations. Plan around accepted invitations and the summit programme.' },
       ],
       access: 'The matchmaking and scheduling app is included with Gold and Platinum participation. Meeting requests depend on the other participant’s acceptance and availability.',
     },
     startups: {
-      title: 'Put your startup in the conversation.',
+      title: 'Put Your Startup in the Conversation.',
       intro: 'Bring the business you are building to an audience of investors and the wider venture community. Apply to be considered for a Top Innovator presentation at Venture Summit West.',
       selection: 'YSV is seeking more than 100 Top Innovators across emerging technology sectors. Companies are selected through an application review; a startup pass does not itself include a presentation slot.',
     },
     programme: {
-      title: 'A programme built for the next conversation.',
+      title: 'A Programme Built for the Next Conversation.',
       intro: 'Get to know emerging companies, hear how investors think and make time for the connections that matter to your business.',
       formats: [
-        { title: 'Company presentations', text: 'Meet selected startups presenting their businesses, technology and the problems they are working to solve.' },
-        { title: 'Investor perspectives', text: 'Hear venture capital, corporate venture capital and angel investor perspectives on innovation and investment.' },
-        { title: 'Networking and meetings', text: 'Continue the conversation with founders, investors and potential partners through networking and the meeting tools included in your pass.' },
+        { title: 'Company Presentations', text: 'Meet selected startups presenting their businesses, technology and the problems they are working to solve.' },
+        { title: 'Investor Perspectives', text: 'Hear venture capital, corporate venture capital and angel investor perspectives on innovation and investment.' },
+        { title: 'Networking and Meetings', text: 'Continue the conversation with founders, investors and potential partners through networking and the meeting tools included in your pass.' },
       ],
     },
     passes: [

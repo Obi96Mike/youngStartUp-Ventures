@@ -3,7 +3,7 @@ const id = `about-newsletter-${crypto.randomUUID()}`;
 ---
 
 <section class="about-newsletter-panel" aria-labelledby={`${id}-heading`}>
-  <h3 id={`${id}-heading`}>Stay in the loop.</h3>
+  <h3 id={`${id}-heading`}>Stay in the Loop.</h3>
   <form action="/api/leads/" method="post" data-lead-form data-kind="newsletter" aria-labelledby={`${id}-heading`} aria-describedby={`${id}-preview`}>
     <input type="hidden" name="kind" value="newsletter" />
     <input type="hidden" name="event" value="general" />

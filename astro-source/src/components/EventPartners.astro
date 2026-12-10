@@ -10,7 +10,7 @@ const tiers = [...new Set(partners.map(partner => partner.tier))];
 
 {partners.length > 0 && <section class="section" aria-labelledby="edition-partners">
   <div class="container">
-    <div class="section-head"><h2 id="edition-partners">{isUpcoming(event) ? `Partners for ${event.name}` : `Published partners for ${event.name}`}</h2><p>Explore the organizations supporting this edition and the products, services and expertise they bring to the startup and investment community.</p></div>
+    <div class="section-head"><h2 id="edition-partners">{isUpcoming(event) ? `Partners for ${event.name}` : `Published Partners for ${event.name}`}</h2><p>Explore the organizations supporting this edition and the products, services and expertise they bring to the startup and investment community.</p></div>
     {tiers.map((tier, index) => <section class="partner-tier" aria-labelledby={`partner-tier-${index}`}>
       <h3 id={`partner-tier-${index}`}>{tier}</h3>
       <ul class="event-partner-list" role="list">{partners.filter(partner => partner.tier === tier).map(partner => <li>

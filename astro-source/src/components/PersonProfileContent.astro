@@ -8,7 +8,7 @@ const Heading = headingLevel === 3 ? 'h3' : 'h4';
 
 <div class="profile-content">
   <p class="profile-context" id={contextId}>{person.publication.label}. {person.publication.note}</p>
-  <Heading>{person.biography ? 'Biography' : 'Published profile'}</Heading>
+  <Heading>{person.biography ? 'Biography' : 'Published Profile'}</Heading>
   <p>{person.biography?.text ?? publishedProfileText(person)}</p>
   {!person.biography && <p class="profile-unavailable">An extended biography is not available in this profile.</p>}
   {person.biography && <p class="profile-source">Biographical summary from the published profile source, checked <time datetime={person.biography.source.checkedOn}>{formatContentDate(person.biography.source.checkedOn)}</time>.</p>}

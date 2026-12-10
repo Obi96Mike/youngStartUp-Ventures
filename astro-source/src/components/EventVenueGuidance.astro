@@ -5,12 +5,12 @@ import { formatContentDate, getVenueInstructions, type EventContent } from '../l
 interface Props { event: Summit; content: EventContent; }
 const { event, content } = Astro.props;
 const groups = getVenueInstructions(content, event);
-const headings: Record<string, string> = { arrival: 'Arrival and check-in', travel: 'Travel and parking', accessibility: 'Venue accessibility', accommodation: 'Accommodation' };
+const headings: Record<string, string> = { arrival: 'Arrival and Check-In', travel: 'Travel and Parking', accessibility: 'Venue Accessibility', accommodation: 'Accommodation' };
 ---
 
 {groups.length > 0 && <section class="section section-border" aria-labelledby="venue-practical-details">
   <div class="container">
-    <div class="section-head"><h2 id="venue-practical-details">Practical information for {event.name}</h2><p>Use these edition-specific instructions alongside your booking confirmation when planning your visit.</p></div>
+    <div class="section-head"><h2 id="venue-practical-details">Practical Information for {event.name}</h2><p>Use these edition-specific instructions alongside your booking confirmation when planning your visit.</p></div>
     <div class="venue-guidance">{groups.map(group => <section aria-labelledby={`venue-${group.category}`}>
       <h3 id={`venue-${group.category}`}>{headings[group.category]}</h3>
       {group.items.map(item => <article class="venue-instruction">

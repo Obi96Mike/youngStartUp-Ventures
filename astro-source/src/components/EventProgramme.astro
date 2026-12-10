@@ -12,17 +12,17 @@ const active = isUpcoming(event);
 const links = summitLinks(event);
 const days = getAgendaDays(content, event);
 const formatLinks: Record<string, { href: string; label: string }> = {
-  'Startup presentations': { href: links.startups, label: active ? 'Explore presenting' : 'Explore startup participation' },
-  'Investor perspectives': { href: links.people, label: 'Explore investor profiles' },
-  'Workshops and practical discussion': { href: active ? links.tickets : '/resources/', label: active ? 'Compare programme access' : 'Explore preparation guides' },
-  'Networking and conversations': { href: '/resources/company-introduction/', label: 'Prepare your introduction' },
+  'Startup Presentations': { href: links.startups, label: active ? 'Explore presenting' : 'Explore startup participation' },
+  'Investor Perspectives': { href: links.people, label: 'Explore investor profiles' },
+  'Workshops and Practical Discussion': { href: active ? links.tickets : '/resources/', label: active ? 'Compare programme access' : 'Explore preparation guides' },
+  'Networking and Conversations': { href: '/resources/company-introduction/', label: 'Prepare your introduction' },
 };
 ---
 
 <section class="programme-overview" aria-labelledby={`${id}-overview-title`}>
   <div class="container programme-layout">
     <div class="programme-introduction">
-      <h2 id={`${id}-overview-title`}>{active ? 'Plan around what matters to your startup.' : 'Explore the summit programme.'}</h2>
+      <h2 id={`${id}-overview-title`}>{active ? 'Plan Around What Matters to Your Startup.' : 'Explore the Summit Programme.'}</h2>
       <p>{active ? 'Make room for the presentations, investor perspectives and conversations relevant to your company’s next stage.' : 'Explore the presentation, discussion and networking formats associated with this edition of the Venture Summit.'}</p>
       {days.length === 0
         ? <p class="programme-status"><strong>Programme overview.</strong> This page currently describes the summit formats. {active ? 'Session times and room details will appear here as they are added.' : 'It does not include a timed schedule for this past edition.'}</p>
@@ -30,7 +30,7 @@ const formatLinks: Record<string, { href: string; label: string }> = {
     </div>
 
     <aside class="programme-event-information" id={`${id}-event-information`} aria-labelledby={`${id}-event-title`}>
-      <h2 id={`${id}-event-title`}>Event information</h2>
+      <h2 id={`${id}-event-title`}>Event Information</h2>
       <p class="programme-event-name">{event.name}</p>
       <dl class="programme-event-facts">
         <div><dt>Dates</dt><dd>{event.dates}</dd></div>
@@ -46,7 +46,7 @@ const formatLinks: Record<string, { href: string; label: string }> = {
     </aside>
 
     {days.length === 0 && <section class="programme-formats" aria-labelledby={`${id}-formats-title`}>
-      <h2 id={`${id}-formats-title`}>Inside the programme</h2>
+      <h2 id={`${id}-formats-title`}>Inside the Programme</h2>
       <ul class="programme-format-list" role="list">
         {content.programmeFormats.map(format => <li>
           <h3>{format.title}</h3>
@@ -61,7 +61,7 @@ const formatLinks: Record<string, { href: string; label: string }> = {
 
 <section class="programme-preparation" aria-labelledby={`${id}-preparation-title`}>
   <div class="container programme-preparation-inner">
-    <div><h2 id={`${id}-preparation-title`}>Make every conversation count.</h2><p>Prepare a clear company introduction, identify the people and topics relevant to your business, and leave space between commitments.</p></div>
+    <div><h2 id={`${id}-preparation-title`}>Make Every Conversation Count.</h2><p>Prepare a clear company introduction, identify the people and topics relevant to your business, and leave space between commitments.</p></div>
     <nav aria-label="Prepare for the summit">
       <a href="/resources/company-introduction/"><strong>Introduce your company</strong><span>Build a concise, useful introduction.</span></a>
       <a href="/resources/summit-preparation/"><strong>Plan your participation</strong><span>Connect your goals with your event plan.</span></a>
@@ -70,7 +70,7 @@ const formatLinks: Record<string, { href: string; label: string }> = {
   </div>
 </section>
 
-{active && <section class="section programme-updates" id={`${id}-updates`}><div class="container"><LeadForm kind="updates" heading="Get programme announcements" defaultEvent={event.id} defaultIntent="general" /></div></section>}
+{active && <section class="section programme-updates" id={`${id}-updates`}><div class="container"><LeadForm kind="updates" heading="Get Programme Announcements" defaultEvent={event.id} defaultIntent="general" /></div></section>}
 
 <style>
   .programme-overview { padding-block: 48px 64px; }

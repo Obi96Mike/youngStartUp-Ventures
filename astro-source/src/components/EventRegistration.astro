@@ -17,7 +17,7 @@ const highlights = {
   gold: registrationTiers[1].benefits.slice(5),
   platinum: registrationTiers[2].benefits.slice(10),
 };
-const categoryTitle = { startups: 'Startup passes', investors: 'Investor passes', general: 'General attendee passes' };
+const categoryTitle = { startups: 'Startup Passes', investors: 'Investor Passes', general: 'General Attendee Passes' };
 const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in registration.';
 ---
 
@@ -26,7 +26,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
     <div class="registration-shell registration-hero-grid">
       <div class="registration-intro">
         <a class="registration-back" href={`/events/${event.id}/`}>{event.name}</a>
-        <h1 id="registration-title">Get your<br />summit pass.</h1>
+        <h1 id="registration-title">Get Your<br />Summit Pass.</h1>
         <p>Two days of ideas, introductions and opportunity. Choose your Venture Summit West pass and join us in Silicon Valley.</p>
         <a class="button registration-hero-action" href="#ticket-options">Choose your pass</a>
       </div>
@@ -46,7 +46,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   <section class="registration-tickets" id="tickets" aria-labelledby="tickets-title">
     <div class="registration-shell">
       <div class="registration-section-heading">
-        <div><h2 id="tickets-title">Choose your pass.</h2><p>Find the right access for you and your team.</p></div>
+        <div><h2 id="tickets-title">Choose Your Pass.</h2><p>Find the right access for you and your team.</p></div>
         <a href="#compare-passes" class="registration-text-link">Compare all benefits</a>
       </div>
 
@@ -92,7 +92,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
 
   <section class="registration-comparison" id="compare-passes" aria-labelledby="comparison-title">
     <div class="registration-shell">
-      <div class="registration-section-heading"><div><h2 id="comparison-title">Every detail. Side by side.</h2><p>The same pass benefits apply across all three attendee categories.</p></div><a href="#ticket-options" class="registration-text-link">Choose your category</a></div>
+      <div class="registration-section-heading"><div><h2 id="comparison-title">Every Detail. Side by Side.</h2><p>The same pass benefits apply across all three attendee categories.</p></div><a href="#ticket-options" class="registration-text-link">Choose your category</a></div>
       <p class="registration-table-hint">Scroll across to compare all three passes.</p>
       <div class="registration-table-wrap" role="region" aria-label="Pass benefits comparison, scrollable on smaller screens" tabindex="0">
         <table class="registration-table">
@@ -109,13 +109,13 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   <section class="registration-next-steps" aria-label="More ways to participate">
     <div class="registration-shell registration-next-grid">
       <div class="registration-present">
-        <h2>Want to take<br />the stage?</h2>
+        <h2>Want to Take<br />the Stage?</h2>
         <p>Put your company forward as a Top Innovator. Apply to present your startup to the venture community.</p>
         <a class="button" href={`/events/${event.id}/apply/`}>Apply to Present</a>
         <span>Presentation applications are separate from attendance passes.</span>
       </div>
       <div class="registration-partner">
-        <h2>Be part of<br />what comes next.</h2>
+        <h2>Be Part of<br />What Comes Next.</h2>
         <p>Connect your organisation with founders and investors through Venture Summit West partnership opportunities.</p>
         <a class="button registration-button-dark" href={`/events/${event.id}/partners/`}>Become a Partner</a>
       </div>
@@ -124,7 +124,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
 
   <section class="registration-faq" aria-labelledby="registration-faq-title">
     <div class="registration-shell registration-faq-grid">
-      <div><h2 id="registration-faq-title">A few things<br />to know.</h2><p>Questions about your pass?</p><a class="registration-text-link" href="https://youngstartup.com/contact-us">Contact the team</a></div>
+      <div><h2 id="registration-faq-title">A Few Things<br />to Know.</h2><p>Questions about your pass?</p><a class="registration-text-link" href="https://youngstartup.com/contact-us">Contact the team</a></div>
       <div class="registration-questions">
         <details><summary>Which pass is right for me?<span aria-hidden="true"></span></summary><div><p>Silver covers the core summit programme: workshops, startup pitches, panels and networking breaks. Gold adds the event app, digital guide, matchmaking, opening reception and email support. Platinum includes Gold benefits for three attendees, with earlier networking access, main-stage VIP seating and priority email support.</p></div></details>
         <details><summary>Is the Platinum price for one person or three?<span aria-hidden="true"></span></summary><div><p>The Platinum price includes three attendees. Silver and Gold prices are per ticket, for one attendee. Additional fees apply.</p></div></details>
@@ -139,7 +139,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   <dialog class="registration-dialog" data-registration-dialog aria-labelledby="registration-dialog-title" aria-describedby="registration-dialog-note">
     <button class="registration-dialog-close" type="button" data-registration-close aria-label="Close pass selection" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 12" /></svg></button>
     <p class="registration-dialog-category" data-dialog-category>Startups</p>
-    <h2 id="registration-dialog-title" data-dialog-title>Your summit pass</h2>
+    <h2 id="registration-dialog-title" data-dialog-title>Your Summit Pass</h2>
     <div class="registration-dialog-price"><strong data-dialog-price></strong><span>+ fees</span></div>
     <p class="registration-dialog-quantity" data-dialog-quantity></p>
     <dl class="registration-dialog-event"><div><dt>Event</dt><dd>{event.name}</dd></div><div><dt>When</dt><dd>{event.dates}</dd></div><div><dt>Where</dt><dd>{event.venue}<br />{event.navigationLocation ?? event.city}</dd></div></dl>
