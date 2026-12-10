@@ -1,0 +1,119 @@
+---
+import type { Summit } from '../data/site';
+import { summitLinks } from '../data/navigation';
+import { conferenceGalleryPhotos } from '../data/conference-gallery';
+
+interface Props { event?: Summit; }
+const { event } = Astro.props;
+const links = event ? summitLinks(event) : undefined;
+
+function photoFor(id: string) {
+  const photo = conferenceGalleryPhotos.find(item => item.id === id);
+  if (!photo) throw new Error(`Missing audience photograph: ${id}`);
+  return photo;
+}
+
+const audiences = [
+  {
+    id: 'founders',
+    title: 'Founders & Startups',
+    intro: 'For founders raising capital, planning their next stage of growth or looking for strategic partners.',
+    benefits: [
+      'Meet investors and fellow founders through the summit’s networking programme.',
+      'Apply for a Top Innovator presentation to introduce your company to investors.',
+    ],
+    photo: photoFor('presentation'),
+    primary: { label: event ? 'Get Tickets' : 'Explore Venture Summits', href: links?.tickets ?? '/summits/' },
+    secondary: { label: 'Apply to Present', href: links?.apply ?? '/startups/apply/' },
+  },
+  {
+    id: 'investors',
+    title: 'Investors',
+    intro: 'For venture capital firms, corporate venture teams, angel investors and family offices.',
+    benefits: [
+      'Discover selected startups through company presentations.',
+      'Exchange perspectives and build relationships with founders and fellow investors.',
+    ],
+    photo: photoFor('window-conversation'),
+    primary: { label: 'Investor Participation', href: '/investors/' },
+  },
+  {
+    id: 'partners',
+    title: 'Partners & Sponsors',
+    intro: 'For corporations, service providers and organisations supporting startup growth.',
+    benefits: [
+      'Introduce your expertise and services to founders and investment teams.',
+      'Meet potential clients, collaborators and strategic partners.',
+    ],
+    photo: photoFor('attendee-conversation'),
+    primary: { label: 'Become a Partner', href: links?.partners ?? '/partners/' },
+  },
+];
+---
+
+<section class="home-audiences" id="who-attends" aria-labelledby="who-attends-heading">
+  <div class="home-audiences-container">
+    <div class="home-audiences-heading" data-home-enter>
+      <h2 id="who-attends-heading">Who Should Attend?</h2>
+    </div>
+    <div class="home-audiences-grid">
+      {audiences.map(audience => <article class="home-audience" aria-labelledby={`home-audience-${audience.id}`}>
+        <figure class="home-audience-photo">
+          <img src={audience.photo.src} alt={audience.photo.alt} width={audience.photo.width} height={audience.photo.height} loading="lazy" decoding="async" style={`object-position: ${audience.photo.position};`} />
+        </figure>
+        <h3 id={`home-audience-${audience.id}`}>{audience.title}</h3>
+        <p class="home-audience-intro">{audience.intro}</p>
+        <ul class="home-audience-benefits" role="list">
+          {audience.benefits.map(benefit => <li>{benefit}</li>)}
+        </ul>
+        <div class="home-audience-actions">
+          <a class="button home-audience-primary" href={audience.primary.href}>{audience.primary.label}</a>
+          {audience.secondary && <a class="home-audience-secondary" href={audience.secondary.href}>{audience.secondary.label}</a>}
+        </div>
+      </article>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-audiences { --focus: var(--brand-red, #d70026); --audience-ink: #111312; --audience-muted: #4d5456; --audience-line: #d6d9da; color-scheme: light; color: var(--audience-ink); background: #fff; padding-block: var(--home-section-space, 112px); }
+  .home-audiences-container { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
+  .home-audiences-heading { margin-bottom: var(--home-heading-gap, 48px); }
+  .home-audiences-heading h2 { margin: 0; font-size: var(--type-section); font-weight: 600; line-height: 1.15; letter-spacing: -.03em; }
+  .home-audiences-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .home-audience { display: flex; flex-direction: column; min-width: 0; border-top: 1px solid var(--audience-line); padding-top: 24px; }
+  .home-audience-photo { margin: 0 0 28px; overflow: hidden; }
+  .home-audience-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+  .home-audience h3 { margin: 0 0 16px; color: var(--audience-ink); font-size: var(--type-card-title); font-weight: 600; line-height: 1.25; letter-spacing: -.025em; }
+  .home-audience-intro { margin: 0 0 24px; color: var(--audience-muted); font-size: var(--type-body); line-height: 1.65; }
+  .home-audience-benefits { list-style: none; padding: 0; margin: 0 0 28px; border-top: 1px solid var(--audience-line); }
+  .home-audience-benefits li { padding: 15px 0; margin: 0; border-bottom: 1px solid var(--audience-line); color: var(--audience-ink); font-size: var(--type-body); line-height: 1.6; }
+  .home-audience-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: auto; }
+  .home-audience-primary.button { min-height: 52px; padding: 14px 22px; border-radius: 3px; background: var(--brand-red, #d70026); border-color: var(--brand-red, #d70026); color: #fff; font-size: var(--type-control); font-weight: 600; line-height: 1.4; }
+  .home-audience-primary.button:hover { background: var(--brand-red-hover, #b80021); border-color: var(--brand-red-hover, #b80021); }
+  .home-audience-secondary { display: inline-flex; align-items: center; min-height: 44px; color: var(--audience-ink); font-size: var(--type-control); font-weight: 600; line-height: 1.5; text-decoration: underline; text-underline-offset: 6px; }
+  .home-audience-secondary:hover { color: var(--brand-red, #d70026); }
+  .home-audience-actions a:focus-visible { outline: 3px solid var(--brand-red, #d70026); outline-offset: 5px; }
+  @media (max-width: 1100px) {
+    .home-audiences-grid { gap: 24px; }
+    .home-audience-actions { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 900px) {
+    .home-audiences-grid { grid-template-columns: 1fr; gap: 44px; }
+    .home-audience { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); column-gap: 32px; align-content: start; }
+    .home-audience-photo { grid-column: 1; grid-row: 1 / span 4; margin: 0; }
+    .home-audience h3, .home-audience-intro, .home-audience-benefits, .home-audience-actions { grid-column: 2; }
+    .home-audience-actions { flex-direction: row; }
+  }
+  @media (max-width: 600px) {
+    .home-audience { display: flex; }
+    .home-audience-photo { margin-bottom: 24px; }
+    .home-audience-intro { margin-bottom: 22px; }
+    .home-audience-benefits { margin-bottom: 24px; }
+    .home-audience-actions { align-items: flex-start; }
+  }
+  @media (max-width: 360px) {
+    .home-audience-actions { flex-direction: column; align-items: stretch; }
+    .home-audience-secondary { align-self: flex-start; }
+  }
+</style>

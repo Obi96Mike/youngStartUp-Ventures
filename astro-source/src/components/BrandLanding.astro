@@ -1,51 +1,59 @@
 ---
 import HomeHero from './HomeHero.astro';
-import PersonCards from './PersonCards.astro';
 import Testimonials from './Testimonials.astro';
-import AudienceFAQs from './AudienceFAQs.astro';
-import AudiencePaths from './AudiencePaths.astro';
-import LeadForm from './LeadForm.astro';
+import HomeAudiencePaths from './HomeAudiencePaths.astro';
 import VentureLogoSlider from './VentureLogoSlider.astro';
 import SummitShowcase from './SummitShowcase.astro';
 import PastKeynoteSpeakers from './PastKeynoteSpeakers.astro';
 import VisualAbout from './VisualAbout.astro';
 import type { Summit } from '../data/site';
-import { audienceFaqs } from '../data/audience-faqs';
-import { historicalInvestorProfiles } from '../data/investor-profiles';
+import { summitLinks } from '../data/navigation';
 
 interface Props { event?: Summit; proofPreview?: boolean; }
 const { event, proofPreview = false } = Astro.props;
+const links = event ? summitLinks(event) : undefined;
+// Benefits follow the published VSW27 overview. Edition-specific access stays
+// separate from the general reasons to attend. See docs/HOMEPAGE-FIVE-WS.md.
 const benefits = [
-  { title: 'Meet the investment community.', text: 'Start conversations around your company. Eligible attendees can request 1:1 meetings where matchmaking is included. Access varies by summit and participation option; meetings require mutual acceptance.', href: '/investors/', action: 'Explore the investor community' },
-  { title: 'Bring your company into focus.', text: 'Introduce your company to founders, investors and potential partners. Selected startups can also share their story through company presentations.', href: '/startups/apply/', action: 'Explore presenting your startup' },
-  { title: 'Learn from investor perspectives.', text: 'Explore perspectives on emerging technology, investment opportunities and the questions shaping the venture market.', href: '/summits/', action: 'Find a summit and its programme' },
-  { title: 'Build relationships beyond the stage.', text: 'Get to know emerging companies, exchange ideas with other founders and explore opportunities for collaboration.', href: '/summits/', action: 'Choose your next summit' },
+  { title: 'Start Relevant Investor Conversations', text: 'Use matchmaking to discover relevant investors, explore suggested matches and request one-to-one meetings. Introduce your business and find the conversations worth continuing.' },
+  { title: 'Put Your Startup in the Spotlight', text: 'Apply to present as a Top Innovator. Selected, pre-vetted startups showcase their technology to venture capitalists, corporate investors and potential strategic partners.' },
+  { title: 'Understand the Investor Perspective', text: 'Hear VCs, corporate investors and angels discuss emerging technology and the issues facing startup CEOs. Bring fresh insight to your fundraising and growth decisions.' },
+  { title: 'Find Your Next Business Connection', text: 'Meet founders, investors and corporate teams during dedicated networking breaks. Exchange ideas, introduce your expertise and explore opportunities to work together.' },
+];
+const faqs = [
+  { question: 'Can I attend without presenting my company?', answer: 'Yes. Attend to meet investors, hear startup presentations and take part in the summit programme. Presenting is a separate opportunity with its own application and selection process.', href: links?.tickets ?? '/summits/', action: 'Compare Attendance Options' },
+  { question: 'Which tickets include one-to-one matchmaking?', answer: event?.id === 'vsw27' ? 'Gold and Platinum tickets for Venture Summit West include the matchmaking and scheduling app. Silver includes the core summit programme and networking breaks. Meeting requests depend on acceptance and availability.' : 'Check the ticket inclusions for your chosen summit. Matchmaking access depends on the event and participation option; meeting requests depend on acceptance and availability.', href: links?.tickets ?? '/summits/', action: 'View Tickets and Inclusions' },
+  { question: 'How can my startup apply to present?', answer: 'Choose your summit and review its Top Innovator application requirements. Submit your company for consideration; selected startups receive the presentation details and participation terms.', href: links?.apply ?? '/startups/apply/', action: 'Review Presentation Opportunities' },
+  { question: 'Where can I find the programme and investor information?', answer: 'Your summit’s event page brings together its programme, investor and speaker information, and venue details. Check the edition and date shown on each listing when planning your visit.', href: links?.overview ?? '/summits/', action: 'Explore the Summit' },
 ];
 ---
 
 <div class="brand-landing" data-home-interactions data-homepage-preview={proofPreview ? '' : undefined}>
   <HomeHero featuredEvent={event} />
-
   <VentureLogoSlider />
-
   <VisualAbout />
 
-  <SummitShowcase event={event} />
+  <HomeAudiencePaths event={event} />
 
+  <SummitShowcase event={event} />
   <PastKeynoteSpeakers />
 
   <section class="brand-section why-attend-section" id="why-attend" aria-labelledby="why-attend-heading">
     <div class="brand-container">
-      <div class="brand-section-head" data-home-enter><h2 id="why-attend-heading">Why attend a Venture Summit?</h2><p>Meet the venture community, raise your startup’s profile and learn from investor perspectives.</p></div>
+      <div class="brand-section-head" data-home-enter>
+        <h2 id="why-attend-heading">Why Attend a Venture Summit?</h2>
+        <p>Investor meetings, startup presentations, expert discussions and networking. Here’s how to make them work for your next stage.</p>
+      </div>
       <div class="benefits-layout" id="meetings">
-        <figure class="brand-photo benefits-photo"><img src="/images/matchmaking-D3nMfirn.webp" alt="Two Venture Summit participants having a conversation beside a window" width="1716" height="1144" loading="lazy" decoding="async" /></figure>
-        <div class="benefits-list">
-          {benefits.map((benefit, index) => <details class="benefit-disclosure" name="venture-summit-benefits" open={index === 0}>
-            <summary><h3>{benefit.title}</h3><span class="benefit-symbol" aria-hidden="true"></span></summary>
-            <div class="benefit-answer"><p>{benefit.text}</p><a class="text-link" href={benefit.href}>{benefit.action}</a></div>
-          </details>)}
-          <p class="brand-note">Networking formats and meeting tools vary by summit and participation option. Explore the details of the edition you plan to attend.</p>
-          <a class="text-link" href="/summits/">Find your next summit</a>
+        <div class="benefits-visual">
+          <figure class="brand-photo benefits-photo"><img src="/images/matchmaking-D3nMfirn.webp" alt="Two Venture Summit participants meeting beside a window" width="1716" height="1144" loading="lazy" decoding="async" /></figure>
+          <div class="benefits-actions"><a class="button" href={links?.overview ?? '/summits/'}>Explore the Summit</a><a class="text-link" href={links?.tickets ?? '/summits/'}>Compare Tickets</a></div>
+        </div>
+        <div class="benefits-content">
+          <ul class="benefits-list" role="list">
+            {benefits.map(benefit => <li><h3>{benefit.title}</h3><p>{benefit.text}</p></li>)}
+          </ul>
+          <p class="brand-note benefits-access">{event?.id === 'vsw27' ? 'At Venture Summit West, matchmaking is included with Gold and Platinum tickets. Meetings depend on acceptance and availability.' : 'Matchmaking access varies by summit and ticket. Meetings depend on acceptance and availability.'}</p>
         </div>
       </div>
     </div>
@@ -53,39 +61,36 @@ const benefits = [
 
   <div class="brand-testimonials"><Testimonials placement="home" limit={24} carousel={true} id="testimonials" title="Real people." accentTitle="Lasting connections." intro="Hear from the founders, investors and people who make Venture Summits happen." /></div>
 
-  <section class="brand-section audience-section brand-light" id="who-attends" aria-labelledby="who-attends-heading">
-    <div class="brand-container">
-      <div class="brand-section-head" data-home-enter><h2 id="who-attends-heading">A community built around startups.</h2><p>Different perspectives come together with a shared interest in innovation, investment and business growth. Choose your role to explore how to take part.</p></div>
-      <AudiencePaths />
-    </div>
-  </section>
-
-  <section class="brand-section startup-section" id="startup-presentations" aria-labelledby="startup-heading">
-    <div class="brand-container startup-layout">
-      <div class="startup-copy" data-home-enter><h2 id="startup-heading">Put your startup in the conversation.</h2><p class="brand-intro">Bring the business you are building to an audience of investors and the wider venture community.</p><p>Explore our startup programmes and apply to be considered for a Top Innovator presentation. Share your company’s story, introduce your technology and help others understand the opportunity you see.</p><p class="brand-note">Presentation opportunities are subject to the selected summit’s application and review process.</p><div class="brand-actions"><a class="button" href="/startups/apply/">Apply to present</a><a class="text-link" href="/startups/">Explore the startup experience</a></div></div>
-      <figure class="brand-photo startup-photo"><img src="/images/who-we-are.4f4e329cc967608320c1.webp" alt="A speaker addressing a seated audience at a youngStartup Ventures event" width="972" height="589" loading="lazy" decoding="async" /></figure>
-    </div>
-  </section>
-
-  {!proofPreview && <section class="brand-section investors-section" id="community-investors" aria-labelledby="community-investors-heading">
-    <div class="brand-container">
-      <div class="brand-section-head" data-home-enter><h2 id="community-investors-heading">Get to know the investment community.</h2><div><p>Explore people and firms featured across youngStartup Ventures. These profiles are drawn from the New York Venture Summit 2026 listings.</p><a class="text-link" href="/investors/">Meet the investor community</a></div></div>
-      <PersonCards people={historicalInvestorProfiles} limit={4} columns={4} id="home-investor-profiles" />
-      <p class="brand-note investor-proof-note">Names, firms and roles reflect the historical listings. Check the chosen summit’s investor and speaker information for that edition’s participants.</p>
-    </div>
-  </section>}
-
-  <section class="brand-section brand-faq brand-light" id="questions" aria-labelledby="home-faq-heading">
+  <section class="brand-section brand-faq" id="questions" aria-labelledby="home-faq-heading">
     <div class="brand-container faq-layout">
-      <div><h2 id="home-faq-heading">Your questions about Venture Summits.</h2><p>Choose the group that fits you to find answers about attending, presenting, investing or partnering with us.</p><div class="faq-links"><a class="text-link" href="/faq/">Explore all FAQs</a><a class="text-link" href="/contact-us/">Contact the team</a></div></div>
-      <AudienceFAQs groups={audienceFaqs} id="home-faq" limit={3} />
+      <div class="faq-intro" data-home-enter>
+        <h2 id="home-faq-heading">Before You Join Us</h2>
+        <p>A few practical answers to help you choose how to take part.</p>
+        <div class="faq-links"><a class="text-link" href="/faq/">Explore All FAQs</a><a class="text-link" href="/contact-us/">Contact the Team</a></div>
+      </div>
+      <div class="faq-list">
+        {faqs.map(item => <details><summary>{item.question}<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>{item.answer}</p><a class="text-link" href={item.href}>{item.action}</a></div></details>)}
+      </div>
     </div>
   </section>
 
-  <section class="brand-section brand-updates" id="updates" aria-labelledby="home-closing-heading">
+  <section class="brand-section brand-closing" id="take-part" aria-labelledby="home-closing-heading">
+    <span class="anchor-alias" id="updates" aria-hidden="true"></span>
     <div class="brand-container closing-layout">
-      <div class="closing-copy"><h2 id="home-closing-heading">Accelerate Your Capital Raise.</h2><p class="brand-intro">Meet the venture community, share what you are building and start your next conversation.</p><div class="brand-actions"><a class="button" href="/summits/">Explore Venture Summits</a><a class="button button-secondary" href="/startups/apply/">Apply to present</a></div><p class="closing-updates-copy">Stay connected with upcoming summits, presentation opportunities and the updates that matter to your company.</p></div>
-      {proofPreview ? <div class="homepage-preview-updates"><h3>Stay connected to youngStartup.</h3><p>Hear about upcoming summits, presentation opportunities and ways to take part.</p><a class="button" href="/summits/#updates">Get summit updates</a></div> : <LeadForm kind="updates" heading="Stay connected to youngStartup." defaultEvent="general" defaultIntent="general" />}
+      <div class="closing-copy" data-home-enter>
+        <h2 id="home-closing-heading">Your Next Connection Starts Here</h2>
+        <p>Join the founders, investors and partners turning new ideas into growing businesses.</p>
+        <div class="brand-actions"><a class="button" href={links?.tickets ?? '/summits/'}>{event ? 'Get Tickets' : 'Explore Venture Summits'}</a><a class="button button-secondary" href={links?.apply ?? '/startups/apply/'}>Apply to Present</a></div>
+        <a class="text-link closing-partner-link" href={links?.partners ?? '/partners/'}>Become a Partner</a>
+      </div>
+      <div class="closing-event">
+        <h3>{event?.name ?? 'Find Your Next Venture Summit'}</h3>
+        {event ? <>
+          <p class="closing-event-date">{event.dates}</p>
+          <p class="closing-event-place">{event.venue}<br />{event.navigationLocation ?? event.city}</p>
+          <div class="closing-event-links"><a class="text-link" href={links?.overview}>Explore the Summit</a><a class="text-link" href={links?.venue}>Venue and Travel</a></div>
+        </> : <><p>Find the edition that fits your plans and the people you want to meet.</p><a class="text-link" href="/summits/">View Venture Summits</a></>}
+      </div>
     </div>
   </section>
 </div>
@@ -95,128 +100,81 @@ const benefits = [
 </script>
 
 <style>
-  .brand-landing { --brand-muted: #c5c9cb; --brand-line: #3c4247; --brand-charcoal: #1c2024; --brand-graphite: #282d33; --brand-light-gradient: linear-gradient(135deg, #fff 0%, #f5f8ff 32%, #e7efff 68%, #e9f7ff 100%); --brand-feature-gradient: linear-gradient(125deg, #19232f 0%, #243139 58%, #1d3638 100%); --brand-card-gradient: linear-gradient(145deg, #202831 0%, #26343a 100%); --brand-panel-gradient: linear-gradient(130deg, #1d252d 0%, #1f3235 100%); background: #111312; }
+  .brand-landing { --brand-muted: #c5c9cb; --brand-line: #3c4247; --brand-charcoal: #1c2024; --brand-graphite: #282d33; --brand-light-gradient: linear-gradient(135deg, #fff 0%, #f5f8ff 32%, #e7efff 68%, #e9f7ff 100%); background: #111312; }
   .brand-container { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
   .brand-section { padding-block: var(--home-section-space, clamp(68px, 7.3vw, 112px)); }
   .brand-section h2 { max-width: 760px; margin: 0 0 var(--home-copy-gap, 26px); font-size: var(--type-section); line-height: 1.15; font-weight: 600; letter-spacing: -.03em; text-wrap: balance; }
-  .brand-section h3 { margin: 0 0 12px; font-size: var(--type-card-title); line-height: 1.22; letter-spacing: -.025em; font-weight: 600; }
-  .brand-section p { font-size: var(--type-body); color: var(--brand-muted); line-height: 1.75; }
-  .brand-section .brand-intro { font-size: var(--type-lead); line-height: 1.7; color: #e3e4e1; }
-  .brand-section .brand-note { font-size: var(--type-label); line-height: 1.65; }
+  .brand-section h3 { margin: 0 0 12px; font-size: var(--type-card-title); line-height: 1.25; letter-spacing: -.025em; font-weight: 600; }
+  .brand-section p { font-size: var(--type-body); color: var(--brand-muted); line-height: 1.65; }
+  .brand-section .brand-note { font-size: var(--type-label); line-height: 1.6; }
   .brand-section-head { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--home-column-gap, clamp(36px, 7vw, 110px)); align-items: end; margin-bottom: var(--home-heading-gap, 48px); }
   .brand-section-head h2, .brand-section-head p { margin-bottom: 0; }
   .brand-section-head p { max-width: 530px; }
-  .brand-section-head > div > .text-link { margin-top: 16px; }
-  .brand-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--home-button-gap, 16px) var(--home-copy-gap, 25px); margin-top: var(--home-content-gap, 28px); }
-  .brand-section .button { min-height: 52px; padding: 14px 23px; border-radius: 3px; font-size: var(--type-body); }
-  .brand-section .button:not(.button-secondary), .brand-updates :global(.lead-submit) { border-color: var(--brand-red); background: var(--brand-red); color: #fff; }
-  .brand-section .button:not(.button-secondary):hover, .brand-updates :global(.lead-submit:hover) { background: var(--brand-red-hover); border-color: var(--brand-red-hover); }
-  .brand-section .button-secondary { border-color: #858b90; background: transparent; }
-  .brand-section .button-secondary:hover { background: #282d33; border-color: #c5c9cb; }
-  .brand-section .text-link { color: #f3f1ec; min-height: 44px; display: inline-flex; align-items: center; font-size: var(--type-body); }
+  .brand-actions, .benefits-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--home-button-gap, 16px) var(--home-copy-gap, 25px); margin-top: var(--home-content-gap, 28px); }
+  .brand-section .button { min-height: 52px; padding: 14px 23px; border-radius: 3px; font-size: var(--type-control); }
+  .brand-section .button:not(.button-secondary) { border-color: var(--brand-red); background: var(--brand-red); color: #fff; }
+  .brand-section .button:not(.button-secondary):hover { background: var(--brand-red-hover); border-color: var(--brand-red-hover); }
+  .brand-section .button-secondary { border-color: #b1b4b8; background: transparent; color: #fff; }
+  .brand-section .button-secondary:hover { background: #282d33; border-color: #fff; }
+  .brand-section .text-link { color: inherit; min-height: 44px; display: inline-flex; align-items: center; font-size: var(--type-control); }
   .brand-photo { margin: 0; }
-  .brand-photo img { width: 100%; object-fit: cover; }
+  .brand-photo img { display: block; width: 100%; object-fit: cover; }
 
-  .brand-section.brand-light { --bg: #eef4ff; --surface: #e1ebfb; --surface-2: #d6e4f8; --text: #111312; --muted: #4d5456; --soft: #4d5456; --line: #c5d2e6; --focus: var(--brand-red); --accent: var(--brand-red); --brand-muted: #4d5456; --brand-line: #c5d2e6; color-scheme: light; color: var(--text); background: var(--brand-light-gradient); }
-  .brand-section.brand-light h2, .brand-section.brand-light h3, .brand-section.brand-light .brand-intro, .brand-section.brand-light .text-link { color: #111312; }
-  .brand-section.brand-light .text-link:hover { color: var(--brand-red); }
-  .brand-light :global(:focus-visible) { outline-color: var(--brand-red); }
+  .why-attend-section { --brand-muted: #c5c9cb; --brand-line: #3c3d40; color-scheme: dark; color: #f3f1ec; background: radial-gradient(ellipse at 0% 100%, rgb(215 0 38 / .075), transparent 55%), #101113; border-block: 1px solid #292c30; }
+  .benefits-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--home-column-gap, clamp(36px, 5vw, 80px)); align-items: start; }
+  .benefits-photo img { aspect-ratio: .9; max-height: 42rem; object-position: 54% center; }
+  .benefits-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--brand-line); }
+  .benefits-list li { margin: 0; padding: 24px 0; border-bottom: 1px solid var(--brand-line); }
+  .benefits-list h3 { margin-bottom: 10px; }
+  .benefits-list p { margin: 0; max-width: 60ch; }
+  .benefits-content .benefits-access { margin: 22px 0 0; max-width: 64ch; color: #c5c9cb; }
+  .benefits-actions { margin-top: 24px; }
 
-  .why-attend-section { --brand-muted: #c5c9cb; --brand-line: #35383c; color-scheme: dark; color: #f3f1ec; background: #101113; border-block: 1px solid #292c30; }
-  .benefits-layout { display: grid; grid-template-columns: 1.05fr 1fr; gap: var(--home-column-gap, clamp(36px, 7vw, 110px)); align-items: start; }
-  .benefits-photo img { aspect-ratio: .92; max-height: 40rem; object-position: 54% center; }
-  .benefits-list { border-top: 1px solid var(--brand-line); }
-  .benefit-disclosure { border-bottom: 1px solid var(--brand-line); }
-  .benefit-disclosure summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; padding: 22px 0; color: inherit; cursor: pointer; list-style: none; }
-  .benefit-disclosure summary::-webkit-details-marker { display: none; }
-  .benefit-disclosure summary h3 { margin: 0; font-size: var(--type-subhead); line-height: 1.4; }
-  .benefit-disclosure summary:hover h3, .benefit-disclosure[open] summary h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-  .benefit-symbol { position: relative; width: 16px; height: 16px; flex-shrink: 0; }
-  .benefit-symbol::before, .benefit-symbol::after { content: ''; position: absolute; top: 7px; left: 0; width: 16px; height: 2px; background: currentColor; }
-  .benefit-symbol::after { transform: rotate(90deg); transition: transform 160ms ease; }
-  .benefit-disclosure[open] .benefit-symbol::after { transform: rotate(0); }
-  .benefit-answer { padding: 0 32px 24px 0; }
-  .benefit-answer p { max-width: 640px; margin: 0; }
-  .benefit-answer .text-link { margin-top: 12px; }
-  .benefits-list .brand-note { margin: 22px 0 10px; }
-  .audience-section { border-block: 1px solid var(--brand-line); }
-
-  .startup-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--home-column-gap, clamp(36px, 7vw, 110px)); align-items: center; }
-  .startup-copy > p { max-width: 630px; }
-  .startup-photo img { aspect-ratio: 1.08; max-height: 40rem; object-position: 45% center; }
-  .investors-section { padding-top: 0; padding-bottom: var(--home-section-space, 84px); }
-  .investors-section :global(.person-profile-card) { background-color: #1c2024; background-image: var(--brand-card-gradient); border-color: #3c4247; border-radius: 2px; }
-  .investors-section :global(.person-portrait) { background: #282d33; border-color: #3c4247; border-radius: 1px 1px 0 0; }
-  .investor-proof-note { max-width: 920px; margin: 24px 0 0; }
   .brand-testimonials { background: var(--brand-light-gradient); color: #111312; }
   .brand-testimonials :global(.testimonials-section) { border-color: #c5d2e6; padding-block: var(--home-section-space, 88px); }
   .brand-testimonials :global(.container) { max-width: var(--page-shell-max, 1440px); padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
 
-  .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--home-column-gap, clamp(40px, 7vw, 100px)); }
-  .faq-layout > div > p { max-width: 370px; }
+  .brand-faq { --text: #111312; --soft: #50555a; --brand-muted: #50555a; --brand-line: #cdd0d3; --line: #cdd0d3; --focus: var(--brand-red); color-scheme: light; color: #111312; background: #fff; }
+  .faq-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: var(--home-column-gap, clamp(40px, 7vw, 100px)); }
+  .faq-intro > p { max-width: 370px; }
   .faq-links { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 24px; }
-  .brand-faq :global(.faq-list), .brand-faq :global(.faq-list details) { border-color: var(--brand-line); }
-  .brand-faq :global(.faq-list summary) { font-size: var(--type-body); padding-block: 24px; color: var(--text); }
-  .brand-faq :global(.faq-answer), .brand-faq :global(.faq-answer p) { font-size: var(--type-body); color: var(--brand-muted); }
-  .brand-faq :global(.faq-symbol::before), .brand-faq :global(.faq-symbol::after) { background: var(--text); }
-  .brand-updates { background: var(--brand-graphite); border-top: 1px solid #48505a; }
-  .closing-layout { display: grid; grid-template-columns: 1fr 1fr; gap: var(--home-column-gap, clamp(40px, 7vw, 100px)); align-items: start; }
-  .closing-copy > p { max-width: 640px; }
-  .closing-copy h2 { max-width: 600px; font-size: var(--type-section); }
-  .closing-copy .closing-updates-copy { margin: var(--home-content-gap, 34px) 0 0; max-width: 490px; font-size: var(--type-body); }
-  .brand-updates :global(.lead-panel) { background-color: #1c2024; background-image: var(--brand-panel-gradient); border-color: #4b535b; margin: 0; }
-  .brand-updates :global(.lead-panel h2) { font-size: var(--type-title); line-height: 1.2; }
-  .brand-updates :global(.lead-submit > span[aria-hidden]) { display: none; }
-  .brand-updates :global(.lead-panel input), .brand-updates :global(.lead-panel select) { background: #111312; }
-  .homepage-preview-updates { background-color: #1c2024; background-image: var(--brand-panel-gradient); border: 1px solid #4b535b; padding: var(--home-content-gap, clamp(28px, 4vw, 46px)); }
-  .homepage-preview-updates h3 { font-size: var(--type-title); line-height: 1.2; }
-  .homepage-preview-updates p { margin-bottom: 24px; }
+  .brand-faq .faq-list { border-color: var(--brand-line); }
+  .brand-faq .faq-list details { border-color: var(--brand-line); }
+  .brand-faq .faq-list summary { font-size: var(--type-body); font-weight: 600; padding-block: 24px; color: #111312; }
+  .brand-faq .faq-answer, .brand-faq .faq-answer p { font-size: var(--type-body); color: var(--brand-muted); }
+  .brand-faq .faq-answer .text-link { margin-top: 12px; color: #111312; }
+  .brand-faq .text-link:hover { color: var(--brand-red); }
 
-  @media (prefers-contrast: more), (forced-colors: active) {
-    .investors-section :global(.person-profile-card), .brand-updates :global(.lead-panel), .homepage-preview-updates { background-image: none; }
-  }
-  @media (prefers-contrast: more) { .brand-landing { --brand-light-gradient: #edf4ff; } }
-  @media (forced-colors: active) { .brand-landing { --brand-light-gradient: Canvas; } }
+  .brand-closing { position: relative; color: #fff; background: radial-gradient(ellipse at 100% 100%, rgb(215 0 38 / .18), transparent 65%), #111214; border-top: 1px solid #343438; }
+  .closing-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); gap: var(--home-column-gap, clamp(40px, 7vw, 100px)); align-items: center; }
+  .closing-copy > p { max-width: 560px; }
+  .closing-partner-link { margin-top: 16px; }
+  .closing-event { border-left: 2px solid var(--brand-red); padding: 12px 0 12px 36px; }
+  .closing-event h3 { max-width: 24ch; color: #fff; }
+  .closing-event .closing-event-date { color: #fff; font-size: var(--type-subhead); font-weight: 600; margin: 18px 0 10px; }
+  .closing-event .closing-event-place { margin: 0; }
+  .closing-event-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 18px; }
+  .anchor-alias { position: absolute; top: 0; scroll-margin-top: var(--site-header-offset); }
 
   @media (max-width: 1050px) {
-    .brand-section-head, .benefits-layout, .startup-layout, .faq-layout, .closing-layout { gap: var(--home-column-gap, 40px); }
-    .benefits-photo img { aspect-ratio: .75; }
-    .brand-section .brand-actions { gap: var(--home-button-gap, 13px); }
-    .brand-section .button { padding-inline: 18px; }
-    .investors-section :global(.person-cards-list.person-cards-four) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .brand-section-head, .benefits-layout, .faq-layout, .closing-layout { gap: 40px; }
+    .benefits-photo img { aspect-ratio: .78; }
   }
   @media (max-width: 800px) {
-    .brand-section { padding-block: var(--home-section-space, 68px); }
-    .brand-section h2 { font-size: var(--type-section); }
-    .brand-section-head, .benefits-layout, .startup-layout, .faq-layout, .closing-layout { grid-template-columns: 1fr; gap: var(--home-content-gap, 30px); }
+    .brand-section-head, .benefits-layout, .faq-layout, .closing-layout { grid-template-columns: minmax(0, 1fr); gap: var(--home-content-gap, 30px); }
     .brand-section-head { margin-bottom: var(--home-heading-gap, 34px); }
     .brand-section-head p { max-width: 680px; }
-    .benefits-photo img { aspect-ratio: 1.5; }
-    .startup-photo img { aspect-ratio: 1.7; }
-    .investors-section { padding-top: 0; }
-    .brand-testimonials :global(.testimonials-section) { padding-block: var(--home-section-space, 68px); }
-    .brand-testimonials :global(.section-head) { gap: var(--home-copy-gap, 22px); }
-    .faq-links { flex-direction: row; flex-wrap: wrap; gap: 4px 22px; margin-top: 10px; }
-    .closing-copy h2 { font-size: var(--type-section); }
-    .closing-layout { gap: var(--home-content-gap, 38px); }
+    .benefits-photo img { aspect-ratio: 1.5; max-height: 30rem; }
+    .benefits-actions { margin-top: 20px; }
+    .faq-links { flex-direction: row; flex-wrap: wrap; gap: 4px 22px; margin-top: 12px; }
+    .closing-event { padding-left: 24px; }
   }
   @media (max-width: 520px) {
-    .brand-container { padding-inline: var(--page-gutter, 20px); }
-    .brand-section { padding-block: var(--home-section-space, 56px); }
-    .brand-section h2 { font-size: var(--type-section); letter-spacing: -.03em; }
-    .brand-section h3 { font-size: var(--type-card-title); }
-    .brand-section p, .brand-section .brand-intro { font-size: var(--type-body); }
-    .brand-section .brand-actions { flex-direction: column; align-items: stretch; gap: var(--home-button-gap, 12px); }
-    .brand-section .brand-actions .text-link { align-self: flex-start; }
-    .benefits-photo img { aspect-ratio: 1.2; }
-    .startup-photo img { aspect-ratio: 1.3; }
-    .investors-section { padding-top: 0; }
-    .investors-section :global(.person-cards-list.person-cards-four) { grid-template-columns: 1fr; }
-    .brand-testimonials :global(.container) { padding-inline: var(--page-gutter, 20px); }
-    .brand-testimonials :global(.testimonials-section) { padding-block: var(--home-section-space, 56px); }
-    .brand-testimonials :global(.section-head h2) { font-size: var(--type-section); }
-    .brand-faq :global(.faq-list summary) { font-size: var(--type-body); }
-    .closing-copy h2 { font-size: var(--type-section); }
-    .closing-copy .closing-updates-copy { margin-top: var(--home-content-gap, 26px); }
+    .brand-section .brand-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+    .benefits-list li { padding-block: 22px; }
+    .benefits-photo img { aspect-ratio: 1.25; }
+    .benefits-actions { gap: 12px 20px; }
   }
+  @media (prefers-contrast: more) { .brand-landing { --brand-light-gradient: #edf4ff; } .why-attend-section, .brand-closing { background-image: none; } }
+  @media (forced-colors: active) { .brand-landing { --brand-light-gradient: Canvas; } .why-attend-section, .brand-closing { background: Canvas; color: CanvasText; } .closing-event { border-color: CanvasText; } }
 </style>

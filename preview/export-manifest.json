@@ -1,10 +1,10 @@
 {
   "source": "YSV Astro rebuild 1.0.0",
-  "exportedAt": "2026-12-10T07:44:48.555Z",
+  "exportedAt": "2026-12-10T08:07:13.452Z",
   "publicRoutes": 41,
   "pageEntries": 51,
   "assetEntries": 142,
-  "inlineScriptsVerified": 150,
+  "inlineScriptsVerified": 145,
   "handlerRequests": 51,
   "networkRequests": 0,
   "listeningServers": 0,
@@ -12,9 +12,9 @@
   "formEntriesSaved": false,
   "formMessagesSent": false,
   "modifications": {
-    "Submissions are saved on this preview’s server. They are not sent to youngStartup Ventures and do not create an email subscription. Use test details when trying the form.": 12,
-    "Your details are used to handle this request and the email preferences you choose.": 12,
-    "Your receipt will open on a separate page after submission.": 12,
+    "Submissions are saved on this preview’s server. They are not sent to youngStartup Ventures and do not create an email subscription. Use test details when trying the form.": 11,
+    "Your details are used to handle this request and the email preferences you choose.": 11,
+    "Your receipt will open on a separate page after submission.": 11,
     "We record the page path, request reference, submission time and the permissions you select. We do not include page-query parameters, pitch files, payment details or analytics identifiers in a form submission. Please do not send sensitive personal information or confidential pitch material through these forms.": 1,
     "<strong>This deployment is in local preview mode.</strong> A valid submission is saved to a private database on the preview server. The application does not send it to youngStartup Ventures or an email platform. A local receipt is not a sent enquiry, active subscription, purchased ticket or presentation application.": 1,
     "The private record supports request handling, retries and duplicate prevention. A valid request is recorded only after you submit; simply opening a form does not create a lead. There is no public endpoint for browsing submissions.": 1,
@@ -28,6 +28,6 @@
     "Request recorded": 1,
     "Reference: ": 1
   },
-  "pagesBytes": 2436395,
-  "assetsBytes": 15182429
+  "pagesBytes": 2367636,
+  "assetsBytes": 15170665
 }

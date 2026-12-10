@@ -180,7 +180,7 @@ try {
 // A build-time form copy must not retain local-storage or real-delivery claims.
 const stale = ['Submissions are saved on this preview’s server','A valid submission is saved to a private database','Local test records remain until','The preview explains when a request is only saved locally','Form submissions are saved on the server'];
 for (const [path,page] of Object.entries(pages)) for (const phrase of stale) if (page.body.includes(phrase)) throw new Error(`${path}: stale preview wording: ${phrase}`);
-if ((modifications[substitutions[0][0]] ?? 0) !== 12) throw new Error('Expected to adapt 12 rendered form notices.');
+if ((modifications[substitutions[0][0]] ?? 0) !== 11) throw new Error('Expected to adapt 11 rendered form notices.');
 // Check every executable inline script's hash after copy adaptation.
 let inlineScripts = 0;
 for (const [path,page] of Object.entries(pages)) {
