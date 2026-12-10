@@ -4,19 +4,26 @@ import { brand } from '../data/site';
 ---
 <section class="section opportunities" aria-labelledby="apply-to-present">
   <div class="container">
-    <h2 id="apply-to-present">Startup Presentation Opportunities</h2>
-    <a class="button" href={brand.portal} aria-label="Apply Now for Venture Summit West">Apply Now</a>
-    <details class="previous-packages">
-      <summary>New York Venture Summit 2026 Presentation Packages</summary>
-      <p>No cost to apply</p>
-      <div class="packages">
-        {presentation.packages.map(card => <article>
-          <h3>{card.title}</h3><p>{card.subtitle}</p>
-          <ul>{card.features.map(feature => <li>{feature}</li>)}</ul>
-          <p class="price">If selected: <strong>{card.price}</strong> Presentation Package</p>
-        </article>)}
+    <header class="package-intro">
+      <div>
+        <p class="edition">Venture Summit West 2027</p>
+        <h2 id="apply-to-present">Startup Presentation Opportunities</h2>
+        <p>No cost to apply</p>
       </div>
-    </details>
+      <a class="button" href={brand.portal} aria-label="Apply Now for Venture Summit West">Apply Now</a>
+    </header>
+    <div class="packages">
+      {presentation.packages.map(card => <article>
+        <h3>{card.title}</h3>
+        <p class="criteria">{card.subtitle}</p>
+        <div class="price">
+          <span>If selected:</span>
+          <strong>{card.price}</strong>
+          <span>Presentation Package</span>
+        </div>
+        <ul>{card.features.map(feature => <li>{feature}</li>)}</ul>
+      </article>)}
+    </div>
     <h2 class="process-title">How It Works</h2>
     <ol class="steps" role="list">{presentation.steps.map(step => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
   </div>
@@ -25,16 +32,19 @@ import { brand } from '../data/site';
 .opportunities { color:#19232c; background:#fff; }
 .opportunities h2 { color:inherit; margin:0; scroll-margin-top:8rem; }
 .opportunities p { color:#354552; }
-.opportunities h2 + .button { margin-top:16px; }
-.previous-packages { margin-top:26px; border-block:1px solid #ced9e1; }
-.previous-packages summary { cursor:pointer; padding-block:16px; font-weight:650; }
+.package-intro { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 24px; margin-bottom:24px; }
+.package-intro p { margin:8px 0 0; }
+.package-intro .edition { margin:0 0 6px; color:#a80828; font-size:var(--type-label); font-weight:700; }
 .packages,.steps { display:grid; gap:16px; }
 .packages { grid-template-columns:repeat(3,minmax(0,1fr)); padding:4px 0 20px; }
 .packages article { background:#eff5f9; padding:20px; border-radius:10px; }
 .opportunities h3 { font-size:var(--type-subhead); color:inherit; margin:0 0 8px; }
 .packages ul { padding-left:1.2em; }
 .packages li { margin:.45em 0; }
-.price { border-top:1px solid #c8d7e1; padding-top:12px; }
+.criteria { min-height:2.8em; margin:4px 0 12px; }
+.price { display:grid; justify-items:start; gap:4px; border-block:1px solid #c8d7e1; padding:14px 0; }
+.price span { font-size:var(--type-label); }
+.price strong { display:inline-block; padding:2px 12px; border-radius:4px; background:#ad0029; color:#fff; font-size:clamp(1.65rem,3vw,2.35rem); line-height:1.2; font-variant-numeric:tabular-nums; }
 .opportunities .process-title { margin:40px 0 18px; }
 .steps { grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; margin:0; padding:0; }
 .steps li { border-top:3px solid var(--brand-red); padding:18px 0 0; }
