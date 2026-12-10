@@ -1,0 +1,119 @@
+[
+  {
+    "icon": "AI",
+    "name": "AI",
+    "topics": [
+      "AI Applications",
+      "AI Infrastructure",
+      "AI Platforms",
+      "Automation & Workflow",
+      "Data & Analytics",
+      "Developer Tools",
+      "Predictive Analytics",
+      "Productivity"
+    ]
+  },
+  {
+    "icon": "cleantech",
+    "name": "Climate / Cleantech",
+    "topics": [
+      "AgriTech",
+      "Carbon Tech",
+      "Clean Energy",
+      "Energy Storage",
+      "FoodTech",
+      "Grid & Infrastructure",
+      "Industrial Decarbonization",
+      "Sustainability",
+      "Water & Wastewater"
+    ]
+  },
+  {
+    "icon": "fintech",
+    "name": "Fintech",
+    "topics": [
+      "Blockchain",
+      "Cryptocurrency",
+      "Digital Banking",
+      "Embedded Finance",
+      "Insurance Tech",
+      "Lending & Credit",
+      "Payments",
+      "RegTech / Compliance"
+    ]
+  },
+  {
+    "icon": "health",
+    "name": "Digital Health",
+    "topics": [
+      "Care Delivery Platforms",
+      "Healthcare Data Platforms",
+      "Healthcare IT / EHR Enablement",
+      "Patient Engagement",
+      "Provider Workflow Tools",
+      "Remote Monitoring & Connected Care"
+    ]
+  },
+  {
+    "icon": "lifeSciences",
+    "name": "Life Sciences & BioTech",
+    "topics": [
+      "Biotech Platforms",
+      "Bioinformatics",
+      "Clinical Research Technologies",
+      "Drug Discovery",
+      "Genomics",
+      "Pharma & Bioprocess",
+      "Therapeutics"
+    ]
+  },
+  {
+    "icon": "medtech",
+    "name": "Medtech",
+    "topics": [
+      "Diagnostics Hardware",
+      "Medical Devices",
+      "Medical-Grade Wearables",
+      "Monitoring",
+      "Regulated Medical Systems",
+      "Surgical & Clinical Equipment"
+    ]
+  },
+  {
+    "icon": "robotics",
+    "name": "Tech",
+    "topics": [
+      "Advanced Manufacturing",
+      "Aerospace",
+      "Autonomous Systems",
+      "Computer Hardware",
+      "Cybersecurity",
+      "Dual-Use Technologies",
+      "EdTech",
+      "Enterprise Software & SaaS",
+      "IoT & Sensors",
+      "RetailTech",
+      "Robotics & Automation",
+      "Semiconductors",
+      "Web & Platform Software"
+    ]
+  },
+  {
+    "icon": "seed",
+    "name": "Seed Track",
+    "topics": [
+      "AI",
+      "Cleantech",
+      "CPG",
+      "Digital Health",
+      "Fintech",
+      "Foodtech",
+      "Hardware",
+      "Healthcare",
+      "Life Sciences",
+      "Medtech",
+      "Tech",
+      "*among others"
+    ]
+  }
+]

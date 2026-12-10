@@ -1,37 +1,45 @@
 ---
-import published from '../data/vsw27-published-sectors.json';
-const icons: Record<string, string> = {
-  'Software & AI': 'M8 7 3 12l5 5m8-10 5 5-5 5m-3-13-2 16',
-  'Fintech & InsurTech': 'm3 9 9-6 9 6H3Zm2 11h14M7 11v6m5-6v6m5-6v6',
-  'Climate & Clean Tech': 'M4 20c4-7 8-11 14-14M5 15C2 6 11 4 21 3c-1 11-5 18-14 15',
-  'Medtech': 'M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z',
-  'Digital Health': 'M2 12h5l3-7 4 14 3-7h5',
-  'Life Sciences & BioTech': 'M6 2c0 8 12 12 12 20M18 2c0 8-12 12-12 20M7 4h10M9 7h6m-6 10h6m-8 3h10',
-  'Hardware & Deep Tech': 'M6 6h12v12H6zM9 2v4m6-4v4m-6 12v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4',
-  'Seed Stage': 'M12 21v-9m0 4C5 16 3 12 3 7c6 0 9 3 9 9Zm0-4c0-6 3-9 9-9 0 6-3 9-9 9Z',
-};
-const sectors = [...published.categories, { name: published.seedStage.name, subsectors: published.seedStage.focusAreas }];
+import sectors from '../data/nyvs26-featured-sectors.json';
+import badge from '../assets/top-innovators/badge-2026.svg?raw';
+const icons = import.meta.glob<string>('../assets/top-innovators/*.svg', { eager: true, query: '?raw', import: 'default' });
+const svgUrl = (source: string) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source);
 ---
-<section id="sectors" class="section tracks" aria-labelledby="sector-title"><div class="container">
-  <h2 id="sector-title">Featured Sectors</h2>
-  <div class="tracks-grid">{sectors.map(sector => <details id={sector.name === published.seedStage.name ? 'seed-stage' : undefined}>
-    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[sector.name]} /></svg>
-      <span>{sector.name}</span><span class="chevron" aria-hidden="true"></span></summary>
-    <ul>{sector.subsectors.map(item => <li>{item}</li>)}</ul>
-  </details>)}</div>
-</div></section>
+<section id="sectors" class="innovator-tracks" aria-labelledby="innovator-call">
+  <div class="tracks-inner">
+    <img class="badge" src={svgUrl(badge)} width="228" height="180" loading="lazy" alt="Venture Summit Top Innovator 2026 badge" />
+    <h2 id="innovator-call">Call for Top Innovators</h2>
+    <p class="intro">Venture Summit West will select more than 100 startups to present their companies to venture capitalists, corporate investors and strategic partners.</p>
+    <h3>Featured Sectors</h3>
+    <p class="guide">Explore the sectors featured at New York Venture Summit 2026, or <a href="/startups/#featured-sectors">view the Venture Summit West 2027 tracks</a>.</p>
+    <div class="tracks-grid">
+      {sectors.map(sector => <article class="track" id={sector.icon === 'seed' ? 'seed-stage' : undefined}>
+        <img src={svgUrl(icons['../assets/top-innovators/' + sector.icon + '.svg'])} width="64" height="64" loading="lazy" alt="" />
+        <h4>{sector.name}</h4>
+        <ul role="list">{sector.topics.map(topic => <li>{topic}</li>)}</ul>
+      </article>)}
+    </div>
+    <a class="button" href="#apply-to-present">Apply to Present</a>
+  </div>
+</section>
 <style>
-.tracks { background:#edf4fb; color:#19232c; }
-.tracks-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start; }
-details { background:#fff; border:1px solid #cfdae1; border-radius:8px; }
-details:hover,details[open] { border-color:var(--brand-red); }
-summary { display:flex; align-items:center; gap:16px; padding:22px; min-height:82px; list-style:none; cursor:pointer; font-size:var(--type-subhead); font-weight:600; line-height:1.25; }
-summary::-webkit-details-marker { display:none; }
-summary:focus-visible { outline:3px solid var(--brand-red); outline-offset:2px; }
-summary svg { width:32px; height:32px; flex:none; color:var(--brand-red); }
-.chevron { width:9px; height:9px; border:solid currentColor; border-width:0 2px 2px 0; margin-left:auto; flex:none; transform:rotate(45deg); }
-details[open] .chevron { transform:rotate(225deg); }
-ul { margin:0 22px 22px; padding:16px 0 0 22px; border-top:1px solid #dce2e8; columns:2 150px; }
-li { break-inside:avoid; color:#354552; }
-@media(max-width:680px){ .tracks-grid { grid-template-columns:1fr; } }
+.innovator-tracks { position:relative; isolation:isolate; overflow:hidden; padding:clamp(40px,5vw,80px) 0; color:#fff; background:linear-gradient(165deg,#1d467b,#101c2d 85%); text-align:center; }
+.innovator-tracks::before { content:''; position:absolute; z-index:-1; inset:0; background:linear-gradient(135deg,transparent 47%,#88b7e216 47%,#88b7e216 57%,transparent 57%),linear-gradient(45deg,transparent 73%,#88b7e212 73%,#88b7e212 81%,transparent 81%); }
+.tracks-inner { width:min(96%,1760px); margin:auto; }
+.badge { display:block; width:clamp(142px,13vw,214px); height:auto; margin:0 auto 16px; }
+.tracks-inner h2 { margin:0; color:white; font-size:var(--type-section); }
+.tracks-inner .intro { max-width:76ch; margin:14px auto 28px; line-height:1.5; color:#f2f7fc; }
+.tracks-inner h3 { margin:0; font-size:var(--type-title); color:#7fe1ff; }
+.tracks-inner .guide { margin:6px auto 26px; max-width:75ch; color:#e3effa; }
+.guide a { text-decoration:underline; color:inherit; }
+.tracks-grid { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:clamp(8px,1vw,18px); }
+.track { min-width:0; padding:clamp(20px,1.75vw,32px) clamp(10px,1vw,18px); color:white; background:#111a28; border-radius:clamp(20px,2.2vw,40px); }
+.track img { width:clamp(46px,4.2vw,70px); height:clamp(46px,4.2vw,70px); margin:0 auto; object-fit:contain; }
+.track h4 { display:grid; align-items:center; min-height:3.75em; margin:12px 0; font-size:clamp(1rem,1.1vw,1.2rem); line-height:1.25; color:white; }
+.track ul { padding:0; margin:0; list-style:none; }
+.track li { margin:0 0 .8em; color:#edf4fa; font-size:clamp(.84rem,.84vw,.96rem); line-height:1.4; overflow-wrap:break-word; }
+.track li:last-child { margin-bottom:0; }
+.tracks-inner>.button { margin-top:28px; }
+@media(max-width:1199px){.tracks-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){.tracks-inner{width:92%}.tracks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.track h4{min-height:2.6em}}
+@media(max-width:340px){.tracks-grid{grid-template-columns:1fr}}
 </style>
