@@ -11,10 +11,18 @@ const featuredSummit = getFeaturedSummit();
 const { href: ticketHref, label: ticketLabel } = getTicketAction();
 const speakersHref = featuredSummit ? `/events/${featuredSummit.id}/speakers/` : '/summits/';
 const applicationAction = getApplicationAction();
-// Founder identity is checked separately from the feed's audience-relevance tags.
-// Keep the original quotes, attribution, portraits and shared ordering intact.
-const founderIds = new Set(['ysv-t-cora-leibig-01', 'ysv-t-samantha-scott-01', 'ysv-t-mo-hamzian-01', 'ysv-t-scott-larson-01']);
-const founderTestimonials = { ...testimonialFeed, records: testimonialFeed.records.filter(record => founderIds.has(record.id)) };
+// The organiser's seven requested accounts appear first, followed by Scott's existing card.
+// Local priority overrides leave the ordering of every other testimonial placement intact.
+const startupTestimonialIds = [
+  'ysv-t-dave-gwozdz-01', 'ysv-t-cora-leibig-01', 'ysv-t-daniel-ellis-01',
+  'ysv-t-samantha-scott-01', 'ysv-t-igal-ladabaum-01', 'ysv-t-daniel-j-schultz-01',
+  'ysv-t-mo-hamzian-01', 'ysv-t-scott-larson-01',
+];
+const startupTestimonials = {
+  ...testimonialFeed,
+  records: testimonialFeed.records.filter(record => startupTestimonialIds.includes(record.id))
+    .map(record => ({ ...record, featuredPriority: startupTestimonialIds.indexOf(record.id) })),
+};
 
 const benefits = [
   { title: 'Brand Exposure', text: 'Selected presenters introduce their companies to investors, industry decision-makers and potential partners.' },
@@ -24,10 +32,10 @@ const benefits = [
 ];
 ---
 
-<BaseLayout title="Present Your Startup at a Venture Summit | youngStartup Ventures" description="Explore Top Innovator presentation opportunities, featured sectors and founder experiences at a youngStartup Venture Summit." hideBreadcrumbs wideHomepage>
+<BaseLayout title="Present Your Startup at a Venture Summit | youngStartup Ventures" description="Explore Top Innovator presentation opportunities, featured sectors and experiences from founders and investors at a youngStartup Venture Summit." hideBreadcrumbs wideHomepage>
   <StartupInnovators event={featuredSummit} applicationHref={applicationAction.href} applicationLabel={applicationAction.label} ticketHref={ticketHref} ticketLabel={featuredSummit ? 'Attend a Summit' : ticketLabel} />
 
-  <Testimonials feed={founderTestimonials} placement="startups" limit={4} carousel={true} layout="split" id="founder-testimonials" title="Founders." accentTitle="In Their Own Words." intro="" />
+  <Testimonials feed={startupTestimonials} placement="startups" limit={startupTestimonialIds.length} carousel={true} layout="split" id="founder-testimonials" title="Founders & Investors." accentTitle="In Their Own Words." intro="" />
 
   <section class="section" aria-labelledby="startup-participation">
     <div class="container">

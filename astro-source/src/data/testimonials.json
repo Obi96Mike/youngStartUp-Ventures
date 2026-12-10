@@ -12,7 +12,7 @@
       "id": "nyvs25",
       "label": "New York Venture Summit 2025 testimonial collection",
       "url": "https://www.youngstartup.com/events/nyvs25/testimonials",
-      "checkedAt": "2026-12-09"
+      "checkedAt": "2026-12-10"
     },
     {
       "id": "ysv-youtube",
@@ -560,11 +560,11 @@
       "roleAsPublished": null,
       "text": {
         "kind": "excerpt",
-        "body": "I highly recommend it to entrepreneurs who want to come and widen their investment surface area and meet some new VCs."
+        "body": "This one of those event you have to come to. I highly recommend it to entrepreneurs who want to come and widen their investment surface area and meet some new VCs."
       },
       "sourcePageEventId": "nyvs25",
-      "sourceLocator": "Published testimonial attributed to Mo Hamzian, VEL; exact source wording.",
-      "sourceCheckedAt": "2026-12-09",
+      "sourceLocator": "Complete published testimonial attributed to Mo Hamzian, VEL; exact wording confirmed against the organiser-supplied screenshot.",
+      "sourceCheckedAt": "2026-12-10",
       "experienceEventId": null,
       "experienceDate": null,
       "contextNote": null,
@@ -583,7 +583,7 @@
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
-      "reviewedAt": "2026-12-09",
+      "reviewedAt": "2026-12-10",
       "media": {
         "portrait": {
           "src": "/images/testimonials/mo-hamzian.png",
@@ -857,7 +857,7 @@
       },
       "sourcePageEventId": "nyvs25",
       "sourceLocator": "Published testimonial attributed to Daniel Ellis, InRoad Ventures; exact source wording.",
-      "sourceCheckedAt": "2026-12-09",
+      "sourceCheckedAt": "2026-12-10",
       "experienceEventId": null,
       "experienceDate": null,
       "contextNote": null,
@@ -870,13 +870,14 @@
       ],
       "allowedPlacements": [
         "home",
-        "investors"
+        "investors",
+        "startups"
       ],
       "featuredPriority": 180,
       "status": "published",
       "reuseBasis": "existing-ysv-publication",
       "permissionRecord": null,
-      "reviewedAt": "2026-12-09",
+      "reviewedAt": "2026-12-10",
       "media": {
         "portrait": {
           "src": "/images/testimonials/daniel-ellis.webp",
@@ -924,6 +925,128 @@
           "alt": "",
           "width": 290,
           "height": 247
+        },
+        "video": null
+      }
+    },
+    {
+      "id": "ysv-t-dave-gwozdz-01",
+      "personId": "dave-gwozdz",
+      "displayName": "Dave Gwozdz",
+      "organisationAsPublished": "Mojiva",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "excerpt",
+        "body": "We presented, and youngStartup Ventures led us directly to investors that participated in both our Series A and Series B rounds. Their conferences work."
+      },
+      "sourcePageEventId": "nyvs25",
+      "sourceLocator": "Published testimonial attributed to Dave Gwozdz, Mojiva; screenshot wording also published at https://www.youngstartup.com/events/nyvs25/startups.",
+      "sourceCheckedAt": "2026-12-10",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "startups"
+      ],
+      "themes": [
+        "capital-connections",
+        "top-innovators"
+      ],
+      "allowedPlacements": [
+        "startups"
+      ],
+      "featuredPriority": 210,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-10",
+      "media": {
+        "portrait": {
+          "src": "/images/testimonials/dave-gwozdz.png",
+          "alt": "",
+          "width": 116,
+          "height": 116
+        },
+        "video": null
+      }
+    },
+    {
+      "id": "ysv-t-igal-ladabaum-01",
+      "personId": "igal-ladabaum",
+      "displayName": "Igal Ladabaum",
+      "organisationAsPublished": "Hospi",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "excerpt",
+        "body": "We connected with a private investor who rounded out our convertible note offering."
+      },
+      "sourcePageEventId": "nyvs25",
+      "sourceLocator": "Published testimonial attributed to Igal Ladabaum, Hospi; screenshot wording also published at https://www.youngstartup.com/events/nyvs25/startups.",
+      "sourceCheckedAt": "2026-12-10",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "startups"
+      ],
+      "themes": [
+        "capital-connections"
+      ],
+      "allowedPlacements": [
+        "startups"
+      ],
+      "featuredPriority": 220,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-10",
+      "media": {
+        "portrait": {
+          "src": "/images/testimonials/igal-ladabaum.png",
+          "alt": "",
+          "width": 116,
+          "height": 116
+        },
+        "video": null
+      }
+    },
+    {
+      "id": "ysv-t-daniel-j-schultz-01",
+      "personId": "daniel-j-schultz",
+      "displayName": "Daniel J. Schultz",
+      "organisationAsPublished": "DFJ Gotham Ventures",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "excerpt",
+        "body": "The quality of companies was outstanding, and the presentations strong. I’m looking forward to following up with a number of presenting companies, as well as entrepreneurs that I spoke to."
+      },
+      "sourcePageEventId": "nyvs25",
+      "sourceLocator": "Published testimonial attributed to Daniel J. Schultz, DFJ Gotham Ventures; screenshot wording also published at https://www.youngstartup.com/events/nyvs25/startups.",
+      "sourceCheckedAt": "2026-12-10",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "investors"
+      ],
+      "themes": [
+        "company-discovery",
+        "top-innovators"
+      ],
+      "allowedPlacements": [
+        "startups"
+      ],
+      "featuredPriority": 230,
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-10",
+      "media": {
+        "portrait": {
+          "src": "/images/testimonials/daniel-schultz.png",
+          "alt": "",
+          "width": 199,
+          "height": 199
         },
         "video": null
       }

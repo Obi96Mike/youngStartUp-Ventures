@@ -30,9 +30,12 @@ const sectors = [
         <a class="button" href={applicationHref}>{applicationLabel}</a>
         <a class="button button-secondary" href={ticketHref}>{ticketLabel}</a>
       </div>
-      {event && <div class="innovators-event">
-        <a href={links!.overview}>{event.name}</a>
-        <p>{event.dates} · {event.navigationLocation ?? event.city}</p>
+      {event && <div class:list={['innovators-event', { 'innovators-event-with-logo': Boolean(event.heroLogo) }]}>
+        {event.heroLogo && <img class="innovators-event-logo" src={event.heroLogo.src} alt="" width={event.heroLogo.width} height={event.heroLogo.height} decoding="async" />}
+        <div class="innovators-event-details">
+          <a href={links!.overview}>{event.name}</a>
+          <p><span>{event.dates}</span><span>{event.navigationLocation ?? event.city}</span></p>
+        </div>
       </div>}
     </div>
     <figure class="innovators-photo">
@@ -76,8 +79,12 @@ const sectors = [
   .innovators-actions .button-secondary { color: #f3f1ec; background: transparent; border-color: #84878c; }
   .innovators-actions .button-secondary:hover { border-color: #f3f1ec; background: #24272c; }
   .innovators-event { margin-top: 28px; }
+  .innovators-event-with-logo { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 24px; }
+  .innovators-event-logo { display: block; flex: 0 0 184px; width: 184px; max-width: 100%; height: auto; object-fit: contain; }
+  .innovators-event-details { min-width: 0; }
   .innovators-event a { font-size: var(--type-control); font-weight: 600; }
   .innovators-event p { margin: 8px 0 0; color: #c5c9cb; font-size: var(--type-control); line-height: 1.5; }
+  .innovators-event p span { display: block; }
   .innovators-photo { min-width: 0; margin: 0; }
   .innovators-photo img { display: block; width: 100%; aspect-ratio: 1.2; object-fit: cover; object-position: 25% 50%; border-radius: 4px; }
   .innovators-photo figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 20px; margin: 24px 0 0; color: #f3f1ec; font-size: var(--type-subhead); font-weight: 600; line-height: 1.4; letter-spacing: -.02em; }
@@ -124,6 +131,8 @@ const sectors = [
   }
   @media (max-width: 520px) {
     .innovators-actions { flex-direction: column; align-items: stretch; }
+    .innovators-event-with-logo { align-items: flex-start; flex-direction: column; gap: 16px; }
+    .innovators-event-logo { flex-basis: auto; width: 176px; }
     .innovators-photo figcaption { justify-content: flex-start; gap: 10px 20px; }
     .innovators-sector summary { padding: 22px; gap: 18px; }
     .innovators-sector-body { margin-inline: 22px; }
