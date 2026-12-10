@@ -83,7 +83,7 @@ The user requested the compact audience introduction used on Venture Atlanta’s
 
 ## Why Attend Design and Motion — 10 December 2026
 
-The four benefit headings and content follow the official VSW27 overview. At the user’s request, they appear in this order: Exclusive Networking, Matchmaking & 1-on-1 Meetings, Innovative Technologies, and Insightful Content. Each has an existing YSV event photograph and its own action. Gold/Platinum matchmaking access remains explicitly tied to Venture Summit West, and meetings are requested rather than guaranteed.
+The four benefit headings and content follow the official VSW27 overview. At the user’s request, they appear in this order: Exclusive Networking, Matchmaking & 1-on-1 Meetings, Innovative Technologies, and Insightful Content. Each has an existing YSV event photograph and its own action. Gold/Platinum matchmaking access remains explicitly tied to Venture Summit West, and meeting scheduling remains subject to acceptance and availability.
 
 HomeWhyAttend.astro replaces the former single-image benefit list with alternating photo/content compositions on charcoal panels, subtle YSV red gradients and the same red buttons used elsewhere. The rows stack on mobile; shared type tokens keep body text at 20px on desktop and 18px on phones.
 
@@ -99,3 +99,7 @@ Technical references: https://gsap.com/docs/v3/Plugins/ScrollTrigger/ and https:
 - Slow scrolling and hover pause were observed. The Cindy Ball LinkedIn dialog opened with its existing blurred backdrop, stayed on the page and restored focus on close. The mobile video dialog loaded the onsite YouTube player at a width fitting its viewport.
 - GSAP rows changed from pending to running to complete as they entered the viewport. Remaining rows stayed normally visible before animation. A sandboxed iframe with scripts disabled retained all four photographs, headings, body copy and actions.
 - Photo crops use scoped CSS instead of authored inline style attributes, and the 1-on-1 label stays together on narrow screens.
+
+### Description Fidelity Review
+
+The reorder changed no description text. A subsequent comparison with the official VSW27 overview restored details omitted during the earlier condensation: matchmaking includes profile upload, suggested matches and scheduling in-person or virtual meetings; networking can begin through either the platform or the networking area and explicitly includes C-level executives, corporate development professionals and press; insightful content includes speakers sharing their experience across a broad range of subjects. The selected/pre-vetted startup description already retained the original meaning. The design, requested order and testimonial copy remain unchanged.

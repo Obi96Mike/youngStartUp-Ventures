@@ -19,7 +19,7 @@ import published from '../data/vsw27-published-sectors.json';
       <p>Seed Stage is a separate programme focus. The published examples include the following areas, among others.</p>
       <ul>{published.seedStage.focusAreas.map((area) => <li>{area}</li>)}</ul>
     </div>
-    <p class="proof-note">Sector information published for Venture Summit West, checked <time datetime={published.checkedOn}>7 December 2026</time>. Review the current application criteria when considering a presentation.</p>
+    <p class="proof-note">Sector information published for Venture Summit West, checked <time datetime={published.checkedOn}>{new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(published.checkedOn + 'T00:00:00Z'))}</time>. Review the current application criteria when considering a presentation.</p>
   </div>
 </section>
 

@@ -1,15 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import StartupInnovators from '../../components/StartupInnovators.astro';
 import CTA from '../../components/CTA.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import EventJourney from '../../components/EventJourney.astro';
 import { getFeaturedSummit, getTicketAction, getApplicationAction } from '../../data/site';
+import testimonialFeed from '../../data/testimonials.json';
 
 const featuredSummit = getFeaturedSummit();
 const { href: ticketHref, label: ticketLabel } = getTicketAction();
 const speakersHref = featuredSummit ? `/events/${featuredSummit.id}/speakers/` : '/summits/';
 const applicationAction = getApplicationAction();
+// Founder identity is checked separately from the feed's audience-relevance tags.
+// Keep the original quotes, attribution, portraits and shared ordering intact.
+const founderIds = new Set(['ysv-t-cora-leibig-01', 'ysv-t-samantha-scott-01', 'ysv-t-mo-hamzian-01', 'ysv-t-scott-larson-01']);
+const founderTestimonials = { ...testimonialFeed, records: testimonialFeed.records.filter(record => founderIds.has(record.id)) };
 
 const benefits = [
   { title: 'Brand Exposure', text: 'Selected presenters introduce their companies to investors, industry decision-makers and potential partners.' },
@@ -19,10 +24,10 @@ const benefits = [
 ];
 ---
 
-<BaseLayout title="Present Your Startup at a Venture Summit | youngStartup Ventures" description="Explore Top Innovator presentation opportunities, startup attendance and practical preparation for a youngStartup Venture Summit.">
-  <PageHero title="Call for Top Innovators" intro="Introduce your company to investors and strategic partners. Explore a Top Innovator presentation, or attend a Venture Summit to learn, meet people and build relevant relationships." image="/images/startups-banner-desktop-B1huye5A.webp" imageAlt="Attendees in conversation at a previous Venture Summit">
-    <div class="button-group"><a class="button" href={applicationAction.href}>{applicationAction.label}</a><a class="button button-secondary" href={ticketHref}>{featuredSummit ? 'Attend a Summit' : ticketLabel}</a></div>
-  </PageHero>
+<BaseLayout title="Present Your Startup at a Venture Summit | youngStartup Ventures" description="Explore Top Innovator presentation opportunities, featured sectors and founder experiences at a youngStartup Venture Summit." hideBreadcrumbs wideHomepage>
+  <StartupInnovators event={featuredSummit} applicationHref={applicationAction.href} applicationLabel={applicationAction.label} ticketHref={ticketHref} ticketLabel={featuredSummit ? 'Attend a Summit' : ticketLabel} />
+
+  <Testimonials feed={founderTestimonials} placement="startups" limit={4} carousel={true} layout="split" id="founder-testimonials" title="Founders." accentTitle="In Their Own Words." intro="" />
 
   <section class="section" aria-labelledby="startup-participation">
     <div class="container">
@@ -44,7 +49,6 @@ const benefits = [
     </div>
   </section>
 
-  <Testimonials placement="startups" limit={3} />
   {featuredSummit && <EventJourney event={featuredSummit} compact id="startup-summit-path" />}
 
   <section class="section" aria-labelledby="startup-benefits">
