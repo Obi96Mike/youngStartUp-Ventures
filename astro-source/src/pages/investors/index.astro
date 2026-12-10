@@ -45,7 +45,7 @@ const { href: ticketHref } = getTicketAction();
       <div class="audience-grid">
         {audienceProfiles.map(({ title, benefits, photo }) => (
           <article>
-            <img src={photo.src} srcset={photo.srcSet} sizes="(max-width: 640px) 100vw, (max-width: 1099px) 48vw, 24vw" width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
+            <img src={photo.src} srcset={photo.srcSet} sizes="(max-width: 640px) 100vw, (max-width: 1536px) 47vw, 720px" width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
             <h3>{title}</h3>
             <ul>{benefits.map(benefit => <li>{benefit}</li>)}</ul>
           </article>
@@ -132,7 +132,7 @@ const { href: ticketHref } = getTicketAction();
   .audience-grid {
     margin-top: clamp(2rem, 3.75vw, 4rem);
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: auto;
     gap: 1.25rem;
   }
@@ -146,7 +146,7 @@ const { href: ticketHref } = getTicketAction();
     border: 1px solid #cdd3d9;
     border-radius: .625rem;
   }
-  .audience-grid img { width: 100%; aspect-ratio: 1.17; object-fit: cover; }
+  .audience-grid img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .audience-grid h3 {
     display: grid;
     align-content: center;
@@ -179,22 +179,10 @@ const { href: ticketHref } = getTicketAction();
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
   }
-  @media (max-width: 1099px) {
-    .audience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .audience-grid img { aspect-ratio: 1.65; }
-  }
   @media (max-width: 640px) {
     .audience-grid { grid-template-columns: 1fr; }
   }
   .speaking-invitation { grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); }
-  .founder-link {
-    display: block;
-    width: fit-content;
-    margin-top: 1.25rem;
-    color: #e9eaee;
-    font-size: var(--type-label);
-    text-underline-offset: .25em;
-  }
   @media (max-width: 700px) {
     .investor-hero, .speaking-invitation { grid-template-columns: 1fr; }
     .investor-hero-copy, .invitation-copy { padding: 2.5rem var(--page-gutter, 1.25rem); }
