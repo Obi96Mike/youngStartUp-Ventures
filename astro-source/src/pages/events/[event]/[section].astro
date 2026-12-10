@@ -6,6 +6,12 @@ import FAQ from '../../../components/FAQ.astro';
 import LeadForm from '../../../components/LeadForm.astro';
 import CTA from '../../../components/CTA.astro';
 import RecentWestInvestors from '../../../components/RecentWestInvestors.astro';
+import { getArchiveStartupShowcase } from '../../../data/summit-archive';
+import Testimonials from '../../../components/Testimonials.astro';
+import HomeNewsletter from '../../../components/HomeNewsletter.astro';
+import WestStartupStages from '../../../components/WestStartupStages.astro';
+import StartupBenefits from '../../../components/StartupBenefits.astro';
+import { westAttendanceFaqs } from '../../../data/west-attendance-faqs';
 import WestStartupSectors from '../../../components/WestStartupSectors.astro';
 import EventProgramme from '../../../components/EventProgramme.astro';
 import EventPassSelection from '../../../components/EventPassSelection.astro';
@@ -38,6 +44,8 @@ const ended = Boolean(event && !upcoming && !unavailableState);
 const modernRegistration = section === 'registration' && upcoming && isWest && Boolean(offerSnapshot) && !unavailableState;
 if (!validPage) Astro.response.status = 404;
 
+const previousWestShowcase = getArchiveStartupShowcase('vsw26');
+const pastShowcase = event && ended ? getArchiveStartupShowcase(event.id) : undefined;
 const name = event?.name ?? 'Venture Summit';
 const eventBase = event ? `/events/${event.id}/` : '/summits/';
 const localTimezone = content?.timezoneLabel ?? event?.timezone ?? '';
@@ -46,7 +54,7 @@ const pageTitles: Record<string, string> = {
   speakers: isWest ? 'Featured Investors' : 'Historical Investor and Speaker Profiles',
   agenda: upcoming ? `${event?.shortName} Programme` : `Revisit the ${event?.year} Programme`,
   registration: upcoming ? `Choose Your ${event?.shortName} Pass` : `${name} Registration Is Closed`,
-  venue: upcoming ? 'Plan Your Visit' : `The ${name} Venue`,
+  venue: upcoming ? 'Join Us in California' : `The ${name} Venue`,
   faq: upcoming ? 'Find the Right Next Step' : `Questions About ${name}`,
   partners: upcoming ? 'Reach Startups and Investors in Silicon Valley' : `Partners From ${name}`,
   startups: upcoming ? 'Introduce Your Startup at Venture Summit West' : `Startup Participation at ${name}`,
@@ -95,6 +103,7 @@ const pastFaqs = [
     <>
       {!modernRegistration && <><PageHero title={unavailableState ? `${name} Is ${unavailableState === 'postponed' ? 'Postponed' : 'Cancelled'}` : pageTitles[section]} intro={unavailableState ? 'Find support for an existing booking or application, or explore other Venture Summits.' : intros[section]}>
         {!unavailableState && <div class="event-facts"><p>{event.dates}</p><p>{event.venue} · {event.city}</p></div>}
+        {isWest && upcoming && section === 'venue' && <a class="button" href={eventBase + 'registration/'}>Get Tickets</a>}
       </PageHero>
       <EventNav event={event} /></>}
       {modernRegistration && <EventRegistration event={event} />}
@@ -107,6 +116,14 @@ const pastFaqs = [
 
       {!unavailableState && section === 'speakers' && (
         <>
+          {isWest && upcoming && <section class="section section-border" id="investor-participation"><div class="container split">
+            <div><h2>Who Should Join the Investor Programme?</h2><p class="lead">Follow the pitches in your sector, then take your questions to the founders behind them.</p><img class="investor-session-photo" src="/images/venture-summit-west-networking.webp" width="2048" height="1365" alt="Participants in conversation at Venture Summit West" loading="lazy" /></div>
+            <ul class="rule-list">
+              <li><h3>Venture and Angel Investors</h3><p>Use the Top Innovator presentations to find companies at the stage you invest in. Ask founders about customer traction, capital needs and the milestone their next round will fund.</p></li>
+              <li><h3>Corporate Investors and Innovation Teams</h3><p>Bring a business problem your team wants to solve. Meet startups working on it and discuss what a pilot, commercial partnership or strategic investment could look like.</p></li>
+              <li><h3>Accelerators and Incubators</h3><p>Meet investors whose mandates fit your cohort. Learn what evidence they need before taking a meeting and use those conversations to make more relevant founder introductions.</p></li>
+            </ul>
+          </div></section>}
           {content && <EventParticipants event={event} content={content} showEmpty={!isWest} />}
           {isWest ? <section class="section featured-investors-section" aria-label="Featured Investor Profiles"><div class="container">
             <RecentWestInvestors featured showContext={false} />
@@ -153,15 +170,20 @@ const pastFaqs = [
 
       {!unavailableState && section === 'venue' && (
         <>
-          <section class="section" aria-labelledby="event-location"><div class="container split"><div class="venue-card"><h2 id="event-location">{event.venue}</h2><address class="venue-address">{event.address ?? event.city}</address><p>{event.dates}<br />{localTimezone}</p><a class="button button-secondary" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.address ? `${event.venue}, ${event.address}` : `${event.venue}, ${event.city}`)}`}>Open Venue Directions</a></div><div class="prose"><h2>{upcoming ? 'Plan Your Journey' : 'Historical Venue Information'}</h2><p>{upcoming ? 'Use the venue address when planning your journey. Check current route conditions and allow time to find the entrance and registration area.' : `${event.venue} is the venue recorded for ${event.name}. For a future summit, use the venue information published for that event.`}</p><p>{upcoming ? 'Review any arrival and check-in instructions supplied with your registration. Confirm parking, transit or other practical requirements before your visit.' : 'If you need assistance with something connected to this past event, include the edition name in your message to the team.'}</p><a class="text-link" href="/contact-us/#enquiry">Ask about arrival or venue access</a></div></div></section>
-          {isWest && upcoming && <section class="section section-border" id="hotel-blocks"><div class="container split"><h2>Hotel Room Blocks</h2><div class="prose"><p>Staying near the Computer History Museum? Discounted summit rates are subject to availability. Ask the youngStartup team which hotels have rooms for May 18–19 and how to reserve at the attendee rate.</p><a class="text-link" href="/contact-us/#enquiry">Ask about the summit hotel block</a></div></div></section>}
+          {isWest && upcoming ? <section class="section" id="directions"><div class="container split">
+            <div class="prose"><h2>Location &amp; Directions</h2><h3>{event.venue}</h3><address>{event.address}</address>
+              <p>The museum occupies the former Silicon Graphics headquarters in Mountain View. Join founders and investors here for two days of presentations and conversations.</p>
+              <div class="button-group"><a class="button" href="https://maps.app.goo.gl/U4qTgZyMsdcyWhjJ8">Google Maps Directions</a><a class="button button-secondary" href="https://ul.waze.com/ul?preview_venue_id=155910518.1559236253.1092332&navigate=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location">Directions in Waze</a></div>
+            </div><iframe class="venue-map" title="Map of the Computer History Museum in Mountain View" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3168.9659951983217!2d-122.0799839237087!3d37.41427863284353!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808fb7569249b39b%3A0xea8071641d7ef4f2!2sComputer%20History%20Museum!5e0!3m2!1sen!2sus!4v1708619009454!5m2!1sen!2sus" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div></section> : (<section class="section" aria-labelledby="event-location"><div class="container split"><div class="venue-card"><h2 id="event-location">{event.venue}</h2><address class="venue-address">{event.address ?? event.city}</address><p>{event.dates}<br />{localTimezone}</p><a class="button button-secondary" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.address ? `${event.venue}, ${event.address}` : `${event.venue}, ${event.city}`)}`}>Open Venue Directions</a></div><div class="prose"><h2>{upcoming ? 'Plan Your Journey' : 'Historical Venue Information'}</h2><p>{upcoming ? 'Use the venue address when planning your journey. Check current route conditions and allow time to find the entrance and registration area.' : `${event.venue} is the venue recorded for ${event.name}. For a future summit, use the venue information published for that event.`}</p><p>{upcoming ? 'Review any arrival and check-in instructions supplied with your registration. Confirm parking, transit or other practical requirements before your visit.' : 'If you need assistance with something connected to this past event, include the edition name in your message to the team.'}</p><a class="text-link" href="/contact-us/#enquiry">Ask about arrival or venue access</a></div></div></section>)}
+          {isWest && upcoming && <section class="section section-border" id="hotel-blocks"><div class="container split"><h2>Hotel Room Blocks</h2><div class="prose"><p>Staying near the Computer History Museum? Discounted summit rates are subject to availability. The 2027 hotel list has yet to be published. Ask the summit team about room blocks and booking deadlines before reserving.</p><a class="text-link" href="/contact-us/#enquiry">Ask about the summit hotel block</a></div></div></section>}
           {content && <EventVenueGuidance event={event} content={content} />}
           <section class="section"><div class="container grid-2"><div class="prose"><h2>Accessibility and Participation Support</h2><p>Tell the team which summit you are asking about and the practical support that would help you take part. You do not need to provide a diagnosis or medical history.</p><a class="text-link" href="/contact-us/#enquiry">Ask about accessibility support</a></div><div class="prose"><h2>Coordinate Your Event Plan</h2><p>{upcoming ? 'Review your pass, programme and any accepted meeting arrangements before organizing your day. Keep your booking information accessible and agree a plan with any colleagues attending.' : 'For a future event, review its dates, venue and programme together before making arrangements.'}</p><a class="text-link" href={upcoming ? `${eventBase}agenda/` : '/summits/'}>{upcoming ? 'Explore the programme' : 'Explore future events'}</a></div></div></section>
         </>
       )}
 
       {!unavailableState && section === 'faq' && (
-        <section class="section"><div class="container"><h2>{upcoming ? 'Planning Your Venture Summit West Experience' : 'Help With This Past Edition'}</h2><FAQ items={upcoming ? currentFaqs : pastFaqs} /><div class="grid-2 faq-next-steps"><div class="prose"><h2>Need a Specific Answer?</h2><p>Tell us the event, your participation route and the question you need help with. For an existing order or application, include the relevant reference if you have one.</p><a class="button button-secondary" href="/contact-us/#enquiry">Contact the Team</a></div><div class="prose"><h2>{upcoming ? 'Review Your Participation Options' : 'Find Your Next Opportunity'}</h2><p>{upcoming ? 'Compare attendance options or review the presentation application before deciding how your startup will take part.' : 'Explore future Venture Summits and their current participation information.'}</p><p><a class="text-link" href={upcoming ? `${eventBase}registration/` : '/summits/'}>{upcoming ? 'Compare startup passes' : 'Explore upcoming summits'}</a></p><a class="text-link" href={upcoming ? `${eventBase}apply/` : '/startups/'}>{upcoming ? 'Review the application process' : 'Explore startup participation'}</a></div></div></div></section>
+        <section class="section"><div class="container"><h2>{upcoming ? 'Planning Your Venture Summit West Experience' : 'Help With This Past Edition'}</h2><FAQ items={upcoming ? [...westAttendanceFaqs, ...currentFaqs.filter(item => !['Do I need to present to attend?', 'What are the cancellation or transfer terms?'].includes(item.question))] : pastFaqs} /><div class="grid-2 faq-next-steps"><div class="prose"><h2>Need a Specific Answer?</h2><p>Tell us the event, your participation route and the question you need help with. For an existing order or application, include the relevant reference if you have one.</p><a class="button button-secondary" href="/contact-us/#enquiry">Contact the Team</a></div><div class="prose"><h2>{upcoming ? 'Review Your Participation Options' : 'Find Your Next Opportunity'}</h2><p>{upcoming ? 'Compare attendance options or review the presentation application before deciding how your startup will take part.' : 'Explore future Venture Summits and their current participation information.'}</p><p><a class="text-link" href={upcoming ? `${eventBase}registration/` : '/summits/'}>{upcoming ? 'Compare startup passes' : 'Explore upcoming summits'}</a></p><a class="text-link" href={upcoming ? `${eventBase}apply/` : '/startups/'}>{upcoming ? 'Review the application process' : 'Explore startup participation'}</a></div></div></div></section>
       )}
 
       {!unavailableState && section === 'partners' && (
@@ -176,19 +198,29 @@ const pastFaqs = [
       {!unavailableState && section === 'startups' && (
         upcoming ? (
           <>
-            <section class="section"><div class="container split"><div class="prose"><h2>Call for Top Innovators</h2><p>Put your company forward for a presentation opportunity. Review the selected event’s current criteria and presentation terms in the application portal before submitting.</p><p>Describe your company, the customer problem, your development and commercial progress. Applying starts a selection process; it does not reserve a presentation place or purchase a ticket.</p><div class="button-group"><a class="button" href={`${eventBase}apply/`}>Apply to Present</a><a class="button button-secondary" href={`${eventBase}registration/`}>Explore Startup Passes</a></div></div><div class="prose"><h2>Attend Without Presenting</h2><p>Join the programme and explore conversations with founders, investors and relevant partners. Choose a startup pass based on its included access and ticket quantity.</p><p>Meeting-service access depends on your participation option. Review the offer and registration terms before booking.</p><a class="text-link" href={`${eventBase}speakers/`}>Explore investor and speaker context</a></div></div></section>
-            {isWest && <WestStartupSectors />}
+            <section class="section"><div class="container split"><div class="prose"><h2>Call for Top Innovators</h2><p>Venture Summit West is selecting more than 100 Top Innovators to present their companies to venture capitalists, corporate investors and strategic partners. Review the presentation criteria and choose the track that fits your technology.</p><p>Describe your company, the customer problem, your development and commercial progress. Applying starts a selection process; it does not reserve a presentation place or purchase a ticket.</p><div class="button-group"><a class="button" href={`${eventBase}apply/`}>Apply to Present</a><a class="button button-secondary" href={`${eventBase}registration/`}>Explore Startup Passes</a></div></div><div class="prose"><h2>Attend Without Presenting</h2><p>Join the programme and explore conversations with founders, investors and relevant partners. Choose a startup pass based on its included access and ticket quantity.</p><p>Meeting-service access depends on your participation option. Review the offer and registration terms before booking.</p><a class="text-link" href={`${eventBase}speakers/`}>Explore investor and speaker context</a></div></div></section>
+            {isWest && <>
+              <WestStartupStages event={event} />
+              <WestStartupSectors />
+              <StartupBenefits event={event} applicationHref={eventBase + 'apply/'} applicationLabel="Apply to Present" ticketHref={eventBase + 'registration/'} ticketLabel="Compare Startup Passes" />
+              <Testimonials placement="startups" limit={4} carousel id="founder-stories" title="Founders in Their Own Words" intro="Founders share their experiences from past Venture Summits." />
+              <section class="section section-border" id="startup-alumni"><div class="container split"><h2>Startups From Previous Summits</h2><div class="prose"><p>The 2027 startup roster will be published after the event.</p>{previousWestShowcase && <p>The 2026 West lineup included {previousWestShowcase.companies.slice(0, 2).join(' and ')}. <a href={previousWestShowcase.href}>Meet the 2026 West Presenters</a></p>}<a class="text-link" href="/summits/#past-summits">Explore Past Summit Lineups</a></div></div></section>
+            </>}
             <section class="section"><div class="container"><h2>Prepare for the Application</h2><ol class="rule-list"><li><h3>Review the Fit</h3><p>Consider the current stage, sector and other criteria for the summit. Ask the team if your company’s circumstances need clarification.</p></li><li><h3>Prepare the Requested Information</h3><p>Follow the portal’s actual fields and material instructions. Build a clear company story rather than assuming that requirements from another programme apply.</p></li><li><h3>Understand the Costs</h3><p>Check any charge to apply separately from the selected-company package, included tickets and other attendance costs.</p></li><li><h3>Review a Selection Offer</h3><p>If selected, review the presentation terms and confirm your participation. Follow the instructions for your presentation and included activities.</p></li></ol><p class="programme-link"><a class="text-link" href="/resources/company-introduction/">Prepare your company introduction</a></p></div></section>
             <section class="section"><div class="container"><h2>Questions About Presenting</h2><FAQ items={currentFaqs.filter((_, index) => [1, 5, 6].includes(index))} /><p class="programme-link">Application or account help: <a href="mailto:topinnovators@youngstartup.com">topinnovators@youngstartup.com</a>.</p></div></section>
           </>
         ) : (
           <>
+            {pastShowcase && <section class="section section-surface" id="presenting-startups"><div class="container split"><div><h2>Startups From {name}</h2><p>Featured in the published lineup for this edition.</p></div><div class="prose"><ul>{pastShowcase.companies.map(company => <li>{company}</li>)}</ul><a class="text-link" href={pastShowcase.href}>Browse the Presenting Companies</a>
+              {event.id === 'nyvs26' && <p><a href="/resources/nyvs26-top-rated-innovators/">Meet the 21 Top-Rated Innovators</a></p>}
+            </div></div></section>}
             <section class="section"><div class="container grid-2"><div class="prose"><h2>Presentation Applications Have Closed</h2><p>The {event.name} application cycle is over. Its startup page remains a historical reference for the programme, rather than a route to a new presentation place.</p><a class="text-link" href={`${eventBase}agenda/`}>Explore this edition’s programme</a><h3>Have an Existing Application?</h3><p>Contact <a href="mailto:topinnovators@youngstartup.com">topinnovators@youngstartup.com</a> for help with that submission.</p><a class="text-link" href="/contact-us/#contact-support">Get application support</a></div><div class="prose"><h2>Explore a Future Opportunity</h2><p>Choose an upcoming summit and review its current attendance and presentation options. Criteria, fees and benefits from this past edition do not automatically carry into another event.</p><a class="button" href="/summits/">Explore Upcoming Summits</a><h3>Prepare Your Company Story</h3><p>Use the practical guides to explain your business and plan relevant conversations before your next event.</p><a class="text-link" href="/resources/">Explore startup preparation guides</a></div></div></section>
           </>
         )
       )}
 
-      {upcoming && !['registration', 'partners', 'startups', 'apply'].includes(section) && <CTA title="Choose How Your Startup Takes Part" description="Compare startup passes or review the presentation process for Venture Summit West." />}
+      {isWest && upcoming && section === 'venue' && <HomeNewsletter id="venue-newsletter" eventUpdates />}
+      {upcoming && !['registration', 'partners', 'startups', 'apply', 'venue'].includes(section) && <CTA title="Choose How Your Startup Takes Part" description="Compare startup passes or review the presentation process for Venture Summit West." />}
     </>
   ) : (
     <PageHero title="That Event Page Could Not Be Found" intro="The link may have changed, or the event section may no longer be available. Explore the current summits or contact the team for help.">
@@ -198,6 +230,8 @@ const pastFaqs = [
 </BaseLayout>
 
 <style>
+  .venue-map { display: block; width: 100%; height: clamp(300px,32vw,440px); border: 0; border-radius: 8px; }
+  .investor-session-photo { width: 100%; border-radius: 8px; }
   .west-experience { background: #f7fafc; color: #19232c; }
   .west-experience p { color: #42515d; }
   .west-experience .text-link { color: #a60928; }

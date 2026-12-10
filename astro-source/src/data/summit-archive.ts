@@ -5,6 +5,10 @@ import assets from './verified-assets.json' with { type: 'json' };
 import { legacySummits } from './organisation-history.ts';
 import { isUpcoming, summits } from './site.ts';
 
+import startupShowcases from './archive-startup-showcases.json' with { type: 'json' };
+
+const publishedShowcases: Record<string, { href: string; companies: string[] }> = startupShowcases;
+export const getArchiveStartupShowcase = (eventId: string) => publishedShowcases[eventId];
 export interface ArchivePhoto {
   src: string;
   width: number;

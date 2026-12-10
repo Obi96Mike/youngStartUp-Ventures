@@ -102,7 +102,6 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
           <tfoot><tr><th scope="row">Find your place at the summit</th>{firstCategory.passes.map(pass => <td><a class="button" href={firstCategory.checkoutUrl} data-registration-select={pass.id} data-registration-audience="startups" data-comparison-select>Choose {pass.id === 'platinum' ? 'Platinum' : pass.name}</a></td>)}</tr></tfoot>
         </table>
       </div>
-      <p class="registration-comparison-note">A dash means the benefit is not listed for that pass. Matchmaking gives you access to request meetings; each meeting depends on the other participant’s acceptance and availability.</p>
     </div>
   </section>
 
@@ -255,7 +254,6 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   .registration-table tfoot th, .registration-table tfoot td { border: 0; }
   .registration-table tfoot .button { width: 100%; font-size: var(--type-label); min-height: 48px; padding: 12px 10px; }
   .registration-table-hint { display: none; font-size: var(--type-label); color: var(--muted); margin-bottom: 16px; }
-  .registration-comparison-note { max-width: 90ch; font-size: var(--type-label); color: var(--muted); margin: 22px 0 0; }
   .registration-next-steps { padding-block: 80px; background: #f3f3f3; }
   .registration-next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .registration-present, .registration-partner { padding: 48px; border-radius: 8px; }

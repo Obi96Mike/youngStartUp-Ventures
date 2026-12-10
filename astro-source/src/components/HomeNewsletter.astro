@@ -2,9 +2,10 @@
 const audiences = ['Startup', 'Investor', 'Student', 'Corporate', 'Consultancy'] as const;
 interface Props {
   id?: string;
+  eventUpdates?: boolean;
   fixedAudience?: typeof audiences[number];
 }
-const { id = 'home-newsletter', fixedAudience } = Astro.props;
+const { id = 'home-newsletter', fixedAudience, eventUpdates = false } = Astro.props;
 const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
 ---
 
@@ -15,8 +16,8 @@ const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
   </>}
   <div class="newsletter-container">
     <div class="newsletter-intro">
-      <h2 id={`${id}-heading`}>Join Over <span>300K</span><br />Investors and Innovators</h2>
-      <p>Sign up now to stay up to date with all our events, news, deals and more!</p>
+      <h2 id={`${id}-heading`}>{eventUpdates ? <>Be the First to Get Announcements, Updates, and <span>Special Promotions!</span></> : <>Join Over <span>300K</span><br />Investors and Innovators</>}</h2>
+      <p>{eventUpdates ? 'Subscribe to our newsletter' : 'Sign up now to stay up to date with all our events, news, deals and more!'}</p>
     </div>
 
     <form class="newsletter-form" method="post" data-newsletter-design data-fixed-audience={fixedAudience} aria-labelledby={`${id}-heading`}>
@@ -30,19 +31,20 @@ const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
             <span id={`${id}-firstname-error`} class="newsletter-field-error" data-field-error="firstname"></span>
           </div>
           <div class="newsletter-field">
-            <label for={`${id}-lastname`}>Last name <span>(optional)</span></label>
-            <input id={`${id}-lastname`} name="lastname" type="text" autocomplete="family-name" maxlength="60" placeholder="Last name" aria-describedby={`${id}-lastname-error`} />
+            <label for={`${id}-lastname`}>Last name <span>{eventUpdates ? '(required)' : '(optional)'}</span></label>
+            <input id={`${id}-lastname`} name="lastname" required={eventUpdates} type="text" autocomplete="family-name" maxlength="60" placeholder="Last name" aria-describedby={`${id}-lastname-error`} />
             <span id={`${id}-lastname-error`} class="newsletter-field-error" data-field-error="lastname"></span>
           </div>
+          {eventUpdates && <div class="newsletter-field"><label for={`${id}-company`}>Company <span>(required)</span></label><input id={`${id}-company`} name="company" autocomplete="organization" required placeholder="Company" /></div>}
           <div class="newsletter-field newsletter-email">
-            <label for={`${id}-email`}>Corporate email address <span>(required)</span></label>
+            <label for={`${id}-email`}>{eventUpdates ? 'Corporate email' : 'Corporate email address'} <span>(required)</span></label>
             <input id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="you@company.com" aria-describedby={`${id}-email-error`} />
             <span id={`${id}-email-error`} class="newsletter-field-error" data-field-error="email"></span>
           </div>
           {!fixedAudience && <div class="newsletter-field newsletter-audience">
-            <label for={`${id}-audience`}>Tell us who you are <span>(optional)</span></label>
+            <label for={`${id}-audience`}>{eventUpdates ? 'Role' : 'Tell us who you are'} <span>{eventUpdates ? '(required)' : '(optional)'}</span></label>
             <div class="newsletter-select-wrap">
-              <select id={`${id}-audience`} name="audience" aria-describedby={`${id}-audience-error`}>
+              <select id={`${id}-audience`} name="audience" required={eventUpdates} aria-describedby={`${id}-audience-error`}>
                 <option value="">Select your role</option>
                 {audiences.map(audience => <option value={audience.toLowerCase()}>{audience}</option>)}
               </select>
@@ -54,16 +56,16 @@ const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
           <div class="newsletter-notices">
             <div class="newsletter-consent">
               <input id={`${id}-subscriptionPermission`} name="subscriptionPermission" type="checkbox" value="true" required aria-describedby={`${id}-subscriptionPermission-error`} />
-              <label for={`${id}-subscriptionPermission`}>I agree to receive youngStartup Ventures event news, deals and updates by email.</label>
+              <label for={`${id}-subscriptionPermission`}>{eventUpdates ? 'I agree to receive information from youngStartup Ventures & event partners.' : 'I agree to receive youngStartup Ventures event news, deals and updates by email.'}</label>
               <span id={`${id}-subscriptionPermission-error`} class="newsletter-field-error" data-field-error="subscriptionPermission"></span>
             </div>
-            <p class="newsletter-legal">You can unsubscribe from our newsletter at any time using the link in our emails. Read our <a href="/privacy/">Privacy Policy</a>.</p>
+            <p class="newsletter-legal">{eventUpdates ? <>You may unsubscribe at any time. For information on privacy practices and how we protect your privacy, review our <a href="/privacy/">Privacy Policy</a>. By clicking Sign Up, you consent to allow youngStartup Ventures to store and process the personal information submitted above to provide you the content requested.</> : <>You can unsubscribe from our newsletter at any time using the link in our emails. Read our <a href="/privacy/">Privacy Policy</a>.</>}</p>
             <div class="newsletter-recaptcha" role="img" aria-label="reCAPTCHA badge mockup" data-design-only>
               <span class="newsletter-recaptcha-copy" aria-hidden="true">protected by <strong>reCAPTCHA</strong></span>
               <span class="newsletter-recaptcha-logo" aria-hidden="true"><img src="/images/recaptcha-logo.png" alt="" width="48" height="48" loading="lazy" decoding="async" /></span>
             </div>
           </div>
-          <button class="button newsletter-submit" type="submit" disabled>Subscribe</button>
+          <button class="button newsletter-submit" type="submit" disabled>{eventUpdates ? 'Sign Up' : 'Subscribe'}</button>
         </div>
       </fieldset>
       <div class="newsletter-sr-only" data-form-status role="status" aria-live="polite" aria-atomic="true"></div>

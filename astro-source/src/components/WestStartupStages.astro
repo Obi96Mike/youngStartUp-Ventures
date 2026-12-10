@@ -1,0 +1,27 @@
+---
+import { summitLinks } from '../data/navigation';
+import type { Summit } from '../data/site';
+interface Props { event: Summit }
+const { event } = Astro.props;
+const links = summitLinks(event);
+const stages = [
+  { name: 'Pre-Seed and Seed Startups', text: 'Bring the problem you are solving, your earliest customer feedback and the milestone your first round would fund. Use the Seed Stage programme to find investors who back companies before they have repeatable revenue.', action: 'Explore Seed Stage', href: '#seed-stage' },
+  { name: 'Early-Stage Startups', text: 'Have a product in market? Show how customers use it, what they pay and what you need to prove next. Investor panels can help you understand the questions you will face before your next round.', action: 'Meet the Investors', href: links.people },
+  { name: 'Growth-Stage Startups', text: 'Bring your expansion plans to Silicon Valley. Apply to present if you want to show investors how your business scales. Attend with your team if you want to meet potential investors, customers or distribution partners between sessions.', action: 'Review Presentation Opportunities', href: links.apply },
+];
+---
+<section class="section section-border" id="startup-stages" aria-labelledby="stage-heading">
+  <div class="container split stage-layout">
+    <div><h2 id="stage-heading">Where Does Your Startup Fit?</h2>
+      <img src="/images/conference-gallery/nyvs26-0339-1200.webp" width="1200" height="801" alt="A founder presenting on a Venture Summit stage" loading="lazy" />
+    </div>
+    <div class="faq-list">{stages.map((stage, i) => <details name="west-startup-stage" open={i === 0}>
+      <summary>{stage.name}<span class="faq-symbol" aria-hidden="true"></span></summary>
+      <div class="faq-answer"><p>{stage.text}</p><a class="text-link" href={stage.href}>{stage.action}</a></div>
+    </details>)}</div>
+  </div>
+</section>
+<style>
+  .stage-layout { align-items: start; }
+  .stage-layout img { width: 100%; border-radius: 8px; }
+</style>

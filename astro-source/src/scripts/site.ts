@@ -10,6 +10,9 @@ const eventNavigation = document.querySelector<HTMLElement>('.event-nav');
 const navigationBars = [siteHeader, eventNavigation].filter((bar): bar is HTMLElement => Boolean(bar));
 if (navigationBars.length) {
   const updateNavigationOffset = () => {
+    if (siteHeader?.classList.contains('west-overview-header')) {
+      document.documentElement.style.setProperty('--west-header-height', Math.ceil(siteHeader.getBoundingClientRect().height) + 'px');
+    }
     const height = navigationBars.reduce((total, bar) => total + (getComputedStyle(bar).position === 'sticky' ? Math.ceil(bar.getBoundingClientRect().height) : 0), 0);
     document.documentElement.style.setProperty('--site-header-offset', `${height + 20}px`);
   };

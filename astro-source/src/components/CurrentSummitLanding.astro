@@ -3,6 +3,8 @@ import AboutSummitVideo from './AboutSummitVideo.astro';
 import EventNav from './EventNav.astro';
 import LeadForm from './LeadForm.astro';
 import FAQ from './FAQ.astro';
+import { westAttendanceFaqs } from '../data/west-attendance-faqs';
+import { organisationImpactEvidence } from '../data/organisation-impact';
 import PersonCard from './PersonCard.astro';
 import { getEventContent } from '../data/event-content';
 import { getConfirmedParticipants } from '../lib/event-content';
@@ -32,15 +34,15 @@ const featuredInvestors = (confirmed.length
   ? confirmed.map(person => toEventPersonProfile(person, event))
   : recentWestInvestorProfiles.filter(person => person.image && person.companyLogo)).slice(0, 8);
 const questions = [
+  ...westAttendanceFaqs,
   { question: 'When and where is Venture Summit West?', answer: event.dates + ' at the ' + event.venue + ', ' + event.address + '.' },
-  { question: 'Can I attend without applying to present?', answer: 'Yes. Choose an attendee pass to join the summit. The Top Innovator application is for startups that want to be considered for a presentation slot.' },
   { question: 'Which passes include one-on-one matchmaking?', answer: 'Gold and Platinum passes include the matchmaking app. You can request conversations with investors, founders, and partners. A meeting is scheduled once both participants accept.' },
-  { question: 'Can I register a team?', answer: 'The Platinum package includes three attendees. The Tickets & Pricing page lists package prices and benefits for startups, investors, and general attendees.' },
 ];
 const audiences = [
   { title: 'Startup Founders', text: 'Raising a round? Hear what investors look for, compare notes with other founders, and apply to put your company on stage as a Top Innovator.', href: links.startups, action: 'Explore startup participation' },
   { title: 'VCs and Angel Investors', text: 'See emerging companies present across seven sectors. Use the presentations to spot founders working in your investment areas and continue the conversation between sessions.', href: links.people, action: 'Explore investor participation' },
   { title: 'Corporate Venture Teams', text: 'Look for technologies that fit your strategic priorities. Hear founders explain their products firsthand and meet teams you might invest in or work with.', href: '/investors/', action: 'Connect with the summit team' },
+  { title: 'Accelerators and Incubators', text: 'Meet investors who work with companies at your cohort’s stage. Use the showcase to find potential mentors and ask which founders they would like to meet after demo day.', href: links.people + '#investor-participation', action: 'Explore investor participation' },
   { title: 'Sponsors and Partners', text: 'Meet the founders and investors your organization serves. Explore ways to introduce your expertise and support the community at the West summit.', href: links.partners, action: 'Explore West partnerships' },
 ];
 ---
@@ -106,7 +108,6 @@ const audiences = [
       </article>)}</div>
     </div>
   </section>
-  <Testimonials placement="home" limit={3} id="testimonials" title="Connections That Stay With You" intro="Founders and investors share their experiences across the youngStartup Ventures community." />
   <section class="band pricing" id="participation"><div class="shell"><h2>Tickets &amp; Pricing</h2>
     <p class="pricing-intro">Save $400 on a Silver pass. Choose the audience that fits you to see all ticket options.</p>
     <div class="offer-grid">{registrationCategories.map(category => <a class="offer" href={links.tickets + '#tickets-' + category.id}>
@@ -119,6 +120,7 @@ const audiences = [
     <div><h2>Join Us in Silicon Valley</h2><p class="intro">{event.dates}<br />{event.venue}<br />{event.city}</p><div class="actions"><a class="button" href={links.tickets}>Get Tickets</a><a class="text-link" href={links.apply}>Apply to present</a></div><p class="calendar"><a class="text-link" href={links.calendar}>Add to calendar</a></p></div>
     <LeadForm kind="updates" heading="Keep Up With the Summit" defaultEvent={event.id} defaultIntent="general" />
   </div></section>
+  <Testimonials placement="home" limit={8} carousel id="testimonials" title={`Connecting Founders and Investors Since ${organisationImpactEvidence.foundedYear}`} intro="Founders and investors share their experiences across the youngStartup Ventures community." />
   <section class="band questions" id="questions"><div class="shell"><h2>Frequently Asked Questions</h2>
     <FAQ items={questions} /><a class="text-link" href={links.faq}>Read all summit FAQs</a>
   </div></section>
@@ -177,7 +179,8 @@ const audiences = [
   .closing :global(.lead-check input) { accent-color: var(--brand-red); }
   .closing :global(.lead-submit) { color: white; background: var(--brand-red); border-color: var(--brand-red); }
   .closing :global(:focus-visible) { outline-color: #a60928; }
-  .west-overview :global(.event-nav) { background: #fff; border-color: var(--line); color: var(--text); }
+  .west-overview :global(.event-nav) { top: var(--west-header-height, 80px); background: #fff; border-color: var(--line); color: var(--text); }
+  @media (max-height: 600px) { .west-overview :global(.event-nav) { position: static; } }
   .west-overview :global(.event-nav a), .west-overview :global(.event-nav summary), .west-overview :global(.event-nav-current) { color: #354552; }
   .west-overview :global(.event-nav a[aria-current]) { color: #a60928; }
   .west-stage { position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(465px, 44vw, 690px); color: white; background: #16191b; }

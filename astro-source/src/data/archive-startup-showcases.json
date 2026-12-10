@@ -1,0 +1,50 @@
+{
+  "nyvs26": {
+    "href": "https://youngstartup.com/events/nyvs26/top-innovators",
+    "companies": [
+      "1House",
+      "2nd Nature, Inc",
+      "360Fuel"
+    ]
+  },
+  "vsw26": {
+    "href": "https://youngstartup.com/events/vsw26/top-innovators",
+    "companies": [
+      "2DaLoop",
+      "Aces Diagnostics",
+      "Active Membranes, Inc."
+    ]
+  },
+  "nevs25": {
+    "href": "https://youngstartup.com/events/nevs25/top-innovators",
+    "companies": [
+      "ABLi Therapeutics, Inc.",
+      "AdvisorCheck",
+      "AI Data Defense"
+    ]
+  },
+  "nyvs25": {
+    "href": "https://youngstartup.com/events/nyvs25/top-innovators",
+    "companies": [
+      "7SecondSolar (Pty) Ltd",
+      "AaviGen",
+      "ACON Pharma"
+    ]
+  },
+  "vsw25": {
+    "href": "https://youngstartup.com/events/vsw25/top-innovators",
+    "companies": [
+      "6Harmonics Inc.",
+      "Adexa Labz",
+      "AiLabs (Content Sphere)"
+    ]
+  },
+  "nevs24": {
+    "href": "https://youngstartup.com/events/nevs24/top-innovators",
+    "companies": [
+      "Aerbio",
+      "Aiomic",
+      "Algaenite"
+    ]
+  }
+}

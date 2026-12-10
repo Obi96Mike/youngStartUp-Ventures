@@ -14,7 +14,7 @@ import published from '../data/vsw27-published-sectors.json';
         <ul>{category.subsectors.map((subsector) => <li>{subsector}</li>)}</ul>
       </details>)}
     </div>
-    <div class="seed-stage">
+    <div class="seed-stage" id="seed-stage">
       <h3>{published.seedStage.name}</h3>
       <p>Seed Stage is a separate programme focus. The published examples include the following areas, among others.</p>
       <ul>{published.seedStage.focusAreas.map((area) => <li>{area}</li>)}</ul>
