@@ -37,11 +37,12 @@ import { brand } from '../data/site';
 .package-intro .edition { margin:0 0 6px; color:#a80828; font-size:var(--type-label); font-weight:700; }
 .opportunities.embedded { margin-top:36px; background:transparent; }
 .packages,.steps { display:grid; gap:16px; }
-.packages { grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); }
+.packages { grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); }
 .packages article { display:flex; flex-direction:column; min-width:0; background:#1c2024; color:#f3f1ec; border:1px solid #42494f; border-radius:10px; overflow:hidden; }
-.packages header { padding:20px; background:transparent; color:#f3f1ec; border-bottom:1px solid #42494f; }
-.packages h3 { color:inherit; margin:0; font-size:var(--type-subhead); }
-.packages header p { margin:6px 0 0; color:#d8dcd4; }
+.packages header { padding:18px clamp(12px,1.2vw,18px); background:transparent; color:#f3f1ec; border-bottom:1px solid #42494f; }
+.packages h3 { text-transform:uppercase; color:inherit; margin:0; font-size:var(--type-subhead); }
+.packages header p { margin:6px 0 0; font-size:.875rem; line-height:1.45; color:#d8dcd4; }
+@media(max-width:380px){.packages header p{font-size:.8125rem}}
 .packages ul { margin:0; padding:18px 20px; list-style:none; }
 .packages li { position:relative; padding-left:1.3em; margin:.45em 0; }
 .packages li::before { content:'✓'; position:absolute; left:0; color:#ff718a; }
