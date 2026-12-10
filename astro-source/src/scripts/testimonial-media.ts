@@ -268,6 +268,7 @@ export function initialiseTestimonialMedia(root: Document): () => void {
     if (event.defaultPrevented || !(event.target instanceof Element) || !isPlainActivation(event)) return;
     const trigger = event.target.closest<StoryTrigger>('button[data-story-open], a[data-story-open]');
     if (trigger) {
+      if (trigger instanceof HTMLAnchorElement && trigger.target.toLowerCase() === '_blank') return;
       const dialog = storyFor(trigger);
       if (dialog && session.open(dialog, trigger)) event.preventDefault();
       return;
