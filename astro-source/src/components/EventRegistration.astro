@@ -18,7 +18,7 @@ const highlights = {
   gold: registrationTiers[1].benefits.slice(5),
   platinum: registrationTiers[2].benefits.slice(10),
 };
-const categoryTitle = { startups: 'Startup Passes', investors: 'Investor Passes', general: 'General Attendee Passes' };
+const categoryTitle = { startups: 'Attend as a Startup', investors: 'Investor Passes', general: 'General Attendee Passes' };
 const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in registration.';
 ---
 
@@ -119,7 +119,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
       <div class="registration-present">
         <h2>Want to Take<br />the Stage?</h2>
         <p>Put your company forward as a Top Innovator. Apply to present your startup to the venture community.</p>
-        <a class="button" href={`/events/${event.id}/startups/#startup-pricing`}>Apply to Present</a>
+        <a class="button" href={`/events/${event.id}/startups/#apply-to-present`}>Apply to Present</a>
         <span>Presentation applications are separate from attendance passes.</span>
       </div>
       <div class="registration-partner">
@@ -136,7 +136,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
       <div class="registration-questions">
         <details><summary>Which pass is right for me?<span aria-hidden="true"></span></summary><div><p>Silver covers the core summit programme: workshops, startup pitches, panels and networking breaks. Gold adds the event app, digital guide, matchmaking, opening reception and email support. Platinum includes Gold benefits for three attendees, with earlier networking access, main-stage VIP seating and priority email support.</p></div></details>
         <details><summary>Is the Platinum price for one person or three?<span aria-hidden="true"></span></summary><div><p>The Platinum price includes three attendees. Silver and Gold prices are per ticket, for one attendee. Additional fees apply.</p></div></details>
-        <details><summary>Do I need to present to attend?<span aria-hidden="true"></span></summary><div><p>No. You can attend with a summit pass. If you want your company considered for a presentation, <a href={`/events/${event.id}/startups/#startup-pricing`}>apply separately as a Top Innovator</a>. Buying an attendance pass does not secure a presentation slot.</p></div></details>
+        <details><summary>Do I need to present to attend?<span aria-hidden="true"></span></summary><div><p>No. You can attend with a summit pass. If you want your company considered for a presentation, <a href={`/events/${event.id}/startups/#apply-to-present`}>apply separately as a Top Innovator</a>. Buying an attendance pass does not secure a presentation slot.</p></div></details>
         <details><summary>How does matchmaking work?<span aria-hidden="true"></span></summary><div><p>Gold and Platinum include access to the event app and matchmaking service. Create your profile, discover relevant attendees and request meetings. Platinum provides networking access seven days before Gold holders. Meetings depend on mutual acceptance and availability.</p></div></details>
         <details><summary>Where do I complete my booking?<span aria-hidden="true"></span></summary><div><p>Choose your attendee category and pass here, then continue to youngStartup’s official registration. You’ll confirm the ticket type, quantity, attendee details and final amount there before paying.</p></div></details>
         <details><summary>What about fees, cancellations and transfers?<span aria-hidden="true"></span></summary><div><p>The prices shown are before additional fees. Review the final amount and the applicable cancellation and transfer terms in official registration before completing your order. For an existing booking, use your confirmation or <a href="https://youngstartup.com/contact-us">contact the team</a>.</p></div></details>

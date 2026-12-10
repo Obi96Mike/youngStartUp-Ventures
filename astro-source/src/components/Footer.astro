@@ -13,7 +13,7 @@ const showInvitation = Astro.url.pathname !== '/events/vsw27/startups/';
   {showInvitation && <div class="footer-invitation"><div class="container invitation-inner">
     <div><h2>{featuredSummit?.name ?? 'Upcoming Venture Summits'}</h2>
       {featuredSummit && <p>{featuredSummit.dates} · {featuredSummit.venue}</p>}</div>
-    <div class="footer-actions"><a class="button" href={tickets.href}>{featuredSummit ? 'Get Tickets' : tickets.label}</a><a class="button button-secondary" href={application.href}>{application.label}</a></div>
+    <div class="footer-actions"><a class="button" href={eventLinks?.tickets ?? tickets.href}>{featuredSummit ? 'Get Tickets' : tickets.label}</a><a class="button button-secondary" href={application.href}>{application.label}</a></div>
   </div></div>}
   <div class="container footer-layout">
     <div class="brand-panel">
@@ -23,11 +23,13 @@ const showInvitation = Astro.url.pathname !== '/events/vsw27/startups/';
     <div class="footer-links">
     <nav aria-labelledby="footer-attend"><h2 id="footer-attend">Attend</h2>
       <a href="/summits/">Find a Venture Summit</a>
+      {eventLinks && <a href={eventLinks.startupAttendance}>Attend as a Startup</a>}
       {eventLinks && <><a href={eventLinks.overview}>Explore Venture Summit West</a><a href={eventLinks.agenda}>Browse the Programme</a><a href={eventLinks.people}>Meet Investors and Speakers</a><a href={eventLinks.venue}>Plan Your Visit</a></>}
       <a href="/faq/">Event FAQs</a>
     </nav>
     <nav aria-labelledby="footer-pitch"><h2 id="footer-pitch">Pitch</h2>
       <a href="/startups/">Explore Startup Opportunities</a>
+      {!showInvitation && <a href={application.href}>{application.label}</a>}
       {eventLinks && <a href={eventLinks.startups + '#sectors'}>Find Your Presentation Track</a>}
       <a href="/resources/company-introduction/">Prepare Your Company Introduction</a><a href="/alumni/">Explore Startup Alumni</a><a href="/resources/">Browse Founder Resources</a>
     </nav>

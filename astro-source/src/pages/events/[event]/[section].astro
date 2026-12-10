@@ -22,7 +22,7 @@ import PersonCards from '../../../components/PersonCards.astro';
 import { historicalInvestorProfiles } from '../../../data/investor-profiles';
 import { getEventContent } from '../../../data/event-content';
 import { formatContentDate, getAgendaDays, getOfferComparison, getStartupOfferSnapshot } from '../../../lib/event-content';
-import { getSummit, isUpcoming, westStartupPricingPath } from '../../../data/site';
+import { getSummit, isUpcoming, westStartupApplicationPath } from '../../../data/site';
 
 const event = getSummit(Astro.params.event);
 const content = event ? getEventContent(event) : undefined;
@@ -31,7 +31,7 @@ const startupOffers = offerSnapshot?.offers ?? [];
 const comparisonRows = offerSnapshot ? getOfferComparison(offerSnapshot) : [];
 const agendaDays = content && event ? getAgendaDays(content, event) : [];
 const section = Astro.params.section ?? '';
-if (event?.id === 'vsw27' && section === 'apply') return Astro.redirect(westStartupPricingPath, 301);
+if (event?.id === 'vsw27' && section === 'apply') return Astro.redirect(westStartupApplicationPath, 301);
 const knownSections = ['speakers', 'agenda', 'registration', 'venue', 'faq', 'partners', 'startups', 'apply'];
 const westExperience = event?.id === 'vsw27' && section === 'what-to-expect';
 const validSection = knownSections.includes(section) || westExperience;

@@ -5,14 +5,14 @@ import { registrationCategories, registrationSchedule } from '../data/registrati
 const startup = registrationCategories.find(c=>c.id==='startups')!;
 
 ---
-<section id="startup-pricing" class="section startup-prices" aria-labelledby="participation-title"><div class="container">
-  <div class="participation">
-    <div><h2 id="participation-title">How Can I Participate?</h2><p>Apply to present your company to venture capitalists, corporate investors and strategic partners. The selection process is separate from buying an attendance pass.</p>
-      <a class="button" href={brand.portal}>Start Your Presentation Application</a></div>
+<section class="section startup-prices" aria-labelledby="participation-title"><div class="container">
+  <div class="participation" id="apply-to-present">
+    <div><h2 id="participation-title">Apply to Present</h2><p>Submit your company for consideration as a Top Innovator. Selected founders pitch on stage to venture capitalists, corporate investors and strategic partners.</p>
+      <a class="button" href={brand.portal}>Apply to Present</a></div>
     <img src="/images/conference-gallery/nyvs26-0339-720.webp" alt="A founder presenting at a Venture Summit" loading="lazy" width="720" height="481"/>
   </div>
-  <h3>Startup Pass Pricing</h3>
-  <p>Attend Venture Summit West with a Silver, Gold or Platinum pass. Super Early Bird prices apply through March 25, 2027. Additional fees apply.</p>
+  <h2 id="startup-pricing">Attend as a Startup</h2>
+  <p>Choose a startup attendance pass for the summit. To pitch on stage, submit a presentation application above. Super Early Bird prices apply through March 25, 2027. Additional fees apply.</p>
   <div class="pass-grid">{startup.passes.map(pass => <StartupPassCard pass={pass} checkoutUrl={startup.checkoutUrl} />)}</div>
   <details class="dates"><summary>Registration Dates</summary><ul>{registrationSchedule.map(stage=><li>{stage.label} · {stage.displayDate}</li>)}</ul></details>
   <a class="text-link" href="/events/vsw27/registration/#tickets-startups">Compare Startup Passes and Register</a>
@@ -23,7 +23,8 @@ const startup = registrationCategories.find(c=>c.id==='startups')!;
 .participation p,.startup-prices>div>p { max-width:68ch; color:var(--muted); }
 .participation img { width:100%; max-height:235px; object-fit:cover; border-radius:8px; }
 .participation .button { margin-top:8px; }
-.startup-prices h3 { font-size:var(--type-title); margin:0 0 10px; }
+.startup-prices [id] { scroll-margin-top:8rem; }
+.startup-prices #startup-pricing { font-size:var(--type-title); margin:0 0 10px; }
 .pass-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-items:start; }
 .startup-prices summary { min-height:44px; cursor:pointer; padding-block:10px; font-weight:600; }
 .dates { margin-top:16px; }

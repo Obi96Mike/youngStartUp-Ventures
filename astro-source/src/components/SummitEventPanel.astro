@@ -19,7 +19,7 @@ const titleId = `summit-panel-${context}-title`;
       <div><dt>Venue</dt><dd>{event.venue}<span>{event.city}</span></dd></div>
     </dl>
     <div class="summit-panel-actions">
-      <a class="button" href={context === 'home' ? links.overview : links.tickets} data-journey={context === 'home' ? 'current-summit' : 'startup-attendance'} data-event-id={event.id}>{context === 'home' ? 'Explore Summit' : 'Get Startup Tickets'}</a>
+      <a class="button" href={context === 'home' ? links.overview : links.startupAttendance} data-journey={context === 'home' ? 'current-summit' : 'startup-attendance'} data-event-id={event.id}>{context === 'home' ? 'Explore Summit' : 'Attend as a Startup'}</a>
       <a class="button button-secondary" href={links.apply} data-journey="startup-presentation" data-event-id={event.id}>Apply to Present</a>
     </div>
     <div class="summit-panel-foot">

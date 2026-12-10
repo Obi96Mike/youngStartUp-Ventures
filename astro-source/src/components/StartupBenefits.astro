@@ -28,7 +28,7 @@ const benefits = [
   {
     title: 'Matchmaking & One-on-One Meetings',
     icon: 'meetings',
-    action: { href: ticketHref, label: event?.id === 'vsw27' ? 'Explore Gold & Platinum' : ticketLabel },
+    action: { href: ticketHref, label: ticketLabel },
     text: event?.id === 'vsw27'
       ? 'Gold and Platinum tickets include the Matchmaking & Scheduling app. Upload your profile, explore suggested matches and request in-person or virtual meetings with relevant investors, potential strategic partners and fellow founders.'
       : 'Explore your summit’s matchmaking options to share your profile, discover relevant connections and request meetings. Access depends on your chosen event and pass.',
@@ -37,7 +37,7 @@ const benefits = [
   {
     title: 'Connections Beyond the Pitch',
     icon: 'connections',
-    action: { href: ticketHref, label: 'Attend a Summit' },
+    action: { href: ticketHref, label: ticketLabel },
     text: 'Meet active investors, founders, corporate teams and strategic partners in the networking area. Start conversations that can continue long after the summit.',
   },
   {

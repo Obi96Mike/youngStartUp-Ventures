@@ -26,7 +26,7 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
           <div class="summit-menu-panel">
             {featuredSummit && eventLinks && <>
               <a href={eventLinks.overview} class="summit-menu-feature"><strong>{featuredSummit.name}</strong><span>{featuredSummit.dates} · {featuredSummit.navigationLocation ?? featuredSummit.city}</span></a>
-              <div class="summit-menu-links"><a href={eventLinks.startups}>For startups</a><a href={eventLinks.people}>Investors &amp; speakers</a><a href={eventLinks.agenda}>Programme</a><a href={eventLinks.venue}>Venue &amp; travel</a><a href={eventLinks.tickets}>Tickets &amp; Pricing</a><a href={eventLinks.apply}>Apply to present</a></div>
+              <div class="summit-menu-links"><a href={eventLinks.startups}>For startups</a><a href={eventLinks.people}>Investors &amp; speakers</a><a href={eventLinks.agenda}>Programme</a><a href={eventLinks.venue}>Venue &amp; travel</a><a href={eventLinks.tickets}>Tickets &amp; Pricing</a><a href={eventLinks.startupAttendance}>Attend as a Startup</a><a href={eventLinks.apply}>Apply to Present</a></div>
             </>}
             <div class="summit-menu-footer"><a href="/summits/" aria-current={navState('/summits/')}>All Venture Summits</a></div>
           </div>

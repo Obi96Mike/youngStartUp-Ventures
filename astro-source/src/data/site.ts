@@ -74,14 +74,15 @@ export function isUpcoming(event: Summit, now = new Date()) {
 export function getFeaturedSummit(now = new Date()): Summit | undefined {
   return summits.filter(event => isUpcoming(event, now)).sort((a,b) => b.priority - a.priority || a.startDate.localeCompare(b.startDate))[0];
 }
+export const westStartupPricingPath = '/events/vsw27/startups/#startup-pricing';
+export const westStartupApplicationPath = '/events/vsw27/startups/#apply-to-present';
 export function getTicketAction(now = new Date()) {
   const event = getFeaturedSummit(now);
-  return { href: event ? `/events/${event.id}/registration/` : '/summits/#updates', label: event ? 'Get Startup Tickets' : 'Get Summit Updates' };
+  return { href: event?.id === 'vsw27' ? westStartupPricingPath : event ? `/events/${event.id}/registration/` : '/summits/#updates', label: event ? 'Attend as a Startup' : 'Get Summit Updates' };
 }
-export const westStartupPricingPath = '/events/vsw27/startups/#startup-pricing';
 export function getApplicationAction(now = new Date()) {
   const event = getFeaturedSummit(now);
-  return { href: event?.id === 'vsw27' ? westStartupPricingPath : event ? `/events/${event.id}/apply/` : '/startups/apply/', label: event ? 'Apply to Present' : 'Explore Presentation Opportunities' };
+  return { href: event?.id === 'vsw27' ? westStartupApplicationPath : event ? `/events/${event.id}/apply/` : '/startups/apply/', label: event ? 'Apply to Present' : 'Explore Presentation Opportunities' };
 }
 export const getSummit = (id: string | undefined) => summits.find(event => event.id === id);
 export const isSiteLive = import.meta.env?.PUBLIC_SITE_LIVE === 'true';

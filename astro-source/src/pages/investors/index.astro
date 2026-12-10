@@ -15,7 +15,8 @@ function photo(id: string) {
 const audienceProfiles = audiences.map(audience => ({ ...audience, photo: photo(audience.photoId) }));
 const heroPhoto = photo('nyvs26-0537');
 const speakingPhoto = photo('panel-discussion');
-const { href: ticketHref } = getTicketAction();
+const summit = getFeaturedSummit();
+const ticketHref = summit ? `/events/${summit.id}/registration/#tickets-investors` : getTicketAction().href;
 ---
 <BaseLayout title="Investor Participation | youngStartup Ventures" description="Meet founders and investors at the Venture Summits, hear from leading speakers and apply to join a panel." hideBreadcrumbs wideHomepage>
   <section class="investor-hero" aria-labelledby="investor-title">
@@ -62,7 +63,7 @@ const { href: ticketHref } = getTicketAction();
   </section>
 
   <Testimonials placement="investors" limit={8} carousel continuousMotion visibleCards={4} requireMedia id="investor-testimonials" title="What Our Investors Say" intro="" />
-  <SpeakerApplication eventId={getFeaturedSummit()?.id || 'general'} />
+  <SpeakerApplication eventId={summit?.id || 'general'} />
 </BaseLayout>
 
 <style>

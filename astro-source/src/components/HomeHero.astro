@@ -32,7 +32,7 @@ const intro = 'Bring your startup into the venture community. Connect with inves
       {event && <p class="summit-hero-intro">{intro}</p>}
       <div class="button-group summit-hero-actions">
         <a class="button" href={links?.tickets ?? featuredLinks?.tickets ?? '/summits/'}>{event || featuredEvent ? 'Get Tickets' : 'Explore Venture Summits'}</a>
-        <a class="button button-secondary" href={event ? links?.apply : featuredLinks?.partners ?? '/partners/'}>{event ? 'Apply to present' : 'Become a Partner'}</a>
+        <a class="button button-secondary" href={event ? links?.apply : featuredLinks?.partners ?? '/partners/'}>{event ? 'Apply to Present' : 'Become a Partner'}</a>
       </div>
       {featuredEvent && featuredLinks && <div class="hero-featured-summit" role="group" aria-label={`${featuredEvent.name} event details`}>
         <div class:list={['hero-featured-details', { 'hero-featured-details-with-logo': Boolean(featuredEvent.heroLogo) }]}>

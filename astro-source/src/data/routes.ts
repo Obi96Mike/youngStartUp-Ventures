@@ -9,7 +9,7 @@ export const publicRoutes = [
 
 /** The brand homepage and individual summit pages each have their own canonical URL. */
 export function getCanonicalRouteAliases(_now?: Date): Record<string, string> {
-  return { '/events/vsw27/apply/': '/events/vsw27/startups/#startup-pricing' };
+  return { '/events/vsw27/apply/': '/events/vsw27/startups/#apply-to-present' };
 }
 
 /** Only canonical pages enter the sitemap. Account and layout previews stay unindexed. */
