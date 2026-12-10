@@ -137,3 +137,12 @@ The organiser requested that `/testimonials/` display the testimonial cards with
 
 
 Verification: Astro check returned zero errors, warnings or hints. The browser preview showed one page heading, all 23 published cards, zero filter controls/counts and zero hidden cards, including when opened with a legacy `?collection=nyvs25` query. Margaret Seeley's original LinkedIn post loaded inside its dialog, and the YouTube video player loaded inside the on-site video dialog. Both dialogs closed normally. The card components and carousel/media scripts are unchanged.
+
+
+## Larger Directory Cards and Subtle Red Gradient — 10 December 2026
+
+The dedicated Testimonials page uses three columns on desktop, two at 1100px and below, and one at 760px and below. This increases card width while preserving the existing typography, content-driven height and 600px minimum height. Homepage and Startups slider widths are unchanged.
+
+Directory cards receive a decorative red glow rising from the bottom, using the site's #D70026 at low opacity over the dark-gray card background. Text and profile details render above the glow. The page-specific GSAP module gives each glow a single 2.4-second entrance as its card enters the viewport; it does not animate the text, profile or card dimensions. The CSS gradient remains visible without JavaScript, and reduced-motion preferences receive the static version. Forced-colour mode hides the decorative layer. GSAP matchMedia and Astro before-swap cleanup revert animations and remove their ScrollTriggers.
+
+Verification: Astro check reported no errors, warnings or hints across 145 files; the Astro build, in-process export and Worker build succeeded. Browser review confirmed all 23 cards, the wider three-column desktop grid, a running then completed GSAP entrance with inline animation styles cleared, and the static gradient with scripts disabled. At 320, 390, 768, 1024 and 1920px frame widths, the document had no horizontal overflow and the quotation/profile blocks had no clipped content. The homepage keeps its 20-card slider, removes the testimonial section's Get Tickets action, retains Explore all testimonials and uses the organiser's shorter introduction: “Connect with founders, investors and corporate teams at youngStartup Venture Summits.”

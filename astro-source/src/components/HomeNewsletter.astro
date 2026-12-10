@@ -17,8 +17,8 @@ const audiences = ['Startup', 'Investor', 'Student', 'Corporate', 'Consultancy']
         <legend class="newsletter-sr-only">Sign up for the youngStartup Ventures newsletter</legend>
         <div class="newsletter-fields">
           <div class="newsletter-field">
-            <label for={`${id}-firstname`}>First name <span>(optional)</span></label>
-            <input id={`${id}-firstname`} name="firstname" type="text" autocomplete="given-name" maxlength="60" placeholder="First name" aria-describedby={`${id}-firstname-error`} />
+            <label for={`${id}-firstname`}>First name <span>(required)</span></label>
+            <input id={`${id}-firstname`} name="firstname" type="text" autocomplete="given-name" maxlength="60" required placeholder="First name" aria-describedby={`${id}-firstname-error`} />
             <span id={`${id}-firstname-error`} class="newsletter-field-error" data-field-error="firstname"></span>
           </div>
           <div class="newsletter-field">

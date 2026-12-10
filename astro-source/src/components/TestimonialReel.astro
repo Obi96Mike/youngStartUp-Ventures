@@ -1,16 +1,17 @@
 ---
 import { testimonialPresentation } from '../lib/testimonial-presentation';
 import type { Testimonial, TestimonialCollection } from '../lib/testimonials';
-interface Props { record: Testimonial; source: TestimonialCollection; dialogId?: string; }
-const { record, source, dialogId } = Astro.props;
+interface Props { record: Testimonial; source: TestimonialCollection; dialogId?: string; gradient?: boolean; }
+const { record, source, dialogId, gradient = false } = Astro.props;
 const story = testimonialPresentation(record, source);
 const portrait = record.media.portrait;
 const isCompanyProfile = record.displayName === record.organisationAsPublished && !story.sample;
 const externalStory = Boolean(dialogId);
 ---
 <article
-  class:list={['story-reel', { 'story-reel--video': story.hasVideo, 'story-reel--linked': externalStory }]}
+  class:list={['story-reel', { 'story-reel--video': story.hasVideo, 'story-reel--linked': externalStory, 'story-reel--gradient': gradient }]}
 >
+  {gradient && <span class="story-reel-glow" data-testimonial-gradient aria-hidden="true"></span>}
   {story.hasVideo ? <div class="story-reel-panel story-reel-media">
     {story.poster && <img class="story-reel-image" src={story.poster} alt="" loading="lazy" decoding="async" width="720" height="1280" />}
     <span class="story-reel-shade" aria-hidden="true"></span>
@@ -50,6 +51,8 @@ const externalStory = Boolean(dialogId);
 
 <style>
   .story-reel { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 600px; overflow: hidden; color-scheme: dark; color: #f5f6f8; text-decoration: none; border: 1px solid #4d535e; border-radius: 16px; background: linear-gradient(150deg, #30343a 0%, #282c32 65%, #24282e 100%); box-shadow: 0 12px 35px rgb(20 29 43 / 15%); transition: border-color .2s, box-shadow .2s, transform .2s; }
+  .story-reel-glow { position: absolute; inset: 28% -12% -1px; pointer-events: none; opacity: .85; transform-origin: 50% 100%; background: radial-gradient(ellipse at 50% 100%, rgb(215 0 38 / .28) 0%, rgb(215 0 38 / .13) 38%, rgb(215 0 38 / .04) 62%, transparent 82%); }
+  .story-reel--gradient .story-reel-panel, .story-reel--gradient .story-reel-attribution { position: relative; z-index: 1; }
   .story-reel-panel { position: relative; isolation: isolate; flex: 1 0 auto; min-height: 280px; overflow: hidden; }
   .story-reel-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 28px 28px 24px; }
   .story-quote-mark { flex-shrink: 0; color: var(--brand-red); margin-bottom: 20px; }
@@ -85,6 +88,7 @@ const externalStory = Boolean(dialogId);
   }
   @media (prefers-reduced-motion: reduce) { .story-reel, .story-reel-image, .story-reel-open-cue { transition: none; } .story-reel--linked:hover .story-reel-image { transform: none; } }
   @media (forced-colors: active) {
+    .story-reel-glow { display: none; }
     .story-reel { color: CanvasText; background: Canvas; border-color: CanvasText; box-shadow: none; }
     .story-quote-mark, .story-summary-label, .story-reel-quote p, .story-reel-summary, .story-profile-text h3, .story-company, .story-profile-note { color: CanvasText; }
     .story-reel-attribution, .story-profile-picture { border-color: CanvasText; }
