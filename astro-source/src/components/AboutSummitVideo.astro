@@ -11,17 +11,13 @@ interface Props {
 const { videoId, title, poster, loadOnly = false } = Astro.props;
 if (!isYouTubeVideoId(videoId)) throw new Error('AboutSummitVideo requires a valid YouTube video ID.');
 const id = `summit-video-${crypto.randomUUID()}`;
-const videoUrl = `https://www.youtube.com/watch?v=${videoId}`;
 ---
 
 <div class="about-summit-video" data-about-summit-video data-video-id={videoId} data-video-title={title} data-load-only={loadOnly || undefined}>
   <div class="summit-video-stage">
     <div class="summit-video-poster" data-summit-video-poster>
       <img src={poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />
-      <a class="summit-video-trigger" href={videoUrl} rel="noopener noreferrer" data-summit-video-fallback aria-label={`Watch ${title} on YouTube`}>
-        <span class="summit-video-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" /></svg></span>
-        <span>Watch video</span>
-      </a>
+      <noscript><p class="summit-video-notice">Enable JavaScript to play this video here.</p></noscript>
       <button class="summit-video-trigger" type="button" data-summit-video-play aria-label={`${loadOnly ? 'Load player for' : 'Play'} ${title}`} aria-controls={`${id}-player`} hidden>
         <span class="summit-video-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" /></svg></span>
         <span>{loadOnly ? 'Load video' : 'Play video'}</span>
@@ -31,10 +27,9 @@ const videoUrl = `https://www.youtube.com/watch?v=${videoId}`;
   </div>
   <div class="summit-video-controls" data-summit-video-controls hidden>
     <button type="button" class="summit-video-close" data-summit-video-close>Close video</button>
-    <a href={videoUrl} rel="noopener noreferrer">Open on YouTube</a>
   </div>
   <p class="summit-video-status" data-summit-video-status role="status" aria-live="polite" hidden></p>
-  <p class="summit-video-error" data-summit-video-error role="alert" hidden>The video could not load. Try again or <a href={videoUrl} rel="noopener noreferrer">watch it on YouTube</a>.</p>
+  <p class="summit-video-error" data-summit-video-error role="alert" hidden>The video could not load. Use the video button to try again.</p>
 </div>
 
 <script src="../scripts/about-summit-video.ts"></script>
@@ -45,6 +40,7 @@ const videoUrl = `https://www.youtube.com/watch?v=${videoId}`;
   .summit-video-poster, .summit-video-player { position: absolute; inset: 0; }
   .summit-video-poster img { width: 100%; height: 100%; object-fit: cover; }
   .summit-video-poster::after { position: absolute; inset: 0; content: ''; pointer-events: none; background: linear-gradient(0deg, rgb(0 0 0/.32), rgb(0 0 0/.04) 65%); }
+  .summit-video-notice { position: absolute; z-index: 1; inset: auto 0 0; margin: 0; padding: 1rem; text-align: center; color: white; background: #17191d; }
   .summit-video-trigger { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; width: 100%; height: 100%; padding: 20px; color: #fff; background: transparent; border: 0; text-decoration: none; font-size: var(--type-control); font-weight: 600; cursor: pointer; }
   .summit-video-trigger > span:last-child { padding: 4px 12px; background: rgb(17 19 18/.78); border-radius: 3px; }
   .summit-video-icon { display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; background: var(--brand-red); border: 1px solid rgb(255 255 255/.3); transition: background .15s; }
@@ -55,9 +51,7 @@ const videoUrl = `https://www.youtube.com/watch?v=${videoId}`;
   .summit-video-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; padding: 12px 20px; border-top: 1px solid #3c4247; }
   .summit-video-close { min-height: 44px; padding: 10px 16px; color: #fff; background: #24282e; border: 1px solid #737a80; border-radius: 3px; font-size: var(--type-control); font-weight: 600; }
   .summit-video-close:hover { background: var(--brand-red); border-color: var(--brand-red); }
-  .summit-video-controls a, .summit-video-error a { color: #fff; font-size: var(--type-label); text-underline-offset: 4px; }
-  .summit-video-controls a { display: inline-flex; min-height: 44px; align-items: center; }
-  .summit-video-controls :focus-visible, .summit-video-error a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .summit-video-controls :focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   .summit-video-status, .summit-video-error { margin: 0; padding: 12px 20px; color: #e3e7eb; font-size: var(--type-label); line-height: 1.5; }
   [hidden] { display: none !important; }
   @media (max-width: 600px) { .summit-video-icon { width: 64px; height: 64px; } .summit-video-trigger { gap: 10px; } .summit-video-controls { padding-inline: 16px; } }
