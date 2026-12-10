@@ -3,7 +3,7 @@ import { resources } from './resources.ts';
 
 export interface Breadcrumb { label: string; href: string; }
 const pageNames: Record<string, string> = {
-  '/summits/': 'Venture Summits', '/summits/past/': 'Past Venture Summits', '/startups/': 'For Startups', '/startups/apply/': 'Apply to Present',
+  '/summits/': 'Venture Summits', '/startups/': 'For Startups', '/startups/apply/': 'Apply to Present',
   '/startups/venture-nurturing/': 'Venture Nurturing', '/investors/': 'For Investors',
   '/partners/': 'Partnerships', '/about-us/': 'About youngStartup', '/contact-us/': 'Contact',
   '/faq/': 'Frequently Asked Questions', '/alumni/': 'Startup Community', '/testimonials/': 'Testimonials',

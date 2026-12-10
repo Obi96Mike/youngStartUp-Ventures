@@ -1,5 +1,5 @@
 export const publicRoutes = [
-  '/', '/summits/', '/summits/past/', '/startups/', '/startups/apply/', '/startups/venture-nurturing/',
+  '/', '/summits/', '/startups/', '/startups/apply/', '/startups/venture-nurturing/',
   '/investors/', '/partners/', '/about-us/', '/contact-us/', '/faq/', '/alumni/', '/testimonials/', '/media/',
   '/resources/', '/resources/company-introduction/', '/resources/summit-preparation/', '/resources/follow-up/',
   '/privacy/', '/cookies/', '/terms/', '/accessibility/', '/signup/', '/homepage-preview/',

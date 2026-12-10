@@ -1,7 +1,7 @@
 import { defineMiddleware } from 'astro:middleware';
 import { isSiteLive } from './data/site';
 export const onRequest = defineMiddleware(async (context, next) => {
-  const redirects: Record<string,string> = { '/about/':'/about-us/', '/contact/':'/contact-us/', '/events/':'/summits/' };
+  const redirects: Record<string,string> = { '/about/':'/about-us/', '/contact/':'/contact-us/', '/events/':'/summits/', '/summits/past/':'/summits/' };
   const destination = redirects[context.url.pathname];
   if (destination) return context.redirect(destination, 301);
   const response = await next();

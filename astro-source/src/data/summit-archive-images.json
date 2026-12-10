@@ -1,0 +1,96 @@
+{
+  "checkedOn": "2026-12-10",
+  "notes": "Original unmodified images downloaded through the public archive page. Regional images do not depict a specific conference date or venue.",
+  "items": [
+    {
+      "sourceUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/FVS22.png",
+      "sourcePageUrl": "https://youngstartup.com/summits",
+      "src": "/images/summit-locations/archive-fvs22.png",
+      "width": 700,
+      "height": 880,
+      "bytes": 343553,
+      "sha256": "4a11a086c2d4894324d2da250a5395e62edb04e10bc569b86822b10b785bb5fb"
+    },
+    {
+      "sourceUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/west22.png",
+      "sourcePageUrl": "https://youngstartup.com/summits",
+      "src": "/images/summit-locations/archive-west22.png",
+      "width": 700,
+      "height": 880,
+      "bytes": 289049,
+      "sha256": "bc1af6cf4a86253ad2865c68a9767cd084b04bea68669e358503a8673643b029"
+    },
+    {
+      "sourceUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/vsvc21.png",
+      "sourcePageUrl": "https://youngstartup.com/summits",
+      "src": "/images/summit-locations/archive-vsvc21.png",
+      "width": 700,
+      "height": 880,
+      "bytes": 262492,
+      "sha256": "84b810d7cfb5ed2fb068abb1c5e0dbf25ab5118d192e30efb1b18816ad9ad8b0"
+    },
+    {
+      "sourceUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/vcglobal21.png",
+      "sourcePageUrl": "https://youngstartup.com/summits",
+      "src": "/images/summit-locations/archive-vcglobal21.png",
+      "width": 700,
+      "height": 880,
+      "bytes": 355056,
+      "sha256": "c656d1f93dac272b13a4de10418031ffbca80881d37e0e1655c9a6309fcef701"
+    },
+    {
+      "sourceUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/west21.png",
+      "sourcePageUrl": "https://youngstartup.com/summits",
+      "src": "/images/summit-locations/archive-west21.png",
+      "width": 700,
+      "height": 881,
+      "bytes": 252327,
+      "sha256": "84a30aad8585a595f0f335c43689b8a840b9ea1354b7c813e9a8fb45471e8681"
+    },
+    {
+      "sourceUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/vsvc3.png",
+      "sourcePageUrl": "https://youngstartup.com/summits",
+      "src": "/images/summit-locations/archive-vsvc3.png",
+      "width": 700,
+      "height": 881,
+      "bytes": 181841,
+      "sha256": "529a0d5295831f6bc6dd5f090fc4cb4320bc5a233ee93325694d210cd86179cc"
+    },
+    {
+      "sourceUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/vcglobal20.png",
+      "sourcePageUrl": "https://youngstartup.com/summits",
+      "src": "/images/summit-locations/archive-vcglobal20.png",
+      "width": 700,
+      "height": 880,
+      "bytes": 320013,
+      "sha256": "f324ec2ad2ef773d1c7457436b08a68a2a2a7ae1ca4099e08dfaf533dd9042af"
+    },
+    {
+      "sourceUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/west2020.png",
+      "sourcePageUrl": "https://youngstartup.com/summits",
+      "src": "/images/summit-locations/archive-west2020.png",
+      "width": 700,
+      "height": 881,
+      "bytes": 82002,
+      "sha256": "4df117e9105d7defb21b122cdcaaedcee01534015492374ede979a185e4c7342"
+    },
+    {
+      "sourceUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/PHILLY_1.png",
+      "sourcePageUrl": "https://youngstartup.com/summits",
+      "src": "/images/summit-locations/archive-philly_1.png",
+      "width": 700,
+      "height": 881,
+      "bytes": 306631,
+      "sha256": "3d816aec441772413e16343043bd8cc0fbd168e15fe3e0ff93fec382045d050e"
+    },
+    {
+      "sourceUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NJVS_1.png",
+      "sourcePageUrl": "https://youngstartup.com/summits",
+      "src": "/images/summit-locations/archive-njvs_1.png",
+      "width": 700,
+      "height": 881,
+      "bytes": 260239,
+      "sha256": "7c6dcc83254c560c693135f44f1f978e6739b7f7203276471435cd567cb112c6"
+    }
+  ]
+}

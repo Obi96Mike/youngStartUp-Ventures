@@ -1,6 +1,7 @@
 ---
 import type { Summit } from '../data/site';
 import EventNav from './EventNav.astro';
+import RegistrationTestimonials from './RegistrationTestimonials.astro';
 import {
   registrationCategories, registrationTiers, registrationSchedule,
   registrationPricingMeta, registrationBenefitRows,
@@ -86,6 +87,8 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
       <p class="registration-price-note">{feeNote} Prices checked <time datetime={registrationPricingMeta.checkedOn}>10 December 2026</time>.</p>
     </div>
   </section>
+
+  <RegistrationTestimonials />
 
   <section class="registration-comparison" id="compare-passes" aria-labelledby="comparison-title">
     <div class="registration-shell">

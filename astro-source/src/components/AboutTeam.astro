@@ -1,0 +1,53 @@
+---
+// Eight repeated Joe cards are the temporary two-row layout requested by the user.
+// Replace these records with verified people when the final roster is supplied.
+const people = Array.from({ length: 8 }, (_, index) => ({
+  id: `joe-benjamin-${index + 1}`,
+  name: 'Joe Benjamin',
+  role: 'Founder & CEO',
+  image: '/images/about/joe-benjamin.png',
+}));
+---
+
+<section class="about-team" id="our-team" aria-labelledby="about-team-title">
+  <div class="team-container">
+    <div class="team-heading">
+      <h2 id="about-team-title">Meet our team.</h2>
+      <p>The people bringing founders and investors together.</p>
+    </div>
+    <div class="team-grid">
+      {people.map(person => <article class="team-card" data-team-preview={person.id}>
+        <div class="team-card-photo"><img src={person.image} alt={person.name} width="220" height="220" loading="lazy" decoding="async" /></div>
+        <div class="team-card-details"><h3>{person.name}</h3><p>{person.role}</p></div>
+      </article>)}
+    </div>
+    <div class="team-footer"><p>Let’s find the right way for you to get involved.</p><a href="/contact-us/">Contact our team</a></div>
+  </div>
+</section>
+
+<style>
+  .about-team { --focus: #fff; color-scheme: dark; color: #fff; background: #0e1010; padding-block: 72px; }
+  .team-container { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--page-gutter,40px); }
+  .team-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; margin-bottom: 28px; }
+  .team-heading h2 { margin: 0; font-size: var(--type-section); line-height: 1.14; }
+  .team-heading p { max-width: 34ch; margin: 0; color: #c5c9cc; font-size: var(--type-body); line-height: 1.6; }
+  .team-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+  .team-card { position: relative; isolation: isolate; min-width: 0; overflow: hidden; padding: 16px; border: 1px solid #2d3031; border-radius: 10px; background: #191c1d; }
+  .team-card::before { position: absolute; z-index: -1; content: ''; inset: 35% 0 0; background: radial-gradient(ellipse at 12% 100%,rgb(var(--brand-red-rgb)/.28),rgb(var(--brand-red-rgb)/.09) 45%,transparent 78%); opacity: 0; transition: opacity 200ms ease; pointer-events: none; }
+  .team-card-photo { display: grid; place-items: center; aspect-ratio: 1; }
+  .team-card-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; filter: grayscale(1); }
+  .team-card-details { position: relative; padding: 16px 4px 6px; }
+  .team-card h3 { margin: 0 0 6px; color: #fff; font-size: var(--type-subhead); line-height: 1.25; }
+  .team-card p { margin: 0; color: #c5c9cc; font-size: var(--type-label); line-height: 1.5; }
+  .team-card:focus-within::before { opacity: 1; }
+  .team-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-top: 28px; padding-top: 24px; border-top: 1px solid #363a3b; }
+  .team-footer p { margin: 0; color: #c5c9cc; font-size: var(--type-body); line-height: 1.6; }
+  .team-footer a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-size: var(--type-control); font-weight: 600; text-underline-offset: 6px; }
+  .team-footer a:hover { text-decoration-color: var(--brand-red-on-dark); }
+  @media (hover:hover) { .team-card:hover::before { opacity: 1; } }
+  @media (max-width: 900px) { .team-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .team-container { max-width: 760px; } }
+  @media (max-width: 700px) { .about-team { padding-block: 48px; } .team-container { padding-inline: 20px; } .team-heading { margin-bottom: 24px; gap: 16px; } .team-grid { gap: 10px; } .team-card { padding: 12px; } .team-card-photo { aspect-ratio: 1; } .team-card-details { padding: 12px 0 2px; } .team-card h3 { font-size: var(--type-control); } }
+  @media (max-width: 360px) { .team-container { padding-inline: 16px; } .team-card { padding: 10px; } }
+  @media (prefers-reduced-motion:reduce) { .team-card::before { transition: none; } }
+  @media (forced-colors:active) { .team-card { border-color: CanvasText; } .team-card::before { display: none; } .team-card-photo img { filter: none; } }
+</style>

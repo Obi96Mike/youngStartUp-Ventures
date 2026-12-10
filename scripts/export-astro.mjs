@@ -154,7 +154,7 @@ try {
   process.chdir(root);
   ({ handler } = await import(pathToFileURL(entry).href));
   ({ publicRoutes } = await import(pathToFileURL(join(root,'src/data/routes.ts')).href));
-  const routes = [...publicRoutes, '/404/', '/robots.txt', '/sitemap.xml', '/events/vsw27/calendar.ics', '/events/nyvs26/calendar.ics', '/api/health/', '/about/', '/contact/', '/events/'];
+  const routes = [...publicRoutes, '/404/', '/robots.txt', '/sitemap.xml', '/events/vsw27/calendar.ics', '/events/nyvs26/calendar.ics', '/api/health/', '/about/', '/contact/', '/events/', '/summits/past/'];
   for (const path of routes) {
     const result = await invoke(path);
     const headers = Object.fromEntries([...result.headers.entries()].filter(([name]) => !['content-length','transfer-encoding','connection','date','keep-alive'].includes(name)));

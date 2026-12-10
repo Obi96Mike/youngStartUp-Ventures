@@ -1,0 +1,639 @@
+{
+  "checkedOn": "2026-12-10",
+  "sourcePageUrl": "https://youngstartup.com/summits",
+  "notes": "Complete set of 70 past-event cards observed in the official page DOM, in published order. Dates retain the published values with ordinal suffixes and punctuation normalised for display. Older event names and venues are not inferred from URL identifiers.",
+  "items": [
+    {
+      "id": "nyvs26",
+      "location": "New York City",
+      "year": 2026,
+      "dates": "November 18\u201319, 2026",
+      "sourceDateLabel": "November 18th - 19th, 2026",
+      "originalUrl": "https://youngstartup.com/events/nyvs26/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_4.png"
+    },
+    {
+      "id": "vsw26",
+      "location": "Silicon Valley",
+      "year": 2026,
+      "dates": "June 16\u201317, 2026",
+      "sourceDateLabel": "June 16-17, 2026",
+      "originalUrl": "https://youngstartup.com/events/vsw26/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/VSW24.png"
+    },
+    {
+      "id": "nevs25",
+      "location": "Boston, MA",
+      "year": 2025,
+      "dates": "December 9\u201310, 2025",
+      "sourceDateLabel": "December 9th - 10th, 2025",
+      "originalUrl": "https://youngstartup.com/events/nevs25/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NEVS23.png"
+    },
+    {
+      "id": "nyvs25",
+      "location": "New York City",
+      "year": 2025,
+      "dates": "September 9\u201310, 2025",
+      "sourceDateLabel": "September 9th - 10th, 2025",
+      "originalUrl": "https://youngstartup.com/events/nyvs25/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_4.png"
+    },
+    {
+      "id": "vsw25",
+      "location": "Silicon Valley",
+      "year": 2025,
+      "dates": "April 2\u20133, 2025",
+      "sourceDateLabel": "April 2nd - 3rd, 2025",
+      "originalUrl": "https://youngstartup.com/events/vsw25/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/VSW24.png"
+    },
+    {
+      "id": "nevs24",
+      "location": "Boston",
+      "year": 2024,
+      "dates": "December 10\u201311, 2024",
+      "sourceDateLabel": "December 10th - 11th, 2024",
+      "originalUrl": "https://youngstartup.com/events/nevs24/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NEVS23.png"
+    },
+    {
+      "id": "nyvs24",
+      "location": "New York City",
+      "year": 2024,
+      "dates": "September 4\u20135, 2024",
+      "sourceDateLabel": "September 4th - 5th, 2024",
+      "originalUrl": "https://youngstartup.com/events/nyvs24/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_4.png"
+    },
+    {
+      "id": "vsw24",
+      "location": "Silicon Valley",
+      "year": 2024,
+      "dates": "April 9\u201310, 2024",
+      "sourceDateLabel": "April 9th - 10th, 2024",
+      "originalUrl": "https://youngstartup.com/events/vsw24/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/VSW24.png"
+    },
+    {
+      "id": "nevs23",
+      "location": "Boston",
+      "year": 2023,
+      "dates": "December 12\u201313, 2023",
+      "sourceDateLabel": "December 12th - 13th, 2023",
+      "originalUrl": "https://youngstartup.com/events/nevs23/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NEVS23.png"
+    },
+    {
+      "id": "nyvs23",
+      "location": "New York City",
+      "year": 2023,
+      "dates": "September 6\u20137, 2023",
+      "sourceDateLabel": "September 6th - 7th, 2023",
+      "originalUrl": "https://youngstartup.com/events/nyvs23/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS23.png"
+    },
+    {
+      "id": "etvs23",
+      "location": "Silicon Valley",
+      "year": 2023,
+      "dates": "May 10\u201311, 2023",
+      "sourceDateLabel": "May 10th - 11th, 2023",
+      "originalUrl": "https://youngstartup.com/events/etvs23/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/ETVS23.png"
+    },
+    {
+      "id": "fvs22",
+      "location": "Miami",
+      "year": 2022,
+      "dates": "December 6\u20137, 2022",
+      "sourceDateLabel": "December 6th - 7th 2022",
+      "originalUrl": "https://youngstartup.com/events/fvs22/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/FVS22.png"
+    },
+    {
+      "id": "summer22",
+      "location": "Silicon Valley",
+      "year": 2022,
+      "dates": "July 19\u201320, 2022",
+      "sourceDateLabel": "July 19th - 20th 2022",
+      "originalUrl": "https://youngstartup.com/events/summer22/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/VSW22.png"
+    },
+    {
+      "id": "vsdc22",
+      "location": "Online-Only",
+      "year": 2022,
+      "dates": "March 29\u201331, 2022",
+      "sourceDateLabel": "March 29th - 31st 2022",
+      "originalUrl": "https://youngstartup.com/events/vsdc22/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/west22.png"
+    },
+    {
+      "id": "vsvc21",
+      "location": "Online-Only",
+      "year": 2021,
+      "dates": "December 7\u20139, 2021",
+      "sourceDateLabel": "December 7th - 9th 2021",
+      "originalUrl": "https://youngstartup.com/events/vsvc21/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/vsvc21.png"
+    },
+    {
+      "id": "vcglobal21",
+      "location": "Online-Only",
+      "year": 2021,
+      "dates": "July 6\u20138, 2021",
+      "sourceDateLabel": "July 6th - 8th 2021",
+      "originalUrl": "https://youngstartup.com/events/vcglobal21/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/vcglobal21.png"
+    },
+    {
+      "id": "west21",
+      "location": "Online-Only",
+      "year": 2021,
+      "dates": "March 16\u201318, 2021",
+      "sourceDateLabel": "March 16th - 18th 2021",
+      "originalUrl": "https://youngstartup.com/events/west21/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/west21.png"
+    },
+    {
+      "id": "vsvc3",
+      "location": "Online-Only",
+      "year": 2020,
+      "dates": "November 17\u201319, 2020",
+      "sourceDateLabel": "November 17th - 19th 2020",
+      "originalUrl": "https://youngstartup.com/events/vsvc3/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/vsvc3.png"
+    },
+    {
+      "id": "vcglobal20",
+      "location": "Online-Only",
+      "year": 2020,
+      "dates": "August 4\u20136, 2020",
+      "sourceDateLabel": "August 4th - 6th 2020",
+      "originalUrl": "https://youngstartup.com/events/vcglobal20/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/vcglobal20.png"
+    },
+    {
+      "id": "west2020",
+      "location": "Online-Only",
+      "year": 2020,
+      "dates": "May 5\u20137, 2020",
+      "sourceDateLabel": "May 5th - 7th 2020",
+      "originalUrl": "https://youngstartup.com/events/west2020/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/west2020.png"
+    },
+    {
+      "id": "newengland2019",
+      "location": "Boston",
+      "year": 2019,
+      "dates": "December 4, 2019",
+      "sourceDateLabel": "December 4th, 2019",
+      "originalUrl": "https://youngstartup.com/events/newengland2019/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NEVS_1.png"
+    },
+    {
+      "id": "newyork2019",
+      "location": "New York City",
+      "year": 2019,
+      "dates": "July 9\u201310, 2019",
+      "sourceDateLabel": "July 9th - 10th 2019",
+      "originalUrl": "https://youngstartup.com/events/newyork2019/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_5.png"
+    },
+    {
+      "id": "west2019",
+      "location": "Silicon Valley",
+      "year": 2019,
+      "dates": "March 6\u20137, 2019",
+      "sourceDateLabel": "March 6th - 7th 2019",
+      "originalUrl": "https://youngstartup.com/events/west2019/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/WEST_1.png"
+    },
+    {
+      "id": "newengland2018",
+      "location": "Boston",
+      "year": 2018,
+      "dates": "December 12, 2018",
+      "sourceDateLabel": "December 12th, 2018",
+      "originalUrl": "https://youngstartup.com/events/newengland2018/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NEVS_2.png"
+    },
+    {
+      "id": "newyork2018",
+      "location": "New York City",
+      "year": 2018,
+      "dates": "July 10\u201311, 2018",
+      "sourceDateLabel": "July 10th - 11th 2018",
+      "originalUrl": "https://youngstartup.com/events/newyork2018/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_1.png"
+    },
+    {
+      "id": "west2018",
+      "location": "Silicon Valley",
+      "year": 2018,
+      "dates": "March 13\u201314, 2018",
+      "sourceDateLabel": "March 13th - 14th 2018",
+      "originalUrl": "https://youngstartup.com/events/west2018/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/WEST_2.png"
+    },
+    {
+      "id": "newengland2017",
+      "location": "Boston",
+      "year": 2017,
+      "dates": "December 6, 2017",
+      "sourceDateLabel": "December 6th, 2017",
+      "originalUrl": "https://youngstartup.com/events/newengland2017/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NEVS_3.png"
+    },
+    {
+      "id": "newyork2017",
+      "location": "New York City",
+      "year": 2017,
+      "dates": "July 18\u201319, 2017",
+      "sourceDateLabel": "July 18th - 19th 2017",
+      "originalUrl": "https://youngstartup.com/events/newyork2017/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_2.png"
+    },
+    {
+      "id": "mobile2017",
+      "location": "New York City",
+      "year": 2017,
+      "dates": "May 16\u201317, 2017",
+      "sourceDateLabel": "May 16th - 17th 2017",
+      "originalUrl": "https://youngstartup.com/events/mobile2017/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_3.png"
+    },
+    {
+      "id": "west2017",
+      "location": "Silicon Valley",
+      "year": 2017,
+      "dates": "February 28\u2013March 1, 2017",
+      "sourceDateLabel": "February 28th - 1st 2017",
+      "originalUrl": "https://youngstartup.com/events/west2017/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/WEST_3.png",
+      "dateVerificationUrl": "https://www.youngstartup.com/events/west2017/",
+      "dateVerificationNote": "The official event page supplies the March end-month omitted from the archive card label."
+    },
+    {
+      "id": "newengland2016",
+      "location": "Boston",
+      "year": 2016,
+      "dates": "December 7, 2016",
+      "sourceDateLabel": "December 7th, 2016",
+      "originalUrl": "https://youngstartup.com/events/newengland2016/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NEVS_4.png"
+    },
+    {
+      "id": "newyork2016",
+      "location": "New York City",
+      "year": 2016,
+      "dates": "July 20\u201321, 2016",
+      "sourceDateLabel": "July 20th - 21st 2016",
+      "originalUrl": "https://youngstartup.com/events/newyork2016/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_4.png"
+    },
+    {
+      "id": "west2016",
+      "location": "Silicon Valley",
+      "year": 2016,
+      "dates": "March 1\u20132, 2016",
+      "sourceDateLabel": "March 1st - 2nd 2016",
+      "originalUrl": "https://youngstartup.com/events/west2016/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/WEST_4.png"
+    },
+    {
+      "id": "newengland2015",
+      "location": "Boston",
+      "year": 2015,
+      "dates": "December 9, 2015",
+      "sourceDateLabel": "December 9th, 2015",
+      "originalUrl": "https://youngstartup.com/events/newengland2015/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NEVS_5.png"
+    },
+    {
+      "id": "newyork2015",
+      "location": "New York City",
+      "year": 2015,
+      "dates": "June 23\u201324, 2015",
+      "sourceDateLabel": "June 23rd - 24th 2015",
+      "originalUrl": "https://youngstartup.com/events/newyork2015/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_5.png"
+    },
+    {
+      "id": "west2015",
+      "location": "Silicon Valley",
+      "year": 2015,
+      "dates": "February 10\u201311, 2015",
+      "sourceDateLabel": "February 10th - 11th 2015",
+      "originalUrl": "https://youngstartup.com/events/west2015/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/WEST_5.png"
+    },
+    {
+      "id": "newengland2014",
+      "location": "Boston",
+      "year": 2014,
+      "dates": "December 10, 2014",
+      "sourceDateLabel": "December 10th, 2014",
+      "originalUrl": "https://youngstartup.com/events/newengland2014/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NEVS_1.png"
+    },
+    {
+      "id": "newyork2014",
+      "location": "New York City",
+      "year": 2014,
+      "dates": "June 16\u201317, 2014",
+      "sourceDateLabel": "June 16th - 17th 2014",
+      "originalUrl": "https://youngstartup.com/events/newyork2014/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_1.png"
+    },
+    {
+      "id": "life-science_healthcare2014",
+      "location": "New York City",
+      "year": 2014,
+      "dates": "April 2, 2014",
+      "sourceDateLabel": "April 2nd, 2014",
+      "originalUrl": "https://youngstartup.com/events/life-science_healthcare2014/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_2.png"
+    },
+    {
+      "id": "west2014",
+      "location": "Silicon Valley",
+      "year": 2014,
+      "dates": "February 12, 2014",
+      "sourceDateLabel": "February 12th, 2014",
+      "originalUrl": "https://youngstartup.com/events/west2014/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/WEST_1.png"
+    },
+    {
+      "id": "newengland2013",
+      "location": "Boston",
+      "year": 2013,
+      "dates": "December 11, 2013",
+      "sourceDateLabel": "December 11th, 2013",
+      "originalUrl": "https://youngstartup.com/events/newengland2013/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NEVS_2.png"
+    },
+    {
+      "id": "newyork2013",
+      "location": "New York City",
+      "year": 2013,
+      "dates": "June 17\u201318, 2013",
+      "sourceDateLabel": "June 17th - 18th 2013",
+      "originalUrl": "https://youngstartup.com/events/newyork2013/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_3.png"
+    },
+    {
+      "id": "life-science_healthcare2013",
+      "location": "New York City",
+      "year": 2013,
+      "dates": "March 20, 2013",
+      "sourceDateLabel": "March 20th, 2013",
+      "originalUrl": "https://youngstartup.com/events/life-science_healthcare2013/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_4.png"
+    },
+    {
+      "id": "west2013",
+      "location": "Silicon Valley",
+      "year": 2013,
+      "dates": "February 13, 2013",
+      "sourceDateLabel": "February 13th, 2013",
+      "originalUrl": "https://youngstartup.com/events/west2013/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/WEST_2.png"
+    },
+    {
+      "id": "newengland2012",
+      "location": "Boston",
+      "year": 2012,
+      "dates": "December 5, 2012",
+      "sourceDateLabel": "December 5th, 2012",
+      "originalUrl": "https://youngstartup.com/events/newengland2012/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NEVS_3.png"
+    },
+    {
+      "id": "newyork2012",
+      "location": "New York City",
+      "year": 2012,
+      "dates": "June 27\u201328, 2012",
+      "sourceDateLabel": "June 27th - 28th 2012",
+      "originalUrl": "https://youngstartup.com/events/newyork2012/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_5.png"
+    },
+    {
+      "id": "life-science_healthcare2012",
+      "location": "New York City",
+      "year": 2012,
+      "dates": "March 28, 2012",
+      "sourceDateLabel": "March 28th, 2012",
+      "originalUrl": "https://youngstartup.com/events/life-science_healthcare2012/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_1.png"
+    },
+    {
+      "id": "vcoutlook2012",
+      "location": "New York City",
+      "year": 2012,
+      "dates": "February 16, 2012",
+      "sourceDateLabel": "February 16th, 2012",
+      "originalUrl": "https://youngstartup.com/events/vcoutlook2012/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_2.png"
+    },
+    {
+      "id": "newengland2011",
+      "location": "Boston",
+      "year": 2011,
+      "dates": "December 14, 2011",
+      "sourceDateLabel": "December 14th, 2011",
+      "originalUrl": "https://youngstartup.com/events/newengland2011/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NEVS_4.png"
+    },
+    {
+      "id": "newyork2011",
+      "location": "New York City",
+      "year": 2011,
+      "dates": "July 20\u201321, 2011",
+      "sourceDateLabel": "July 20th - 21st 2011",
+      "originalUrl": "https://youngstartup.com/events/newyork2011/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_3.png"
+    },
+    {
+      "id": "usisrael2011",
+      "location": "New York City",
+      "year": 2011,
+      "dates": "March 29\u201330, 2011",
+      "sourceDateLabel": "March 29th - 30th 2011",
+      "originalUrl": "https://youngstartup.com/events/usisrael2011/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_4.png"
+    },
+    {
+      "id": "vcoutlook2011",
+      "location": "New York City",
+      "year": 2011,
+      "dates": "February 15, 2011",
+      "sourceDateLabel": "February 15th, 2011",
+      "originalUrl": "https://youngstartup.com/events/vcoutlook2011/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_5.png"
+    },
+    {
+      "id": "newengland2010",
+      "location": "Boston",
+      "year": 2010,
+      "dates": "December 15, 2010",
+      "sourceDateLabel": "December 15th, 2010",
+      "originalUrl": "https://youngstartup.com/events/newengland2010/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NEVS_5.png"
+    },
+    {
+      "id": "life-science_healthcare2010",
+      "location": "New York City",
+      "year": 2010,
+      "dates": "October 21, 2010",
+      "sourceDateLabel": "October 21st, 2010",
+      "originalUrl": "https://youngstartup.com/events/life-science_healthcare2010/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_1.png"
+    },
+    {
+      "id": "newyork2010",
+      "location": "New York City",
+      "year": 2010,
+      "dates": "June 17, 2010",
+      "sourceDateLabel": "June 17th, 2010",
+      "originalUrl": "https://youngstartup.com/events/newyork2010/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_2.png"
+    },
+    {
+      "id": "biotechhealthcare2010",
+      "location": "Boston",
+      "year": 2010,
+      "dates": "April 20, 2010",
+      "sourceDateLabel": "April 20th, 2010",
+      "originalUrl": "https://youngstartup.com/events/biotechhealthcare2010/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NEVS_1.png"
+    },
+    {
+      "id": "vcoutlooktech2010",
+      "location": "New York City",
+      "year": 2010,
+      "dates": "March 9, 2010",
+      "sourceDateLabel": "March 9th, 2010",
+      "originalUrl": "https://youngstartup.com/events/vcoutlooktech2010/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_3.png"
+    },
+    {
+      "id": "vcoutlookbio2010",
+      "location": "New York City",
+      "year": 2010,
+      "dates": "March 9, 2010",
+      "sourceDateLabel": "March 9th, 2010",
+      "originalUrl": "https://youngstartup.com/events/vcoutlookbio2010/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_4.png"
+    },
+    {
+      "id": "newengland2008",
+      "location": "Boston",
+      "year": 2008,
+      "dates": "November 25, 2008",
+      "sourceDateLabel": "November 25th, 2008",
+      "originalUrl": "https://youngstartup.com/events/newengland2008/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NEVS_2.png"
+    },
+    {
+      "id": "life-science_healthcare2008",
+      "location": "New York City",
+      "year": 2008,
+      "dates": "October 30, 2008",
+      "sourceDateLabel": "October 30th, 2008",
+      "originalUrl": "https://youngstartup.com/events/life-science_healthcare2008/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_5.png"
+    },
+    {
+      "id": "usisrael2008",
+      "location": "New York City",
+      "year": 2008,
+      "dates": "March 25\u201326, 2008",
+      "sourceDateLabel": "March 25th - 26th 2008",
+      "originalUrl": "https://youngstartup.com/events/usisrael2008/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_1.png"
+    },
+    {
+      "id": "vcoutlook2008",
+      "location": "New York City",
+      "year": 2008,
+      "dates": "February 28, 2008",
+      "sourceDateLabel": "February 28th, 2008",
+      "originalUrl": "https://youngstartup.com/events/vcoutlook2008/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_3.png"
+    },
+    {
+      "id": "newengland2007",
+      "location": "Boston",
+      "year": 2007,
+      "dates": "November 27, 2007",
+      "sourceDateLabel": "November 27th, 2007",
+      "originalUrl": "https://youngstartup.com/events/newengland2007/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NEVS_3.png"
+    },
+    {
+      "id": "life-science_healthcare2007",
+      "location": "New York City",
+      "year": 2007,
+      "dates": "October 23, 2007",
+      "sourceDateLabel": "October 23rd, 2007",
+      "originalUrl": "https://youngstartup.com/events/life-science_healthcare2007/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_2.png"
+    },
+    {
+      "id": "vsmidatlantic2007",
+      "location": "Philadelphia",
+      "year": 2007,
+      "dates": "May 2, 2007",
+      "sourceDateLabel": "May 2nd, 2007",
+      "originalUrl": "https://youngstartup.com/events/vsmidatlantic2007/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/PHILLY_1.png"
+    },
+    {
+      "id": "usisrael2007",
+      "location": "Newark",
+      "year": 2007,
+      "dates": "March 19\u201320, 2007",
+      "sourceDateLabel": "March 19th - 20th 2007",
+      "originalUrl": "https://youngstartup.com/events/usisrael2007/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NJVS_1.png"
+    },
+    {
+      "id": "vcoutlook2007",
+      "location": "New York City",
+      "year": 2007,
+      "dates": "February 13, 2007",
+      "sourceDateLabel": "February 13th, 2007",
+      "originalUrl": "https://youngstartup.com/events/vcoutlook2007/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_4.png"
+    },
+    {
+      "id": "corporateventuresummit2006",
+      "location": "New York City",
+      "year": 2006,
+      "dates": "December 14, 2006",
+      "sourceDateLabel": "December 14th, 2006",
+      "originalUrl": "https://youngstartup.com/events/corporateventuresummit2006/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_5.png"
+    },
+    {
+      "id": "newengland2006",
+      "location": "Boston",
+      "year": 2006,
+      "dates": "November 28, 2006",
+      "sourceDateLabel": "November 28th, 2006",
+      "originalUrl": "https://youngstartup.com/events/newengland2006/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NEVS_4.png"
+    },
+    {
+      "id": "lifesciences2006",
+      "location": "New York City",
+      "year": 2006,
+      "dates": "October 25, 2006",
+      "sourceDateLabel": "October 25th, 2006",
+      "originalUrl": "https://youngstartup.com/events/lifesciences2006/",
+      "sourceImageUrl": "https://youngstartup.io/storage/uploads/website_content/event_portraits/NYVS_1.png"
+    }
+  ]
+}

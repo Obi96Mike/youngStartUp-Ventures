@@ -56,3 +56,11 @@ Pass names use restrained solid metallic tones: brushed silver (#687079), champa
 Browser review covered 320, 390, 768, 1024 and 1440-pixel frames; desktop card alignment, readable mobile content, internal comparison scrolling, tab keyboard navigation, Escape and focus restoration, the expandable date schedule, category-specific dialog data, and category-specific comparison actions were checked. No document-level horizontal overflow was observed. Brand action red was verified as `rgb(215, 0, 38)` and cards as white. Dynamic comparison fee text retains the 16px label token.
 
 Astro build and type checking completed with zero errors or warnings. Twenty focused registration, event-content and event-lifecycle tests passed. The official checkout links and page content were verified; no purchase, attendee submission or payment test was performed.
+
+## Testimonial refinement — 2026-12-10
+
+Four authentic, complete YSV quotations now sit after the ticket cards and before the detailed comparison. This placement supports the pass decision while keeping the pricing near the top. The white section, two-column charcoal cards, circular portraits and red edge treatment adapt the testimonial pattern at https://www.bitsandpretzels.com/checkout to YSV's typography and #D70026 action red.
+
+The selected records are Cora Leibig / Chromatic 3D Materials, Stephen McKay / CIRQ+, Sonali Vijayavargiya / Augment Ventures and Samantha Scott / Junebrain. Their existing shared records provide the exact published wording, attribution, verified portraits and source URLs. The focus is investment connections, fundraising, real investments and investor meetings. The four source quotations match `docs/sources/testimonial-verbatim-2026-12-09.json` without paraphrasing or shortening.
+
+Cards are static because the complete quotation is visible. The heading offers an Explore all testimonials link. There are no card-level read/watch labels, play buttons, truncation or invented quotations. The layout becomes a single column on phones. Browser review at desktop, 390px and 320px confirmed all portraits, complete visible text, equal card heights at each viewport and no page overflow. Quote text uses the existing 20px desktop / 18px mobile body tokens.

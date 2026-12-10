@@ -2,14 +2,69 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import LeadForm from '../../components/LeadForm.astro';
+import LegacyArchive from '../../components/LegacyArchive.astro';
+import { archiveLocation, archivePhoto } from '../../data/summit-archive';
 import { summits, isUpcoming } from '../../data/site';
-const upcoming = summits.filter(event => isUpcoming(event));
+const upcoming = summits.filter(event => isUpcoming(event)).sort((a, b) => a.startDate.localeCompare(b.startDate));
 ---
-<BaseLayout title="Upcoming & Past Venture Summits" description="Find your next Venture Summit. Explore startup passes, investor participation and presentation opportunities, or revisit a past edition.">
-  <PageHero title="Find your next Venture Summit." intro="Bring your startup into the conversation. Explore upcoming events, find your participation route and revisit past editions." />
-  <section id="upcoming" class="section"><div class="container"><div class="section-head"><h2>Upcoming summits</h2><a class="text-link" href="/summits/past/">View past summits</a></div>
-    {upcoming.length ? upcoming.map(event => <article class="event-feature"><img src={event.image} alt="A speaker addressing a YSV event audience" width="972" height="589" loading="lazy" /><div><h3>{event.name}</h3><p class="event-date">{event.dates}</p><p class="event-meta">{event.venue}<br />{event.city}</p><p class="muted">{event.intro}</p><div class="button-group"><a class="button" href={`/events/${event.id}/`}>Explore the Summit</a><a class="text-link" href={`/events/${event.id}/registration/`}>View startup passes</a></div></div></article>) : <div class="empty-state"><h3>Be first to hear about the next summit.</h3><p>Get updates when a new edition is announced. In the meantime, explore our historical events and preparation guides.</p><a class="button" href="#updates">Get Summit Updates</a></div>}
-  </div></section>
-  <section id="past" class="section section-border"><div class="container"><div class="section-head"><div><h2>Past Venture Summits</h2><p>Explore previous editions across Silicon Valley, New York and New England. Browse the archive by year and summit series.</p></div><a class="button button-secondary" href="/summits/past/">View past summits</a></div></div></section>
+<BaseLayout title="Upcoming & Past Venture Summits" description="Find your next Venture Summit and explore the complete archive of youngStartup events. Connect with investors, discover startup passes and revisit previous editions." wideHomepage>
+  <PageHero title="Find your next Venture Summit." intro="Meet investors, share your vision and make your next connection. Explore upcoming summits and the events that brought our community together.">
+    <div class="button-group"><a class="button" href="#upcoming">Upcoming summits</a><a class="button button-secondary" href="#past-summits">Past summits</a></div>
+  </PageHero>
+  <section id="upcoming" class="section directory-upcoming" aria-labelledby="upcoming-title">
+    <div class="container">
+      <div class="section-head"><h2 id="upcoming-title">Upcoming summits.</h2><a class="text-link" href="#past-summits">Explore past editions</a></div>
+      {upcoming.length ? upcoming.map(event => {
+        const location = archiveLocation(event.navigationLocation ?? event.city);
+        const photo = archivePhoto(location);
+        return <article class="directory-event" aria-labelledby={`upcoming-${event.id}`}>
+          <a class="directory-photo" href={`/events/${event.id}/`} aria-label={`Explore ${event.name}`}>
+            <img src={photo.src} alt="" width={photo.width} height={photo.height} loading="lazy" decoding="async" style={`object-position: ${photo.position}`} />
+            <div class="directory-photo-copy"><span>{location}</span><time datetime={event.startDate}>{event.dates}</time></div>
+          </a>
+          <div class="directory-event-copy">
+            <p class="directory-status">Next up</p>
+            <h3 id={`upcoming-${event.id}`}>{event.name}</h3>
+            <p class="directory-venue">{event.venue}<br />{event.navigationLocation ?? event.city}</p>
+            <p class="directory-intro">{event.intro}</p>
+            <div class="button-group"><a class="button" href={`/events/${event.id}/registration/`}>Get Tickets</a><a class="text-link" href={`/events/${event.id}/`}>Explore the Summit</a></div>
+          </div>
+        </article>;
+      }) : <div class="empty-state"><h3>Be first to hear about the next summit.</h3><p>Get updates when a new edition is announced. In the meantime, explore our past summits below.</p><a class="button" href="#updates">Get Summit Updates</a></div>}
+    </div>
+  </section>
+  <LegacyArchive />
   <section id="updates" class="section section-surface"><div class="container newsletter-section"><div><h2>Stay close to what’s next.</h2><p>Choose the summit and updates that matter to your startup.</p><a class="text-link" href="/resources/">Prepare for your summit</a></div><LeadForm kind="updates" heading="Get summit updates" defaultEvent="general" defaultIntent="general" /></div></section>
 </BaseLayout>
+
+<style>
+  .directory-upcoming { --text: #171a1d; --muted: #51585c; --soft: #383f43; --surface: #fff; --surface-2: #edeff0; --line: #c4c9cc; --accent: var(--brand-red); background: #f7f7f5; color: var(--text); }
+  .directory-upcoming .section-head .text-link { color: var(--brand-red); font-size: var(--type-control); }
+  .directory-event { display: grid; grid-template-columns: minmax(260px, .7fr) minmax(0, 1.3fr); gap: 64px; align-items: center; }
+  .directory-event + .directory-event { margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--line); }
+  .directory-photo { position: relative; isolation: isolate; display: grid; align-items: end; aspect-ratio: 4 / 5; max-height: 540px; overflow: hidden; border-radius: 3px; background: #242a2e; color: #fff; text-decoration: none; }
+  .directory-photo img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .directory-photo-copy { position: relative; isolation: isolate; padding: 28px; text-align: center; }
+  .directory-photo-copy::before { content: ''; position: absolute; inset: -50px 0 0; z-index: -1; background: linear-gradient(180deg, transparent, rgb(7 9 12 / .78) 50px, rgb(7 9 12 / .95)); }
+  .directory-photo-copy span { display: block; font-size: var(--type-card-title); font-weight: 700; line-height: 1.2; }
+  .directory-photo-copy time { display: block; margin-top: 8px; font-size: var(--type-control); line-height: 1.45; }
+  .directory-photo:hover span { text-decoration: underline; text-underline-offset: 6px; }
+  .directory-event-copy { max-width: 740px; padding-block: 24px; }
+  .directory-status { margin-bottom: 16px; color: var(--brand-red); font-size: var(--type-control); font-weight: 600; }
+  .directory-event-copy h3 { margin-bottom: 24px; color: #171a1d; font-size: var(--type-section); line-height: 1.1; }
+  .directory-venue { color: #373e43; font-size: var(--type-lead); line-height: 1.5; }
+  .directory-intro { max-width: 660px; margin-bottom: 32px; color: #50575c; font-size: var(--type-body); }
+  .directory-event-copy .text-link { color: #171a1d; font-size: var(--type-control); }
+  .directory-event-copy .text-link:hover { color: var(--brand-red); }
+  .directory-upcoming :is(a, button):focus-visible { outline-color: var(--brand-red); }
+  @media (max-width: 1000px) {
+    .directory-event { grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr); gap: 36px; }
+  }
+  @media (max-width: 700px) {
+    .directory-event { grid-template-columns: 1fr; gap: 28px; }
+    .directory-photo { width: 100%; max-height: none; }
+    .directory-event-copy { padding: 0; }
+    .directory-event-copy h3 { font-size: var(--type-section); }
+    .directory-photo-copy { padding: 24px; }
+  }
+</style>

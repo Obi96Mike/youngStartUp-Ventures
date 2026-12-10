@@ -52,7 +52,11 @@ try {
     }
     const formCount=(html.match(/<form\b[^>]*data-lead-form/gi) || []).length;
     if (formCount) {
-      assert.match(html,/This preview validates test entries without saving or sending them\./,`${path}: test-only explanation missing`);
+      // The About newsletter uses its own concise, equally explicit preview disclosure.
+      const disclosure = path === '/about-us/'
+        ? /Preview signup: entries are checked but not saved or subscribed\./
+        : /This preview validates test entries without saving or sending them\./;
+      assert.ok(disclosure.test(html),`${path}: test-only explanation missing`);
       assert.ok(!html.includes('Submissions are saved on this preview’s server.'),`${path}: obsolete storage claim`);
       counts.forms+=formCount;
     }
@@ -115,7 +119,7 @@ try {
     assert.equal((await head.arrayBuffer()).byteLength,0,`${path}: HEAD must be empty`);
     counts.headRequests++;
   }
-  for (const [path,destination] of [['/about/','/about-us/'],['/contact/','/contact-us/'],['/events/','/summits/'],['/startups','/startups/'],['/events/vsw27/registration','/events/vsw27/registration/']]) {
+  for (const [path,destination] of [['/about/','/about-us/'],['/contact/','/contact-us/'],['/events/','/summits/'],['/summits/past/','/summits/'],['/startups','/startups/'],['/events/vsw27/registration','/events/vsw27/registration/']]) {
     const response=await invoke(path);
     assert.equal(response.status,301,`${path}: missing canonical redirect`);
     assert.equal(response.headers.get('location'),new URL(destination,origin).href);

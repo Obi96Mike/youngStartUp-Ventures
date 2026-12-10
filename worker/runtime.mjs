@@ -1,5 +1,5 @@
 export function createPreviewWorker(pages, assets, handleLead) {
-  const redirects = { '/about/':'/about-us/', '/contact/':'/contact-us/', '/events/':'/summits/' };
+  const redirects = { '/about/':'/about-us/', '/contact/':'/contact-us/', '/events/':'/summits/', '/summits/past/':'/summits/' };
   const security = {
     'X-Content-Type-Options':'nosniff',
     'Referrer-Policy':'strict-origin-when-cross-origin',
