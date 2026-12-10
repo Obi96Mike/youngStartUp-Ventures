@@ -143,3 +143,18 @@ html:has(.site-header-event){--site-header-offset:96px}
   }
 }
 @media (max-width: 600px) { .home-page-wide { --page-gutter: 1.25rem; --home-hero-inset: 3rem; } }
+
+.event-nav-west {
+  --line: #cfdae1;
+  --muted: #354552;
+  --text: #19232c;
+  --accent: #b60023;
+  --focus: #ba0026;
+  background: #fff;
+  color: var(--muted);
+  color-scheme: light;
+}
+.event-nav-west a[aria-current] { color: #a60928; }
+@media screen {
+  .event-nav-west { position: sticky; top: 0; }
+}

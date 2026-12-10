@@ -181,11 +181,7 @@ const audiences = [
   .closing :global(:focus-visible) { outline-color: #a60928; }
   @media screen {
     :global(body:has(.west-overview) .site-header) { position: relative; }
-    .west-overview :global(.event-nav) { position: sticky; top: 0; }
   }
-  .west-overview :global(.event-nav) { background: #fff; border-color: var(--line); color: var(--text); }
-  .west-overview :global(.event-nav a), .west-overview :global(.event-nav summary), .west-overview :global(.event-nav-current) { color: #354552; }
-  .west-overview :global(.event-nav a[aria-current]) { color: #a60928; }
   .west-stage { position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(465px, 44vw, 690px); color: white; background: #16191b; }
   .west-stage > img, .west-stage::before { position: absolute; inset: 0; width: 100%; height: 100%; }
   .west-stage > img { object-fit: cover; object-position: center 37%; z-index: -2; }

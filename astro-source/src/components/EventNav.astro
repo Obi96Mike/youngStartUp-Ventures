@@ -7,7 +7,7 @@ const links = summitNavigation(event);
 const applicationPage = Astro.url.pathname === `/events/${event.id}/apply/`;
 const currentLabel = applicationPage ? 'Apply to Present' : Astro.url.pathname === '/events/vsw27/what-to-expect/' ? 'What to Expect' : links.find(item => Astro.url.pathname === item.href)?.label ?? 'Overview';
 ---
-<nav class="event-nav" aria-label={`${event.name} navigation`}>
+<nav class:list={['event-nav', { 'event-nav-west': event.id === 'vsw27' }]} aria-label={`${event.name} navigation`}>
   <div class="container">
     <ul class="event-nav-desktop">{links.map(item => <li><a href={item.href} aria-current={Astro.url.pathname === item.href ? 'page' : applicationPage && item.label === 'For Startups' ? 'location' : undefined}>{item.label}</a></li>)}</ul>
     <details class="event-nav-mobile" data-summit-menu>
