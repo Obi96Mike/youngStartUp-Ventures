@@ -12,7 +12,7 @@ The Resources index uses a concise page introduction and one large image-led fea
 - The complete original article was retrieved from its public HTML. Its 150 text blocks, all seven tracks and all 21 company profiles are retained. Company-reported results, preclinical status and other qualifications remain intact.
 - One source typo was corrected: the Foli Bio byline ended in “CEO & CTO of s.” The company name was restored to Foli Bio using that same article's heading, caption, link and surrounding body text. Track headings follow the site's title casing.
 - Tracking parameters are removed from company/profile links. External reference links open separately with `noopener noreferrer`; the closing youngStartup summit link stays within the site.
-- The original cover and 21 inline images were recovered through the visible public article's browser media API after direct image requests were refused. Original image bytes, dimensions and captions are retained. All 22 images are served locally; the article has no iframe or dependency on LinkedIn to render its content.
+- The original cover and 21 inline images are served locally, with their original image bytes, dimensions and captions. A December 10 visual audit corrected the initial import: three unrelated LinkedIn recommendation graphics had displaced the last ten company images. The seven shifted photos are now assigned to their correct companies, and the missing Theragraph, ACTA and Xela images were recovered from their exact source figures. The article has no iframe or dependency on LinkedIn to render its content.
 - The cover is displayed in full, without cropping. Below-the-fold company images are lazy-loaded with explicit intrinsic dimensions. The prior generic event photograph is no longer the featured article cover.
 
 ## Article Design
@@ -42,10 +42,12 @@ A compact contents list stays beside the article on desktop and wraps above the 
 ## Native Article Content Verification — December 10, 2026
 
 - All 150 article text blocks match the source, allowing only heading casing and the documented Foli Bio typo correction. No company profile or descriptive paragraph is truncated.
-- All 22 downloaded image files decoded successfully. They retain their original bytes and dimensions, with a total size of 5,157,002 bytes.
+- The initial 22 downloaded files decoded successfully, but that byte-level check did not establish that each file depicted the named company. The subsequent complete visual audit found three unrelated graphics, seven shifted photos and three absent original photos. The corrected asset manifest records each source figure and its verified local image; all 22 editorial images now match the original article.
 - The article route is included in the public route manifest and sitemap. The existing preview route-count gate now expects 42 pages.
 
 ## Version 94 Browser And Build Verification
+
+The image-count and loading checks below were insufficient to detect the initial import mismatch. The complete visual audit and correction described above supersede that release's image-content verification.
 
 - The featured Resources story opens the native article in the same tab. The three lower guide cards, their heading and browsing controls are absent.
 - The article renders all seven tracks, 21 company profiles and 22 local images. Its cover and first company image were visually reviewed, and the contents navigation was exercised.

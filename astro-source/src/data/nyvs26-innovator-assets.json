@@ -189,14 +189,14 @@
       "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D12AQGmAAeZ6TXM1A/article-inline_image-shrink_400_744/B4DaIpM4ZrKEAM-/0/1795987578802?e=2147483647&v=beta&t=H0qbpLGMb-1FkFPov1MP8ZVbXyxmksPbjb6edcSlED8",
       "alt": "Dr. Chrys Schmults, CEO of Aldat Systems, recognized as a Top Innovator in the Digital Health Track at the New York Venture Summit 2026.",
       "caption": "Dr. Chrys Schmults, CEO of Aldat Systems, recognized as a Top Innovator in the Digital Health Track at the New York Venture Summit 2026.",
-      "localUrl": "/images/resources/nyvs26-innovators/12.png",
-      "filename": "12.png",
-      "width": 1279,
-      "height": 720,
-      "bytes": 669559,
+      "localUrl": "/images/resources/nyvs26-innovators/aldat-systems.png",
+      "filename": "aldat-systems.png",
+      "width": 711,
+      "height": 400,
+      "bytes": 274200,
       "httpStatus": 200,
-      "sha256": "289c5896a92dec077bd21171c820fce97247924b815e7c90c41cc97a1c0241ac",
-      "retrievalMethod": "Browser media download from the visible public article"
+      "sha256": "c7698d5fd1aaff4a5efc467f48309e117ac9700105400871836e67b8ef2955cc",
+      "retrievalMethod": "Original browser-downloaded bytes matched to the named company figure in the source article and visually verified."
     },
     {
       "index": 13,
@@ -204,14 +204,14 @@
       "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D12AQGCWSVnqsgH2A/article-inline_image-shrink_400_744/B4DaIoaNCtGQAM-/0/1795974293956?e=2147483647&v=beta&t=9sg5sZDRj8Pl99twDEeKfX-8r8g16_3MVPR2GR6EXaM",
       "alt": "Mattias Josephson, Co-Founder & CEO of Epishine, recognized as a Top Innovator in the CleanTech Track at the New York Venture Summit 2026.",
       "caption": "Mattias Josephson, Co-Founder & CEO of Epishine, recognized as a Top Innovator in the CleanTech Track at the New York Venture Summit 2026.",
-      "localUrl": "/images/resources/nyvs26-innovators/13.png",
-      "filename": "13.png",
-      "width": 622,
-      "height": 350,
-      "bytes": 45421,
+      "localUrl": "/images/resources/nyvs26-innovators/epishine.png",
+      "filename": "epishine.png",
+      "width": 711,
+      "height": 400,
+      "bytes": 261854,
       "httpStatus": 200,
-      "sha256": "dd0c0045371e7da7e976e7c4b453d295fa9cdf12111a37016e788f0f381d2d88",
-      "retrievalMethod": "Browser media download from the visible public article"
+      "sha256": "28ea4f70bb0f31809444ec49e3ddec0bc8619a48e4effb6c582b511b013d0a87",
+      "retrievalMethod": "Original browser-downloaded bytes matched to the named company figure in the source article and visually verified."
     },
     {
       "index": 14,
@@ -219,14 +219,14 @@
       "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D12AQGgEXTSAxBYOQ/article-inline_image-shrink_400_744/B4DaIoasWeI4AM-/0/1795974421590?e=2147483647&v=beta&t=5a_vMzmC5kacY58YGB-f75bpgGAV5aaZLUDABnOIGY8",
       "alt": "Jonathan Teaford, CEO of Green Steel Environmental, recognized as a Top Innovator in the CleanTech Track at the New York Venture Summit 2026.",
       "caption": "Jonathan Teaford, CEO of Green Steel Environmental, recognized as a Top Innovator in the CleanTech Track at the New York Venture Summit 2026.",
-      "localUrl": "/images/resources/nyvs26-innovators/14.png",
-      "filename": "14.png",
-      "width": 1280,
-      "height": 720,
-      "bytes": 83807,
+      "localUrl": "/images/resources/nyvs26-innovators/green-steel-environmental.png",
+      "filename": "green-steel-environmental.png",
+      "width": 711,
+      "height": 400,
+      "bytes": 242962,
       "httpStatus": 200,
-      "sha256": "71b87a31009fb31e7130fa6cee06b1bb9f587b4ccf599865590b936c9eb520ae",
-      "retrievalMethod": "Browser media download from the visible public article"
+      "sha256": "5b7ea29ceca77431ced2a8e391fe84204b37d9f26f41044f3dbb3387ef5d97b8",
+      "retrievalMethod": "Original browser-downloaded bytes matched to the named company figure in the source article and visually verified."
     },
     {
       "index": 15,
@@ -234,14 +234,14 @@
       "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D12AQFpiEQL0WROKw/article-inline_image-shrink_400_744/B4DaIoaxAxHIAQ-/0/1795974440391?e=2147483647&v=beta&t=9f4CMMorrcUP2N0uoze3DqHlY2ZrMDc6r9WJNGrLuyY",
       "alt": "Joseph Adiletta, CEO of Volexion, recognized as a Top Innovator in the CleanTech Track at the New York Venture Summit 2026.",
       "caption": "Joseph Adiletta, CEO of Volexion, recognized as a Top Innovator in the CleanTech Track at the New York Venture Summit 2026.",
-      "localUrl": "/images/resources/nyvs26-innovators/15.png",
-      "filename": "15.png",
+      "localUrl": "/images/resources/nyvs26-innovators/volexion.png",
+      "filename": "volexion.png",
       "width": 711,
       "height": 400,
-      "bytes": 274200,
+      "bytes": 237553,
       "httpStatus": 200,
-      "sha256": "c7698d5fd1aaff4a5efc467f48309e117ac9700105400871836e67b8ef2955cc",
-      "retrievalMethod": "Browser media download from the visible public article"
+      "sha256": "15a9a72af833d590581d412a8a4bb25f85496174248a48117cb7b076516d56f8",
+      "retrievalMethod": "Original browser-downloaded bytes matched to the named company figure in the source article and visually verified."
     },
     {
       "index": 16,
@@ -249,14 +249,14 @@
       "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D12AQEwRYE3IDqKmQ/article-inline_image-shrink_400_744/B4DaIpSI5HGcAM-/0/1795988956229?e=2147483647&v=beta&t=HexR9uOy8ypLCOAIUfkegMSUtyzAGaNziX7VLFnS2sU",
       "alt": " James McWalter, Co-Founder & CEO of Paces, recognized as a Top Innovator in the AI Track at the New York Venture Summit 2026.",
       "caption": "James McWalter, Co-Founder & CEO of Paces, recognized as a Top Innovator in the AI Track at the New York Venture Summit 2026.",
-      "localUrl": "/images/resources/nyvs26-innovators/16.png",
-      "filename": "16.png",
+      "localUrl": "/images/resources/nyvs26-innovators/paces.png",
+      "filename": "paces.png",
       "width": 711,
       "height": 400,
-      "bytes": 261854,
+      "bytes": 245194,
       "httpStatus": 200,
-      "sha256": "28ea4f70bb0f31809444ec49e3ddec0bc8619a48e4effb6c582b511b013d0a87",
-      "retrievalMethod": "Browser media download from the visible public article"
+      "sha256": "c77f839e7e99b61019f08162ad5449cd1ab8e8c968a354e64df50313b7d0ceb6",
+      "retrievalMethod": "Original browser-downloaded bytes matched to the named company figure in the source article and visually verified."
     },
     {
       "index": 17,
@@ -264,14 +264,14 @@
       "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D12AQFwn82dn7o0OQ/article-inline_image-shrink_400_744/B4DaIoeUGSGQAM-/0/1795975371262?e=2147483647&v=beta&t=3kK5SAG1BHgyi1bZXn_VZQn_L0M-7lYpxByRsyiqKa0",
       "alt": "Dr. Irene Rombel, Co-Founder, President & CEO of BioCurie, recognized as a Top Innovator in the AI Track at the New York Venture Summit 2026.",
       "caption": "Dr. Irene Rombel, Co-Founder, President & CEO of BioCurie, recognized as a Top Innovator in the AI Track at the New York Venture Summit 2026.",
-      "localUrl": "/images/resources/nyvs26-innovators/17.png",
-      "filename": "17.png",
+      "localUrl": "/images/resources/nyvs26-innovators/biocurie.png",
+      "filename": "biocurie.png",
       "width": 711,
       "height": 400,
-      "bytes": 242962,
+      "bytes": 254726,
       "httpStatus": 200,
-      "sha256": "5b7ea29ceca77431ced2a8e391fe84204b37d9f26f41044f3dbb3387ef5d97b8",
-      "retrievalMethod": "Browser media download from the visible public article"
+      "sha256": "2d9e871bdfcb52144e357702a70b6e989506ecc34430f2b00bfb6e383dc619f2",
+      "retrievalMethod": "Original browser-downloaded bytes matched to the named company figure in the source article and visually verified."
     },
     {
       "index": 18,
@@ -279,14 +279,14 @@
       "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D12AQEKQuMp6q96yw/article-inline_image-shrink_400_744/B4DaIoemQ9JcAM-/0/1795975444969?e=2147483647&v=beta&t=NY-q7GMuTxzj-fh7BgVRwWMhyWkfiwQdnLX0c3Yqfkc",
       "alt": "Thomas Farb-Horch, CEO of Thrive Bioscience, recognized as a Top Innovator in the AI Track at the New York Venture Summit 2026.",
       "caption": "Thomas Farb-Horch, CEO of Thrive Bioscience, recognized as a Top Innovator in the AI Track at the New York Venture Summit 2026.",
-      "localUrl": "/images/resources/nyvs26-innovators/18.png",
-      "filename": "18.png",
+      "localUrl": "/images/resources/nyvs26-innovators/thrive-bioscience.png",
+      "filename": "thrive-bioscience.png",
       "width": 711,
       "height": 400,
-      "bytes": 237553,
+      "bytes": 257908,
       "httpStatus": 200,
-      "sha256": "15a9a72af833d590581d412a8a4bb25f85496174248a48117cb7b076516d56f8",
-      "retrievalMethod": "Browser media download from the visible public article"
+      "sha256": "bd823a4f94ef87332e4ebb09d9fd944f53939cbf20a589f5cb5a90ccc7bcdd65",
+      "retrievalMethod": "Original browser-downloaded bytes matched to the named company figure in the source article and visually verified."
     },
     {
       "index": 19,
@@ -294,14 +294,14 @@
       "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D12AQGLj28esw5Cmg/article-inline_image-shrink_400_744/B4DaIqy8u.HkAQ-/0/1796014329771?e=2147483647&v=beta&t=iLNB_YAmWRDI6zC79wFEbB_QLn8ceBiiO_T6mbxSuoQ",
       "alt": "Joe Benjamin, CEO, youngStartup Ventures, presents the 2026 Top Innovator Award to Dr. Brennan Walters of Theragraph at #NYVS2026, Javits Center, NYC.",
       "caption": "Joe Benjamin, CEO, youngStartup Ventures, presents the 2026 Top Innovator Award to Dr. Brennan Walters of Theragraph at #NYVS2026, Javits Center, NYC.",
-      "localUrl": "/images/resources/nyvs26-innovators/19.png",
-      "filename": "19.png",
-      "width": 711,
+      "localUrl": "/images/resources/nyvs26-innovators/theragraph.jpg",
+      "filename": "theragraph.jpg",
+      "width": 599,
       "height": 400,
-      "bytes": 245194,
+      "bytes": 36832,
       "httpStatus": 200,
-      "sha256": "c77f839e7e99b61019f08162ad5449cd1ab8e8c968a354e64df50313b7d0ceb6",
-      "retrievalMethod": "Browser media download from the visible public article"
+      "sha256": "e75590b375a102011dcd0b50bf86ca09ce1133fc6dfe8dafbafaa7ed7da9854d",
+      "retrievalMethod": "Browser media download from exact original figure selected by unique company image alt text; downloaded image content visually verified"
     },
     {
       "index": 20,
@@ -309,14 +309,14 @@
       "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D12AQF_89XosGnW3A/article-inline_image-shrink_400_744/B4DaIolMrSGQAM-/0/1795977174104?e=2147483647&v=beta&t=o1UKMLlMmtHJg2ShIc6OzdeWQF7tiMJQfOIgR3O5ZZs",
       "alt": "Peter Kaufman, CTO of ACTA Thermal Technologies, recognized as a Top Innovator in the Seed Track at the New York Venture Summit 2026.",
       "caption": "Peter Kaufman, CTO of ACTA Thermal Technologies, recognized as a Top Innovator in the Seed Track at the New York Venture Summit 2026.",
-      "localUrl": "/images/resources/nyvs26-innovators/20.png",
-      "filename": "20.png",
+      "localUrl": "/images/resources/nyvs26-innovators/acta-thermal-technologies.png",
+      "filename": "acta-thermal-technologies.png",
       "width": 711,
       "height": 400,
-      "bytes": 254726,
+      "bytes": 188955,
       "httpStatus": 200,
-      "sha256": "2d9e871bdfcb52144e357702a70b6e989506ecc34430f2b00bfb6e383dc619f2",
-      "retrievalMethod": "Browser media download from the visible public article"
+      "sha256": "e397843e9dadc80526a249f0e48b7f063887d2648ed54b9ac61d435b0da2427a",
+      "retrievalMethod": "Browser media download from exact original figure selected by unique company image alt text; downloaded image content visually verified"
     },
     {
       "index": 21,
@@ -324,14 +324,16 @@
       "sourceUrl": "https://media.licdn.com/dms/image/v2/D4D12AQFSpKc8a6-SNQ/article-inline_image-shrink_400_744/B4DaIoivYGHcAM-/0/1795976530670?e=2147483647&v=beta&t=DEGsI4saZE2EZMZO6r6ZzON9hEcB8oV001S-7tVv5ZQ",
       "alt": "Jennifer Gibson, Co-Founder & CEO of Xela, recognized as a Top Innovator in the Seed Track at the New York Venture Summit 2026.",
       "caption": "Jennifer Gibson, Co-Founder & CEO of Xela, recognized as a Top Innovator in the Seed Track at the New York Venture Summit 2026.",
-      "localUrl": "/images/resources/nyvs26-innovators/21.png",
-      "filename": "21.png",
+      "localUrl": "/images/resources/nyvs26-innovators/xela.png",
+      "filename": "xela.png",
       "width": 711,
       "height": 400,
-      "bytes": 257908,
+      "bytes": 259982,
       "httpStatus": 200,
-      "sha256": "bd823a4f94ef87332e4ebb09d9fd944f53939cbf20a589f5cb5a90ccc7bcdd65",
-      "retrievalMethod": "Browser media download from the visible public article"
+      "sha256": "a99de9a8000b4a0100b3b5ae079369e49da1841899068b19b16521ad05776649",
+      "retrievalMethod": "Browser media download from exact original figure selected by unique company image alt text; downloaded image content visually verified"
     }
-  ]
+  ],
+  "verifiedAt": "2026-12-10",
+  "verification": "All 22 editorial figures matched visually to the original article. The cover and first 11 images were retained; seven later images were reassigned to the correct companies and three missing Seed Stage images were recovered using unique company image selectors. Unrelated recommendation graphics were removed."
 }
