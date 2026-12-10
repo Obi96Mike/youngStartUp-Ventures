@@ -12,7 +12,8 @@
         "Networking with angels, seed investors, and early-stage VCs",
         "Additional discounted company passes"
       ],
-      "price": "$497"
+      "price": 497,
+      "remainingPlaces": null
     },
     {
       "title": "Venture Stage",
@@ -26,7 +27,8 @@
         "Network with venture capital firms, corporate investors, and strategic partners",
         "Additional discounted company passes"
       ],
-      "price": "$1,785"
+      "price": 1785,
+      "remainingPlaces": null
     },
     {
       "title": "Growth Stage",
@@ -40,7 +42,8 @@
         "Network with venture capital firms, corporate investors, and strategic partners",
         "Additional discounted company passes"
       ],
-      "price": "$1,985"
+      "price": 1985,
+      "remainingPlaces": null
     }
   ],
   "steps": [

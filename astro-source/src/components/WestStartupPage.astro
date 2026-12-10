@@ -5,6 +5,7 @@ import Testimonials from './Testimonials.astro';
 import WestStartupSectors from './WestStartupSectors.astro';
 import feed from '../data/testimonials.json';
 import StartupPresentation from './StartupPresentation.astro';
+import { availablePackages } from '../data/presentation-pricing';
 import WestStartupPricing from './WestStartupPricing.astro';
 import { brand, type Summit } from '../data/site';
 interface Props { event: Summit }
@@ -15,7 +16,7 @@ const stories = { ...feed, records: feed.records.filter(person => participants.i
 <section class="startup-hero" data-hero-media aria-labelledby="startup-title">
   <img class="hero-image" src="/images/startups-banner-desktop-B1huye5A.webp" alt="" fetchpriority="high" />
   <video id="west-startup-video" aria-hidden="true" muted loop playsinline preload="none" data-hero-video data-desktop="/media/ysv-hero-desktop.mp4" data-mobile="/media/ysv-hero-mobile.mp4"></video>
-  <div class="container hero-content"><h1 id="startup-title">Present</h1><p>Get Noticed. Get Funded. Grow Faster</p><div class="button-group"><a class="button" href="#startup-pricing">Attend as a Startup</a><a class="button button-secondary" href={brand.portal}>Apply Now</a></div></div>
+  <div class="container hero-content"><h1 id="startup-title">Present</h1><p>Get Noticed. Get Funded. Grow Faster</p><div class="button-group"><a class="button" href="#startup-pricing">Attend as a Startup</a>{availablePackages.length > 0 && <a class="button button-secondary" href={brand.portal}>Apply Now</a>}</div></div>
   <button class="playback" hidden data-hero-toggle aria-controls="west-startup-video"><span data-video-pause aria-hidden="true">Ⅱ</span><span data-video-play aria-hidden="true" hidden>▷</span> <span data-video-label>Pause video</span></button>
 </section>
 <EventNav event={event} />

@@ -1,0 +1,16 @@
+<section class="attendance-process" aria-labelledby="attendance-process-title">
+  <h3 id="attendance-process-title">How Attending Works</h3>
+  <ol role="list">
+    <li><h4>1. Choose Your Pass</h4><p>Compare Silver, Gold and Platinum Package benefits. Silver and Gold cover one attendee each. Platinum covers three.</p></li>
+    <li><h4>2. Register Your Attendees</h4><p>Select Book Now and continue to official registration. Enter the attendee details and choose your ticket quantity.</p></li>
+    <li><h4>3. Confirm Your Booking</h4><p>Review the total, including fees, and complete checkout to attend the summit.</p></li>
+  </ol>
+</section>
+<style>
+.attendance-process { margin:24px 0 0; padding:clamp(20px,3vw,36px); background:#e1edf5; color:#17222d; border-radius:10px; }
+.attendance-process h3,.attendance-process h4 { margin:0 0 8px; color:inherit; }
+ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:20px 0 0; padding:0; list-style:none; }
+li { border-top:2px solid #337395; padding-top:12px; }
+p { margin:0; color:#354753; }
+@media(max-width:640px){ ol { grid-template-columns:1fr; } }
+</style>

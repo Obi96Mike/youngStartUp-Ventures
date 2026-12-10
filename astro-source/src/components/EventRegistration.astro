@@ -1,5 +1,8 @@
 ---
 import { westStartupApplicationPath, type Summit } from '../data/site';
+import StartupPresentation from './StartupPresentation.astro';
+import AttendanceSteps from './AttendanceSteps.astro';
+import { availablePackages } from '../data/presentation-pricing';
 import StartupPassCard from './StartupPassCard.astro';
 import EventNav from './EventNav.astro';
 import RegistrationTestimonials from './RegistrationTestimonials.astro';
@@ -80,13 +83,15 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
         {category.id === 'startups' && <div class="startup-choices">
           <article>
             <h3>Attend as a Startup</h3>
-            <p>Join workshops, watch startup pitches and meet investors. Choose a Silver, Gold or Platinum Package attendance pass.</p>
+            <strong class="choice-price">From {money(Math.min(...category.passes.map(pass => pass.price)))} + fees</strong>
+            <p>Choose a pass to attend workshops, watch startup pitches and meet investors.</p>
             <a class="registration-text-link" href="#startup-attendance-passes">View Startup Passes</a>
           </article>
           <article class="pitch-choice">
             <h3>Present as a Startup</h3>
-            <p>Apply for a Top Innovator presentation slot. Selected founders pitch their companies on stage to investors.</p>
-            <a class="registration-text-link" href={westStartupApplicationPath}>Apply to Present</a>
+            {availablePackages.length > 0 && <strong class="choice-price">From {money(Math.min(...availablePackages.map(card => card.price)))} if selected</strong>}
+            <p>{availablePackages.length ? 'Apply at no cost for a Top Innovator presentation slot. Selected founders pitch on stage.' : 'All presentation slots are filled.'}</p>
+            {availablePackages.length > 0 && <a class="registration-text-link" href="#apply-to-present">View Presentation Packages</a>}
           </article>
         </div>}
         <div class="registration-category-heading" id={category.id === 'startups' ? 'startup-attendance-passes' : undefined}><h3 id={`category-heading-${category.id}`}>{categoryTitle[category.id]}</h3>{category.id !== 'startups' && <p>{category.description}</p>}</div>
@@ -104,6 +109,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
             </div>
           </article>)}
         </div>
+        {category.id === 'startups' && <><AttendanceSteps /><StartupPresentation embedded /></>}
       </section>)}
       <p class="registration-price-note">{feeNote} Prices checked <time datetime={registrationPricingMeta.checkedOn}>10 December 2026</time>.</p>
     </div>
@@ -131,7 +137,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
       <div class="registration-present">
         <h2>Want to Take<br />the Stage?</h2>
         <p>Put your company forward as a Top Innovator. Apply to present your startup to the venture community.</p>
-        <a class="button" href={westStartupApplicationPath}>Apply to Present</a>
+        {availablePackages.length > 0 ? <a class="button" href={westStartupApplicationPath}>Apply to Present</a> : <p>All presentation slots are filled.</p>}
         <span>Presentation applications are separate from attendance passes.</span>
       </div>
       <div class="registration-partner">
@@ -218,6 +224,8 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   .startup-choices article { display:flex; flex-direction:column; align-items:flex-start; padding:clamp(18px,2.5vw,32px); border:1px solid #c8d5df; border-radius:8px; background:#edf4fb; color:#17222c; }
   .startup-choices .pitch-choice { background:#171a1f; color:#fff; border-color:#171a1f; }
   .startup-choices h3 { margin:0; color:inherit; font-size:var(--type-card-title); }
+  .startup-choices .choice-price { display:inline-block; margin-top:10px; padding:4px 10px; border-radius:4px; color:white; background:#a7082a; font-weight:650; }
+  .pitch-choice .choice-price { color:#19232c; background:#e1eff8; }
   .startup-choices p { margin:8px 0 12px; color:inherit; line-height:1.5; }
   .startup-choices a { margin-top:auto; color:inherit; text-decoration:underline; }
   .startup-choices .pitch-choice a:hover { color:#c7e7ff; }

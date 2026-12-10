@@ -1,4 +1,5 @@
 ---
+import AttendanceSteps from './AttendanceSteps.astro';
 import StartupPassCard from './StartupPassCard.astro';
 import { registrationCategories, registrationSchedule } from '../data/registration-pricing';
 const startup = registrationCategories.find(c=>c.id==='startups')!;
@@ -8,6 +9,7 @@ const startup = registrationCategories.find(c=>c.id==='startups')!;
   <h2 id="startup-pricing">Attend as a Startup</h2>
   <p>Super Early Bird prices apply through March 25, 2027. Additional fees apply.</p>
   <div class="pass-grid">{startup.passes.map(pass => <StartupPassCard pass={pass} checkoutUrl={startup.checkoutUrl} />)}</div>
+  <AttendanceSteps />
   <details class="dates"><summary>Registration Dates</summary><ul>{registrationSchedule.map(stage=><li>{stage.label} · {stage.displayDate}</li>)}</ul></details>
   <a class="text-link" href="/events/vsw27/registration/#tickets-startups">Compare Startup Passes and Register</a>
 </div></section>
