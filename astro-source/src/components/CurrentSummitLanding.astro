@@ -23,8 +23,8 @@ const benefits = [
   { title: 'One-on-One Meetings', text: 'Gold and Platinum passes include matchmaking. Create your profile, find relevant participants, and request time to meet during the summit.', photo: 'nyvs26-0055' },
 ];
 const features = [
-  { id: 'agenda', title: 'The Programme', text: 'Make room for startup presentations, investor panels, and workshops across two days in Silicon Valley.', href: links.agenda, action: 'Explore the programme', photo: '/images/conference-gallery/nyvs26-0537-720.webp' },
-  { id: 'partners', title: 'Summit Partners', text: 'Connect your team with the founders and investors who can benefit from your expertise.', href: links.partners, action: 'Explore partnerships', photo: '/images/conference-gallery/nyvs26-0167-720.webp' },
+  { id: 'agenda', title: 'The Programme', text: 'Make room for startup presentations, investor panels, and workshops across two days in Silicon Valley.', href: links.agenda, action: 'Explore the programme', photo: '/images/conference-gallery/vsw26-programme.webp' },
+  { id: 'partners', title: 'Summit Partners', text: 'Connect your team with the founders and investors who can benefit from your expertise.', href: links.partners, action: 'Explore partnerships', photo: '/images/conference-gallery/vsw26-partners.webp' },
 ];
 const eventContent = getEventContent(event);
 const confirmed = eventContent ? getConfirmedParticipants(eventContent, event) : [];
@@ -55,8 +55,10 @@ const audiences = [
   </section>
   <EventNav event={event} />
   <section class="venue-band band" id="venue" aria-labelledby="venue-title"><div class="shell venue-layout">
-    <figure class="venue-figure"><div class="venue-art"><img src="/images/computer-history-museum-entrance.webp" width="960" height="960" alt="Front entrance of the Computer History Museum in Mountain View" loading="lazy" /></div>
-      <figcaption>Photo by <a href="https://commons.wikimedia.org/wiki/File:Computer_History_Museum,_Mountain_View_-_front_entrance_view.jpg">Carlclaunch</a> · Cropped · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+    {/* CC0 1.0 venue photograph. Source: https://www.flickr.com/photos/dcoetzee/14059416390/ */}
+    <div class="venue-figure"><div class="venue-art">
+      <img src="/images/museum-entry-walkway.webp" width="683" height="683" alt="A covered walkway leading to the Computer History Museum entrance" loading="lazy" />
+    </div></div>
     <div><p class="venue-label">Venue</p><h2 id="venue-title">{event.venue}</h2><address>{event.address}</address>
       <p>Spend {event.dates} in Mountain View with the founders and investors building the next generation of technology. Join the presentations, panels, and conversations at the Computer History Museum.</p>
       <a class="text-link" href={links.venue}>Explore Venue &amp; Travel →</a></div>
@@ -216,11 +218,10 @@ const audiences = [
   .venue-layout { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: clamp(30px,6vw,96px); }
   .venue-figure { margin: 0; text-align: center; }
   .venue-art { isolation: isolate; position: relative; padding: 4% 6% 2% 12%; }
-  .venue-art img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+  .venue-art img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
   .venue-art::before, .venue-art::after { content: ''; position: absolute; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 28% 20%,#fffcf2,#f3dc9a 72%,#dac88e); }
   .venue-art::before { left: 0; top: 0; width: 32%; z-index: -1; }
-  .venue-art::after { right: 6%; bottom: 4%; width: 12%; }
-  .venue-figure figcaption { font-size: .75rem; margin-top: 10px; color: #465461; }
+  .venue-art::after { right: 3%; bottom: 1%; width: 12%; z-index: -1; }
   .venue-label { font-weight: 650; text-transform: uppercase; letter-spacing: .13em; font-size: .85rem; }
   .venue-layout h2 { max-width: 14ch; margin-bottom: 12px; }
   .venue-layout address { color: #364652; font-style: normal; margin-bottom: 22px; }
