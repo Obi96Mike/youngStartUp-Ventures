@@ -77,10 +77,10 @@ const audiences = [
     <h2 id="investor-title">Investors at {event.shortName}</h2>
     <div class="investor-intro"><p>{confirmed.length ? 'Meet the participants confirmed for ' + event.name + '.' : 'Meet members of the venture community from recent summits. The 2027 lineup will appear here as investors are confirmed.'}</p>
       <a class="button" aria-label="See more investors and speakers" href={links.people}>See More →</a></div>
-    <ul id="investor-track" role="list" tabindex="0" aria-label="Featured investor profiles" data-carousel-list>
+    <p id="investor-track-help" class="sr-only">Focus the investor list to browse with the arrow keys. Press Escape to stop movement.</p>
+    <ul aria-describedby="investor-track-help" id="investor-track" role="list" tabindex="0" aria-label="Featured investor profiles" data-carousel-list>
       {featuredInvestors.map(person => <li data-carousel-slide><PersonCard person={person} featured id={'west-overview-' + person.id} /></li>)}
     </ul>
-    <button class="motion-control" data-carousel-motion-toggle aria-controls="investor-track" hidden><span data-carousel-motion-label>Pause movement</span></button>
     <p class="sr-only" data-carousel-announcement role="status" aria-live="polite"></p>
   </div></section>
   <section class="band expect" id="explore-summit" aria-labelledby="expect-heading"><div class="shell">
@@ -241,7 +241,6 @@ const audiences = [
   .investor-intro p { max-width: 68ch; color: #d9e1ea; margin: 0; }
   #investor-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 60px)/4); gap: 20px; overflow-x: auto; list-style: none; margin: 24px 0 8px; padding: 6px; scroll-behavior: auto; scrollbar-width: thin; }
   #investor-track > li { padding: 0; margin: 0; min-width: 0; transform: translateX(var(--testimonial-drift-offset,0px)); }
-  .motion-control { color: #fff; border: 1px solid #89929a; border-radius: 24px; min-height: 44px; padding: 8px 16px; }
   .pricing .starting-price { margin-bottom: 6px; font-size: var(--type-label); }
   .west-overview #audiences, .questions { background-color: #fff4d9; }
   @media (min-width: 1200px) { #investor-track { grid-auto-columns: calc((100% - 80px)/5); } }

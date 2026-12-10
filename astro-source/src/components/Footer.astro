@@ -1,11 +1,18 @@
 ---
-import { brand, navigation, getFeaturedSummit } from '../data/site';
+import { brand, navigation, getFeaturedSummit, getTicketAction, getApplicationAction } from '../data/site';
 import { summitNavigation } from '../data/navigation';
 import { socialProfiles } from '../data/social';
 import SocialIcon from './SocialIcon.astro';
 const featuredSummit = getFeaturedSummit();
+const tickets = getTicketAction();
+const application = getApplicationAction();
 ---
-<footer class="site-footer">
+<footer class="site-footer" id="site-footer">
+  <div class="footer-invitation"><div class="container invitation-inner">
+    <div><h2>{featuredSummit?.name ?? 'Upcoming Venture Summits'}</h2>
+      {featuredSummit && <p>{featuredSummit.dates} · {featuredSummit.venue}</p>}</div>
+    <div class="footer-actions"><a class="button" href={tickets.href}>{featuredSummit ? 'Get Tickets' : tickets.label}</a><a class="button button-secondary" href={application.href}>{application.label}</a></div>
+  </div></div>
   <div class="container footer-layout">
     <div class="brand-panel">
       {featuredSummit?.heroLogo && <a class="footer-event-logo" href={`/events/${featuredSummit.id}/`} aria-label={featuredSummit.name}><img src={featuredSummit.heroLogo.src} width={featuredSummit.heroLogo.width} height={featuredSummit.heroLogo.height} alt="" loading="lazy" /></a>}
@@ -25,6 +32,13 @@ const featuredSummit = getFeaturedSummit();
 </footer>
 <style>
 .site-footer { padding:0; background:#f5f7fa; border-top:1px solid #cfd8e2; }
+.footer-invitation { background:#111312; color:#fff; }
+.invitation-inner { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:22px 36px; padding-block:32px; }
+.invitation-inner h2 { font-size:var(--type-card-title); line-height:1.2; margin:0; color:#fff; }
+.invitation-inner p { margin:6px 0 0; color:#d8dcd4; }
+.footer-actions { display:flex; flex-wrap:wrap; gap:12px; }
+.footer-actions .button-secondary { color:#fff; border-color:#c4c8ca; background:transparent; }
+.footer-actions .button-secondary:hover { background:#303437; }
 .footer-layout { display:grid; grid-template-columns:minmax(200px, .85fr) 2.75fr; align-items:start; gap:clamp(24px,5vw,72px); padding-block:clamp(36px,5vw,68px); }
 .brand-panel { display:grid; gap:32px; align-content:space-between; padding:clamp(22px,2.5vw,36px); color:#fff; background:#151718; border-top:4px solid var(--brand-red); }
 .brand-panel img { width:min(100%,174px); height:auto; }
