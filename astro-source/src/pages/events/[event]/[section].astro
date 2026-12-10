@@ -237,7 +237,27 @@ const pastFaqs = [
 
   .featured-investors-section { padding-top: 48px; background: radial-gradient(ellipse at 50% 100%, #d700260a, transparent 72%), #f5f7fa; }
   .recent-investor-heading { color: #19232c; }
-  .featured-investors-section > .container { max-width: 1440px; }
+  .featured-investors-section > .container { max-width: 1920px; padding-inline:clamp(18px,2vw,40px); }
+  .featured-investors-section :global(.person-cards-list) {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));
+    gap:clamp(12px,1vw,20px);
+  }
+  @media(min-width:1500px) {
+    .featured-investors-section :global(.person-cards-list) { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  }
+  .featured-investors-section :global(.person-profile-featured) {
+    grid-template-columns:minmax(0,.82fr) minmax(0,1fr);
+    min-height:clamp(200px,14vw,245px);
+    gap:clamp(12px,1vw,18px);
+    padding:22px clamp(14px,1vw,20px);
+  }
+  .featured-investors-section :global(.person-profile-featured .person-portrait) { width:min(100%,148px); }
+  .featured-investors-section :global(.person-profile-featured .person-card-content > :is(h2,h3)) { font-size:clamp(1.2rem,1.3vw,1.5rem); }
+  .featured-investors-section :global(.person-featured-firm) { font-size:1rem; }
+  .featured-investors-section :global(.person-featured-footer .person-logo-wrap) { width:min(100%,144px); height:46px; }
+  .featured-investors-section :global(.person-featured-footer img[src$="/logo-sixty-degree-capital.png"]) { width:180px; height:180px; }
+
   .historical-directory .person-card img { width: min(100%, 220px); height: auto; aspect-ratio: 1; object-fit: contain; background: transparent; filter: none; }
   .historical-directory .person-card .text-link { margin-top: .8rem; font-size: var(--type-label); }
   .historical-directory .person-card p + p { margin-top: .25rem; }
