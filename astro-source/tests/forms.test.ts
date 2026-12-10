@@ -40,10 +40,51 @@ test('updates require explicit subscription permission and reject past-event sub
   assert.equal(valid.value?.marketingPermission, false);
 });
 
+test('split contact details derive the receiver name and preserve independent optional preferences', () => {
+  for (const marketingPermission of [false, true]) {
+    for (const presentationInterest of [false, true]) {
+      const result = validateLead(payload({ name: undefined, firstName: '  Test  ', lastName: '  Founder  ', companyUrl: 'https://company.example.test/about', industry: 'Life Sciences/BioTech', marketingPermission, presentationInterest }));
+      assert.deepEqual(result.errors, {});
+      assert.equal(result.value?.name, 'Test Founder');
+      assert.equal(result.value?.firstName, 'Test');
+      assert.equal(result.value?.lastName, 'Founder');
+      assert.equal(result.value?.companyUrl, 'https://company.example.test/about');
+      assert.equal(result.value?.industry, 'Life Sciences/BioTech');
+      assert.equal(result.value?.marketingPermission, marketingPermission);
+      assert.equal(result.value?.presentationInterest, presentationInterest);
+      assert.equal(result.value?.subscriptionPermission, false);
+    }
+  }
+  const optional = validateLead(payload({ name: undefined, firstName: 'Test', lastName: 'Founder', companyUrl: 'http://company.example.test', organization: '', industry: '' }));
+  assert.ok(optional.value);
+  assert.equal(optional.value.presentationInterest, false);
+});
+
+test('split contact validation rejects incomplete names, unsafe company URLs and unsupported industries', () => {
+  const input = payload({ name: undefined, firstName: 'Test', lastName: 'Founder', companyUrl: 'https://company.example.test', industry: 'AI' });
+  const invalid: [Record<string, unknown>, string][] = [
+    [{ firstName: '' }, 'firstName'], [{ lastName: undefined }, 'lastName'], [{ firstName: 42 }, 'firstName'],
+    [{ lastName: 'x'.repeat(61) }, 'lastName'], [{ companyUrl: '' }, 'companyUrl'], [{ companyUrl: [] }, 'companyUrl'],
+    [{ companyUrl: 'javascript:alert(1)' }, 'companyUrl'], [{ companyUrl: 'ftp://company.example.test' }, 'companyUrl'],
+    [{ companyUrl: 'https://login:password@company.example.test' }, 'companyUrl'], [{ companyUrl: 'https://company.example.test/a b' }, 'companyUrl'],
+    [{ industry: 'Unlisted sector' }, 'industry'], [{ industry: ['AI'] }, 'industry'], [{ presentationInterest: 'yes' }, 'presentationInterest'],
+  ];
+  for (const [changes, field] of invalid) {
+    const result = validateLead({ ...input, ...changes });
+    assert.equal(result.value, undefined);
+    assert.ok(result.errors[field], field);
+  }
+  const legacy = validateLead(payload());
+  assert.ok(legacy.value);
+  assert.equal(Object.hasOwn(legacy.value, 'firstName'), false);
+  assert.equal(Object.hasOwn(legacy.value, 'companyUrl'), false);
+  assert.equal(Object.hasOwn(legacy.value, 'presentationInterest'), false);
+});
+
 test('valid local submission is privately persisted and explicitly not sent', async t => {
   const options = setup(t);
   assert.equal(existsSync(options.storePath), false);
-  const response = await handleLeadRequest(request(payload()), options);
+  const response = await handleLeadRequest(request(payload({ name: undefined, firstName: 'Test', lastName: 'Founder', companyUrl: 'https://company.example.test', industry: 'Medtech', presentationInterest: true })), options);
   assert.equal(response.status, 201);
   assert.equal(response.headers.get('cache-control'), 'no-store');
   const result = await response.json();
@@ -53,6 +94,14 @@ test('valid local submission is privately persisted and explicitly not sent', as
   const rows = stored(options.storePath);
   assert.equal(rows.length, 1);
   assert.equal(rows[0]?.status, 'local');
+  const entry = JSON.parse(String(rows[0]?.payload_json));
+  assert.equal(entry.firstName, 'Test');
+  assert.equal(entry.lastName, 'Founder');
+  assert.equal(entry.name, 'Test Founder');
+  assert.equal(entry.companyUrl, 'https://company.example.test');
+  assert.equal(entry.industry, 'Medtech');
+  assert.equal(entry.presentationInterest, true);
+  assert.equal(entry.marketingPermission, false);
   assert.equal(statSync(options.storePath).mode & 0o777, 0o600);
 });
 

@@ -1,5 +1,6 @@
 ---
-import type { LeadKind } from '../lib/leads';
+import { CONTACT_INDUSTRIES, type LeadKind } from '../lib/leads';
+import RecaptchaPreview from './RecaptchaPreview.astro';
 
 interface Props {
   kind: LeadKind;
@@ -45,6 +46,7 @@ const messageLabel = kind === 'sponsor' ? 'Who do you want to reach, and what ar
     <input type="hidden" name="requestId" value={crypto.randomUUID()} />
     <input type="hidden" name="sourcePath" value={Astro.url.pathname} />
     {singleIntent && <input type="hidden" name="intent" value={singleIntent} />}
+    {compactContact && <input type="hidden" name="intent" value="general" />}
     {(kind === 'newsletter' || compactContact) && <input type="hidden" name="event" value="general" />}
     <div class="form-honeypot" aria-hidden="true">
       <label for={`${id}-website`}>Leave this field empty</label>
@@ -54,20 +56,44 @@ const messageLabel = kind === 'sponsor' ? 'Who do you want to reach, and what ar
     <fieldset class="lead-fieldset">
       <legend class="form-sr-only">Your {subscription ? 'update preferences' : 'enquiry details'}</legend>
       <div class="lead-fields">
-        <div class="lead-field">
-          <label for={`${id}-name`}>{compactContact ? 'Full name' : 'Name'} {!subscription ? <span aria-hidden="true">*</span> : <span class="field-optional">(optional)</span>}</label>
+        {compactContact ? <>
+          <div class="lead-field contact-name-field">
+            <label for={`${id}-firstName`}>First name <span aria-hidden="true">*</span></label>
+            <input id={`${id}-firstName`} name="firstName" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60" required aria-describedby={`${id}-firstName-error`} />
+            <span id={`${id}-firstName-error`} class="field-error" data-field-error="firstName"></span>
+          </div>
+          <div class="lead-field contact-name-field">
+            <label for={`${id}-lastName`}>Last name <span aria-hidden="true">*</span></label>
+            <input id={`${id}-lastName`} name="lastName" type="text" autocomplete="family-name" autocapitalize="words" maxlength="60" required aria-describedby={`${id}-lastName-error`} />
+            <span id={`${id}-lastName-error`} class="field-error" data-field-error="lastName"></span>
+          </div>
+        </> : <div class="lead-field">
+          <label for={`${id}-name`}>Name {!subscription ? <span aria-hidden="true">*</span> : <span class="field-optional">(optional)</span>}</label>
           <input id={`${id}-name`} name="name" type="text" autocomplete="name" maxlength="120" required={!subscription} aria-describedby={`${id}-name-error`} />
           <span id={`${id}-name-error`} class="field-error" data-field-error="name"></span>
-        </div>
+        </div>}
         <div class="lead-field">
           <label for={`${id}-email`}>{subscription ? 'Email' : 'Email address'} <span aria-hidden="true">*</span></label>
           <input id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby={`${id}-email-error`} />
           <span id={`${id}-email-error`} class="field-error" data-field-error="email"></span>
         </div>
-        {!subscription && !compactContact && <div class="lead-field">
-          <label for={`${id}-organization`}>Company or organisation {kind === 'sponsor' ? <span aria-hidden="true">*</span> : <span class="field-optional">(optional)</span>}</label>
+        {compactContact && <div class="lead-field lead-field-wide">
+          <label for={`${id}-companyUrl`}>Company URL <span aria-hidden="true">*</span></label>
+          <input id={`${id}-companyUrl`} name="companyUrl" type="url" autocomplete="url" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="500" placeholder="https://yourcompany.com" required aria-describedby={`${id}-companyUrl-error`} />
+          <span id={`${id}-companyUrl-error`} class="field-error" data-field-error="companyUrl"></span>
+        </div>}
+        {!subscription && <div class="lead-field">
+          <label for={`${id}-organization`}>{compactContact ? 'Company name' : 'Company or organisation'} {kind === 'sponsor' ? <span aria-hidden="true">*</span> : <span class="field-optional">(optional)</span>}</label>
           <input id={`${id}-organization`} name="organization" type="text" autocomplete="organization" maxlength="160" required={kind === 'sponsor'} aria-describedby={`${id}-organization-error`} />
           <span id={`${id}-organization-error`} class="field-error" data-field-error="organization"></span>
+        </div>}
+        {compactContact && <div class="lead-field lead-field-wide">
+          <label for={`${id}-industry`}>Industry <span class="field-optional">(optional)</span></label>
+          <select id={`${id}-industry`} name="industry" aria-describedby={`${id}-industry-error`}>
+            <option value="">Please select</option>
+            {CONTACT_INDUSTRIES.map(industry => <option value={industry}>{industry}</option>)}
+          </select>
+          <span id={`${id}-industry-error`} class="field-error" data-field-error="industry"></span>
         </div>}
         {kind !== 'newsletter' && !compactContact && <div class="lead-field">
           <label for={`${id}-event`}>Event <span aria-hidden="true">*</span></label>
@@ -76,7 +102,7 @@ const messageLabel = kind === 'sponsor' ? 'Who do you want to reach, and what ar
           </select>
           <span id={`${id}-event-error`} class="field-error" data-field-error="event"></span>
         </div>}
-        {!singleIntent && <div class="lead-field lead-field-wide">
+        {!singleIntent && !compactContact && <div class="lead-field lead-field-wide">
           <label for={`${id}-intent`}>{compactContact ? 'I’m contacting you about' : kind === 'updates' ? 'Which updates would you like?' : 'Reason for your enquiry'} <span aria-hidden="true">*</span></label>
           <select id={`${id}-intent`} name="intent" required aria-describedby={`${id}-intent-error`}>
             {intentOptions.map(option => <option value={option.value} selected={option.value === intentValue}>{option.label}</option>)}
@@ -93,7 +119,7 @@ const messageLabel = kind === 'sponsor' ? 'Who do you want to reach, and what ar
         </div>}
         {!subscription && <div class="lead-field lead-field-wide">
           <label for={`${id}-message`}>{compactContact ? 'Message' : messageLabel} <span aria-hidden="true">*</span></label>
-          <textarea id={`${id}-message`} name="message" rows="5" required minlength="10" maxlength="3000" aria-describedby={`${id}-message-hint ${id}-message-error`}></textarea>
+          <textarea id={`${id}-message`} name="message" rows={compactContact ? 4 : 5} required minlength="10" maxlength="3000" aria-describedby={`${id}-message-hint ${id}-message-error`}></textarea>
           <small id={`${id}-message-hint`} class:list={{ 'form-sr-only': compactContact }}>Up to 3,000 characters. Please avoid confidential pitch material, payment details or sensitive personal information.</small>
           <span id={`${id}-message-error`} class="field-error" data-field-error="message"></span>
         </div>}
@@ -108,9 +134,22 @@ const messageLabel = kind === 'sponsor' ? 'Who do you want to reach, and what ar
         <label for={`${id}-marketingPermission`}>Also send me general youngStartup Ventures news and opportunities by email. <span class="field-optional">Optional; separate from this request.</span></label>
         <span id={`${id}-marketingPermission-error`} class="field-error" data-field-error="marketingPermission"></span>
       </div>}
+      {compactContact && <div class="contact-preferences">
+        <div class="lead-check">
+          <input id={`${id}-marketingPermission`} name="marketingPermission" type="checkbox" value="true" aria-describedby={`${id}-marketingPermission-error`} />
+          <label for={`${id}-marketingPermission`}>Receive email updates on upcoming Summits and VC News</label>
+          <span id={`${id}-marketingPermission-error`} class="field-error" data-field-error="marketingPermission"></span>
+        </div>
+        <div class="lead-check">
+          <input id={`${id}-presentationInterest`} name="presentationInterest" type="checkbox" value="true" aria-describedby={`${id}-presentationInterest-error`} />
+          <label for={`${id}-presentationInterest`}>Please send me information about presenting at the next Summit</label>
+          <span id={`${id}-presentationInterest-error`} class="field-error" data-field-error="presentationInterest"></span>
+        </div>
+      </div>}
       {compactContact
         ? <p class="lead-privacy">Please read our <a href="/privacy/">privacy notice</a>.</p>
         : <p class="lead-privacy">Your details are used to handle this request and the email preferences you choose. Read the <a href="/privacy/">privacy notice</a>. Submitting an enquiry does not purchase a pass or reserve a presentation place.</p>}
+      {compactContact && <div class="contact-recaptcha"><RecaptchaPreview /></div>}
       <button class="button lead-submit" type="submit" data-submit-label={submitLabel}>{submitLabel}{!compactContact && <>{' '}<span aria-hidden="true">↗</span></>}</button>
       {isLocal && compactContact && <p class="lead-mode" data-form-mode="local"><strong>Preview form.</strong> Submissions are saved on this preview’s server. They are not sent to youngStartup Ventures and do not create an email subscription. Use test details when trying the form.</p>}
       <noscript><p class="lead-privacy">Your receipt will open on a separate page after submission.</p></noscript>
@@ -164,16 +203,25 @@ const messageLabel = kind === 'sponsor' ? 'Who do you want to reach, and what ar
   @media (max-width: 620px) { .lead-fields { grid-template-columns: 1fr; } .lead-submit, .lead-again { width: 100%; } }
   .lead-panel-contact { padding: 0; border: 0; border-radius: 0; background: transparent; color: #f7f7f8; color-scheme: dark; }
   .lead-panel-contact h2 { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-  .lead-panel-contact .lead-fields { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .lead-panel-contact .lead-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .lead-panel-contact .lead-field:not(.contact-name-field) { grid-column: 1 / -1; }
   .lead-panel-contact .lead-field { gap: 8px; }
   .lead-panel-contact .lead-field label { color: #f7f7f8; font-size: 1.125rem; font-weight: 500; line-height: 1.4; }
+  .lead-panel-contact .field-optional { color: #d1d6df; font-size: 1rem; }
   .lead-panel-contact .lead-field input, .lead-panel-contact .lead-field select, .lead-panel-contact .lead-field textarea { min-height: 52px; padding: 11px 14px; border: 2px solid #d54450; background-color: rgb(7 12 21 / .45); color: #fff; font-size: 1.125rem; line-height: 1.5; }
   .lead-panel-contact .lead-field select { color-scheme: dark; appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23f7f7f8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; background-size: 16px; }
   .lead-panel-contact .lead-field select option { background: #111723; color: #fff; }
+  .lead-panel-contact .lead-field input::placeholder { color: #bac4d4; opacity: 1; }
   .lead-panel-contact .lead-field textarea { min-height: 144px; }
   .lead-panel-contact .lead-field input:focus-visible, .lead-panel-contact .lead-field select:focus-visible, .lead-panel-contact .lead-field textarea:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-color: #f16c77; }
   .lead-panel-contact .lead-field [aria-invalid='true'] { border-color: #ffb5bc; }
   .lead-panel-contact .field-error { color: #ffc6cc; }
+  .lead-panel-contact .contact-preferences { margin-top: 28px; }
+  .lead-panel-contact .lead-check { grid-template-columns: 24px minmax(0, 1fr); gap: 8px 14px; margin-top: 18px; }
+  .lead-panel-contact .lead-check label { color: #f7f7f8; font-size: 1.125rem; line-height: 1.6; }
+  .lead-panel-contact .lead-check input { width: 24px; height: 24px; accent-color: var(--brand-red); }
+  .lead-panel-contact .lead-check input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .lead-panel-contact .contact-recaptcha { display: flex; justify-content: center; margin: 24px 0; }
   .lead-panel-contact .lead-privacy { margin: 22px 0; color: #d1d6df; font-size: 1rem; line-height: 1.5; text-align: center; }
   .lead-panel-contact a { color: #fff; }
   .lead-panel-contact .lead-submit { display: flex; justify-content: center; width: fit-content; max-width: 100%; min-width: 176px; min-height: 52px; margin: 0 auto; padding: 12px 24px; border: 1px solid var(--brand-red); border-radius: 3px; background: var(--brand-red); color: #fff; font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
@@ -185,6 +233,8 @@ const messageLabel = kind === 'sponsor' ? 'Who do you want to reach, and what ar
   .lead-panel-contact .form-error-summary { border-color: #ed8b97; background: #321b25; color: #fff; }
   .lead-panel-contact .form-status:focus, .lead-panel-contact .form-error-summary:focus { outline: 2px solid #fff; outline-offset: 3px; }
   .lead-panel-contact .lead-again { border-color: #c2cad8; background: #111c2c; color: #fff; }
+  @container lead-form (max-width: 26rem) { .lead-panel-contact .lead-fields { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 620px) { .lead-panel-contact .lead-fields { grid-template-columns: minmax(0, 1fr); } }
   @media (forced-colors: active) {
     .lead-panel-contact, .lead-panel-contact .lead-field label, .lead-panel-contact .lead-privacy, .lead-panel-contact .lead-mode { color: CanvasText; }
     .lead-panel-contact .lead-field input, .lead-panel-contact .lead-field select, .lead-panel-contact .lead-field textarea { border-color: ButtonText; background: Canvas; color: CanvasText; }

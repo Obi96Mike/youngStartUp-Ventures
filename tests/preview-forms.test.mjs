@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handlePreviewLead, validateLead } from '../preview/form-handler.mjs';
+import { validateLead as validateSourceLead } from '../astro-source/src/lib/leads.ts';
 
 const origin='https://ysv-preview.example';
 function payload(kind='contact',overrides={}) {
@@ -22,6 +23,43 @@ test('all five form kinds pass with an explicit no-storage/no-delivery test resp
     assert.equal(result.delivered,false);
     assert.match(result.receipt,/^PREVIEW-[0-9a-f-]+$/);
     assert.equal(response.headers.get('cache-control'),'no-store');
+  }
+});
+
+test('expanded contact details validate without sending or storing and preserve separate preferences',async()=>{
+  const input=payload('contact',{name:undefined,firstName:' Test ',lastName:' Founder ',companyUrl:'https://company.example.invalid',organization:'Example Test Company',industry:'Digital Health',presentationInterest:true,marketingPermission:false});
+  const parsed=validateLead(input);
+  assert.deepEqual(parsed,validateSourceLead(input));
+  assert.equal(parsed.value.name,'Test Founder');
+  assert.equal(parsed.value.firstName,'Test');
+  assert.equal(parsed.value.lastName,'Founder');
+  assert.equal(parsed.value.companyUrl,input.companyUrl);
+  assert.equal(parsed.value.industry,'Digital Health');
+  assert.equal(parsed.value.presentationInterest,true);
+  assert.equal(parsed.value.marketingPermission,false);
+  assert.equal(parsed.value.subscriptionPermission,false);
+  const response=await handlePreviewLead(request(input));
+  assert.equal(response.status,200);
+  const result=await response.json();
+  assert.equal(result.stored,false);
+  assert.equal(result.delivered,false);
+  assert.equal(result.message,'Preview test passed. Nothing was saved or sent to YSV.');
+});
+
+test('preview and source agree on all contact industry choices and invalid new fields',()=>{
+  const input=payload('contact',{name:undefined,firstName:'Test',lastName:'Founder',companyUrl:'https://company.example.invalid'});
+  for (const industry of ['', 'AI','Cleantech','Digital Health','Fintech','Life Sciences/BioTech','Medtech','Tech']) {
+    const candidate={...input,industry};
+    const parsed=validateLead(candidate);
+    assert.ok(parsed.value);
+    assert.deepEqual(parsed,validateSourceLead(candidate));
+  }
+  for (const changes of [{firstName:''},{lastName:''},{firstName:[]},{companyUrl:''},{companyUrl:'javascript:alert(1)'},{companyUrl:'https://user:password@company.example.invalid'},{industry:'unsupported'},{industry:42},{presentationInterest:'yes'}]) {
+    const candidate={...input,...changes};
+    const parsed=validateLead(candidate);
+    assert.equal(parsed.value,undefined);
+    assert.ok(Object.keys(parsed.errors).length);
+    assert.deepEqual(parsed,validateSourceLead(candidate));
   }
 });
 

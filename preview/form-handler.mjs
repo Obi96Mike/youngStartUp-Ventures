@@ -1,8 +1,8 @@
 // Preview-only validation derived from the YSV Astro project src/lib/leads.ts.
 // No persistence, delivery, subscription activation or external requests occur here.
 export const FORM_KINDS = ['contact', 'sponsor', 'investor', 'updates', 'newsletter']         ;
-                                                   
-                                           
+
+
 export const EVENT_IDS = ['general', 'vsw27', 'nyvs26']         ;
 export const INTENTS                                      = {
   contact: ['general', 'startup-attendance', 'presentation', 'investor-participation', 'sponsorship', 'media', 'accessibility', 'venture-nurturing'],
@@ -12,31 +12,37 @@ export const INTENTS                                      = {
   newsletter: ['newsletter'],
 };
 export const INVESTOR_TYPES = ['venture-capital', 'corporate-venture', 'angel', 'family-office', 'private-equity', 'other-investor']         ;
+export const CONTACT_INDUSTRIES = ['AI', 'Cleantech', 'Digital Health', 'Fintech', 'Life Sciences/BioTech', 'Medtech', 'Tech']         ;
 
-                              
-                 
-               
-                
-                       
-                
-                 
-                  
-                       
-                               
-                                  
-                     
-                    
- 
 
-                             
-              
-               
-                  
-                                       
-                   
-                  
-                      
- 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const MAX_BYTES = 16_384;
@@ -70,10 +76,27 @@ export function validateLead(input         )                                    
   const kind = FORM_KINDS.includes(kindValue            ) ? kindValue             : 'contact';
   if (!FORM_KINDS.includes(kindValue            )) errors.kind = 'Choose a supported enquiry type.';
   const subscription = kind === 'updates' || kind === 'newsletter';
-  const name = read('name', 120, !subscription);
+  // Other enquiry forms still send a single name. Contact's split-name fields
+  // supply both the separate values and the combined name used by receivers.
+  const splitContact = kind === 'contact' && (Object.hasOwn(raw, 'firstName') || Object.hasOwn(raw, 'lastName'));
+  const firstName = read('firstName', 60, splitContact);
+  const lastName = read('lastName', 60, splitContact);
+  const legacyName = read('name', 120, !subscription && !splitContact);
+  const name = splitContact ? `${firstName} ${lastName}`.trim() : legacyName;
   const email = read('email', 254, true).toLowerCase();
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(email)) errors.email = 'Enter a valid email address, such as name@company.com.';
   const organization = read('organization', 160, kind === 'sponsor');
+  const companyUrl = read('companyUrl', 500, splitContact);
+  if (companyUrl) {
+    try {
+      const url = new URL(companyUrl);
+      if (!/^https?:\/\//iu.test(companyUrl) || /\s/u.test(companyUrl) || !['http:', 'https:'].includes(url.protocol) || !url.hostname || url.username || url.password) throw new Error('Invalid company URL');
+    } catch {
+      errors.companyUrl = 'Enter a full company URL beginning with https:// or http://, without login details.';
+    }
+  }
+  const industry = read('industry', 40);
+  if (industry && !CONTACT_INDUSTRIES.includes(industry                                       )) errors.industry = 'Choose an industry from the available options.';
   const event = read('event', 40, true);
   if (!EVENT_IDS.includes(event                              )) errors.event = 'Choose an event from the available options.';
   let intent = read('intent', 50, true);
@@ -86,6 +109,7 @@ export function validateLead(input         )                                    
   if (kind === 'investor' && !INVESTOR_TYPES.includes(investorType                                   )) errors.investorType = 'Choose the investor type that best describes you.';
   const marketingPermission = bool('marketingPermission');
   const subscriptionPermission = bool('subscriptionPermission');
+  const presentationInterest = bool('presentationInterest');
   if (subscription && !subscriptionPermission) errors.subscriptionPermission = 'Confirm that you want to receive these email updates.';
   const sourcePath = read('sourcePath', 200) || '/';
   if (!/^\/(?!\/)[a-zA-Z0-9/_-]*$/u.test(sourcePath)) errors.form = 'The form context is not valid. Reload this page and try again.';
@@ -93,8 +117,9 @@ export function validateLead(input         )                                    
   if (!UUID.test(requestId)) errors.form = 'The submission reference is missing. Reload the form and try again.';
   if (read('website', 200)) errors.form = 'We could not accept this submission. Please use the visible form fields.';
   if (Object.keys(errors).length) return { errors };
-  return { value: { kind, name, email, organization, event, intent, message, investorType, marketingPermission, subscriptionPermission, sourcePath, requestId }, errors };
+  return { value: { kind, name, email, organization, event, intent, message, investorType, marketingPermission, subscriptionPermission, sourcePath, requestId, ...(splitContact ? { firstName, lastName, companyUrl, industry, presentationInterest } : {}) }, errors };
 }
+
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/gu, character => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[character]);
