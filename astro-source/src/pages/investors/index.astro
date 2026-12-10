@@ -6,7 +6,7 @@ import SpeakerApplication from '../../components/SpeakerApplication.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import { conferenceGalleryPhotos } from '../../data/conference-gallery';
 import audiences from '../../data/investor-audiences.json';
-import { getApplicationAction, getFeaturedSummit, getTicketAction } from '../../data/site';
+import { getFeaturedSummit, getTicketAction } from '../../data/site';
 
 function photo(id: string) {
   const image = conferenceGalleryPhotos.find(item => item.id === id);
@@ -16,7 +16,6 @@ function photo(id: string) {
 const audienceProfiles = audiences.map(audience => ({ ...audience, photo: photo(audience.photoId) }));
 const heroPhoto = photo('nyvs26-0537');
 const speakingPhoto = photo('panel-discussion');
-const application = getApplicationAction();
 const { href: ticketHref } = getTicketAction();
 ---
 <BaseLayout title="Investor Participation | youngStartup Ventures" description="Meet founders and investors at the Venture Summits, hear from leading speakers and apply to join a panel." hideBreadcrumbs wideHomepage>
@@ -64,7 +63,7 @@ const { href: ticketHref } = getTicketAction();
   </section>
 
   <Testimonials placement="investors" limit={8} carousel continuousMotion visibleCards={4} requireMedia id="investor-testimonials" title="What Our Investors Say" intro="" />
-  <SpeakerApplication applicationHref={application.href} eventId={getFeaturedSummit()?.id || 'general'} />
+  <SpeakerApplication eventId={getFeaturedSummit()?.id || 'general'} />
   <HomeNewsletter id="investor-newsletter" fixedAudience="Investor" />
 </BaseLayout>
 

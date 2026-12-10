@@ -2,10 +2,9 @@
 import { SPEAKER_CATEGORIES } from '../lib/leads';
 
 interface Props {
-  applicationHref: string;
   eventId?: string;
 }
-const { applicationHref, eventId = 'general' } = Astro.props;
+const { eventId = 'general' } = Astro.props;
 const id = 'speaker-application';
 const isLocal = process.env.YSV_FORM_MODE !== 'webhook';
 const fields = [
@@ -23,7 +22,7 @@ const fields = [
     <div class="speaker-intro">
       <h2 id={`${id}-heading`}>Apply to <span>Speak</span></h2>
       <p>Fill out the form below if you’re interested in speaking or hosting a workshop at one of our Venture Summits.</p>
-      <p class="speaker-founder-note">Startup CEOs and founders should <a href={applicationHref}>apply to present their company</a>.</p>
+      <p class="speaker-founder-note">Please note that startup CEOs and Founders should apply to participate in the Summit <a href="/startups/" aria-label="here — startup participation">here</a>.</p>
     </div>
 
     <form class="speaker-form" action="/api/leads/" method="post" data-lead-form data-kind="speaker" aria-labelledby={`${id}-heading`}>
