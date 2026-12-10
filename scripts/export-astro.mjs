@@ -4,11 +4,11 @@ import { IncomingMessage, ServerResponse, Server } from 'node:http';
 import { Duplex } from 'node:stream';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
-import { resolve, join, extname, relative, isAbsolute } from 'node:path';
+import { resolve, join, extname, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const target = resolve(fileURLToPath(new URL('../preview/', import.meta.url)));
 const input = process.argv[2];
-if (!input || !isAbsolute(input)) throw new Error('Pass an absolute path to the built Astro project.');
+if (!input) throw new Error('Pass the path to the built Astro project.');
 const root = resolve(input);
 const entry = join(root, 'dist/server/entry.mjs');
 if (!existsSync(entry)) throw new Error('Build the Astro project first.');
@@ -180,7 +180,7 @@ try {
 // A build-time form copy must not retain local-storage or real-delivery claims.
 const stale = ['Submissions are saved on this preview’s server','A valid submission is saved to a private database','Local test records remain until','The preview explains when a request is only saved locally','Form submissions are saved on the server'];
 for (const [path,page] of Object.entries(pages)) for (const phrase of stale) if (page.body.includes(phrase)) throw new Error(`${path}: stale preview wording: ${phrase}`);
-if ((modifications[substitutions[0][0]] ?? 0) !== 9) throw new Error('Expected to adapt 9 rendered form notices.');
+if ((modifications[substitutions[0][0]] ?? 0) !== 8) throw new Error('Expected to adapt 8 rendered form notices.');
 // Check every executable inline script's hash after copy adaptation.
 let inlineScripts = 0;
 for (const [path,page] of Object.entries(pages)) {

@@ -72,7 +72,6 @@ document.querySelectorAll<HTMLElement>('[data-registration]').forEach(root => {
   if (!dialog || typeof dialog.showModal !== 'function') return;
   root.querySelectorAll<HTMLAnchorElement>('[data-registration-select]').forEach(link => {
     link.addEventListener('click', event => {
-      if (link.target.toLowerCase() === '_blank') return;
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       const card = root.querySelector<HTMLElement>(`[data-registration-card="${link.dataset.registrationAudience}-${link.dataset.registrationSelect}"]`);
       if (!card) return;

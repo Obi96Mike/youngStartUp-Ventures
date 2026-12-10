@@ -45,6 +45,9 @@ try {
     assert.match(html,/<title>[^<]+<\/title>/i,`${path}: missing title`);
     assert.match(html,/<meta[^>]+name="robots"[^>]+noindex/i,`${path}: missing preview robots meta`);
     assert.match(html,/<link[^>]+rel="canonical"/i,`${path}: missing canonical`);
+    for (const [tag] of html.matchAll(/<(?:a|area|base)\b[^>]*>/gi)) {
+      assert.doesNotMatch(tag, /\starget\s*=\s*["'](?!_self["'])[^"']+["']/i, path + ': link opens another browsing context');
+    }
     if (path==='/signup/') {
       assert.match(html,/data-signup-preview/);
       assert.doesNotMatch(html,/<form\b[^>]*data-lead-form/i);
@@ -64,6 +67,8 @@ try {
           assert.doesNotMatch(html,/Preview form\./,`${path}: removed preview heading returned`);
           assert.doesNotMatch(html,/This preview checks your entries without sending them to YSV\./,`${path}: removed short preview note returned`);
         }
+      } else if (path === '/investors/') {
+        assert.match(html,/This preview checks your entries without sending them to YSV/);
       } else assert.ok(disclosure.test(html),`${path}: test-only explanation missing`);
       assert.ok(!html.includes('Submissions are saved on this preview’s server.'),`${path}: obsolete storage claim`);
       counts.forms+=formCount;

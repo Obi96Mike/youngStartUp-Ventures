@@ -1,0 +1,70 @@
+/* Scoped to the new investor page content. Preserve the existing global header/footer. */
+.ysv-investor {--ink:#151515;--red:#c92530;--red-dark:#a91924;--blue:#e4f1fa;--white:#fff;--muted:#d0d0d0; color:var(--ink);font-family:inherit;line-height:1.5;}
+.ysv-investor *, .ysv-investor *::before,.ysv-investor *::after {box-sizing:border-box;}
+.ysv-investor h1,.ysv-investor h2,.ysv-investor h3,.ysv-investor p {margin:0;}
+.ysv-investor h1,.ysv-investor h2,.ysv-investor h3 {line-height:1.08;letter-spacing:-.035em;font-weight:700;}
+.ysv-investor h1 {font-size:clamp(2.7rem,6.3vw,5.9rem);max-width:1080px;margin-inline:auto;}
+.ysv-investor h2 {font-size:clamp(2rem,3.8vw,3.65rem);}
+.ysv-investor h3 {font-size:clamp(1.55rem,2.4vw,2.25rem);}
+.ysv-investor p {font-size:clamp(1rem,1.35vw,1.22rem);line-height:1.55;}
+.ysv-investor a {color:inherit;}
+.ysv-investor button,.ysv-investor input,.ysv-investor textarea,.ysv-investor select {font:inherit;}
+.ysv-investor :focus-visible {outline:3px solid #bc1830;outline-offset:5px;}
+.ysv-investor .yi-wrap {width:min(1320px,calc(100% - 2 * clamp(20px,5vw,84px)));margin-inline:auto;}
+.ysv-investor .yi-section {padding-block:clamp(56px,7vw,112px);}
+.ysv-investor .yi-dark {color:#fff;background:radial-gradient(ellipse at 12% 115%,#411319 0,transparent 48%),#131313;}
+.ysv-investor .yi-blue {background:var(--blue);color:var(--ink);}
+.ysv-investor .yi-white {background:white;color:var(--ink);}
+.ysv-investor .yi-button {background:var(--red);color:white;border:0;display:inline-flex;justify-content:center;align-items:center;gap:.7rem;font-weight:650;text-decoration:none;padding:15px 26px;min-height:52px;border-radius:2px;cursor:pointer;transition:background .2s ease;}
+.ysv-investor .yi-button:hover {background:var(--red-dark);}
+.ysv-investor .yi-button:focus-visible {outline:3px solid #ffd07b;outline-offset:4px;}
+.ysv-investor .yi-hero {text-align:center;padding:clamp(80px,11vw,172px) 0;}
+.ysv-investor .yi-hero p {max-width:760px;margin:24px auto 30px;color:#e0e0e0;font-size:clamp(1.1rem,1.8vw,1.55rem);}
+.ysv-investor .yi-video-heading {text-align:center;max-width:950px;margin:0 auto 40px;}
+.ysv-investor .yi-video-heading p {margin:18px auto 0;max-width:830px;}
+.ysv-investor .yi-video {position:relative;aspect-ratio:16/9;overflow:hidden;background:#0b0b0b;}
+.ysv-investor .yi-video img,.ysv-investor .yi-video iframe,.ysv-investor .yi-video button {width:100%;height:100%;display:block;}
+.ysv-investor .yi-video iframe {border:0;position:absolute;inset:0;}
+.ysv-investor .yi-video button {border:0;position:relative;background:#171717;padding:0;cursor:pointer;color:#fff;text-align:center;}
+.ysv-investor .yi-video button:focus-visible {outline-offset:-6px;outline-color:#ffda85;}
+.ysv-investor .yi-video img {object-fit:cover;}
+.ysv-investor .yi-video button::after {content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0005,transparent 80%);pointer-events:none;}
+.ysv-investor .yi-play {position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);width:clamp(68px,8vw,104px);height:clamp(68px,8vw,104px);display:grid;place-items:center;background:var(--red);border-radius:50%;box-shadow:0 3px 22px #0005;}
+.ysv-investor .yi-play svg {width:36%;height:36%;margin-left:5%;fill:currentColor;}
+.ysv-investor .yi-audience h2 {text-align:center;margin-bottom:44px;}
+.ysv-investor .yi-audience-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px;}
+.ysv-investor .yi-audience-card {min-width:0;}
+.ysv-investor .yi-audience-image {width:100%;aspect-ratio:16/9;object-fit:cover;display:block;}
+.ysv-investor .yi-audience-copy {padding:24px 4px 0;}
+.ysv-investor .yi-audience-copy ul {padding:0;list-style:none;margin:18px 0 0;}
+.ysv-investor .yi-audience-copy li {font-size:1.08rem;display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #dedede;}
+.ysv-investor .yi-audience-copy li::before {content:'✓';color:var(--red-dark);font-weight:700;flex:none;}
+.ysv-investor .yi-speak-grid {display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,84px);align-items:center;}
+.ysv-investor .yi-speak-grid img {width:100%;aspect-ratio:4/3;object-fit:cover;display:block;}
+.ysv-investor .yi-speak-grid p {margin:20px 0 26px;max-width:560px;}
+.ysv-investor .yi-testimonial-header {display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:32px;}
+.ysv-investor .yi-pause {border:1px solid #68737a;background:transparent;color:var(--ink);padding:10px 14px;white-space:nowrap;font-size:.9rem;min-height:44px;cursor:pointer;}
+.ysv-investor .yi-carousel {overflow:auto;scrollbar-width:thin;overscroll-behavior-inline:contain;}
+.ysv-investor .yi-track {display:flex;gap:20px;width:max-content;padding-bottom:12px;}
+.ysv-investor .yi-testimonial {background:white;display:flex;flex-direction:column;justify-content:space-between;gap:24px;width:clamp(270px,34vw,420px);padding:28px;min-height:220px;border-top:3px solid var(--red);}
+.ysv-investor .yi-testimonial blockquote {margin:0;font-size:1.22rem;line-height:1.5;}
+.ysv-investor .yi-person {display:flex;align-items:center;gap:13px;}
+.ysv-investor .yi-person img {width:62px;height:62px;object-fit:cover;flex:none;}
+.ysv-investor .yi-person span {display:block;}
+.ysv-investor .yi-person .yi-firm {font-size:.92rem;color:#60666d;margin-top:2px;}
+.ysv-investor .yi-form-panel {max-width:830px;margin:auto;}
+.ysv-investor .yi-form-intro {text-align:center;margin-bottom:34px;}
+.ysv-investor .yi-form-intro p {margin:14px auto 0;max-width:650px;color:#e1e1e1;}
+.ysv-investor .yi-form-intro a {text-underline-offset:3px;}
+.ysv-investor .yi-form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
+.ysv-investor .yi-field {display:flex;flex-direction:column;gap:8px;min-width:0;}
+.ysv-investor .yi-full {grid-column:1/-1;}
+.ysv-investor .yi-field label {font-weight:600;font-size:1rem;}
+.ysv-investor .yi-field input,.ysv-investor .yi-field select,.ysv-investor .yi-field textarea {width:100%;background:#fff;color:#171717;min-height:52px;border:1px solid #c6c6c6;border-radius:2px;padding:12px 14px;}
+.ysv-investor .yi-field textarea {min-height:124px;resize:vertical;}
+.ysv-investor .yi-field input:focus-visible,.ysv-investor .yi-field select:focus-visible,.ysv-investor .yi-field textarea:focus-visible {outline:3px solid #f5ce80;outline-offset:2px;}
+.ysv-investor .yi-form-status:empty {display:none;}
+.ysv-investor .yi-form-status {font-size:.95rem;color:#eee;}
+.ysv-investor #apply-to-speak {scroll-margin-top:100px;}
+@media(max-width:760px) {.ysv-investor .yi-wrap {width:calc(100% - 40px)}.ysv-investor .yi-audience-grid,.ysv-investor .yi-speak-grid,.ysv-investor .yi-form {grid-template-columns:1fr;}.ysv-investor .yi-testimonial-header {align-items:flex-start;flex-wrap:wrap;}.ysv-investor .yi-testimonial {width:min(82vw,340px);}.ysv-investor .yi-form-intro {text-align:left;}.ysv-investor .yi-speak-grid img {aspect-ratio:16/10;}.ysv-investor .yi-hero {padding:90px 0;}.ysv-investor .yi-section {padding-block:56px;}}
+@media(prefers-reduced-motion:reduce){.ysv-investor * {transition:none!important;scroll-behavior:auto!important;}}

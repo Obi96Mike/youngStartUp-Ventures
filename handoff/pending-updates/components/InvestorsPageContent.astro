@@ -1,0 +1,108 @@
+---
+import './investors.css';
+import audiences from './audiences.json';
+
+// Bind these props to the actual existing YSV data and routes before deployment.
+// The header, newsletter, footer and consent controls remain in the parent layout.
+interface Photo { src: string; alt: string; position?: string }
+interface Testimonial { name: string; firm: string; quote: string; portrait?: string }
+interface Props {
+  ticketHref: string;
+  startupsHref: string;
+  videoPoster: Photo;
+  audienceImages: Photo[];
+  speakingImage: Photo;
+  testimonials: Testimonial[];
+}
+const {ticketHref, startupsHref, videoPoster, audienceImages, speakingImage, testimonials} = Astro.props;
+if (!Astro.slots.has('speaker-form')) throw new Error('Preserve and pass the existing validated 11-field speaker form in the speaker-form slot.');
+if (audienceImages.length !== audiences.length) throw new Error('Select one authentic YSV photograph per audience.');
+---
+<main class="ysv-investor">
+  <section class="yi-dark yi-hero" aria-labelledby="investor-title">
+    <div class="yi-wrap">
+      <h1 id="investor-title">Where Investors Meet Innovation.</h1>
+      <p>Discover promising startups, connect with ambitious founders and build relationships with fellow investors.</p>
+      <a class="yi-button" href={ticketHref}>Get Your Ticket <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="yi-blue yi-section" aria-labelledby="video-title">
+    <div class="yi-wrap">
+      <div class="yi-video-heading">
+        <h2 id="video-title">Informative Content &amp; Top-Tier Speakers</h2>
+        <p>Hear from experienced venture capitalists, angel investors and corporate investors as they discuss emerging technologies, market trends and the future of innovation.</p>
+      </div>
+      <div class="yi-video">
+        <button type="button" data-video-id="RnGcaDW2o7w" aria-label="Play Venture Summit West 2026 highlights">
+          <img src={videoPoster.src} alt={videoPoster.alt} loading="lazy" decoding="async" style={{objectPosition:videoPoster.position || 'center'}} />
+          <span class="yi-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l15-8.5z"/></svg></span>
+        </button>
+        <noscript><a href="https://www.youtube.com/watch?v=RnGcaDW2o7w">Watch the highlights on YouTube</a></noscript>
+      </div>
+    </div>
+  </section>
+  <section class="yi-white yi-section yi-audience" aria-labelledby="audience-title">
+    <div class="yi-wrap">
+      <h2 id="audience-title">Who Is It For?</h2>
+      <div class="yi-audience-grid">
+        {audiences.map((audience,index) => (
+          <article class="yi-audience-card">
+            <img class="yi-audience-image" src={audienceImages[index].src} alt={audienceImages[index].alt} loading="lazy" decoding="async" style={{objectPosition:audienceImages[index].position || 'center'}} />
+            <div class="yi-audience-copy">
+              <h3>{audience.title}</h3>
+              <ul>{audience.benefits.map(benefit => <li>{benefit}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="yi-dark yi-section" aria-labelledby="speaking-title">
+    <div class="yi-wrap yi-speak-grid">
+      <img src={speakingImage.src} alt={speakingImage.alt} loading="lazy" decoding="async" style={{objectPosition:speakingImage.position || 'center'}} />
+      <div>
+        <h2 id="speaking-title">Apply to Speak</h2>
+        <p>Share your experience and perspectives with the founders, investors and industry leaders attending our Venture Summits. Apply to join a panel or host a workshop.</p>
+        <a class="yi-button" href="#apply-to-speak">Apply to Speak <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="yi-blue yi-section" aria-labelledby="investor-testimonials-title">
+    <div class="yi-wrap">
+      <div class="yi-testimonial-header">
+        <h2 id="investor-testimonials-title">What Our Investors Say</h2>
+        <button type="button" class="yi-pause" data-pause aria-pressed="false">Pause movement</button>
+      </div>
+      <div class="yi-carousel" data-carousel tabindex="0" role="region" aria-label="Investor testimonials; scroll to read more">
+        <div class="yi-track">
+          {testimonials.map(person => (
+            <article class="yi-testimonial">
+              <blockquote>“{person.quote}”</blockquote>
+              <div class="yi-person">
+                {person.portrait && <img src={person.portrait} alt="" loading="lazy" decoding="async" />}
+                <div><strong>{person.name}</strong><span class="yi-firm">{person.firm}</span></div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="apply-to-speak" class="yi-dark yi-section" aria-labelledby="apply-title">
+    <div class="yi-wrap">
+      <div class="yi-form-panel">
+        <div class="yi-form-intro">
+          <h2 id="apply-title">Apply to Speak</h2>
+          <p>Fill out the form below if you're interested in speaking or hosting a workshop.</p>
+          <p>Startup CEOs and founders should <a href={startupsHref}>apply to participate in the Summit here</a>.</p>
+        </div>
+        <slot name="speaker-form" />
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  import {initializeInvestorPage} from './investors.js';
+  initializeInvestorPage();
+  document.addEventListener('astro:page-load', () => initializeInvestorPage());
+</script>

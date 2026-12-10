@@ -1,0 +1,11 @@
+---
+// Use the existing Partnership Enquiry form section's exact ID. Add it to the section if missing.
+interface Props { formId: string }
+const {formId} = Astro.props;
+---
+<a class="partner-hero-cta" href={`#${formId}`}>Become a Partner <span aria-hidden="true">→</span></a>
+<style>
+  .partner-hero-cta { display:inline-flex; align-items:center; justify-content:center; gap:.7rem; margin-top:28px; padding:15px 26px; min-height:52px; background:#c92530; color:#fff; font-weight:650; text-decoration:none; border-radius:2px; }
+  .partner-hero-cta:hover {background:#a91924;}
+  .partner-hero-cta:focus-visible {outline:3px solid #ffd07b;outline-offset:4px;}
+</style>

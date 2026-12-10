@@ -20,3 +20,11 @@ The preview is a dated content snapshot. It is not the live youngstartup.com web
 The build has no npm dependencies. Run `npm test`, `npm run build`, then `npm run check`. To refresh the snapshot after changing Astro content, first install/build the Astro source, then pass its absolute directory to `node scripts/export-astro.mjs` and rebuild the preview.
 
 Keep this preview private. Hosting, public notices, real commercial handoffs, email delivery and complete accessibility verification remain separate release tasks in the Astro project's launch guide.
+
+## Desktop review
+
+From this folder, run `npm run preview` using Node 24 or later, then open http://127.0.0.1:4321/. The preview uses the checked-in review pages, assets and validation-only form handler. The original published baseline is Git commit `611709e5f1c6b46174404422a0f4f354add36b30` (Site version 107).
+
+Edit Astro pages and components inside `astro-source/`. Install dependencies there with `npm ci` when needed. From the repository root, `npm run refresh` builds Astro, exports the pages and assets and rebuilds the local review. Restart the preview after refreshing. The Astro development server has its own local form-storage mode. Use the root review preview for validation-only form testing.
+
+Project decisions are in [AGENTS.md](AGENTS.md). The [handoff README](handoff/README.md) and accompanying references are retained for context.

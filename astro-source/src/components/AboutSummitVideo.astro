@@ -17,7 +17,7 @@ const videoUrl = `https://www.youtube.com/watch?v=${videoId}`;
   <div class="summit-video-stage">
     <div class="summit-video-poster" data-summit-video-poster>
       <img src={poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />
-      <a class="summit-video-trigger" href={videoUrl} target="_blank" rel="noopener noreferrer" data-summit-video-fallback aria-label={`Watch ${title} on YouTube (opens in a new tab)`}>
+      <a class="summit-video-trigger" href={videoUrl} rel="noopener noreferrer" data-summit-video-fallback aria-label={`Watch ${title} on YouTube`}>
         <span class="summit-video-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" /></svg></span>
         <span>Watch video</span>
       </a>
@@ -30,10 +30,10 @@ const videoUrl = `https://www.youtube.com/watch?v=${videoId}`;
   </div>
   <div class="summit-video-controls" data-summit-video-controls hidden>
     <button type="button" class="summit-video-close" data-summit-video-close>Close video</button>
-    <a href={videoUrl} target="_blank" rel="noopener noreferrer">Open on YouTube<span class="sr-only"> (opens in a new tab)</span></a>
+    <a href={videoUrl} rel="noopener noreferrer">Open on YouTube</a>
   </div>
   <p class="summit-video-status" data-summit-video-status role="status" aria-live="polite" hidden></p>
-  <p class="summit-video-error" data-summit-video-error role="alert" hidden>The video could not load. Try again or <a href={videoUrl} target="_blank" rel="noopener noreferrer">watch it on YouTube<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+  <p class="summit-video-error" data-summit-video-error role="alert" hidden>The video could not load. Try again or <a href={videoUrl} rel="noopener noreferrer">watch it on YouTube</a>.</p>
 </div>
 
 <script src="../scripts/about-summit-video.ts"></script>

@@ -216,7 +216,7 @@ async function run() {
       check(Boolean(social), `${path}: missing footer social destination ${destination}`);
       if (social) {
         counts.footerSocialLinks++;
-        check(social.target === '_blank' && /noopener/u.test(social.rel ?? '') && /new tab/iu.test(social['aria-label'] ?? ''), `${path}: social destination needs safe new-tab behaviour and an accessible label`);
+        check(!social.target && Boolean(social['aria-label']), `${path}: social link needs same-tab navigation and an accessible label`);
       }
     }
     for (const tagName of ['link', 'script', 'img', 'source', 'video', 'audio', 'track']) {

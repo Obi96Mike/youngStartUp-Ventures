@@ -1,76 +1,253 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
-import LeadForm from '../../components/LeadForm.astro';
+import AboutSummitVideo from '../../components/AboutSummitVideo.astro';
+import HomeNewsletter from '../../components/HomeNewsletter.astro';
 import SpeakerApplication from '../../components/SpeakerApplication.astro';
 import Testimonials from '../../components/Testimonials.astro';
-import PersonCards from '../../components/PersonCards.astro';
-import { historicalInvestorProfiles } from '../../data/investor-profiles';
-import { getFeaturedSummit, getApplicationAction } from '../../data/site';
-const featuredSummit = getFeaturedSummit();
-const applicationAction = getApplicationAction();
-const summitHref = featuredSummit ? `/events/${featuredSummit.id}/` : '/summits/';
-const agendaHref = featuredSummit ? `/events/${featuredSummit.id}/agenda/` : '/summits/';
-const speakersHref = featuredSummit ? `/events/${featuredSummit.id}/speakers/` : '/summits/';
+import { conferenceGalleryPhotos } from '../../data/conference-gallery';
+import audiences from '../../data/investor-audiences.json';
+import { getApplicationAction, getFeaturedSummit, getTicketAction } from '../../data/site';
+
+function photo(id: string) {
+  const image = conferenceGalleryPhotos.find(item => item.id === id);
+  if (!image) throw new Error(`Investor page gallery image missing: ${id}`);
+  return image;
+}
+const audienceImages = ['window-conversation', 'attendee-conversation', 'nyvs26-0112', 'nyvs26-0176'].map(photo);
+const speakingImage = photo('panel-discussion');
+const { href: ticketHref } = getTicketAction();
 ---
-
-<BaseLayout title="Investor Participation | youngStartup Ventures" description="Explore investor participation at youngStartup Venture Summits, including startup presentations, programme information and participation enquiries.">
-  <PageHero title="Discover Startups Relevant to Your Investment Focus" intro="Discover emerging companies through selected startup presentations and conversations with founders. Explore the summit’s programme, then discuss investor participation for the edition you want to attend.">
-    <div class="button-group"><a class="button" href="#investor-enquiry">Explore Investor Participation</a><a class="button button-secondary" href={summitHref}>{featuredSummit ? 'Explore the Summit' : 'Explore Venture Summits'}</a></div>
-  </PageHero>
-
-  {featuredSummit && <section class="section-tight"><div class="container"><div class="context-panel"><h2>{featuredSummit.name}</h2><p>{featuredSummit.dates} · {featuredSummit.venue} · {featuredSummit.city}</p><div class="button-group"><a class="text-link" href={agendaHref}>Explore the programme</a><a class="text-link" href={speakersHref}>Review the investor community</a><a class="text-link" href="#investor-enquiry">Discuss your participation</a></div></div></div></section>}
-
-  <section class="section" aria-labelledby="investor-programme">
-    <div class="container split">
-      <div class="prose">
-        <h2 id="investor-programme">A Closer Look at Emerging Companies</h2>
-        <p>Company presentations, investor perspectives and conversations with founders form the centre of the Venture Summit experience.</p>
-        <p>Use the event’s programme and company information to assess its relevance to your sector interests and investment stage. Each edition has its own participants and programme.</p>
-        <p><a class="text-link" href={agendaHref}>{featuredSummit ? 'Explore the summit programme' : 'Explore Venture Summits'}</a></p>
+<BaseLayout title="Investor Participation | youngStartup Ventures" description="Meet founders and investors at the Venture Summits, hear from leading speakers and apply to join a panel." hideBreadcrumbs wideHomepage>
+  <div class="ysv-investor">
+    <section class="yi-dark yi-hero" aria-labelledby="investor-title">
+      <div class="yi-wrap">
+        <h1 id="investor-title">Where Investors Meet Innovation.</h1>
+        <p>Discover promising startups, connect with ambitious founders and build relationships with fellow investors.</p>
+        <a class="yi-button" href={ticketHref}>Get Your Ticket</a>
       </div>
-      <ul class="rule-list">
-        <li><h3>Hear Directly From Founders</h3><p>Explore the businesses selected to present and the problems they are working to solve.</p></li>
-        <li><h3>Exchange Perspectives</h3><p>Join conversations about emerging technologies, markets and the issues facing startup leaders and investors.</p></li>
-        <li><h3>Build Relevant Relationships</h3><p>Connect through the event’s networking opportunities. Meeting-platform eligibility and access depend on your participation arrangement.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="investor-fit">
-    <div class="container grid-2">
-      <div class="prose">
-        <h2 id="investor-fit">Discuss Your Participation</h2>
-        <p>Tell us your investment focus, the organization you represent where applicable, and the summit you are interested in. The team can help you identify the relevant participation route and current requirements.</p>
-        <p>Venture capital firms, corporate venture teams, angels, family offices and private equity firms bring different investment interests. Share your focus so the team can assess the right fit for the summit.</p>
+    </section>
+    <section class="yi-blue yi-section" aria-labelledby="video-title">
+      <div class="yi-wrap">
+        <div class="yi-video-heading">
+          <h2 id="video-title">Informative Content &amp; Top-Tier Speakers</h2>
+          <p>Hear from experienced venture capitalists, angel investors and corporate investors as they discuss emerging technologies, market trends and the future of innovation.</p>
+        </div>
+        <AboutSummitVideo videoId="RnGcaDW2o7w" title="Venture Summit West 2026 highlights" poster="/images/about/venture-summit-west-2026-thumbnail.jpg" />
       </div>
-      <div class="prose">
-        <h3>Before You Register</h3>
-        <p>Investor participation follows the eligibility and approval process for the edition you choose. The event’s registration information explains the access and benefits included in each option.</p>
-        <h3>Meeting Access</h3>
-        <p>A meeting service supports introductions and scheduling where included. Meetings depend on the other person’s availability and agreement.</p>
-        <a class="text-link" href="/faq/#investor-meetings">Read the meeting FAQs</a>
+    </section>
+    <section class="yi-white yi-section yi-audience" aria-labelledby="audience-title">
+      <div class="yi-wrap">
+        <h2 id="audience-title">Who Is It For?</h2>
+        <div class="yi-audience-grid">
+          {audiences.map((audience,index) => (
+            <article class="yi-audience-card">
+              <img class="yi-audience-image" src={audienceImages[index].src} alt={audienceImages[index].alt} loading="lazy" decoding="async" />
+              <div class="yi-audience-copy">
+                <h3>{audience.title}</h3>
+                <ul>{audience.benefits.map(benefit => <li>{benefit}</li>)}</ul>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
-
-  <Testimonials placement="investors" limit={3} />
-
-  <section class="section section-border" aria-labelledby="investor-community"><div class="container"><div class="section-head"><h2 id="investor-community">People in the Venture Summit Community.</h2><p>Selected profiles listed for New York Venture Summit 2026. Read their biographies and explore their firms.</p></div><PersonCards people={historicalInvestorProfiles} id="investor-community-profiles" limit={4} columns={4} /><a class="text-link link-spaced" href="/events/nyvs26/speakers/">Explore the historical New York lineup</a></div></section>
-
-  <section class="section" id="investor-enquiry">
-    <div class="container">
-      <LeadForm kind="investor" heading="Tell Us About Your Investment Focus" defaultEvent={featuredSummit?.id || 'general'} defaultIntent="investor-participation" />
-    </div>
-  </section>
-
-  <section class="section-tight" aria-labelledby="investor-founder-route">
-    <div class="container prose">
-      <h2 id="investor-founder-route">Are You a Founder Exploring the Investors?</h2>
-      <p>Use the investor and speaker directory to assess the summit’s relevance to your company. Current participants and historical profiles have different event contexts.</p>
-      <p><a class="text-link" href={speakersHref}>{featuredSummit ? 'Explore investors and speakers' : 'Explore Venture Summits'}</a> · <a class="text-link" href="/startups/">Explore startup participation</a></p>
-    </div>
-  </section>
-
-  <SpeakerApplication applicationHref={applicationAction.href} eventId={featuredSummit?.id || 'general'} />
+    </section>
+    <section class="yi-dark yi-section" aria-labelledby="speaking-title">
+      <div class="yi-wrap yi-speak-grid">
+        <img src={speakingImage.src} alt={speakingImage.alt} loading="lazy" decoding="async" />
+        <div>
+          <h2 id="speaking-title">Apply to Speak</h2>
+          <p>Share your experience and perspectives with the founders, investors and industry leaders attending our Venture Summits. Apply to join a panel or host a workshop.</p>
+          <a class="yi-button" href="#apply-to-speak">Apply to Speak</a>
+        </div>
+      </div>
+    </section>
+  </div>
+  <Testimonials placement="investors" limit={8} carousel continuousMotion visibleCards={4} requireMedia id="investor-testimonials" title="What Our Investors Say" intro="" />
+  <SpeakerApplication applicationHref={getApplicationAction().href} eventId={getFeaturedSummit()?.id || 'general'} />
+  <HomeNewsletter id="investor-newsletter" fixedAudience="Investor" />
 </BaseLayout>
+
+<style>
+  .ysv-investor {
+    --ink: #151515;
+    --red: #c92530;
+    --red-dark: #a91924;
+    --blue: #e4f1fa;
+    --white: #fff;
+    --muted: #d0d0d0;
+    color: var(--ink);
+    font-family: inherit;
+    line-height: 1.5;
+  }
+  .ysv-investor *, .ysv-investor *::before,.ysv-investor *::after {
+    box-sizing: border-box;
+  }
+  .ysv-investor h1,.ysv-investor h2,.ysv-investor h3,.ysv-investor p {
+    margin: 0;
+  }
+  .ysv-investor h1,.ysv-investor h2,.ysv-investor h3 {
+    line-height: 1.08;
+    letter-spacing: -.035em;
+    font-weight: 700;
+  }
+  .ysv-investor h1 {
+    font-size: clamp(2.7rem,6.3vw,5.9rem);
+    max-width: 1080px;
+    margin-inline: auto;
+  }
+  .ysv-investor h2 {
+    font-size: clamp(2rem,3.8vw,3.65rem);
+  }
+  .ysv-investor h3 {
+    font-size: clamp(1.55rem,2.4vw,2.25rem);
+  }
+  .ysv-investor p {
+    font-size: clamp(1rem,1.35vw,1.22rem);
+    line-height: 1.55;
+  }
+  .ysv-investor a {
+    color: inherit;
+  }
+  .ysv-investor :focus-visible {
+    outline: 3px solid #bc1830;
+    outline-offset: 5px;
+  }
+  .ysv-investor .yi-wrap {
+    width: min(1320px,calc(100% - 2 * clamp(20px,5vw,84px)));
+    margin-inline: auto;
+  }
+  .ysv-investor .yi-section {
+    padding-block: clamp(56px,7vw,112px);
+  }
+  .ysv-investor .yi-dark {
+    color: #fff;
+    background: radial-gradient(ellipse at 12% 115%,#411319 0,transparent 48%),#131313;
+  }
+  .ysv-investor .yi-blue {
+    background: var(--blue);
+    color: var(--ink);
+  }
+  .ysv-investor .yi-white {
+    background: white;
+    color: var(--ink);
+  }
+  .ysv-investor .yi-button {
+    background: var(--red);
+    color: white;
+    border: 0;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .7rem;
+    font-weight: 650;
+    text-decoration: none;
+    padding: 15px 26px;
+    min-height: 52px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background .2s ease;
+  }
+  .ysv-investor .yi-button:hover {
+    background: var(--red-dark);
+  }
+  .ysv-investor .yi-button:focus-visible {
+    outline: 3px solid #ffd07b;
+    outline-offset: 4px;
+  }
+  .ysv-investor .yi-hero {
+    text-align: center;
+    padding: clamp(80px,11vw,172px) 0;
+  }
+  .ysv-investor .yi-hero p {
+    max-width: 760px;
+    margin: 24px auto 30px;
+    color: #e0e0e0;
+    font-size: clamp(1.1rem,1.8vw,1.55rem);
+  }
+  .ysv-investor .yi-video-heading {
+    text-align: center;
+    max-width: 950px;
+    margin: 0 auto 40px;
+  }
+  .ysv-investor .yi-video-heading p {
+    margin: 18px auto 0;
+    max-width: 830px;
+  }
+  .ysv-investor .yi-audience h2 {
+    text-align: center;
+    margin-bottom: 44px;
+  }
+  .ysv-investor .yi-audience-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 40px 28px;
+  }
+  .ysv-investor .yi-audience-card {
+    min-width: 0;
+  }
+  .ysv-investor .yi-audience-image {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+  }
+  .ysv-investor .yi-audience-copy {
+    padding: 24px 4px 0;
+  }
+  .ysv-investor .yi-audience-copy ul {
+    padding: 0;
+    list-style: none;
+    margin: 18px 0 0;
+  }
+  .ysv-investor .yi-audience-copy li {
+    font-size: 1.08rem;
+    display: flex;
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px solid #dedede;
+  }
+  .ysv-investor .yi-audience-copy li::before {
+    content: '✓';
+    color: var(--red-dark);
+    font-weight: 700;
+    flex: none;
+  }
+  .ysv-investor .yi-speak-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: clamp(30px,6vw,84px);
+    align-items: center;
+  }
+  .ysv-investor .yi-speak-grid img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+  }
+  .ysv-investor .yi-speak-grid p {
+    margin: 20px 0 26px;
+    max-width: 560px;
+  }
+  @media (max-width: 760px) {
+    .ysv-investor .yi-wrap {
+      width: calc(100% - 40px);
+    }
+    .ysv-investor .yi-audience-grid, .ysv-investor .yi-speak-grid {
+      grid-template-columns: 1fr;
+    }
+    .ysv-investor .yi-speak-grid img {
+      aspect-ratio: 16/10;
+    }
+    .ysv-investor .yi-hero {
+      padding: 90px 0;
+    }
+    .ysv-investor .yi-section {
+      padding-block: 56px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .yi-button {
+      transition: none;
+    }
+  }
+</style>
