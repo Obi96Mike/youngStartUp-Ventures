@@ -78,9 +78,10 @@ export function getTicketAction(now = new Date()) {
   const event = getFeaturedSummit(now);
   return { href: event ? `/events/${event.id}/registration/` : '/summits/#updates', label: event ? 'Get Startup Tickets' : 'Get Summit Updates' };
 }
+export const westStartupPricingPath = '/events/vsw27/startups/#startup-pricing';
 export function getApplicationAction(now = new Date()) {
   const event = getFeaturedSummit(now);
-  return { href: event ? `/events/${event.id}/apply/` : '/startups/apply/', label: event ? 'Apply to Present' : 'Explore Presentation Opportunities' };
+  return { href: event?.id === 'vsw27' ? westStartupPricingPath : event ? `/events/${event.id}/apply/` : '/startups/apply/', label: event ? 'Apply to Present' : 'Explore Presentation Opportunities' };
 }
 export const getSummit = (id: string | undefined) => summits.find(event => event.id === id);
 export const isSiteLive = import.meta.env?.PUBLIC_SITE_LIVE === 'true';

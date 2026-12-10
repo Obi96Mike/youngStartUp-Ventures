@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { Server } from 'node:http';
-import { publicRoutes, indexableRoutes } from '../astro-source/src/data/routes.ts';
+import { publicRoutes, indexableRoutes, canonicalRouteAliases } from '../astro-source/src/data/routes.ts';
 import worker from '../dist/server/index.js';
 
 const origin='https://ysv-private-preview.example';
@@ -38,6 +38,12 @@ try {
   assert.equal(Object.keys(assets).length,manifest.assetEntries);
   for (const path of publicRoutes) {
     const response=await invoke(path);
+    if (Object.hasOwn(canonicalRouteAliases,path)) {
+      assert.equal(response.status,301);
+      assert.equal(response.headers.get('location'),new URL(canonicalRouteAliases[path],origin).href);
+      counts.redirects++;
+      continue;
+    }
     assert.equal(response.status,200,`${path}: expected direct successful response`);
     assert.match(response.headers.get('content-type') || '',/text\/html/);
     const html=await response.text();

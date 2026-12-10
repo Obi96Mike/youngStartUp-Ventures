@@ -1,0 +1,120 @@
+---
+import archive from '../data/nyvs26-programme.json';
+import { formatSessionTime } from '../lib/event-content';
+import type { Summit } from '../data/site';
+import EventNav from './EventNav.astro';
+import LeadForm from './LeadForm.astro';
+interface Props { event: Summit }
+const { event } = Astro.props;
+const people: Record<string, (typeof archive.people)[keyof typeof archive.people]> = archive.people;
+const positions = new Map(Object.keys(people).map((id,index) => [Number(id), (index % 10) * 100 / 9 + '% ' + Math.floor(index / 10) * 100 / 7 + '%']));
+const sessions = archive.sessions.map(s => ({
+  ...s,
+  rooms: [...new Set([s.location, ...s.description.matchAll(/\b1E \d{2}\b/g)].map(x => typeof x === 'string' ? x : x[0]).filter(Boolean))],
+  tracks: Array.from(s.description.matchAll(/^- (.+?) Track/gm), m => m[1]),
+  day: s.start.slice(0,10),
+}));
+const days = [...new Set(sessions.map(s => s.day))];
+const dayLabel = (day:string) => new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(day+'T12:00:00Z'));
+const options = (values:string[]) => [...new Set(values)].sort();
+const time = (s:string) => formatSessionTime(s.slice(11,16));
+---
+<section class="programme-hero"><div class="container hero-inner"><div><p>{event.shortName}</p><h1>Summit Programme</h1>
+  <p>Explore the New York Venture Summit 2026 agenda for a look at two days of founder presentations, investor panels and networking.</p>
+  <a class="button" href="#schedule">Browse the Programme</a></div>
+  <img src="/images/conference-gallery/panel-discussion.webp" alt="Investors on stage at a youngStartup Ventures panel" width="960" height="600" fetchpriority="high" />
+</div></section>
+<EventNav event={event} />
+<section class="schedule" id="schedule" aria-labelledby="schedule-title">
+<div class="container"><header class="schedule-heading"><div><p class="edition">Past Summit Programme</p><h2 id="schedule-title">{archive.edition}</h2><p>November 18–19, 2026 · All times Eastern</p></div><a class="source" href={archive.source}>Official New York Agenda</a></header>
+<div class="browser-layout">
+  <form class="filters" data-schedule-filters hidden aria-label="Filter the New York schedule">
+    <h3>Find a Session</h3>
+    <label>Search<input type="search" name="query" placeholder="Session, speaker or company" /></label>
+    <label>Session Format<select name="format"><option value="">All formats</option>{options(sessions.map(s=>s.format)).map(v=><option>{v}</option>)}</select></label>
+    <label>Presentation Track<select name="track"><option value="">All tracks</option>{options(sessions.flatMap(s=>s.tracks)).map(v=><option>{v}</option>)}</select></label>
+    <label>Room<select name="room"><option value="">All rooms</option>{options(sessions.flatMap(s=>s.rooms)).map(v=><option>{v}</option>)}</select></label>
+    <button type="reset">Clear Filters</button>
+  </form>
+  <div class="results">
+    <div class="toolbar" data-schedule-tools hidden><div class="day-buttons" role="group" aria-label="Programme day">
+      <button type="button" data-day="" aria-pressed="true">Both Days</button>{days.map(day=><button type="button" data-day={day} aria-pressed="false">{dayLabel(day)}</button>)}
+    </div><p role="status" data-count>{sessions.length} sessions</p></div>
+    {days.map(day=><section data-schedule-day={day} class="day-group"><h3>{dayLabel(day)}</h3><div class="session-grid">
+      {sessions.filter(s=>s.day===day).map(s=><article id={'ny-session-'+s.id} class="programme-card" data-format={s.format} data-tracks={s.tracks.join('|')} data-rooms={s.rooms.join('|')} data-search={[s.title,s.format,s.description,...s.speakers.map(p=>[people[p.id].name,people[p.id].role,people[p.id].company].join(' '))].join(' ')}>
+        <div class="card-head"><span class="format">{s.format}</span><p class="timing"><time datetime={s.start+'-05:00'}>{time(s.start)}</time> – <time datetime={s.end+'-05:00'}>{time(s.end)}</time></p></div>
+        <h4>{s.title}</h4>
+        {s.rooms.length>0 && <p class="room">{s.rooms.length===1?'Room '+s.rooms[0]:'Multiple Rooms'}</p>}
+        {s.speakers.length>0 && <div class="cast"><div class="faces">{s.speakers.slice(0,3).map(p=><span aria-hidden="true" class="headshot" style={{backgroundPosition:positions.get(p.id)}}></span>)}</div><p>{s.speakers.slice(0,2).map(p=>people[p.id].name).join(', ')}{s.speakers.length>2 && ' +'+(s.speakers.length-2)}</p></div>}
+        {(s.description||s.speakers.length>0) && <details class="session-detail"><summary>Session Details</summary>
+          {s.description && <p class="description">{s.description}</p>}
+          {s.speakers.length>0 && <><h5>Speakers</h5><ul role="list">{s.speakers.map(entry=>{const person=people[entry.id];return <li>
+            <details class="speaker-detail"><summary><span aria-hidden="true" class="headshot" style={{backgroundPosition:positions.get(entry.id)}}></span><span><strong>{person.name}</strong><small>{[entry.moderator?'Moderator':'',person.role,person.company].filter(Boolean).join(' · ')}</small></span></summary>
+              {person.bio && <p class="description">{person.bio}</p>}{person.sectors && <p><strong>Industries</strong><br/>{person.sectors}</p>}
+              <div class="speaker-links">{person.website && <a href={person.website}>Company Website</a>}{person.linkedin && <a href={person.linkedin}>LinkedIn</a>}</div>
+            </details></li>})}</ul></>}
+        </details>}
+      </article>)}
+    </div></section>)}
+    <p data-empty hidden>No sessions match these filters. Try another day, room or search term.</p>
+  </div>
+</div></div></section>
+<section class="section" id="programme-updates"><div class="container"><LeadForm kind="updates" heading="Get Venture Summit West Programme Announcements" defaultEvent={event.id} defaultIntent="general" /></div></section>
+<script>
+  import '../scripts/programme-filters';
+</script>
+<style>
+.programme-hero { color:#fff; background:#151718; }
+.hero-inner { display:grid; grid-template-columns:1.12fr 1fr; align-items:stretch; gap:clamp(32px,6vw,80px); }
+.hero-inner>div { align-self:center; padding-block:clamp(40px,5vw,76px); }
+.hero-inner img { height:100%; max-height:450px; min-height:300px; width:100%; object-fit:cover; }
+.hero-inner h1 { color:#fff; font-size:var(--type-page); line-height:1.02; margin:8px 0 18px; }
+.hero-inner p { margin:0; max-width:54ch; color:#e2e6e9; }
+.hero-inner .button { margin-top:24px; }
+.schedule { color-scheme:light; --text:#19232c; --muted:#475967; --line:#cbd5de; --focus:#af0728; color:var(--text); background:#edf4fb; padding-block:clamp(36px,5vw,72px); }
+.schedule-heading { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:18px; margin-bottom:32px; }
+.schedule-heading h2 { color:var(--text); margin:3px 0 6px; font-size:var(--type-section); }
+.schedule-heading p,.toolbar p { margin:0; color:var(--muted); }
+.schedule-heading .edition,.format { color:#a4092c; font-weight:650; }
+.source,.speaker-links a { color:#9e0a28; text-underline-offset:3px; }
+.browser-layout { display:grid; grid-template-columns:minmax(190px,.72fr) minmax(0,2.5fr); align-items:start; gap:clamp(18px,2.5vw,36px); }
+.filters,.programme-card { background:#fff; border:1px solid var(--line); border-radius:9px; }
+.filters { padding:20px; }
+.filters h3,.day-group h3 { color:var(--text); margin:0 0 15px; font-size:var(--type-subhead); }
+.filters label { display:block; color:#283743; font-size:.92rem; font-weight:600; margin:14px 0; }
+.filters input,.filters select { display:block; width:100%; min-width:0; min-height:44px; margin-top:5px; padding:9px; border:1px solid #aab9c4; border-radius:4px; background:#fff; color:var(--text); font:inherit; font-weight:400; }
+.filters button { color:#a4092c; background:none; border:0; padding:4px 0; min-height:40px; text-decoration:underline; cursor:pointer; font:inherit; }
+.toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+.day-buttons { display:flex; gap:8px; flex-wrap:wrap; }
+.day-buttons button { padding:9px 14px; border:1px solid var(--line); border-radius:5px; min-height:44px; background:#fff; color:var(--text); font:inherit; font-weight:600; cursor:pointer; }
+.day-buttons button[aria-pressed=true] { background:#16191c; color:#fff; border-color:#16191c; }
+.day-group+.day-group { margin-top:28px; }
+.session-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:14px; }
+.programme-card { padding:20px; min-width:0; border-top:3px solid #a4bfce; }
+.programme-card[data-format="Investor Panel"] { border-top-color:var(--brand-red); }
+.programme-card[data-format="Workshop"] { border-top-color:#254b64; }
+.card-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
+.format,.timing,.room,.cast p,.toolbar p { font-size:.91rem; }
+.timing { color:var(--muted); margin:0; font-variant-numeric:tabular-nums; }
+.programme-card h4 { color:var(--text); margin:12px 0; font-size:clamp(1.12rem,1.5vw,1.4rem); line-height:1.28; letter-spacing:-.02em; }
+.room { margin:0; color:var(--muted); }
+.cast { display:flex; gap:10px; align-items:center; margin-top:15px; }
+.cast p { color:#354552; margin:0; line-height:1.35; }
+.faces { display:flex; padding-right:3px; flex-shrink:0; }
+.headshot { display:inline-block; flex:none; background:url(/images/nyvs26-programme.webp) no-repeat; background-size:1000% 800%; width:38px; height:38px; border-radius:50%; object-fit:cover; }
+.faces .headshot+.headshot { margin-left:-9px; }
+.faces .headshot { box-shadow:0 0 0 2px white; }
+.session-detail { margin-top:16px; border-top:1px solid #dde5eb; }
+.session-detail summary { min-height:44px; padding:10px 0 2px; color:#990c29; font-weight:600; cursor:pointer; }
+.session-detail .description { white-space:pre-line; margin:12px 0; }
+.session-detail ul { list-style:none; padding:0; margin:0; }
+.session-detail h5 { font-size:1rem; margin:16px 0 6px; }
+.speaker-detail summary { display:flex; align-items:center; gap:10px; line-height:1.35; padding:10px 0; }
+.speaker-detail small { display:block; font-size:.87rem; color:#465660; font-weight:400; }
+.speaker-detail { border-bottom:1px solid #dde5eb; overflow-wrap:anywhere; }
+.speaker-links { display:flex; flex-wrap:wrap; gap:14px; margin-bottom:12px; }
+.schedule [hidden] { display:none!important; }
+.browser-layout:has(.filters[hidden]) { display:block; }
+@media(max-width:860px){.browser-layout{grid-template-columns:1fr}.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}.filters h3,.filters label {margin:0}.filters h3{grid-column:1/-1}.filters button{justify-self:start}}
+@media(max-width:640px){.hero-inner{display:flex;flex-direction:column;gap:0}.hero-inner img{min-height:0;height:170px}.session-grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.programme-card{padding:18px}}
+</style>

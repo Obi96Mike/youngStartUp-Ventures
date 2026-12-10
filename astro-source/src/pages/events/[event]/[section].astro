@@ -10,6 +10,7 @@ import RecentWestInvestors from '../../../components/RecentWestInvestors.astro';
 import { getArchiveStartupShowcase } from '../../../data/summit-archive';
 import HomeNewsletter from '../../../components/HomeNewsletter.astro';
 import { westAttendanceFaqs } from '../../../data/west-attendance-faqs';
+import WestProgrammePreview from '../../../components/WestProgrammePreview.astro';
 import EventProgramme from '../../../components/EventProgramme.astro';
 import EventPassSelection from '../../../components/EventPassSelection.astro';
 import EventRegistration from '../../../components/EventRegistration.astro';
@@ -21,7 +22,7 @@ import PersonCards from '../../../components/PersonCards.astro';
 import { historicalInvestorProfiles } from '../../../data/investor-profiles';
 import { getEventContent } from '../../../data/event-content';
 import { formatContentDate, getAgendaDays, getOfferComparison, getStartupOfferSnapshot } from '../../../lib/event-content';
-import { getSummit, isUpcoming } from '../../../data/site';
+import { getSummit, isUpcoming, westStartupPricingPath } from '../../../data/site';
 
 const event = getSummit(Astro.params.event);
 const content = event ? getEventContent(event) : undefined;
@@ -30,6 +31,7 @@ const startupOffers = offerSnapshot?.offers ?? [];
 const comparisonRows = offerSnapshot ? getOfferComparison(offerSnapshot) : [];
 const agendaDays = content && event ? getAgendaDays(content, event) : [];
 const section = Astro.params.section ?? '';
+if (event?.id === 'vsw27' && section === 'apply') return Astro.redirect(westStartupPricingPath, 301);
 const knownSections = ['speakers', 'agenda', 'registration', 'venue', 'faq', 'partners', 'startups', 'apply'];
 const westExperience = event?.id === 'vsw27' && section === 'what-to-expect';
 const validSection = knownSections.includes(section) || westExperience;
@@ -41,6 +43,7 @@ const ended = Boolean(event && !upcoming && !unavailableState);
 const modernRegistration = section === 'registration' && upcoming && isWest && Boolean(offerSnapshot) && !unavailableState;
 if (!validPage) Astro.response.status = 404;
 
+const westProgrammePage = isWest && upcoming && !unavailableState && section === 'agenda';
 const westStartupPage = isWest && upcoming && !unavailableState && section === 'startups';
 const pastShowcase = event && ended ? getArchiveStartupShowcase(event.id) : undefined;
 const name = event?.name ?? 'Venture Summit';
@@ -95,11 +98,12 @@ const pastFaqs = [
 ];
 ---
 
-<BaseLayout title={validPage ? `${westExperience ? 'What to Expect' : section === 'speakers' ? 'Investors & Speakers' : section === 'faq' ? 'FAQs' : section.charAt(0).toUpperCase() + section.slice(1)} | ${name} | youngStartup Ventures` : 'Event Page Not Found | youngStartup Ventures'} description={modernRegistration ? 'Choose your Venture Summit West 2027 pass. Compare startup, investor and general attendance, meeting access and team packages for May 18–19 in Silicon Valley.' : validPage ? unavailableState ? `${name} is ${unavailableState}. Find help with an existing booking or explore other summits.` : intros[section] : 'This event page could not be found. Explore the current Venture Summits.'} noindex={!validPage} hideBreadcrumbs={modernRegistration} wideHomepage={modernRegistration}>
+<BaseLayout title={validPage ? `${westExperience ? 'What to Expect' : section === 'speakers' ? 'Investors & Speakers' : section === 'faq' ? 'FAQs' : section.charAt(0).toUpperCase() + section.slice(1)} | ${name} | youngStartup Ventures` : 'Event Page Not Found | youngStartup Ventures'} description={westProgrammePage ? 'Explore the New York Venture Summit 2026 programme as a preview for Venture Summit West. Browse both days by session, track, room and speaker.' : modernRegistration ? 'Choose your Venture Summit West 2027 pass. Compare startup, investor and general attendance, meeting access and team packages for May 18–19 in Silicon Valley.' : validPage ? unavailableState ? `${name} is ${unavailableState}. Find help with an existing booking or explore other summits.` : intros[section] : 'This event page could not be found. Explore the current Venture Summits.'} noindex={!validPage} hideBreadcrumbs={modernRegistration} wideHomepage={modernRegistration}>
   {event && validSection ? (
     <>
       {westStartupPage && <WestStartupPage event={event} />}
-      {!westStartupPage && !modernRegistration && <><PageHero title={unavailableState ? `${name} Is ${unavailableState === 'postponed' ? 'Postponed' : 'Cancelled'}` : pageTitles[section]} intro={unavailableState ? 'Find support for an existing booking or application, or explore other Venture Summits.' : intros[section]}>
+      {westProgrammePage && <WestProgrammePreview event={event} />}
+      {!westProgrammePage && !westStartupPage && !modernRegistration && <><PageHero title={unavailableState ? `${name} Is ${unavailableState === 'postponed' ? 'Postponed' : 'Cancelled'}` : pageTitles[section]} intro={unavailableState ? 'Find support for an existing booking or application, or explore other Venture Summits.' : intros[section]}>
         {!unavailableState && <div class="event-facts"><p>{event.dates}</p><p>{event.venue} · {event.city}</p></div>}
         {isWest && upcoming && section === 'venue' && <a class="button" href={eventBase + 'registration/'}>Get Tickets</a>}
       </PageHero>
@@ -146,7 +150,7 @@ const pastFaqs = [
           <div><h2>Find Your Sector</h2><p>Follow startups across {event.sectors.slice(0,-1).join(', ')}, and {event.sectors.at(-1)}. Founders interested in presenting can explore the Top Innovator selection process before applying.</p><a class="text-link" href={eventBase + 'startups/'}>Explore startup participation</a></div></div>
       </div></section>}
 
-      {!unavailableState && section === 'agenda' && content && <EventProgramme event={event} content={content} />}
+      {!westProgrammePage && !unavailableState && section === 'agenda' && content && <EventProgramme event={event} content={content} />}
 
       {!unavailableState && section === 'registration' && !modernRegistration && (
         upcoming ? (
@@ -212,7 +216,7 @@ const pastFaqs = [
       )}
 
       {isWest && upcoming && section === 'venue' && <HomeNewsletter id="venue-newsletter" eventUpdates />}
-      {upcoming && !['registration', 'partners', 'startups', 'apply', 'venue'].includes(section) && <CTA title="Choose How Your Startup Takes Part" description="Compare startup passes or review the presentation process for Venture Summit West." />}
+      {upcoming && !westProgrammePage && !['registration', 'partners', 'startups', 'apply', 'venue'].includes(section) && <CTA title="Choose How Your Startup Takes Part" description="Compare startup passes or review the presentation process for Venture Summit West." />}
     </>
   ) : (
     <PageHero title="That Event Page Could Not Be Found" intro="The link may have changed, or the event section may no longer be available. Explore the current summits or contact the team for help.">

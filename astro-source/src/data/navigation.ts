@@ -1,4 +1,4 @@
-import type { Summit } from './site';
+import { westStartupPricingPath, type Summit } from './site';
 
 /** One edition-specific destination map for the header, event navigation and journey. */
 export function summitLinks(event: Summit) {
@@ -9,7 +9,7 @@ export function summitLinks(event: Summit) {
     people: `${base}speakers/`,
     agenda: `${base}agenda/`,
     tickets: `${base}registration/`,
-    apply: `${base}apply/`,
+    apply: event.id === 'vsw27' ? westStartupPricingPath : `${base}apply/`,
     venue: `${base}venue/`,
     partners: `${base}partners/`,
     faq: `${base}faq/`,

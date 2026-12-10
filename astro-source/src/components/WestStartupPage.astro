@@ -4,7 +4,8 @@ import HomeNewsletter from './HomeNewsletter.astro';
 import Testimonials from './Testimonials.astro';
 import WestStartupSectors from './WestStartupSectors.astro';
 import feed from '../data/testimonials.json';
-import { brand, type Summit } from '../data/site';
+import WestStartupPricing from './WestStartupPricing.astro';
+import { type Summit } from '../data/site';
 interface Props { event: Summit }
 const { event } = Astro.props;
 const participants = ['Dave Gwozdz','Cora Leibig','Daniel Ellis','Samantha Scott','Igal Ladabaum','Daniel J. Schultz','Mo Hamzian'];
@@ -19,7 +20,7 @@ const benefits = [
 <section class="startup-hero" data-hero-media aria-labelledby="startup-title">
   <img class="hero-image" src="/images/startups-banner-desktop-B1huye5A.webp" alt="" fetchpriority="high" />
   <video id="west-startup-video" aria-hidden="true" muted loop playsinline preload="none" data-hero-video data-desktop="/media/ysv-hero-desktop.mp4" data-mobile="/media/ysv-hero-mobile.mp4"></video>
-  <div class="container hero-content"><h1 id="startup-title">Present at Venture Summit West</h1><p>Get Noticed. Get Funded. Grow Faster.</p><a class="button" href={brand.portal}>Apply to Present</a></div>
+  <div class="container hero-content"><h1 id="startup-title">Present at Venture Summit West</h1><p>Get Noticed. Get Funded. Grow Faster.</p><a class="button" href="#startup-pricing">Apply to Present</a></div>
   <button class="playback" hidden data-hero-toggle aria-controls="west-startup-video"><span data-video-pause aria-hidden="true">Ⅱ</span><span data-video-play aria-hidden="true" hidden>▷</span> <span data-video-label>Pause video</span></button>
 </section>
 <EventNav event={event} />
@@ -30,8 +31,9 @@ const benefits = [
 <section class="section benefits" aria-labelledby="benefits-title"><div class="container">
   <h2 id="benefits-title">What You Get From the Venture Summit</h2>
   <div class="benefit-grid">{benefits.map(benefit => <article><img src={'/images/conference-gallery/' + benefit.photo} alt="" loading="lazy" /><div><h3>{benefit.title}</h3><p>{benefit.text}</p></div></article>)}</div>
-  <a class="button" href={brand.portal}>Apply to Present</a>
+  <a class="button" href="#startup-pricing">Apply to Present</a>
 </div></section>
+<WestStartupPricing />
 <Testimonials feed={stories} placement="startups" limit={7} carousel continuousMotion visibleCards={4} id="founder-stories" title="In Their Own Words" intro="" />
 <HomeNewsletter id="startup-newsletter" fixedAudience="Startup" />
 <script>

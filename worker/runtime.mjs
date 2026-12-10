@@ -44,6 +44,7 @@ export function createPreviewWorker(pages, assets, handleLead) {
       const page=Object.hasOwn(pages,path) ? pages[path] : pages['/404/'];
       if (!page) return response('Page not found',404,'text/plain; charset=utf-8',request);
       const status=Object.hasOwn(pages,path) ? page.status : 404;
+      if (status===301 && page.headers.location) return response(null,301,'text/plain; charset=utf-8',request,{Location:new URL(page.headers.location,url).href});
       const type=page.headers?.['content-type'] || page.headers?.['Content-Type'] || 'text/html; charset=utf-8';
       return response(page.body,status,type,request);
     }

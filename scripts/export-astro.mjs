@@ -149,17 +149,17 @@ process.env.ASTRO_NODE_AUTOSTART = 'disabled';
 process.env.YSV_FORM_MODE = 'local';
 Server.prototype.listen = function () { throw new Error('Exporter does not allow a listening server.'); };
 globalThis.fetch = async () => { throw new Error('Exporter does not allow network requests.'); };
-let publicRoutes;
+let publicRoutes, canonicalRouteAliases;
 try {
   process.chdir(root);
   ({ handler } = await import(pathToFileURL(entry).href));
-  ({ publicRoutes } = await import(pathToFileURL(join(root,'src/data/routes.ts')).href));
+  ({ publicRoutes, canonicalRouteAliases } = await import(pathToFileURL(join(root,'src/data/routes.ts')).href));
   const routes = [...publicRoutes, '/404/', '/robots.txt', '/sitemap.xml', '/events/vsw27/calendar.ics', '/events/nyvs26/calendar.ics', '/api/health/', '/about/', '/contact/', '/events/', '/summits/past/'];
   for (const path of routes) {
     const result = await invoke(path);
     const headers = Object.fromEntries([...result.headers.entries()].filter(([name]) => !['content-length','transfer-encoding','connection','date','keep-alive'].includes(name)));
     const body = (headers['content-type'] ?? '').includes('text/html') ? transformHtml(result.text,headers,path) : result.text;
-    if (publicRoutes.includes(path) && result.status !== 200) throw new Error(`${path}: expected 200, got ${result.status}`);
+    if (publicRoutes.includes(path) && result.status !== (Object.hasOwn(canonicalRouteAliases, path) ? 301 : 200)) throw new Error(`${path}: expected 200, got ${result.status}`);
     pages[path] = { status:result.status, headers, body };
   }
   const client = join(root,'dist/client');

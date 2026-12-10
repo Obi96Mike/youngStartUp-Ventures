@@ -1,9 +1,10 @@
 ---
-import { brand, navigation, getFeaturedSummit, getTicketAction, getApplicationAction } from '../data/site';
-import { summitNavigation } from '../data/navigation';
+import { brand, getFeaturedSummit, getTicketAction, getApplicationAction } from '../data/site';
+import { summitLinks } from '../data/navigation';
 import { socialProfiles } from '../data/social';
 import SocialIcon from './SocialIcon.astro';
 const featuredSummit = getFeaturedSummit();
+const eventLinks = featuredSummit ? summitLinks(featuredSummit) : undefined;
 const tickets = getTicketAction();
 const application = getApplicationAction();
 ---
@@ -15,19 +16,29 @@ const application = getApplicationAction();
   </div></div>
   <div class="container footer-layout">
     <div class="brand-panel">
-      {featuredSummit?.heroLogo && <a class="footer-event-logo" href={`/events/${featuredSummit.id}/`} aria-label={featuredSummit.name}><img src={featuredSummit.heroLogo.src} width={featuredSummit.heroLogo.width} height={featuredSummit.heroLogo.height} alt="" loading="lazy" /></a>}
+      {featuredSummit?.heroLogo && <span class="footer-event-logo"><img src={featuredSummit.heroLogo.src} width={featuredSummit.heroLogo.width} height={featuredSummit.heroLogo.height} alt={featuredSummit.name} loading="lazy" /></span>}
       <div>{featuredSummit?.heroLogo && <p>Produced by</p>}<a href="/" aria-label="youngStartup Ventures home"><img src="/images/ysv-wordmark.webp" alt={brand.name} width="190" height="51" loading="lazy" /></a></div>
     </div>
     <div class="footer-links">
-    <nav aria-labelledby="footer-main-heading"><h2 id="footer-main-heading">Main Navigation</h2>{navigation.map(item => <a href={item.href}>{item.label}</a>)}</nav>
-    {featuredSummit && <nav aria-labelledby="footer-event-heading"><h2 id="footer-event-heading">{featuredSummit.name}</h2>{summitNavigation(featuredSummit).map(item => <a href={item.href}>{item.label}</a>)}</nav>}
-    <nav aria-labelledby="footer-help-heading"><h2 id="footer-help-heading">Event Questions</h2><a href="/faq/">Frequently Asked Questions</a><a href="/contact-us/">Contact Us</a><a href="/signup/">Application Account</a><a href="/contact-us/#contact-support">Application Support</a><a href="/media/">Media Enquiries</a><a href="/accessibility/">Accessibility</a><button class="footer-control" type="button" data-cookie-settings>Cookie Settings</button></nav>
+    <nav aria-labelledby="footer-attend"><h2 id="footer-attend">Attend</h2>
+      <a href="/summits/">Find a Venture Summit</a>
+      {eventLinks && <><a href={eventLinks.overview}>Explore Venture Summit West</a><a href={eventLinks.agenda}>Browse the Programme</a><a href={eventLinks.people}>Meet Investors and Speakers</a><a href={eventLinks.venue}>Plan Your Visit</a></>}
+      <a href="/faq/">Get Event Answers</a>
+    </nav>
+    <nav aria-labelledby="footer-pitch"><h2 id="footer-pitch">Pitch</h2>
+      <a href="/startups/">Explore Startup Opportunities</a>
+      {eventLinks && <a href={eventLinks.startups + '#sectors'}>Find Your Presentation Track</a>}
+      <a href="/resources/company-introduction/">Prepare Your Company Introduction</a><a href="/alumni/">Explore Startup Alumni</a><a href="/resources/">Browse Founder Resources</a>
+    </nav>
+    <nav aria-labelledby="footer-connect"><h2 id="footer-connect">Connect</h2>
+      <a href="/investors/">Explore Investor Participation</a><a href="/investors/#apply-to-speak">Apply to Speak</a><a href="/partners/#partnership-enquiry">Become a Partner</a><a href="/about-us/">Meet youngStartup Ventures</a><a href="/media/">Make a Media Enquiry</a><a href="/contact-us/">Contact the Team</a>
+    </nav>
   </div>
   </div>
   <div class="footer-strip"><div class="container strip-inner">
     <p>© {new Date().getFullYear()} youngStartup Ventures.</p>
     <nav class="footer-social" aria-label="Follow youngStartup">{socialProfiles.map(profile => <a href={profile.href} rel="noopener noreferrer" aria-label={profile.name} title={profile.name}><SocialIcon name={profile.icon} /></a>)}</nav>
-    <nav class="footer-legal" aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/terms/">Terms</a></nav>
+    <nav class="footer-legal" aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/terms/">Terms</a><a href="/accessibility/">Accessibility</a><button type="button" data-cookie-settings>Cookie Settings</button></nav>
   </div></div>
 </footer>
 <style>
@@ -55,7 +66,8 @@ const application = getApplicationAction();
 .footer-social a { display:grid; place-items:center; color:#fff; width:44px; height:44px; }
 .footer-social :global(svg) { width:22px; height:22px; }
 .footer-legal { justify-self:end; gap:16px; }
-.footer-legal a { display:inline-flex; align-items:center; min-height:44px; color:#e4e7e9; font-size:var(--type-label); }
+.footer-legal button { background:transparent; border:0; padding:0; text-decoration:underline; cursor:pointer; font-family:inherit; }
+.footer-legal a,.footer-legal button { display:inline-flex; align-items:center; min-height:44px; color:#e4e7e9; font-size:var(--type-label); }
 @media(max-width:900px) { .footer-layout { grid-template-columns:1fr; } .brand-panel { display:flex; align-items:center; justify-content:space-between; } }
 @media(max-width:700px) { .strip-inner { display:flex; flex-wrap:wrap; justify-content:space-between; } .strip-inner p { flex-basis:100%; } }
 @media(max-width:550px) { .footer-layout .footer-links { grid-template-columns:1fr; gap:24px; } .footer-links nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:18px; } .footer-links h2 { grid-column:1/-1; } .brand-panel img { max-width:140px; } }
