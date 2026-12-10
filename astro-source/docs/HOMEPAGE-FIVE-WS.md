@@ -83,7 +83,7 @@ The user requested the compact audience introduction used on Venture Atlanta’s
 
 ## Why Attend Design and Motion — 10 December 2026
 
-The four benefit headings and content now follow the official VSW27 overview requested by the user: Matchmaking & 1-on-1 Meetings, Innovative Technologies, Exclusive Networking, and Insightful Content. Each has an existing YSV event photograph and its own action. Gold/Platinum matchmaking access remains explicitly tied to Venture Summit West, and meetings are requested rather than guaranteed.
+The four benefit headings and content follow the official VSW27 overview. At the user’s request, they appear in this order: Exclusive Networking, Matchmaking & 1-on-1 Meetings, Innovative Technologies, and Insightful Content. Each has an existing YSV event photograph and its own action. Gold/Platinum matchmaking access remains explicitly tied to Venture Summit West, and meetings are requested rather than guaranteed.
 
 HomeWhyAttend.astro replaces the former single-image benefit list with alternating photo/content compositions on charcoal panels, subtle YSV red gradients and the same red buttons used elsewhere. The rows stack on mobile; shared type tokens keep body text at 20px on desktop and 18px on phones.
 

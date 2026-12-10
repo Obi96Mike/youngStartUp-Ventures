@@ -10,6 +10,18 @@ const links = event ? summitLinks(event) : undefined;
 // ticket access explicit while the photography represents the YSV community.
 const benefits = [
   {
+    id: 'exclusive-networking',
+    title: 'Exclusive Networking',
+    paragraphs: [
+      'Meet active investors, founders, corporate leaders and the people supporting startup growth.',
+      'Make connections in the networking area and continue relevant conversations through the matchmaking platform when included with your ticket.',
+    ],
+    image: '/images/conference-gallery/networking-floor.webp',
+    alt: 'Founders and investors talking together in a busy Venture Summit networking area',
+    width: 1280, height: 720,
+    action: 'Get Tickets', href: links?.tickets ?? '/summits/',
+  },
+  {
     id: 'meetings',
     title: 'Matchmaking & 1-on-1 Meetings',
     paragraphs: [
@@ -35,18 +47,6 @@ const benefits = [
     alt: 'A speaker presenting to a seated audience at a youngStartup event',
     width: 972, height: 589,
     action: 'Apply to Present', href: links?.apply ?? '/startups/apply/',
-  },
-  {
-    id: 'exclusive-networking',
-    title: 'Exclusive Networking',
-    paragraphs: [
-      'Meet active investors, founders, corporate leaders and the people supporting startup growth.',
-      'Make connections in the networking area and continue relevant conversations through the matchmaking platform when included with your ticket.',
-    ],
-    image: '/images/conference-gallery/networking-floor.webp',
-    alt: 'Founders and investors talking together in a busy Venture Summit networking area',
-    width: 1280, height: 720,
-    action: 'Get Tickets', href: links?.tickets ?? '/summits/',
   },
   {
     id: 'insightful-content',
