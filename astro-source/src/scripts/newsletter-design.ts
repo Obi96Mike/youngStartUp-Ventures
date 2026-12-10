@@ -11,7 +11,6 @@ function initialiseNewsletterDesign(): void {
       event.preventDefault();
       if (!form.reportValidity()) return;
       status.textContent = 'You’ve reached the end of the signup preview. No details have been saved or sent, and no subscription has been created.';
-      status.focus();
     });
 
     form.addEventListener('input', () => {
