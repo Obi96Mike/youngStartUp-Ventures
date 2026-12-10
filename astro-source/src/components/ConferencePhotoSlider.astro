@@ -6,12 +6,18 @@ interface Photo {
   width: number;
   height: number;
   position?: string;
+  srcSet?: string;
 }
-interface Props { photos: Photo[]; id?: string; }
-const { photos, id = 'ysv-conference-photos' } = Astro.props;
+interface Props { photos: Photo[]; id?: string; variant?: 'default' | 'about'; }
+const { photos, id = 'ysv-conference-photos', variant = 'default' } = Astro.props;
+const photoAspect = (photo: Photo) => Math.min(2, Math.max(.72, photo.width / photo.height));
+const photoStyle = (photo: Photo) => `--photo-position: ${photo.position ?? 'center'}; --photo-aspect: ${photoAspect(photo)}`;
+const photoSizes = (photo: Photo) => variant === 'about'
+  ? `(max-width: 600px) ${Math.ceil(260 * Math.min(photoAspect(photo), 1.5))}px, (max-width: 991px) ${Math.ceil(320 * photoAspect(photo))}px, ${Math.ceil(420 * photoAspect(photo))}px`
+  : '(max-width: 600px) 294px, (max-width: 991px) 347px, 427px';
 ---
 
-<div class="conference-gallery" data-conference-gallery>
+<div class:list={['conference-gallery', { 'conference-gallery-about': variant === 'about' }]} data-conference-gallery data-photo-speed="20">
   <p class="sr-only" id={`${id}-instructions`} data-photo-instructions>
     Explore {photos.length} youngStartup event photographs. Swipe or scroll horizontally. When this area has focus, use the Left and Right Arrow keys, Home or End to browse.
   </p>
@@ -28,13 +34,13 @@ const { photos, id = 'ysv-conference-photos' } = Astro.props;
   >
     <div class="photo-track" data-photo-track>
       <ul class="photo-group" role="list" data-photo-originals>
-        {photos.map(photo => <li class="photo-slide" data-photo-slide={photo.id} style={`--photo-position: ${photo.position ?? 'center'}`}>
-          <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="eager" decoding="async" draggable="false" />
+        {photos.map((photo, index) => <li class="photo-slide" data-photo-slide={photo.id} style={photoStyle(photo)}>
+          <img src={photo.src} srcset={photo.srcSet} sizes={photo.srcSet ? photoSizes(photo) : undefined} alt={photo.alt} width={photo.width} height={photo.height} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
         </li>)}
       </ul>
       <ul class="photo-group photo-copy" aria-hidden="true" inert>
-        {photos.map(photo => <li class="photo-slide" style={`--photo-position: ${photo.position ?? 'center'}`}>
-          <img src={photo.src} alt="" width={photo.width} height={photo.height} loading="eager" decoding="async" draggable="false" />
+        {photos.map(photo => <li class="photo-slide" style={photoStyle(photo)}>
+          <img src={photo.src} srcset={photo.srcSet} sizes={photo.srcSet ? photoSizes(photo) : undefined} alt="" width={photo.width} height={photo.height} loading="lazy" decoding="async" draggable="false" />
         </li>)}
       </ul>
     </div>
@@ -55,10 +61,12 @@ const { photos, id = 'ysv-conference-photos' } = Astro.props;
   .photo-slide { flex: 0 0 auto; width: calc(var(--photo-height) * 4 / 3); height: var(--photo-height); margin: 0; padding: 0; overflow: hidden; background: #e3e4dd; }
   .photo-slide img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--photo-position, center); -webkit-user-drag: none; }
   .photo-copy { display: none; }
+  .conference-gallery-about { --photo-height: clamp(320px, 28vw, 420px); --photo-gap: 20px; margin-top: 0; }
+  .conference-gallery-about .photo-slide { width: calc(var(--photo-height) * var(--photo-aspect)); border-radius: 10px; }
 
   /* Identical groups include their end gap, so the loop has no empty frame. */
   [data-photo-mode="animated"] .photo-track { min-width: 200%; animation: conference-photo-drift var(--photo-duration) linear infinite; animation-delay: var(--photo-delay); animation-play-state: paused; will-change: transform; }
-  [data-photo-mode="animated"] .photo-copy { display: flex; }
+  [data-photo-loop="true"] .photo-copy { display: flex; }
   [data-photo-mode="animated"] .photo-viewport { scrollbar-width: none; }
   [data-photo-mode="animated"] .photo-viewport::-webkit-scrollbar { display: none; }
   [data-photo-running="true"] .photo-track { animation-play-state: running; }
@@ -68,13 +76,16 @@ const { photos, id = 'ysv-conference-photos' } = Astro.props;
 
   @media (max-width: 991px) {
     .conference-gallery { --photo-height: 260px; --photo-gap: 20px; --photo-duration: 135s; }
+    .conference-gallery-about { --photo-height: 320px; --photo-gap: 16px; }
   }
   @media (max-width: 600px) {
     .conference-gallery { --photo-height: min(220px, calc((100vw - 2 * var(--page-gutter, 20px)) * 3 / 4)); --photo-gap: 16px; --photo-duration: 130s; gap: 12px 16px; margin-top: 36px; }
+    .conference-gallery-about { --photo-height: min(260px, calc((100vw - 40px) * 3 / 4)); --photo-gap: 12px; margin-top: 0; }
+    .conference-gallery-about .photo-slide { width: calc(var(--photo-height) * min(var(--photo-aspect), 1.5)); }
   }
   @media (prefers-reduced-motion: reduce) {
     [data-photo-mode="animated"] .photo-track { min-width: 0; animation: none; transform: none; will-change: auto; }
-    [data-photo-mode="animated"] .photo-copy { display: none; }
+    [data-photo-loop] .photo-copy { display: none; }
     [data-photo-mode="animated"] .photo-viewport { scrollbar-width: thin; }
     [data-photo-mode="animated"] .photo-viewport::-webkit-scrollbar { display: block; }
   }

@@ -6,6 +6,7 @@ export interface ProfileImage {
   alt: string;
   width: number;
   height: number;
+  credit?: string;
 }
 
 export interface ProfileBiography {
@@ -26,8 +27,10 @@ export interface PersonProfile {
   role: string | null;
   image: ProfileImage | null;
   companyLogo: ProfileImage | null;
+  companyLogoBackground?: 'light' | 'dark';
   biography: ProfileBiography | null;
   companyWebsite: ProfileWebsite | null;
+  linkedIn?: ProfileWebsite | null;
   publication: {
     kind: 'historical-listing' | 'recent-summit-listing' | 'confirmed-edition';
     eventId: string | null;
@@ -39,10 +42,13 @@ export interface PersonProfile {
 }
 
 export interface ProfileDetails {
+  role?: string | null;
   image: ProfileImage | null;
   companyLogo: ProfileImage | null;
+  companyLogoBackground?: 'light' | 'dark';
   biography: ProfileBiography | null;
   companyWebsite: ProfileWebsite | null;
+  linkedIn?: ProfileWebsite | null;
 }
 
 function secureUrl(value: string): boolean {
@@ -86,6 +92,7 @@ export function validatePersonProfiles(people: PersonProfile[]): string[] {
     source(person.source, person.id);
     image(person.image, `${person.id} portrait`);
     image(person.companyLogo, `${person.id} company logo`);
+    if (person.companyLogoBackground && !['light', 'dark'].includes(person.companyLogoBackground)) issues.push(`${person.id}: logo background must be light or dark.`);
     if (!person.publication.label.trim() || !person.publication.note.trim() || !person.publication.sourcePageEventId.trim()) issues.push(`${person.id}: publication context is required.`);
     if (person.publication.kind === 'recent-summit-listing' && person.publication.eventId !== null) issues.push(`${person.id}: a recent-summit listing must not invent an experience edition.`);
     if (person.publication.kind === 'confirmed-edition' && !person.publication.eventId) issues.push(`${person.id}: confirmation requires an exact edition.`);
@@ -96,6 +103,15 @@ export function validatePersonProfiles(people: PersonProfile[]): string[] {
     if (person.companyWebsite) {
       if (!secureUrl(person.companyWebsite.url)) issues.push(`${person.id}: company website must use HTTPS.`);
       source(person.companyWebsite.source, `${person.id} company website`);
+    }
+    if (person.linkedIn) {
+      let validLinkedIn = false;
+      if (secureUrl(person.linkedIn.url)) {
+        const url = new URL(person.linkedIn.url);
+        validLinkedIn = /^(?:www\.)?linkedin\.com$/.test(url.hostname) && /^\/in\/[^/]+\/?$/.test(url.pathname);
+      }
+      if (!validLinkedIn) issues.push(`${person.id}: LinkedIn must be an HTTPS personal profile URL.`);
+      source(person.linkedIn.source, `${person.id} LinkedIn`);
     }
   }
   return issues;

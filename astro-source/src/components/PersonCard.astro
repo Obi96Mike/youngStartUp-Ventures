@@ -2,12 +2,13 @@
 import PersonDialog from './PersonDialog.astro';
 import PersonProfileContent from './PersonProfileContent.astro';
 import { companyInitials, type PersonProfile } from '../lib/person-profiles';
-interface Props { person: PersonProfile; id: string; }
-const { person, id } = Astro.props;
+interface Props { person: PersonProfile; id: string; featured?: boolean; }
+const { person, id, featured = false } = Astro.props;
 const dialogId = `${id}-dialog`;
+const NameHeading = featured ? 'h2' : 'h3';
 ---
 
-<article class="person-profile-card" data-person-profile aria-labelledby={`${id}-name`}>
+<article class:list={['person-profile-card', { 'person-profile-featured': featured }]} data-person-profile aria-labelledby={`${id}-name`}>
   <div class:list={['person-portrait', { 'person-portrait-missing': !person.image }]}>
     {person.image
       ? <img src={person.image.src} alt="" width={person.image.width} height={person.image.height} loading="lazy" decoding="async" />
@@ -16,22 +17,26 @@ const dialogId = `${id}-dialog`;
         </div>}
   </div>
   <div class="person-card-content">
-    <h3 id={`${id}-name`}>{person.name}</h3>
-    {person.role && <p class="person-card-role">{person.role}</p>}
-    <div class="person-card-company">
+    <NameHeading id={`${id}-name`}>{person.name}</NameHeading>
+    {person.role && !featured && <p class="person-card-role">{person.role}</p>}
+    {featured && <p class="person-featured-firm">{person.firm}</p>}
+    <div class:list={['person-card-company', { 'person-featured-footer': featured }]}>
+      <span class:list={['person-logo-wrap', { 'person-logo-dark': person.companyLogoBackground === 'dark' }]}>
       {person.companyLogo
         ? <img src={person.companyLogo.src} alt="" width={person.companyLogo.width} height={person.companyLogo.height} loading="lazy" decoding="async" />
         : <span class="person-card-initials" aria-hidden="true">{companyInitials(person.firm)}</span>}
-      <p>{person.firm}</p>
+      </span>
+      {!featured && <p>{person.firm}</p>}
+      {featured && <button class="person-profile-trigger person-featured-trigger" type="button" data-person-open aria-haspopup="dialog" aria-controls={dialogId} aria-label={`View ${person.name}’s profile and company information`} hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg></button>}
     </div>
-    <p class="person-card-context">{person.publication.label}</p>
-    <button class="person-profile-trigger" type="button" data-person-open aria-haspopup="dialog" aria-controls={dialogId} aria-label={`View ${person.name}’s profile and company information`} hidden>View profile</button>
+    {!featured && <><p class="person-card-context">{person.publication.label}</p>
+    <button class="person-profile-trigger" type="button" data-person-open aria-haspopup="dialog" aria-controls={dialogId} aria-label={`View ${person.name}’s profile and company information`} hidden>View profile</button></>}
     <details class="person-inline-profile" data-person-inline>
       <summary>View profile and company information</summary>
-      <PersonProfileContent person={person} />
+      <PersonProfileContent person={person} featured={featured} />
     </details>
   </div>
-  <PersonDialog person={person} id={dialogId} />
+  <PersonDialog person={person} id={dialogId} featured={featured} />
 </article>
 
 <style>
@@ -42,10 +47,11 @@ const dialogId = `${id}-dialog`;
   .person-portrait > img { width: min(100%, 220px); height: auto; max-height: 220px; object-fit: contain; }
   .person-portrait-placeholder { display: grid; place-items: center; width: 100%; min-height: 220px; color: #8a9387; }
   .person-card-content { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 1.35rem; }
-  .person-card-content h3 { font-size: var(--type-subhead); line-height: 1.3; margin: 0 0 .5rem; letter-spacing: -.025em; overflow-wrap: anywhere; }
+  .person-card-content :is(h2,h3) { font-size: var(--type-subhead); line-height: 1.3; margin: 0 0 .5rem; letter-spacing: -.025em; overflow-wrap: anywhere; }
   .person-card-role { font-size: var(--type-body); color: var(--soft); line-height: 1.5; margin: 0 0 1rem; }
   .person-card-company { display: flex; align-items: center; gap: .75rem; min-width: 0; margin: .4rem 0 1.2rem; }
-  .person-card-company > img { flex-shrink: 0; max-width: 64px; max-height: 42px; width: auto; height: auto; object-fit: contain; }
+  .person-logo-wrap { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .person-logo-wrap > img { max-width: 64px; max-height: 42px; width: auto; height: auto; object-fit: contain; }
   .person-card-company p { color: var(--text); margin: 0; font-size: var(--type-body); line-height: 1.45; font-weight: 600; overflow-wrap: anywhere; }
   .person-card-initials { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 40px; height: 40px; border: 1px solid #687166; border-radius: 3px; color: var(--soft); font-size: var(--type-label); font-weight: 600; letter-spacing: .02em; }
   .person-card-context { margin: auto 0 1rem; font-size: var(--type-label); line-height: 1.5; color: var(--muted); }
@@ -54,6 +60,25 @@ const dialogId = `${id}-dialog`;
   .person-profile-trigger:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
   .person-inline-profile { border-top: 1px solid var(--line); }
   .person-inline-profile summary { cursor: pointer; min-height: 44px; padding: .8rem 0; font-size: var(--type-label); line-height: 1.5; }
+  .person-profile-featured { overflow: clip; border: 1px solid #43464c; border-radius: 14px; background: linear-gradient(160deg, #2b2f35, #202328); color: #fff; box-shadow: 0 12px 30px #0002; transition: border-color .2s, box-shadow .2s; }
+  .person-profile-featured:has(.person-profile-trigger:hover) { border-color: #d70026; box-shadow: 0 14px 34px #0003; }
+  .person-profile-featured .person-portrait { display: block; aspect-ratio: 1; min-height: 0; padding: 0; overflow: hidden; border: 0; border-radius: 0; background: #d7dce0; }
+  .person-profile-featured .person-portrait > img { display: block; width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: center 30%; transition: transform .5s ease; }
+  .person-profile-featured:has(.person-profile-trigger:hover) .person-portrait > img { transform: scale(1.035); }
+  .person-profile-featured .person-card-content { padding: 24px; }
+  .person-profile-featured .person-card-content > :is(h2,h3) { font-size: var(--type-subhead); color: #fff; margin-bottom: 8px; }
+  .person-featured-firm { color: #d8dbdf; font-size: var(--type-body); line-height: 1.4; margin: 0 0 24px; }
+  .person-featured-footer { margin: auto 0 0; padding-top: 20px; border-top: 1px solid #ffffff26; justify-content: space-between; gap: 16px; }
+  .person-featured-footer .person-logo-wrap { width: min(164px, calc(100% - 60px)); height: 60px; flex-shrink: 1; border-radius: 5px; background: #fff; padding: 10px 14px; }
+  .person-featured-footer .person-logo-dark { background: #181b20; }
+  .person-featured-footer .person-logo-wrap > img { max-width: 100%; max-height: 40px; width: auto; height: auto; }
+  .person-featured-footer .person-logo-wrap:has(img[src$="/logo-sixty-degree-capital.png"]) { position: relative; overflow: hidden; padding: 0; }
+  .person-featured-footer .person-logo-wrap > img[src$="/logo-sixty-degree-capital.png"] { position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; max-width: none; max-height: none; transform: translate(-50%, -50%); }
+  .person-featured-trigger { display: grid; place-items: center; flex-shrink: 0; min-height: 44px; width: 44px; padding: 0; border: 1px solid #7b7e85; border-radius: 50%; background: transparent; color: #fff; transition: background .2s, border-color .2s; }
+  .person-featured-trigger::after { border-radius: 14px; }
+  .person-featured-trigger:hover { background: #d70026; border-color: #d70026; }
+  .person-profile-featured .person-inline-profile { margin-top: 20px; }
+  @media (prefers-reduced-motion: reduce) { .person-profile-featured,.person-profile-featured .person-portrait > img,.person-featured-trigger { transition: none; } .person-profile-featured:has(.person-profile-trigger:hover) .person-portrait > img { transform: none; } }
   @media (max-width: 540px) {
     .person-portrait { min-height: 248px; }
     .person-card-content { padding: 1.25rem; }

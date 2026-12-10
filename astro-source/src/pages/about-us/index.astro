@@ -4,6 +4,7 @@ import OrganisationImpactStats from '../../components/OrganisationImpactStats.as
 import AboutSummitVideo from '../../components/AboutSummitVideo.astro';
 import AboutNewsletter from '../../components/AboutNewsletter.astro';
 import AboutTeam from '../../components/AboutTeam.astro';
+import ConferencePhotoSlider from '../../components/ConferencePhotoSlider.astro';
 import { getFeaturedSummit, getApplicationAction } from '../../data/site';
 import { summitLinks } from '../../data/navigation';
 import { organisationImpactEvidence } from '../../data/organisation-impact';
@@ -13,7 +14,6 @@ import assets from '../../data/verified-assets.json';
 const event = getFeaturedSummit();
 const links = event ? summitLinks(event) : undefined;
 const ticketHref = links?.tickets ?? '/summits/';
-const gallery = ['audience-session', 'attendee-conversation', 'networking-floor'].map(id => conferenceGalleryPhotos.find(photo => photo.id === id)!);
 const pillars = [
   { title: 'Access.', text: 'Meet venture capitalists, corporate investors and strategic partners in the same place.', icon: 'people' },
   { title: 'Perspective.', text: 'Hear investor insights and discover emerging companies through panels and startup presentations.', icon: 'insight' },
@@ -75,8 +75,8 @@ const participation = [
 
     <section class="about-gallery about-section" aria-labelledby="about-gallery-title">
       <div class="about-container about-section-heading"><h2 id="about-gallery-title">The Summit, in Pictures.</h2><p>A glimpse of the people and conversations that make youngStartup.</p></div>
-      <div class="about-gallery-strip" role="region" aria-label="Venture Summit photographs. Scroll horizontally to see all photos." tabindex="0">
-        {gallery.map(photo => <figure><img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" style={`object-position:${photo.position}`} /></figure>)}
+      <div class="about-gallery-carousel">
+        <ConferencePhotoSlider photos={conferenceGalleryPhotos} id="about-conference-photos" variant="about" />
       </div>
     </section>
 
@@ -145,10 +145,7 @@ const participation = [
   .about-purpose-card h3 { font-size: var(--type-card-title); margin: 0 0 14px; }
   .about-purpose-card p { margin: 0; }
   .about-gallery { background: #f4f5f6; }
-  .about-gallery-strip { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--page-gutter,40px); padding: 0 var(--page-gutter,40px) 16px; scrollbar-width: thin; scrollbar-color: #7c8388 #e1e4e6; }
-  .about-gallery-strip figure { margin: 0; flex: 0 0 min(720px,60vw); min-width: 0; scroll-snap-align: start; }
-  .about-gallery-strip img { display: block; width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 10px; }
-  .about-gallery-strip:focus-visible { outline-offset: -3px; }
+  .about-gallery-carousel { padding-inline: var(--page-gutter,40px); }
   .about-participation-band { padding-block: 64px; background: #fff; }
   .about-participation-dark { --muted: #d0d4d7; --focus: #fff; color: #fff; color-scheme: dark; background: radial-gradient(ellipse at 100% 100%,rgb(var(--brand-red-rgb)/.10),transparent 50%),#151718; }
   .about-participation-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; gap: 48px; }
@@ -167,7 +164,7 @@ const participation = [
   .about-newsletter-copy p { max-width: 40ch; margin: 0; }
   @media (max-width: 1100px) { .about-participation-grid { gap: 32px; } .about-purpose-card { padding: 24px; } .about-newsletter-grid { gap: 40px; } }
   @media (max-width: 900px) { .about-section { padding-block: 56px; } .about-hero-opening { min-height: 420px; padding-top: 56px; } .about-section-heading { align-items: start; flex-direction: column; gap: 18px; } .about-section-heading p { max-width: 55ch; } .about-purpose-card { min-height: 280px; } .about-purpose-card p { font-size: var(--type-control); } .about-participation-band { padding-block: 48px; } .about-participation-copy h2 { font-size: var(--type-title); } .about-newsletter-grid { grid-template-columns: 1fr; gap: 32px; } }
-  @media (max-width: 700px) { .about-container { padding-inline: 20px; } .about-section { padding-block: 48px; } .about-hero { padding-bottom: 20px; } .about-hero-opening { min-height: 0; padding-block: 40px 32px; } .about-hero h1 { margin-bottom: 20px; } .about-hero-copy > p { font-size: var(--type-lead); } .about-actions { gap: 12px 20px; margin-top: 24px; } .about-hero-photo img { aspect-ratio: 1.45; } .about-centered-intro { margin-bottom: 28px; text-align: left; } .about-centered-intro h2 { margin-bottom: 20px; } .about-centered-intro p { font-size: var(--type-body); } .about-impact-heading { margin-block: 40px 28px; gap: 20px; } .about-impact-heading .about-years { font-size: 5rem; } .about-impact-heading h3 { font-size: var(--type-subhead); } .about-purpose-grid { grid-template-columns: 1fr; gap: 10px; } .about-purpose-card { flex-direction: row; justify-content: start; align-items: start; min-height: 0; padding: 24px; gap: 24px; } .about-purpose-icon { flex: 0 0 44px; width: 44px; height: 44px; } .about-purpose-card p { font-size: var(--type-body); } .about-gallery-strip { padding-inline: 20px; scroll-padding-inline: 20px; gap: 10px; } .about-gallery-strip figure { flex-basis: 86vw; } .about-participation-band { padding-block: 40px; } .about-participation-grid { grid-template-columns: 1fr; gap: 28px; } .about-participation-grid figure,.about-participation-reverse figure { grid-column: 1; grid-row: 1; } .about-participation-copy,.about-participation-reverse .about-participation-copy { grid-column: 1; grid-row: 2; } .about-participation-copy h2 { font-size: var(--type-section); max-width: 19ch; } .about-participation-copy p { margin-bottom: 24px; } }
+  @media (max-width: 700px) { .about-container { padding-inline: 20px; } .about-section { padding-block: 48px; } .about-hero { padding-bottom: 20px; } .about-hero-opening { min-height: 0; padding-block: 40px 32px; } .about-hero h1 { margin-bottom: 20px; } .about-hero-copy > p { font-size: var(--type-lead); } .about-actions { gap: 12px 20px; margin-top: 24px; } .about-hero-photo img { aspect-ratio: 1.45; } .about-centered-intro { margin-bottom: 28px; text-align: left; } .about-centered-intro h2 { margin-bottom: 20px; } .about-centered-intro p { font-size: var(--type-body); } .about-impact-heading { margin-block: 40px 28px; gap: 20px; } .about-impact-heading .about-years { font-size: 5rem; } .about-impact-heading h3 { font-size: var(--type-subhead); } .about-purpose-grid { grid-template-columns: 1fr; gap: 10px; } .about-purpose-card { flex-direction: row; justify-content: start; align-items: start; min-height: 0; padding: 24px; gap: 24px; } .about-purpose-icon { flex: 0 0 44px; width: 44px; height: 44px; } .about-purpose-card p { font-size: var(--type-body); } .about-gallery-carousel { padding-inline: 20px; } .about-participation-band { padding-block: 40px; } .about-participation-grid { grid-template-columns: 1fr; gap: 28px; } .about-participation-grid figure,.about-participation-reverse figure { grid-column: 1; grid-row: 1; } .about-participation-copy,.about-participation-reverse .about-participation-copy { grid-column: 1; grid-row: 2; } .about-participation-copy h2 { font-size: var(--type-section); max-width: 19ch; } .about-participation-copy p { margin-bottom: 24px; } }
   @media (max-width: 380px) { .about-container { padding-inline: 16px; } .about-impact-heading { gap: 14px; } .about-impact-heading .about-years { font-size: 4.5rem; } .about-impact-heading h3 { font-size: var(--type-body); } .about-purpose-card { padding: 20px; gap: 16px; } .about-purpose-icon { flex-basis: 36px; width: 36px; height: 36px; } }
   @media (forced-colors: active) { .about-purpose-card { border-color: CanvasText; } .about-page .button { color: ButtonText; background: ButtonFace; border-color: ButtonText; } }
 </style>

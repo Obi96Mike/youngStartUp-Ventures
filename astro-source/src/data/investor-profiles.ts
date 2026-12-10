@@ -3,7 +3,7 @@ import west from './vsw27-published-people.json' with { type: 'json' };
 import details from './investor-profile-details.json' with { type: 'json' };
 import { assertPersonProfiles, personId, type PersonProfile, type ProfileDetails } from '../lib/person-profiles.ts';
 
-const overrides: Record<string, ProfileDetails> = details.profiles;
+const overrides = details.profiles as Record<string, ProfileDetails>;
 const empty: ProfileDetails = { image: null, companyLogo: null, biography: null, companyWebsite: null };
 
 /** Keep the verified original portrait and published role; never promote this into a current roster. */
@@ -16,8 +16,10 @@ export const historicalInvestorProfiles: PersonProfile[] = assertPersonProfiles(
     role: person.role,
     image: extra.image ?? person.imageMeta,
     companyLogo: extra.companyLogo,
+    companyLogoBackground: extra.companyLogoBackground,
     biography: extra.biography,
     companyWebsite: extra.companyWebsite,
+    linkedIn: extra.linkedIn ?? null,
     publication: {
       kind: 'historical-listing' as const,
       eventId: person.eventId,
@@ -37,11 +39,13 @@ export const recentWestInvestorProfiles: PersonProfile[] = assertPersonProfiles(
     id,
     name: person.name,
     firm: person.firm,
-    role: null,
+    role: extra.role ?? null,
     image: extra.image,
     companyLogo: extra.companyLogo,
+    companyLogoBackground: extra.companyLogoBackground,
     biography: extra.biography,
     companyWebsite: extra.companyWebsite,
+    linkedIn: extra.linkedIn ?? null,
     publication: {
       kind: 'recent-summit-listing' as const,
       eventId: null,

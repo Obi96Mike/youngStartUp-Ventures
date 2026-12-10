@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StartupInnovators from '../../components/StartupInnovators.astro';
+import StartupBenefits from '../../components/StartupBenefits.astro';
 import CTA from '../../components/CTA.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import EventJourney from '../../components/EventJourney.astro';
@@ -24,12 +25,6 @@ const startupTestimonials = {
     .map(record => ({ ...record, featuredPriority: startupTestimonialIds.indexOf(record.id) })),
 };
 
-const benefits = [
-  { title: 'Brand Exposure', text: 'Selected presenters introduce their companies to investors, industry decision-makers and potential partners.' },
-  { title: 'Immersive Learning', text: 'Hear investor perspectives on emerging technologies, company building and the questions facing startup leaders.' },
-  { title: 'Smart Money', text: 'Look beyond capital to investors whose experience, interests and networks are relevant to your business.' },
-  { title: 'Exclusive Networking', text: 'Build connections throughout the summit. Meeting-platform access depends on your participation option.' },
-];
 ---
 
 <BaseLayout title="Present Your Startup at a Venture Summit | youngStartup Ventures" description="Explore Top Innovator presentation opportunities, featured sectors and experiences from founders and investors at a youngStartup Venture Summit." hideBreadcrumbs wideHomepage>
@@ -59,18 +54,7 @@ const benefits = [
 
   {featuredSummit && <EventJourney event={featuredSummit} compact id="startup-summit-path" />}
 
-  <section class="section" aria-labelledby="startup-benefits">
-    <div class="container split">
-      <div class="prose">
-        <h2 id="startup-benefits">Get Noticed | Get Funded | Grow Faster.</h2>
-        <p>Bring a clear story about your company, an understanding of the people you want to meet and a plan for the conversations that matter.</p>
-        <p>The summit creates opportunities to introduce your business and develop relationships. Investment decisions remain with the people and organizations you meet.</p>
-      </div>
-      <ul class="rule-list">
-        {benefits.map((benefit) => <li><h3>{benefit.title}</h3><p>{benefit.text}</p></li>)}
-      </ul>
-    </div>
-  </section>
+  <StartupBenefits event={featuredSummit} applicationHref={applicationAction.href} applicationLabel={applicationAction.label} ticketHref={ticketHref} ticketLabel={ticketLabel} />
 
   <section class="section" aria-labelledby="startup-fit">
     <div class="container grid-2">

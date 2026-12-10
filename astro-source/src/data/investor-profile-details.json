@@ -117,13 +117,23 @@
       }
     },
     "mark-adams": {
-      "image": null,
-      "companyLogo": null,
+      "image": {
+        "src": "/images/investors-featured/mark-adams.jpg",
+        "alt": "Portrait of Mark Adams",
+        "width": 735,
+        "height": 735
+      },
+      "companyLogo": {
+        "src": "/images/homepage-proof/vc-nyvs26-two-bear-capital.svg",
+        "width": 7720,
+        "height": 2020,
+        "alt": "Two Bear Capital logo"
+      },
       "biography": {
-        "text": "Two Bear Capital’s profile describes Mark’s work across life sciences, artificial intelligence and cybersecurity, alongside earlier biotechnology leadership and data science experience.",
+        "text": "Mark Adams is a Partner at Two Bear Capital, where he focuses on life sciences, artificial intelligence, and cybersecurity companies. Mark was most recently COO and CTO at Adaptive Biotechnologies, a public biotechnology company in Seattle, WA. He has previously had C-Suite roles in several biotechnology companies, as well as leading a consulting practice at Booz Allen Hamilton. He has also led artificial intelligence and data science teams in finance at Bridgewater Associates and Leerink Partners. Mark holds a PhD in Molecular Biology from Baylor College of Medicine and he earned his BA in Biology and Computer Science from Oberlin College.",
         "source": {
-          "url": "https://www.twobearcapital.com/team/mark-adams/",
-          "checkedOn": "2026-12-07"
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
         }
       },
       "companyWebsite": {
@@ -133,12 +143,38 @@
           "url": "https://www.twobearcapital.com/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Partner",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/rmarkadams/",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "dark"
     },
     "kareem-afzal": {
-      "image": null,
-      "companyLogo": null,
-      "biography": null,
+      "image": {
+        "src": "/images/investors-featured/kareem-afzal.png",
+        "alt": "Portrait of Kareem Afzal",
+        "width": 200,
+        "height": 200
+      },
+      "companyLogo": {
+        "src": "/images/investors-featured/logo-e8-angels.svg",
+        "alt": "E8 Angels logo",
+        "width": 1115,
+        "height": 612
+      },
+      "biography": {
+        "text": "Kareem Afzal is a mission-driven executive, strategist, and storyteller who guides organizations and governments through energy transition, sustainability innovation, and social impact work. As former CEO and Executive Chair of PDC Machines, he scaled a global hydrogen technology company for over 2 decades. In 2021, he led the company's sale and remained on to lead the organization through its continued growth and transformation for 5 years. He served as board chair of the Fuel Cell and Hydrogen Energy Association, supporting the industry's advocacy in multiple US administrations. He currently serves on multiple advisory boards, including startups Industrility and BingoTech, as well as the nonprofit Alliance for American Leadership.\n\nHe recently founded KA Ventures LLC to focus on investing in transformative hard climate tech that will enable the deployment of technology that will change the world. Kareem is a member of E8 Angels, who invest in technologies that are good for the planet.\n\nAn internationally recognized thought leader, Kareem has helped shape policy frameworks for clean hydrogen adoption and has advised on decarbonization at the ministerial level around the world. He also serves and has served on multiple nonprofit and federal boards, including the Chamber of Commerce for Greater Philadelphia and the U.S. District Export Council for the Mid-Atlantic Region.\n\nA dynamic speaker and change agent, Kareem is committed to systems change through high-integrity partnerships, community-rooted innovation, and measurable progress on climate justice and equity.\n\nKareem started a podcast called Pioneers of Possibility, a show that dives into the intersectional experiences of inspirational guests from a wide cross-section of society, exploring the pivot points that enabled them to create, innovate, and grow themselves, their communities, and organizations.\n\nhttps://www.youtube.com/@pioneersofpossibilitypod\n\nhttps://podcasts.apple.com/us/podcast/pioneers-of-possibility/id1843214492\n\nopen.spotify.com/show/7qhd9Ol0iaLonKqnRpyA3H",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
       "companyWebsite": {
         "url": "https://www.e8angels.com/",
         "label": null,
@@ -146,12 +182,38 @@
           "url": "https://www.e8angels.com/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Founder, KA Ventures; Member, E8 Angels",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/kareemafzalpdcmachines/",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "light"
     },
     "adit-arora": {
-      "image": null,
-      "companyLogo": null,
-      "biography": null,
+      "image": {
+        "src": "/images/investors-featured/adit-arora.png",
+        "alt": "Portrait of Adit Arora",
+        "width": 220,
+        "height": 220
+      },
+      "companyLogo": {
+        "src": "/images/investors-featured/logo-lightscape-partners.png",
+        "alt": "Lightscape Partners logo",
+        "width": 2836,
+        "height": 743
+      },
+      "biography": {
+        "text": "Adit Arora leads Lightscape's investment team and focuses on deep tech including robotics, AI infra, compute, energy, and others. Some of Lightscape's investments include Shield AI, Etched, Standard Bots, Databento, and Articul8.",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
       "companyWebsite": {
         "url": "https://www.lightscape.vc/",
         "label": null,
@@ -159,16 +221,36 @@
           "url": "https://www.lightscape.vc/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Investor",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/aditarora/",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "light"
     },
     "venkat-atluri": {
-      "image": null,
-      "companyLogo": null,
+      "image": {
+        "src": "/images/investors-featured/venkat-atluri.jpg",
+        "alt": "Portrait of Venkat Atluri",
+        "width": 874,
+        "height": 729
+      },
+      "companyLogo": {
+        "src": "/images/investors-featured/logo-santuri-ventures.svg",
+        "alt": "SanTuri Venture logo",
+        "width": 467,
+        "height": 152
+      },
       "biography": {
-        "text": "SanTuri’s profile describes Venkat’s work in technology investing, business transformation and private capital, alongside earlier operating experience at GE and 3M.",
+        "text": "Venkat Atluri is the CEO and Managing Partner of SanTuri Ventures, VC firm that targets horizontal technology enablers that drive vertical-market disruption and compound into platforms/ecosystems. Leader in private capital for two decades, delivering value for GPs via diligence work for investment decisions and portfolio scale-up/transformation work to enhance returns. A proven record as a prolific investor in VC with joint Family Office and Corporate Venture Capital Funds.\n\nHe was a Senior Partner and global leader of the Tech and Telecom practice at McKinsey & Company, where he was responsible for delivering impact for private capital funds and corporate clients across 48 countries in 4 continents. A prominent thought leader and author on topics related to value creation with platforms/ecosystems.\n\nHe is committed to building a lasting institution to promote entrepreneurship to create meaningful, positive impact.",
         "source": {
-          "url": "https://santuriventures.com/team/venkat-atluri/",
-          "checkedOn": "2026-12-07"
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
         }
       },
       "companyWebsite": {
@@ -178,12 +260,38 @@
           "url": "https://santuriventures.com/team/venkat-atluri/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "CEO and Managing Partner",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/venkat-atluri/",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "light"
     },
     "george-baker": {
-      "image": null,
-      "companyLogo": null,
-      "biography": null,
+      "image": {
+        "src": "/images/investors-featured/george-baker.jpeg",
+        "alt": "Portrait of George Baker",
+        "width": 757,
+        "height": 757
+      },
+      "companyLogo": {
+        "src": "/images/investors-featured/logo-2-the-moon-ventures.png",
+        "alt": "2 The Moon Ventures logo",
+        "width": 1146,
+        "height": 594
+      },
+      "biography": {
+        "text": "Entrepreneurial, practical, and visionary. George Baker is an award-winning entrepreneur, innovator, investor, mentor, and servant leader. Even better, this Dallas born-and-bred leader is Texan through and through.",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
       "companyWebsite": {
         "url": "https://2themoon.ventures/",
         "label": null,
@@ -191,16 +299,36 @@
           "url": "https://2themoon.ventures/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Founder & Managing Partner",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/georgefbaker/",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "dark"
     },
     "mel-barsky": {
-      "image": null,
-      "companyLogo": null,
+      "image": {
+        "src": "/images/investors-featured/mel-barsky.jpg",
+        "alt": "Portrait of Mel Barsky",
+        "width": 600,
+        "height": 600
+      },
+      "companyLogo": {
+        "src": "/images/investors-featured/logo-cabhi.svg",
+        "alt": "CABHI Ventures logo",
+        "width": 300,
+        "height": 112
+      },
       "biography": {
-        "text": "CABHI’s leadership profile describes Mel’s experience across venture capital, healthcare technology, financial services and business development.",
+        "text": "Mel Barsky is a Partner at CABHI Ventures & Director at the Centre for Aging + Brain Health Innovation (CABHI).  CABHI, powered by Baycrest, helps innovators develop, disseminate, scale, and promote adoption of promising innovations in the aging and brain health sector.  Our Vision is to create a world where every older person lives with purpose, fulfillment & dignity.  CABHI has funded over $200M and has levered over $150M+ for investing in the brain health and longevity sector.  To date, CABHI has funded over 600 projects.  CABHI innovators and companies have secured over $1 Billion in follow-on investments.  Currently, CABHI is the most active AgeTech investor in North America.\n\nBaycrest is one of most experienced and accomplished senior care providers in the world, having served older persons and their families for 108 years.  Baycrest is also home to The Rotman Research Institute - a preeminent international centre for the study of aging and human brain function.\n\nPreviously, Mel was a Founding Partner and Executive Director of Scotiabank Private Equity Investments, where he invested in the financial services and information technology sectors.\n\nMel lives in Toronto with his wife, 5 kids, 2.5 grandkids & a labradoodle.",
         "source": {
-          "url": "https://www.cabhi.com/leadership",
-          "checkedOn": "2026-12-07"
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
         }
       },
       "companyWebsite": {
@@ -210,12 +338,38 @@
           "url": "https://www.cabhi.com/investors",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Partner",
+      "linkedIn": {
+        "url": "https://linkedin.com/in/melbarsky",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "light"
     },
     "samiz-bayan": {
-      "image": null,
-      "companyLogo": null,
-      "biography": null,
+      "image": {
+        "src": "/images/investors-featured/samiz-bayan.png",
+        "alt": "Portrait of Samiz Bayan",
+        "width": 878,
+        "height": 1024
+      },
+      "companyLogo": {
+        "src": "/images/homepage-proof/vc-nyvs26-draper-dragon.png",
+        "width": 4000,
+        "height": 926,
+        "alt": "Draper Dragon logo"
+      },
+      "biography": {
+        "text": "Samiz Bayan is a partner at Draper Dragon, the leading early-stage venture fund connecting Silicon Valley and Asia, where he invests across frontier technologies: AI infrastructure and agent systems, blockchain, and more. He leads sourcing, diligence, and evaluation across that thesis, with portfolio investments that include Coinbase, Oklo, Otter AI, Ledger, Gemini, ether.fi, and CoinFlow. Samiz also leads Draper Dragon's partnership with the Cardano Foundation on the $80M Orion Fund, the firm's 2026 ecosystem fund focused on Real World Asset tokenization and institutional DeFi. Before joining Draper Dragon, Samiz co-founded an RWA platform designed to enhance peer-to-peer economies and bring diversified assets on-chain. He previously held roles at Bank of America and The Estée Lauder Companies, and holds a Bachelor of Business Administration in Finance from the USC Marshall School of Business.",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
       "companyWebsite": {
         "url": "https://www.draperdragon.com/",
         "label": null,
@@ -223,16 +377,36 @@
           "url": "https://www.draperdragon.com/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Partner",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/samizbayan/",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "dark"
     },
     "michael-beer": {
-      "image": null,
-      "companyLogo": null,
+      "image": {
+        "src": "/images/investors-featured/michael-beer.avif",
+        "alt": "Portrait of Michael Beer",
+        "width": 3840,
+        "height": 3841
+      },
+      "companyLogo": {
+        "src": "/images/homepage-proof/vc-nyvs26-alumni-ventures.png",
+        "width": 1600,
+        "height": 254,
+        "alt": "Alumni Ventures logo"
+      },
       "biography": {
-        "text": "His investment work spans pre-seed through Series C companies, with particular attention to enterprise AI, energy transition and media.",
+        "text": "Michael Beer is a Principal at Alumni Ventures, where he invests in enterprise AI, energy infrastructure, and robotics from seed through Series C. Michael started his career as a management consultant at BCG, where he got exposure firsthand to working with the enterprise. Michael also has experience working in corporate venture capital, having worked at Touchdown Ventures on the NRG fund.",
         "source": {
-          "url": "https://www.av.vc/people/michael-beer",
-          "checkedOn": "2026-12-07"
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
         }
       },
       "companyWebsite": {
@@ -242,16 +416,36 @@
           "url": "https://www.av.vc/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Principal (Venture/Growth)",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/michael-beer-862104113",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "light"
     },
     "luke-bender": {
-      "image": null,
-      "companyLogo": null,
+      "image": {
+        "src": "/images/investors-featured/luke-bender.avif",
+        "alt": "Portrait of Luke Bender",
+        "width": 640,
+        "height": 756
+      },
+      "companyLogo": {
+        "src": "/images/homepage-proof/vc-nyvs26-inspired-capital.svg",
+        "width": 386,
+        "height": 53,
+        "alt": "Inspired Capital logo"
+      },
       "biography": {
-        "text": "His background includes AI infrastructure and agent development at Microsoft, alongside engineering work with early-stage AI companies.",
+        "text": "Luke is an Investor at Inspired Capital. Prior to joining Inspired, Luke patented AI infrastructure and built applied AI agents at Microsoft. He was also a Forward Deployed Engineer and Builder at multiple early-stage AI companies, including Regal, and has led content strategy for an emerging VC while advising and investing in various AI startups.\r\n\r\nLuke holds a B.A. in Computer Science and Philosophy from Duke University.",
         "source": {
-          "url": "https://www.inspiredcapital.com/team",
-          "checkedOn": "2026-12-07"
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
         }
       },
       "companyWebsite": {
@@ -261,16 +455,36 @@
           "url": "https://www.inspiredcapital.com/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Investor",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/luke-bender/",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "light"
     },
     "kimberly-blakemore": {
-      "image": null,
-      "companyLogo": null,
+      "image": {
+        "src": "/images/investors-featured/kimberly-blakemore.png",
+        "alt": "Portrait of Kimberly Blakemore",
+        "width": 480,
+        "height": 480
+      },
+      "companyLogo": {
+        "src": "/images/investors-featured/logo-adventures.png",
+        "alt": "ADVentures (Analog Devices) logo",
+        "width": 1280,
+        "height": 167
+      },
       "biography": {
-        "text": "She established ADVentures, Analog Devices’ corporate venture fund, drawing on experience in corporate strategy and investment.",
+        "text": "Kimberly Blakemore is the founder and head of ADVentures, Analog Devices' corporate venture capital fund. She launched the fund in 2025, inspired by the disruptive visions of entrepreneurs redefining the intersection of the physical and digital worlds. Today, ADVentures invests in early-stage companies approaching critical inflection points across advanced systems, physical intelligence, energy, robotics, and human health. Kimberly joined Analog Devices in 2021 after a career spanning corporate strategy and investment. She is a graduate of Cornell University (A.B.) and Antioch University New England (MBA, sustainability), and holds certificates in enterprise leadership from MIT Sloan School of Management and venture capital from Columbia Business School.",
         "source": {
-          "url": "https://adventures.analog.com/team",
-          "checkedOn": "2026-12-07"
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
         }
       },
       "companyWebsite": {
@@ -280,16 +494,36 @@
           "url": "https://adventures.analog.com/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Head of ADVentures",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/kawblakemore/",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "light"
     },
     "sarah-blicker": {
-      "image": null,
-      "companyLogo": null,
+      "image": {
+        "src": "/images/investors-featured/sarah-blicker.webp",
+        "alt": "Portrait of Sarah Blicker",
+        "width": 657,
+        "height": 700
+      },
+      "companyLogo": {
+        "src": "/images/investors-featured/logo-sixty-degree-capital.png",
+        "alt": "Sixty Degree Capital logo",
+        "width": 922,
+        "height": 922
+      },
       "biography": {
-        "text": "Her work spans technology and AI investing; earlier experience includes capital-markets intelligence at Nasdaq and management consulting.",
+        "text": "Sarah is an Associate at Sixty Degree Capital, where she invests in technology spanning digital infrastructure to AI applications. Previously, Sarah worked at Nasdaq on the Capital Markets Intelligence team advising healthcare companies. She is a graduate of the London School of Economics. She enjoys connecting with founders and fellow investors building and backing what’s next in technology.",
         "source": {
-          "url": "https://sixtydegreecapital.com/teammember/sarah-blicker/",
-          "checkedOn": "2026-12-07"
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
         }
       },
       "companyWebsite": {
@@ -299,16 +533,36 @@
           "url": "https://sixtydegreecapital.com/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Associate, Venture Capital",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/sarah-b-5607aa16a/",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "dark"
     },
     "will-borthwick": {
-      "image": null,
-      "companyLogo": null,
+      "image": {
+        "src": "/images/investors-featured/will-borthwick.jpg",
+        "alt": "Portrait of Will Borthwick",
+        "width": 2000,
+        "height": 1655
+      },
+      "companyLogo": {
+        "src": "/images/homepage-proof/vc-nyvs26-bold-capital.svg",
+        "width": 102,
+        "height": 28,
+        "alt": "BOLD Capital Partners logo"
+      },
       "biography": {
-        "text": "His background combines software and technology investing at Marlin Equity Partners with mergers-and-acquisitions advisory work at Morgan Stanley.",
+        "text": "Will is a Partner at BOLD. Previously, Will worked at Marlin Equity Partners, a software and technology-focused private equity firm. Prior to that, Will worked in investment banking at Morgan Stanley, where he participated in several mergers & acquisitions and strategic advisory assignments. Will graduated with a BA in Economics with a minor in American Studies from Stanford University.",
         "source": {
-          "url": "https://boldcapitalpartners.com/team/will-borthwick/",
-          "checkedOn": "2026-12-07"
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
         }
       },
       "companyWebsite": {
@@ -318,12 +572,38 @@
           "url": "https://boldcapitalpartners.com/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Partner",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/will-borthwick-8b756922/",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "dark"
     },
     "timothy-brent": {
-      "image": null,
-      "companyLogo": null,
-      "biography": null,
+      "image": {
+        "src": "/images/investors-featured/timothy-brent.jpg",
+        "alt": "Portrait of Timothy Brent",
+        "width": 600,
+        "height": 680
+      },
+      "companyLogo": {
+        "src": "/images/investors-featured/logo-pathway-to-cures.svg",
+        "alt": "Pathway to Cures logo",
+        "width": 1000,
+        "height": 386
+      },
+      "biography": {
+        "text": "Tim serves as Managing Director & Officer of Pathway to Cures (P2C), the National Bleeding Disorders Foundation’s venture fund dedicated to advancing transformative therapies for inheritable blood and bleeding disorders. In this role, he brings a deep commitment to venture philanthropy, emerging technologies, and patient-centric innovation, working to foster growth, create value, and support meaningful progress across the fund’s portfolio. Before joining P2C, Tim held leadership roles at federally recognized Hemophilia Treatment Centers, where he oversaw clinic and specialty pharmacy operations. He also managed national accounts contracting for a leading specialty pharmaceutical distributor, bringing extensive experience in healthcare operations, payer relationships, and strategic contracting. Tim holds a Master of Business Administration degree from Eastern Illinois University.",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
       "companyWebsite": {
         "url": "https://www.pathwaytocures.org/",
         "label": null,
@@ -331,16 +611,36 @@
           "url": "https://www.pathwaytocures.org/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Managing Director",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/timbrent/",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "light"
     },
     "maxime-bucaille": {
-      "image": null,
-      "companyLogo": null,
+      "image": {
+        "src": "/images/investors-featured/maxime-bucaille.avif",
+        "alt": "Portrait of Maxime Bucaille",
+        "width": 2864,
+        "height": 4296
+      },
+      "companyLogo": {
+        "src": "/images/homepage-proof/vc-nyvs26-draper-associates.svg",
+        "width": 337,
+        "height": 50,
+        "alt": "Draper Associates logo"
+      },
       "biography": {
-        "text": "His investment work includes blockchain and cryptocurrency, alongside broader technology sectors; he also established Draper’s BitcoinFi Accelerator.",
+        "text": "Maxime Bucaille is a Principal at Draper Associates, where he leads the firm’s blockchain and cryptocurrency investments while remaining a broad-minded generalist investor. His track record spans sectors, with lead roles in everything from health to robotics financings alongside his core work in Web3. At Draper, Maxime also founded the BitcoinFi Accelerator in 2024 to back founders building Bitcoin focused crypto companies. He also heads the NYC office for Draper.\n\nHe began his career as a trader at BNP Paribas, moved full-time into blockchain in 2018, and drove business development at Fluidity - acquired by Consensys - helping shape the early days of decentralized finance. He later launched Atari’s blockchain division in 2020, bringing gaming brands on-chain and expanding tokenized entertainment models. Maxime holds a bachelor’s degree from McGill University and an M.B.A. from Columbia Business School.",
         "source": {
-          "url": "https://www.draper.vc/team",
-          "checkedOn": "2026-12-07"
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
         }
       },
       "companyWebsite": {
@@ -350,12 +650,38 @@
           "url": "https://www.draper.vc/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Principal",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/maxime-bucaille-60a91a93",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "light"
     },
     "zenetta-burger": {
-      "image": null,
-      "companyLogo": null,
-      "biography": null,
+      "image": {
+        "src": "/images/investors-featured/zenetta-burger.jpg",
+        "alt": "Portrait of Zenetta Burger",
+        "width": 400,
+        "height": 400
+      },
+      "companyLogo": {
+        "src": "/images/investors-featured/logo-giant-ventures.svg",
+        "alt": "Giant Ventures logo",
+        "width": 1080,
+        "height": 270
+      },
+      "biography": {
+        "text": "Zenetta Burger is a Parter at Giant Ventures, a transatlantic fund focusing on frontier technology reshaping civilization. As the US lead, Zenetta sits across both the early stage fund (pre seed and seed) as well as the growth fund (series B and beyond).",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
       "companyWebsite": {
         "url": "https://www.giant.vc/",
         "label": null,
@@ -363,16 +689,36 @@
           "url": "https://www.giant.vc/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Partner",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/zenetta-burger-41a0bb137/",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "light"
     },
     "daniel-burstein": {
-      "image": null,
-      "companyLogo": null,
+      "image": {
+        "src": "/images/investors-featured/daniel-burstein.jpg",
+        "alt": "Portrait of Daniel Burstein",
+        "width": 333,
+        "height": 500
+      },
+      "companyLogo": {
+        "src": "/images/investors-featured/logo-millennium.png",
+        "alt": "Millennium Technology Value Partners logo",
+        "width": 300,
+        "height": 145
+      },
       "biography": {
-        "text": "He co-founded Millennium in 2002 after working as a senior adviser at Blackstone, and has written extensively about technology and global economic change.",
+        "text": "Dan Burstein co-founded Millennium Technology Value Partners with Sam Schwerin in 2002. He has been actively involved in many of Millennium Technology Value Partners’ most important investments, including Facebook/Meta Platforms, Alibaba, and Spotify, and led the firm's investment in Twitter (2010).\n\nBefore Millennium, Dan was Senior Advisor at The Blackstone Group, where he worked for 12 years in a variety of capacities. Over the course of his career, he has been a consultant to the CEOs and senior executives of major global corporations, including Sony, Toyota, Microsoft, and Sun Microsystems. Dan has also served on more than a dozen company boards. He has been a Forum Fellow at the World Economic Forum in Davos and has been honored many times for his books and journalistic work, including awards from the Overseas Press Club and Sigma Delta Chi. He and Sam Schwerin have co-authored thought-leading articles on the Direct Secondary Market and the ever-growing role of alternative liquidity solutions to address the needs of constituents in the venture capital ecosystem. \n\nThe New York Times bestselling author of 15 books, Dan has written about technology trends, global economic issues, and popular culture.",
         "source": {
-          "url": "https://mtvlp.com/2024/12/31/daniel-burstein/",
-          "checkedOn": "2026-12-07"
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
         }
       },
       "companyWebsite": {
@@ -382,16 +728,37 @@
           "url": "https://mtvlp.com/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Managing Partner",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/danburstein/",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "light"
     },
     "heath-butler": {
-      "image": null,
-      "companyLogo": null,
+      "image": {
+        "src": "/images/investors-featured/heath-butler.png",
+        "alt": "Portrait of Heath Butler",
+        "width": 468,
+        "height": 506,
+        "credit": "Photo: Mercury Fund"
+      },
+      "companyLogo": {
+        "src": "/images/homepage-proof/vc-nyvs26-mercury-fund.svg",
+        "width": 360,
+        "height": 128,
+        "alt": "Mercury Fund logo"
+      },
       "biography": {
-        "text": "Before Mercury, he founded Gestalt Theory Venture Partners and held corporate-development and fintech leadership roles at Insperity.",
+        "text": "Heath is a partner at Mercury Fund, an early-stage VC firm focused on disruptive tech startups outside of Silicon Valley, and Houston’s most prominent VC firm with over $800M AUM. As an operationally focused VC firm, Mercury Fund partners with first-time and seasoned entrepreneurs who seek the support, assets, and talent of its extensive network. At Mercury Fund, Heath invests in B2B software companies utilizing AI/ML and blockchain technologies.",
         "source": {
-          "url": "https://www.mercuryfund.com/team",
-          "checkedOn": "2026-12-07"
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
         }
       },
       "companyWebsite": {
@@ -401,16 +768,36 @@
           "url": "https://www.mercuryfund.com/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Partner",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/heathbutler/",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "dark"
     },
     "chris-byers": {
-      "image": null,
-      "companyLogo": null,
+      "image": {
+        "src": "/images/investors-featured/chris-byers.jpg",
+        "alt": "Portrait of Chris Byers",
+        "width": 350,
+        "height": 350
+      },
+      "companyLogo": {
+        "src": "/images/investors-featured/logo-ps27-ventures.svg",
+        "alt": "PS27 Ventures logo",
+        "width": 620,
+        "height": 270
+      },
       "biography": {
-        "text": "In PS27’s 2023 profile, he describes supporting portfolio-company financial planning and overseeing fund accounting, reporting and investment financial reviews.",
+        "text": "Chris Byers is Director of Finance and Investments at PS27 Ventures, an early-stage venture capital firm investing in technology companies addressing large, important business problems. He supports the firm’s investment strategy, financial diligence, valuation analysis, investment committee process, fund management, and portfolio company oversight, with a particular focus on FinTech, applied AI, and B2B enterprise software.\r\n\r\nChris brings more than 25 years of experience across venture capital, corporate finance, FP&A, strategy, operations, and transaction advisory. He has worked with emerging companies, private equity-backed businesses, and established enterprises on capital allocation, financial planning, business transformation, performance improvement, and growth strategy.\r\n\r\nAt PS27, Chris evaluates company economics, market opportunity, go-to-market execution, financing requirements, valuation, and potential investment returns. He also works closely with founders and management teams to strengthen financial reporting, operating plans, capital strategy, and investor readiness.\r\n\r\nChris holds a BBA in Finance and International Business and an MBA in Entrepreneurship and Management from Florida Atlantic University.",
         "source": {
-          "url": "https://ps27ventures.com/news/get-to-know-chris-byers/",
-          "checkedOn": "2026-12-07"
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
         }
       },
       "companyWebsite": {
@@ -420,16 +807,36 @@
           "url": "https://ps27ventures.com/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Dir of Finance and Investments",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/chrisbyers-advisor/",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "dark"
     },
     "keli-callaghan": {
-      "image": null,
-      "companyLogo": null,
+      "image": {
+        "src": "/images/investors-featured/keli-callaghan.jpg",
+        "alt": "Portrait of Keli Callaghan",
+        "width": 400,
+        "height": 400
+      },
+      "companyLogo": {
+        "src": "/images/investors-featured/logo-arrington-capital.svg",
+        "alt": "Arrington Capital logo",
+        "width": 1381,
+        "height": 503
+      },
       "biography": {
-        "text": "Before joining Arrington, she led marketing and communications at Algorand, with earlier experience in technology marketing and customer engagement.",
+        "text": "Keli Callaghan is a Partner at Arrington Capital, a venture capital and multi-strategy liquid hedge fund, where she evaluates new investments, supports portfolio companies, and drives fund projects and growth-related activities.\n\nPrior to Arrington Capital, Keli served as CMO at Algorand, a leading layer-1 blockchain, where she grew the ecosystem from inception to a thriving community with millions of users and thousands of applications. Prior to Algorand, Keli held leadership roles at global technology companies like Avid, Sprint, Zmags, and others, where she has been responsible for sales, marketing strategies, go-to-market positioning, and leading cross-functional teams. Keli holds a degree in Marketing Communications and Business Ethics from Fairfield University, and an MBA from Boston College.",
         "source": {
-          "url": "https://www.arringtoncapital.com/blog/keli-callaghan-becomes-arrington-capitals-newest-partner/",
-          "checkedOn": "2026-12-07"
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
         }
       },
       "companyWebsite": {
@@ -439,16 +846,36 @@
           "url": "https://arringtoncapital.com/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Partner",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/keli-callaghan-b589303/",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "dark"
     },
     "urs-cete": {
-      "image": null,
-      "companyLogo": null,
+      "image": {
+        "src": "/images/investors-featured/urs-cete.jpg",
+        "alt": "Portrait of Urs Cete",
+        "width": 599,
+        "height": 599
+      },
+      "companyLogo": {
+        "src": "/images/investors-featured/logo-1745-ventures.svg",
+        "alt": "1745 Ventures logo",
+        "width": 1300,
+        "height": 182
+      },
       "biography": {
-        "text": "Before co-founding 1745 Ventures, he spent more than a decade building and leading Bertelsmann’s US venture operation, BDMI.",
+        "text": "Urs Cete is a Founding Partner of 1745 Ventures, the early stage venture fund spun out of Bertelsmann in 2025. 1745 manages over $100 million across a portfolio of about 90 companies in media, advertising, and enterprise AI. He runs the firm with Sim Blaustein, his partner of fifteen years.\r\n\r\n1745 invests at seed and early Series A, writing $250,000 to $3 million and taking a board or observer role on larger investments. Core investment thesis is backing capital-efficient companies that can reach breakeven on modest capital with realistic exit outcomes. Current holdings include Omaze, FloSports and Suzy.\r\n\r\nCete spent 20 years at Bertelsmann, beginning in corporate controlling and strategy and serving as Chief of Staff to the global CEO and CFO. He co-founded the group's venture arm, BDMI, in 2006 and ran it as Managing Partner from 2011, tracking short-form video from 2012, podcasting from 2017 and generative AI from 2018. He also set up or oversaw four further Bertelsmann funds and sat on the group's Tech and Data Advisory Council. Across 161 investments since 2011, BDMI produced 45 realized exits, including sales to Oracle, RTL, PubMatic and Connexity, and BarkBox's public listing.",
         "source": {
-          "url": "https://www.1745ventures.com/",
-          "checkedOn": "2026-12-07"
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
         }
       },
       "companyWebsite": {
@@ -458,7 +885,17 @@
           "url": "https://www.1745ventures.com/",
           "checkedOn": "2026-12-07"
         }
-      }
+      },
+      "role": "Founding Partner",
+      "linkedIn": {
+        "url": "https://www.linkedin.com/in/urscete/",
+        "label": "LinkedIn",
+        "source": {
+          "url": "https://www.youngstartup.com/events/vsw27/",
+          "checkedOn": "2026-12-10"
+        }
+      },
+      "companyLogoBackground": "light"
     }
   }
 }

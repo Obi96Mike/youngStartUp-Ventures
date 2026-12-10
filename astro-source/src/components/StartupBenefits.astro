@@ -1,0 +1,229 @@
+---
+import type { Summit } from '../data/site';
+import { summitLinks } from '../data/navigation';
+import { conferenceGalleryPhotos } from '../data/conference-gallery';
+
+interface Props {
+  event?: Summit;
+  applicationHref: string;
+  applicationLabel: string;
+  ticketHref: string;
+  ticketLabel: string;
+}
+
+const { event, applicationHref, applicationLabel, ticketHref, ticketLabel } = Astro.props;
+const links = event ? summitLinks(event) : undefined;
+
+function photo(id: string) {
+  const image = conferenceGalleryPhotos.find(item => item.id === id);
+  if (!image) throw new Error(`Missing startup benefit photo: ${id}`);
+  return image;
+}
+
+const benefits = [
+  {
+    id: 'get-noticed',
+    firstWord: 'Get',
+    secondWord: 'Noticed',
+    theme: 'light',
+    title: 'Put Your Startup in the Spotlight.',
+    paragraphs: [
+      'Apply to be a Top Innovator and present your technology, innovation and products to venture capitalists, corporate investors and potential strategic partners.',
+      'Presenting companies are pre-vetted. Selected founders get a focused platform to share their business with the venture community.',
+    ],
+    image: photo('presentation'),
+    action: applicationLabel,
+    href: applicationHref,
+  },
+  {
+    id: 'get-funded',
+    firstWord: 'Get',
+    secondWord: 'Funded',
+    theme: 'dark',
+    title: 'Start Your Next Investor Conversation.',
+    paragraphs: [
+      'Meet potential investors, understand what they look for and introduce the opportunity you are building.',
+      event?.id === 'vsw27'
+        ? 'Gold and Platinum tickets at Venture Summit West include the Matchmaking & Scheduling app. Create your profile, explore suggested matches and request one-on-one meetings with relevant investors, potential strategic partners and fellow founders.'
+        : 'Where available, use the summit’s matchmaking tools to share your profile, explore suggested matches and request meetings with relevant investors, potential strategic partners and fellow founders. Check your chosen event and pass for access.',
+    ],
+    note: 'Meetings depend on acceptance and availability.',
+    image: photo('window-conversation'),
+    action: event ? 'Explore Startup Passes' : ticketLabel,
+    href: ticketHref,
+  },
+  {
+    id: 'grow-faster',
+    firstWord: 'Grow',
+    secondWord: 'Faster',
+    theme: 'soft',
+    title: 'Bring Fresh Perspective to Your Next Step.',
+    paragraphs: [
+      'Hear from venture capitalists, corporate VCs and angel investors on emerging technologies and the challenges facing startup CEOs.',
+      'Exchange ideas with founder peers and build relationships with potential strategic partners. Take new perspectives and useful connections back to your business.',
+    ],
+    image: photo('panel-discussion'),
+    action: event ? 'Explore the Programme' : 'Explore Venture Summits',
+    href: links?.agenda ?? '/summits/',
+  },
+];
+---
+
+<div class="startup-benefits" id="startup-benefits" data-startup-benefits>
+  {benefits.map(benefit => <section
+    id={benefit.id}
+    class:list={['startup-benefit', `startup-benefit--${benefit.theme}`]}
+    aria-labelledby={`${benefit.id}-heading`}
+    data-startup-benefit
+  >
+    <div class="startup-benefit-shell">
+      <div class="startup-benefit-heading-track" data-startup-heading-track>
+        <h2 class="startup-benefit-heading" id={`${benefit.id}-heading`}>
+          <span class="startup-benefit-first-word">{benefit.firstWord}</span>{' '}
+          <span class="startup-benefit-word-mask">
+            <span class="startup-benefit-word-base">{benefit.secondWord}</span>
+            <span class="startup-benefit-motion-word" aria-hidden="true" data-startup-motion-word>{benefit.secondWord}</span>
+          </span>
+        </h2>
+      </div>
+      <div class="startup-benefit-content">
+        <figure class="startup-benefit-photo">
+          <img
+            src={benefit.image.src}
+            alt={benefit.image.alt}
+            width={benefit.image.width}
+            height={benefit.image.height}
+            style={{ objectPosition: benefit.image.position }}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <div class="startup-benefit-copy">
+          <h3>{benefit.title}</h3>
+          {benefit.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+          <a class="button startup-benefit-action" href={benefit.href}>
+            {benefit.action}
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+          {benefit.note && <p class="startup-benefit-note">{benefit.note}</p>}
+        </div>
+      </div>
+    </div>
+  </section>)}
+</div>
+
+<script>
+  import '../scripts/startup-benefits';
+</script>
+
+<style>
+  .startup-benefits { width: 100%; }
+  .startup-benefit {
+    --benefit-ink: #111312;
+    --benefit-copy: #50555a;
+    --benefit-line: #cdd5e2;
+    --focus: var(--brand-red);
+    color-scheme: light;
+    color: var(--benefit-ink);
+    padding-block: var(--home-section-space, 112px);
+    border-top: 1px solid var(--benefit-line);
+    background: #fff;
+  }
+  .startup-benefit--light { background: linear-gradient(145deg, #fff 30%, #f5f8ff 100%); }
+  .startup-benefit--dark {
+    --benefit-ink: #f3f1ec;
+    --benefit-copy: #c5c9cb;
+    --benefit-line: #363439;
+    --focus: var(--brand-red-on-dark);
+    color-scheme: dark;
+    background: radial-gradient(ellipse at 100% 100%, rgb(215 0 38 / .08), transparent 55%), #101113;
+  }
+  .startup-benefit--soft { background: linear-gradient(160deg, #fff 38%, #edf3ff 100%); }
+  .startup-benefit-shell {
+    width: 100%;
+    max-width: var(--page-shell-max, 1440px);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter, 36px);
+  }
+  .startup-benefit-heading-track { position: relative; min-height: clamp(208px, 28svh, 320px); margin-bottom: 32px; }
+  .startup-benefit-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    margin: 0;
+    font-size: calc(var(--type-hero) * 1.75);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -.055em;
+    white-space: nowrap;
+  }
+  .startup-benefit-first-word, .startup-benefit-word-base, .startup-benefit-motion-word { padding-block: .09em .15em; }
+  .startup-benefit-word-mask { position: relative; display: block; overflow: clip; }
+  .startup-benefit-word-base { display: block; color: var(--brand-red); }
+  .startup-benefit-motion-word { position: absolute; inset: 0; display: none; color: var(--brand-red); }
+  [data-startup-benefit-motion='ready'] .startup-benefit-word-base { color: var(--benefit-ink); }
+  [data-startup-benefit-motion='ready'] .startup-benefit-motion-word { display: block; }
+  .startup-benefit-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    align-items: center;
+    gap: clamp(40px, 5vw, 96px);
+    padding-top: 40px;
+    border-top: 1px solid var(--benefit-line);
+  }
+  .startup-benefit-photo { margin: 0; min-width: 0; overflow: hidden; border-radius: 6px; background: #dfe5ed; }
+  .startup-benefit-photo img { display: block; width: 100%; height: 100%; aspect-ratio: 1.45; object-fit: cover; }
+  .startup-benefit-copy { min-width: 0; max-width: 38rem; }
+  .startup-benefit-copy h3 { margin: 0 0 24px; max-width: 21ch; font-size: var(--type-title); line-height: 1.2; letter-spacing: -.03em; }
+  .startup-benefit-copy > p { margin: 0 0 20px; color: var(--benefit-copy); font-size: var(--type-body); line-height: 1.65; }
+  .startup-benefit-action { gap: 24px; margin-top: 12px; }
+  .startup-benefit-action svg { flex: 0 0 20px; }
+  .startup-benefit-copy .startup-benefit-note { margin: 16px 0 0; font-size: var(--type-label); line-height: 1.6; }
+  .startup-benefit--dark .startup-benefit-content { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .startup-benefit--dark .startup-benefit-photo { grid-column: 2; grid-row: 1; }
+  .startup-benefit--dark .startup-benefit-copy { grid-column: 1; grid-row: 1; }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 801px) and (min-height: 641px) {
+    [data-startup-benefit-motion='ready'] .startup-benefit-heading { position: sticky; top: calc(var(--site-header-offset, 176px) + 16px); }
+  }
+  @media (max-width: 1100px) {
+    .startup-benefit-heading { font-size: calc(var(--type-hero) * 1.3); }
+    .startup-benefit-heading-track { min-height: 192px; }
+    .startup-benefit-content, .startup-benefit--dark .startup-benefit-content { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; }
+    .startup-benefit-photo img { aspect-ratio: 1.1; }
+  }
+  @media (max-width: 800px) {
+    .startup-benefit-heading-track { min-height: 0; margin-bottom: 32px; }
+    .startup-benefit-heading { gap: 16px; font-size: var(--type-hero); letter-spacing: -.04em; }
+    .startup-benefit-content, .startup-benefit--dark .startup-benefit-content { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 32px; }
+    .startup-benefit--dark .startup-benefit-photo, .startup-benefit--dark .startup-benefit-copy { grid-column: auto; grid-row: auto; }
+    .startup-benefit-photo img { aspect-ratio: 1.6; }
+    .startup-benefit-copy { max-width: 42rem; }
+    .startup-benefit-copy h3 { max-width: 25ch; }
+  }
+  @media (max-width: 600px) {
+    .startup-benefit { padding-block: 64px; }
+    .startup-benefit-heading { gap: 8px; font-size: var(--type-page); }
+    .startup-benefit-heading-track { margin-bottom: 24px; }
+    .startup-benefit-content, .startup-benefit--dark .startup-benefit-content { padding-top: 24px; }
+    .startup-benefit-copy h3 { margin-bottom: 20px; }
+    .startup-benefit-copy > p { margin-bottom: 16px; }
+    .startup-benefit-action { margin-top: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce), (forced-colors: active) {
+    .startup-benefit-heading { position: static !important; }
+    .startup-benefit-motion-word { display: none !important; }
+    [data-startup-benefit-motion='ready'] .startup-benefit-word-base { color: var(--brand-red); }
+  }
+  @media (forced-colors: active) {
+    .startup-benefit { background: Canvas; color: CanvasText; --benefit-line: CanvasText; --benefit-copy: CanvasText; }
+    .startup-benefit-word-base { color: CanvasText !important; }
+  }
+  @media print {
+    .startup-benefit { padding-block: 24px; background: white; break-inside: avoid; }
+    .startup-benefit-heading-track { min-height: 0; }
+    .startup-benefit-heading { position: static !important; font-size: var(--type-section); }
+    .startup-benefit-motion-word { display: none !important; }
+  }
+</style>

@@ -5,13 +5,14 @@ import { personId, companyInitials, toEventPersonProfile, validatePersonProfiles
 import { summits } from '../src/data/site.ts';
 import type { EventParticipant } from '../src/lib/event-content.ts';
 
-test('historical and recent-summit profiles retain distinct evidence and honest missing media', () => {
+test('historical and recent-summit profiles retain distinct evidence with sourced profile details', () => {
   assert.equal(historicalInvestorProfiles.length, 6);
   assert.equal(recentWestInvestorProfiles.length, 20);
   assert.deepEqual(validatePersonProfiles([...historicalInvestorProfiles, ...recentWestInvestorProfiles]), []);
   assert.ok(historicalInvestorProfiles.every(person => person.publication.kind === 'historical-listing' && person.publication.eventId === 'nyvs26'));
   assert.ok(historicalInvestorProfiles.every(person => person.image !== null));
-  assert.ok(recentWestInvestorProfiles.every(person => person.publication.kind === 'recent-summit-listing' && person.publication.eventId === null && person.role === null));
+  assert.ok(recentWestInvestorProfiles.every(person => person.publication.kind === 'recent-summit-listing' && person.publication.eventId === null));
+  assert.ok(recentWestInvestorProfiles.every(person => person.image && person.companyLogo && person.biography && person.linkedIn && person.companyWebsite && person.role));
   assert.ok([...historicalInvestorProfiles, ...recentWestInvestorProfiles].filter(person => person.companyWebsite).length >= 12);
 });
 
@@ -22,12 +23,14 @@ test('profile validation rejects unsafe assets, unsupported company links and in
   person.companyWebsite = { url: 'javascript:alert(1)', label: null, source: { url: '', checkedOn: '2026-02-30' } };
   person.biography = { text: 'Unverified text.', source: { url: '', checkedOn: '2026-12-07' } };
   person.publication.eventId = 'vsw27';
+  person.linkedIn = { url: 'https://linkedin.com.evil.example/in/mark-adams/', label: null, source: { url: '', checkedOn: '2026-12-10' } };
   const issues = validatePersonProfiles([person]).join('\n');
   assert.match(issues, /safe local asset/);
   assert.match(issues, /positive intrinsic dimensions/);
   assert.match(issues, /website must use HTTPS/);
   assert.match(issues, /biography: an HTTPS source/);
   assert.match(issues, /must not invent an experience edition/);
+  assert.match(issues, /LinkedIn must be an HTTPS personal profile URL/);
 });
 
 test('profile IDs remain deterministic and company marks are simple initials', () => {

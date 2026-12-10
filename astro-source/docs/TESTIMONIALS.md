@@ -141,6 +141,8 @@ Verification: Astro check returned zero errors, warnings or hints. The browser p
 
 ## Larger Directory Cards and Subtle Red Gradient — 10 December 2026
 
+**Latest layout update:** the organiser subsequently requested four cards per row on larger screens. At 1280px and wider, the directory now uses four columns inside a maximum 1600px container. The intermediate three-column layout remains between 1100px and 1279px, with two columns at 1100px and below and one at 760px and below. Browser review at 320, 390, 768, 1024, 1440 and 1920px confirmed all 23 cards, four columns at both large widths, complete quotations and no horizontal overflow. Homepage and Startups carousel layouts are unchanged. The earlier three-column release is recorded below for chronology.
+
 The dedicated Testimonials page uses three columns on desktop, two at 1100px and below, and one at 760px and below. This increases card width while preserving the existing typography, content-driven height and 600px minimum height. Homepage and Startups slider widths are unchanged.
 
 Directory cards receive a decorative red glow rising from the bottom, using the site's #D70026 at low opacity over the dark-gray card background. Text and profile details render above the glow. The page-specific GSAP module gives each glow a single 2.4-second entrance as its card enters the viewport; it does not animate the text, profile or card dimensions. The CSS gradient remains visible without JavaScript, and reduced-motion preferences receive the static version. Forced-colour mode hides the decorative layer. GSAP matchMedia and Astro before-swap cleanup revert animations and remove their ScrollTriggers.

@@ -41,7 +41,7 @@ const name = event?.name ?? 'Venture Summit';
 const eventBase = event ? `/events/${event.id}/` : '/summits/';
 const localTimezone = content?.timezoneLabel ?? event?.timezone ?? '';
 const pageTitles: Record<string, string> = {
-  speakers: isWest ? 'Explore the Venture Summit West Investor Community' : 'Historical Investor and Speaker Profiles',
+  speakers: isWest ? 'Featured Investors' : 'Historical Investor and Speaker Profiles',
   agenda: upcoming ? `${event?.shortName} Programme` : `Revisit the ${event?.year} Programme`,
   registration: upcoming ? `Choose Your ${event?.shortName} Pass` : `${name} Registration Is Closed`,
   venue: upcoming ? 'Plan Your Visit' : `The ${name} Venue`,
@@ -51,7 +51,7 @@ const pageTitles: Record<string, string> = {
   apply: upcoming ? `Apply to Present at ${event?.shortName}` : `${name} Applications Are Closed`,
 };
 const intros: Record<string, string> = {
-  speakers: isWest ? 'Explore the names and firms featured on the official Venture Summit West page, with their recent-summit context preserved.' : 'Explore a selection of investor profiles published for New York Venture Summit 2026, with their original event and role context.',
+  speakers: isWest ? 'Meet investors featured at recent Venture Summits.' : 'Explore a selection of investor profiles published for New York Venture Summit 2026, with their original event and role context.',
   agenda: agendaDays.length > 0 ? `Explore the ${event?.year} programme by day, session, room and participation access. All times follow the event’s local timezone.` : upcoming ? 'Startup presentations, investor perspectives and relevant conversations. Explore the programme and keep the event details close as you plan your visit.' : 'Explore the presentation, discussion and networking formats associated with this past edition.',
   registration: upcoming ? 'Compare startup passes, review what each includes and choose the option that fits your plans.' : 'This event has ended. Find help with an existing registration or explore a future Venture Summit.',
   venue: upcoming ? 'Find the venue, directions and practical planning information for Venture Summit West 2027.' : `${name} was held at ${event?.venue} in ${event?.city}. This page preserves its event context.`,
@@ -104,11 +104,9 @@ const pastFaqs = [
 
       {!unavailableState && section === 'speakers' && (
         <>
-          {content && <EventParticipants event={event} content={content} />}
-          {isWest ? <section class="section" aria-labelledby="recent-west-people"><div class="container">
-            <div class="section-head"><h2 id="recent-west-people">Investors From a Recent Summit.</h2><p>All 20 names featured in the official West page’s recent-summit investor selection.</p></div>
-            <p class="prose">These are published recent-summit profiles. The source does not identify an exact past edition for this selection. Current affiliations and participation in 2027 have not been independently verified here. Explore the <a href={`${eventBase}agenda/`}>programme</a> as current-edition information is added.</p>
-            <RecentWestInvestors searchable />
+          {content && <EventParticipants event={event} content={content} showEmpty={!isWest} />}
+          {isWest ? <section class="section featured-investors-section" aria-label="Featured Investor Profiles"><div class="container">
+            <RecentWestInvestors featured showContext={false} />
           </div></section> : <section class="section historical-directory" aria-labelledby="historical-people">
             <div class="container">
               <h2 id="historical-people">Listed for New York Venture Summit 2026</h2>
@@ -189,6 +187,8 @@ const pastFaqs = [
 </BaseLayout>
 
 <style>
+  .featured-investors-section { padding-top: 48px; background: radial-gradient(ellipse at 50% 100%, #d700260a, transparent 72%), #f5f7fa; }
+  .featured-investors-section > .container { max-width: 1440px; }
   .historical-directory .person-card img { width: min(100%, 220px); height: auto; aspect-ratio: 1; object-fit: contain; background: transparent; filter: none; }
   .historical-directory .person-card .text-link { margin-top: .8rem; font-size: var(--type-label); }
   .historical-directory .person-card p + p { margin-top: .25rem; }

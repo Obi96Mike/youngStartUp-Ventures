@@ -15,12 +15,32 @@ document.querySelectorAll<HTMLElement>('[data-conference-gallery]').forEach(root
   let focused = viewport.contains(document.activeElement);
   let pageActive = true;
   let touching = false;
+  let inView = true;
+  let measuredWidth = 0;
+  let resumeTimer: number | undefined;
+
+  function measure() {
+    const width = originals!.getBoundingClientRect().width;
+    if (!width || Math.abs(width - measuredWidth) < 1) return;
+    const animation = track!.getAnimations()[0];
+    const progress = animation?.effect?.getComputedTiming().progress ?? 0;
+    const duration = width / (Number(root.dataset.photoSpeed) || 20);
+    measuredWidth = width;
+    root.style.setProperty('--photo-duration', `${duration}s`);
+    if (animation) {
+      // Keep the current phase when responsive photo widths change.
+      root.style.setProperty('--photo-delay', '0s');
+      animation.currentTime = progress * duration * 1000;
+    }
+  }
 
   function update() {
     const animated = !reducedMotion.matches && !manual;
     root.dataset.photoMode = animated ? 'animated' : 'manual';
-    root.dataset.photoRunning = String(animated && !stopped && !hovered && !focused && pageActive && !document.hidden);
-    viewport!.setAttribute('aria-keyshortcuts', 'Escape Enter');
+    // Keep the repeated edge available when touch browsing begins near the seam.
+    root.dataset.photoLoop = String(!reducedMotion.matches);
+    root.dataset.photoRunning = String(animated && !stopped && !hovered && !focused && !touching && inView && pageActive && !document.hidden);
+    viewport!.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight Home End Escape Enter');
     instructions!.textContent = (reducedMotion.matches ? 'Automatic movement is off for your reduced motion preference. '
       : stopped ? 'Automatic movement is stopped. Press Enter to resume when you leave this area. '
       : 'Photographs move continuously. Hover or focus this area to pause; movement resumes when you leave. Press Escape to stop movement until you press Enter. ') + manualInstructions;
@@ -57,6 +77,12 @@ document.querySelectorAll<HTMLElement>('[data-conference-gallery]').forEach(root
     else update();
   }
 
+  function resumeAfterBrowsing() {
+    window.clearTimeout(resumeTimer);
+    // Allow native touch momentum to finish before resuming the slow drift.
+    resumeTimer = window.setTimeout(resumeWhenIdle, 1800);
+  }
+
   viewport.addEventListener('pointerenter', event => {
     if (event.pointerType === 'touch' || !hoverPointer.matches) return;
     hovered = true;
@@ -79,6 +105,9 @@ document.querySelectorAll<HTMLElement>('[data-conference-gallery]').forEach(root
   });
   viewport.addEventListener('keydown', event => {
     if (event.target !== viewport || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    // A touch can leave native focus here without keyboard focus being recorded.
+    focused = true;
+    update();
     if (event.key === 'Escape' || event.key === 'Enter') {
       event.preventDefault();
       stopped = event.key === 'Escape';
@@ -89,7 +118,7 @@ document.querySelectorAll<HTMLElement>('[data-conference-gallery]').forEach(root
     event.preventDefault();
     browseManually();
     const step = viewport.clientWidth * .75;
-    const left = event.key === 'Home' ? 0 : event.key === 'End' ? viewport.scrollWidth
+    const left = event.key === 'Home' ? 0 : event.key === 'End' ? Math.max(0, originals.getBoundingClientRect().width - viewport.clientWidth)
       : viewport.scrollLeft + (event.key === 'ArrowRight' ? step : -step);
     viewport.scrollTo({ left, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   });
@@ -98,12 +127,22 @@ document.querySelectorAll<HTMLElement>('[data-conference-gallery]').forEach(root
   }, { passive: true });
   viewport.addEventListener('scroll', () => {
     if (!manual && viewport.scrollLeft !== 0) browseManually(true);
+    if (manual && !focused) resumeAfterBrowsing();
   }, { passive: true });
   viewport.addEventListener('pointerdown', event => {
     touching = event.pointerType === 'touch' || event.pointerType === 'pen';
-    if (touching) { hovered = false; update(); }
+    if (touching) {
+      window.clearTimeout(resumeTimer);
+      hovered = false;
+      browseManually();
+      update();
+    }
   }, { passive: true });
-  const release = () => { touching = false; };
+  const release = () => {
+    if (!touching) return;
+    touching = false;
+    resumeAfterBrowsing();
+  };
   window.addEventListener('pointerup', release, { passive: true });
   window.addEventListener('pointercancel', release, { passive: true });
 
@@ -120,7 +159,28 @@ document.querySelectorAll<HTMLElement>('[data-conference-gallery]').forEach(root
   window.addEventListener('pageshow', () => { pageActive = true; touching = false; update(); });
   window.addEventListener('blur', release);
 
+  const visibilityObserver = new IntersectionObserver(entries => {
+    inView = entries.some(entry => entry.isIntersecting);
+    update();
+  }, { rootMargin: '100px' });
+  visibilityObserver.observe(viewport);
+
+  // Larger original images are decoded shortly before they enter the viewport.
+  // Repeated slides share the same URLs, so the browser reuses its image cache.
+  const imageObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      (entry.target as HTMLImageElement).loading = 'eager';
+      imageObserver.unobserve(entry.target);
+    });
+  }, { root: viewport, rootMargin: '0px 100%' });
+  viewport.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach(image => imageObserver.observe(image));
+
+  const resizeObserver = new ResizeObserver(measure);
+  resizeObserver.observe(originals);
+
   // The loop resumes at its existing phase after temporary hover or focus pauses.
+  measure();
   update();
   root.dataset.photoSliderReady = 'true';
 });

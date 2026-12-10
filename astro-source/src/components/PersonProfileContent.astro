@@ -1,12 +1,22 @@
 ---
 import { publishedProfileText, type PersonProfile } from '../lib/person-profiles';
 import { formatContentDate } from '../lib/event-content';
-interface Props { person: PersonProfile; contextId?: string; headingLevel?: 3 | 4; }
-const { person, contextId, headingLevel = 4 } = Astro.props;
+interface Props { person: PersonProfile; contextId?: string; headingLevel?: 3 | 4; featured?: boolean; }
+const { person, contextId, headingLevel = 4, featured = false } = Astro.props;
 const Heading = headingLevel === 3 ? 'h3' : 'h4';
+const biographyParagraphs = (person.biography?.text ?? publishedProfileText(person)).split(/\n\s*\n/).map(text => text.trim()).filter(Boolean);
 ---
 
-<div class="profile-content">
+<div class:list={['profile-content', { 'profile-content-featured': featured }]}>
+  {featured ? <>
+    <div class="profile-links">
+      {person.linkedIn && <a class="button button-secondary" href={person.linkedIn.url} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} on LinkedIn (opens in a new tab)`}><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM7.119 20.452H3.555V9h3.564v11.452Z"/></svg>LinkedIn</a>}
+      {person.companyWebsite && <a class="button button-secondary" href={person.companyWebsite.url} target="_blank" rel="noopener noreferrer" aria-label={`${person.firm} website (opens in a new tab)`}><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg>Company Website</a>}
+    </div>
+    <Heading>Biography</Heading>
+    <div class="profile-biography">{biographyParagraphs.map(paragraph => <p>{paragraph}</p>)}</div>
+    <p class="profile-context" id={contextId}>{person.publication.label}. This profile does not confirm participation in Venture Summit West 2027.</p>
+  </> : <>
   <p class="profile-context" id={contextId}>{person.publication.label}. {person.publication.note}</p>
   <Heading>{person.biography ? 'Biography' : 'Published Profile'}</Heading>
   <p>{person.biography?.text ?? publishedProfileText(person)}</p>
@@ -20,6 +30,7 @@ const Heading = headingLevel === 3 ? 'h3' : 'h4';
     <p class="profile-source">Company website verified against its published source on <time datetime={person.companyWebsite.source.checkedOn}>{formatContentDate(person.companyWebsite.source.checkedOn)}</time>.</p>
   </> : <p class="profile-unavailable">A verified company website is not available in this profile.</p>}
   <p class="profile-source profile-edition-source">YSV published listing · Checked <time datetime={person.source.checkedOn}>{formatContentDate(person.source.checkedOn)}</time>.</p>
+  </>}
 </div>
 
 <style>
@@ -32,4 +43,10 @@ const Heading = headingLevel === 3 ? 'h3' : 'h4';
   .profile-company-link { gap: .75rem; max-width: 100%; text-align: left; }
   .profile-company-link + .profile-source { margin-top: 1rem; }
   .profile-edition-source { padding-top: 1.25rem; margin: 1.5rem 0 0; border-top: 1px solid var(--line); }
+  .profile-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+  .profile-links a { gap: 10px; border-color: #777b82; }
+  .profile-links a:hover { border-color: #d70026; background: #d70026; color: #fff; }
+  .profile-content-featured :is(h3,h4) { margin-top: 0; }
+  .profile-biography p { white-space: pre-line; font-size: var(--type-body); line-height: 1.7; }
+  .profile-content-featured .profile-context { margin: 32px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted); }
 </style>

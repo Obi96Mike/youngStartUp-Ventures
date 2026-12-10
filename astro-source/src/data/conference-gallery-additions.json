@@ -1,66 +1,1036 @@
 [
   {
-    "id": "audience-session",
-    "src": "/images/conference-gallery/audience-session.webp",
-    "alt": "Rows of attendees seated during a youngStartup conference session.",
-    "width": 1280,
-    "height": 720,
+    "id": "presentation",
+    "src": "/images/conference-gallery/nyvs26-0339-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0339-720.webp 720w, /images/conference-gallery/nyvs26-0339-1200.webp 1200w, /images/conference-gallery/nyvs26-0339-1800.webp 1800w",
+    "alt": "A speaker presenting beside the lectern with slides in the background.",
+    "width": 1200,
+    "height": 801,
     "position": "50% 50%",
-    "sourceUrl": "https://youngstartup.com/events/vsw27/assets/backgroundvideo4-BWgSeKMm.mp4",
-    "sourceLocalPath": "/workspace/scratch/0c978305e8b6/research/landing-media/ysv-official-overview.mp4",
-    "sourceTimestampSeconds": 0.7,
-    "sourceType": "official-video-still",
-    "sourceVideoSha256": "3f67dc33a3425cd6418732d6f0764867d83d79ff6536f5bc4983ed0f592309d2",
-    "edition": null,
-    "bytes": 80842,
-    "sha256": "32167812ef16798ad921e5854aa9d49df90ed2d56c588925371a52d0477e90cb"
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1l75aBjKuYMHi7h8DkjAyJNrGnB0fgzHt/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0339.jpg",
+    "sourceDriveFileId": "1l75aBjKuYMHi7h8DkjAyJNrGnB0fgzHt",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 5024450,
+    "sourceSha256": "1533863b2608ab71dce30bfbe2e1c90c9bd9683703edfc64e79f826d34608689",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "presentation",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 36148,
+    "sha256": "8157db5ec0259565d75c86232634a7d2a39b2db945fbe462f713ebc3400ec2f2",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0339-720.webp",
+        "bytes": 20496,
+        "sha256": "98d8ef4e11f2ebcf1a3e84ec6c230e809b351ab427e6bdef45dcc6147425a67f"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0339-1200.webp",
+        "bytes": 36148,
+        "sha256": "8157db5ec0259565d75c86232634a7d2a39b2db945fbe462f713ebc3400ec2f2"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0339-1800.webp",
+        "bytes": 67708,
+        "sha256": "390e63753729c14b8ef5545886a18e047310fbfcc6e1284f5fa21a55eb44150c"
+      }
+    ]
   },
   {
-    "id": "attendee-conversation",
-    "src": "/images/conference-gallery/attendee-conversation.webp",
-    "alt": "Three attendees talking together in a youngStartup conference networking area.",
-    "width": 1280,
-    "height": 720,
-    "position": "60% 50%",
-    "sourceUrl": "https://youngstartup.com/events/vsw27/assets/backgroundvideo4-BWgSeKMm.mp4",
-    "sourceLocalPath": "/workspace/scratch/0c978305e8b6/research/landing-media/ysv-official-overview.mp4",
-    "sourceTimestampSeconds": 4.5,
-    "sourceType": "official-video-still",
-    "sourceVideoSha256": "3f67dc33a3425cd6418732d6f0764867d83d79ff6536f5bc4983ed0f592309d2",
-    "edition": null,
-    "bytes": 59572,
-    "sha256": "fe6a598ea50bf8cadcb6b036005cdc5284a48d37edc4b2c05db42ea57fd3af9a"
+    "id": "window-conversation",
+    "src": "/images/conference-gallery/nyvs26-0055-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0055-720.webp 720w, /images/conference-gallery/nyvs26-0055-1200.webp 1200w, /images/conference-gallery/nyvs26-0055-1800.webp 1800w",
+    "alt": "Two attendees talking in a busy Venture Summit networking area.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1qpqvjR5EZuZwUD_8w6uQjc3Gjo2mBlRB/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0055.jpg",
+    "sourceDriveFileId": "1qpqvjR5EZuZwUD_8w6uQjc3Gjo2mBlRB",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 5494862,
+    "sourceSha256": "f9eaa2b2037638a2d0b1ff98518ec2080957066025cae3a81570de37e40f1d95",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "networking",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 58110,
+    "sha256": "8f7359b733039e57385dbf46d61df72b8ece842133906247b8ccd91ae3f05190",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0055-720.webp",
+        "bytes": 31538,
+        "sha256": "e8bcc3e2258547dcb3fa3009e06cd1ac4ba4b1325c675ae217dce5eba39a677f"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0055-1200.webp",
+        "bytes": 58110,
+        "sha256": "8f7359b733039e57385dbf46d61df72b8ece842133906247b8ccd91ae3f05190"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0055-1800.webp",
+        "bytes": 111084,
+        "sha256": "06b266098b788ac10e729f2259f9e5ae77e4852e7770231e599ee3779ce61b67"
+      }
+    ]
   },
   {
     "id": "panel-discussion",
-    "src": "/images/conference-gallery/panel-discussion.webp",
-    "alt": "A panelist seated at a microphone with other speakers on stage.",
-    "width": 1280,
-    "height": 720,
-    "position": "100% 50%",
-    "sourceUrl": "https://youngstartup.com/events/vsw27/assets/backgroundvideo4-BWgSeKMm.mp4",
-    "sourceLocalPath": "/workspace/scratch/0c978305e8b6/research/landing-media/ysv-official-overview.mp4",
-    "sourceTimestampSeconds": 6.5,
-    "sourceType": "official-video-still",
-    "sourceVideoSha256": "3f67dc33a3425cd6418732d6f0764867d83d79ff6536f5bc4983ed0f592309d2",
-    "edition": null,
-    "bytes": 68316,
-    "sha256": "e85e1e41feca2ebe6a846e3a4cbb1d3bc1472eeb21fd099d4bf632afdb3a4acf"
+    "src": "/images/conference-gallery/nyvs26-0483-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0483-720.webp 720w, /images/conference-gallery/nyvs26-0483-1200.webp 1200w, /images/conference-gallery/nyvs26-0483-1800.webp 1800w",
+    "alt": "A panelist speaking into a microphone with fellow panelists seated alongside.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1PA0RtxSaEAqbwYNQ3-I_AHE2fEzeMuB-/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0483.jpg",
+    "sourceDriveFileId": "1PA0RtxSaEAqbwYNQ3-I_AHE2fEzeMuB-",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 3825781,
+    "sourceSha256": "427501e57883541f428683166c47bc40e1aab48acf227606e842b100a550418f",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "panel",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 73246,
+    "sha256": "701573cb42380f5bab34eccc46680a96ac66ebe22421108f23afbb61011b0cb0",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0483-720.webp",
+        "bytes": 36554,
+        "sha256": "3b7a68be749689a7b152ebfd9576f900b63ce48736d1b2658638fa76a30249fe"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0483-1200.webp",
+        "bytes": 73246,
+        "sha256": "701573cb42380f5bab34eccc46680a96ac66ebe22421108f23afbb61011b0cb0"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0483-1800.webp",
+        "bytes": 142162,
+        "sha256": "330665853a509c62a68045f7b91d3f4d30186b7898fee5d55b23da62effe4c61"
+      }
+    ]
   },
   {
-    "id": "networking-floor",
-    "src": "/images/conference-gallery/networking-floor.webp",
-    "alt": "Attendees gathered in conversation in a busy conference networking area.",
-    "width": 1280,
-    "height": 720,
+    "id": "nyvs26-0001",
+    "src": "/images/conference-gallery/nyvs26-0001-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0001-720.webp 720w, /images/conference-gallery/nyvs26-0001-1200.webp 1200w, /images/conference-gallery/nyvs26-0001-1800.webp 1800w",
+    "alt": "Attendees seated around tables facing a speaker at a Venture Summit session.",
+    "width": 1200,
+    "height": 801,
     "position": "50% 50%",
-    "sourceUrl": "https://youngstartup.com/events/vsw27/assets/backgroundvideo4-BWgSeKMm.mp4",
-    "sourceLocalPath": "/workspace/scratch/0c978305e8b6/research/landing-media/ysv-official-overview.mp4",
-    "sourceTimestampSeconds": 8.5,
-    "sourceType": "official-video-still",
-    "sourceVideoSha256": "3f67dc33a3425cd6418732d6f0764867d83d79ff6536f5bc4983ed0f592309d2",
-    "edition": null,
-    "bytes": 85868,
-    "sha256": "f4fabf2abae5c8697b0586d688eb1e8810cf154e54b268be015a1bfdd0f3232d"
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1reiYaDFGLsmIEWYCigJyVsK8V-2b4vQp/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0001.jpg",
+    "sourceDriveFileId": "1reiYaDFGLsmIEWYCigJyVsK8V-2b4vQp",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 7299547,
+    "sourceSha256": "0c33c30f4e9aea45c2ade0faf4e676055fd3e24c1a1adf1f586ca958719b1919",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "event-context",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 117896,
+    "sha256": "c1c408c24bb442ddb8de1e684d90d901cc8c5658b806a624af52e2f64a7a2bae",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0001-720.webp",
+        "bytes": 48844,
+        "sha256": "12e69bcd508d36628b120d456fbdd61b51797c474e0df616cc4e2c3161e0748a"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0001-1200.webp",
+        "bytes": 117896,
+        "sha256": "c1c408c24bb442ddb8de1e684d90d901cc8c5658b806a624af52e2f64a7a2bae"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0001-1800.webp",
+        "bytes": 280074,
+        "sha256": "d6b4ae918639845b85aa5553391005c06eab3c704f8e271dc3ea6ffb8845ae1e"
+      }
+    ]
+  },
+  {
+    "id": "nyvs26-0084",
+    "src": "/images/conference-gallery/nyvs26-0084-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0084-720.webp 720w, /images/conference-gallery/nyvs26-0084-1200.webp 1200w, /images/conference-gallery/nyvs26-0084-1800.webp 1800w",
+    "alt": "Two attendees conversing between summit sessions.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1NfIGbyXLCgmXhAxAnUr76Quil3taNrYo/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0084.jpg",
+    "sourceDriveFileId": "1NfIGbyXLCgmXhAxAnUr76Quil3taNrYo",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 5837196,
+    "sourceSha256": "9f7bbf99ff19f2a9a63201791b9ed4260018eaf7c9817fd85422f8d67e29abc7",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "networking",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 73866,
+    "sha256": "1ac40878da5de6bf62d74642b2f4f06a632d034f7f7591d3b2cd97169d117945",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0084-720.webp",
+        "bytes": 37680,
+        "sha256": "f0d28b98fb7bb789ec102ec2059d8c3474e4ba04b2e20b5ed545a21cc3d202ef"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0084-1200.webp",
+        "bytes": 73866,
+        "sha256": "1ac40878da5de6bf62d74642b2f4f06a632d034f7f7591d3b2cd97169d117945"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0084-1800.webp",
+        "bytes": 139836,
+        "sha256": "738751dd620834805c86a9840170f93e7f1c2364d4f4d57f0b07be9c643b5147"
+      }
+    ]
+  },
+  {
+    "id": "nyvs26-0112",
+    "src": "/images/conference-gallery/nyvs26-0112-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0112-720.webp 720w, /images/conference-gallery/nyvs26-0112-1200.webp 1200w, /images/conference-gallery/nyvs26-0112-1800.webp 1800w",
+    "alt": "A group of attendees taking part in a roundtable conversation.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1zqkCMT7J5KqOgMLmfzEZo5xHUv6y-2qO/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0112.jpg",
+    "sourceDriveFileId": "1zqkCMT7J5KqOgMLmfzEZo5xHUv6y-2qO",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 5921276,
+    "sourceSha256": "e7e5811ddde34129f697df44a50fa81a5bf3495adc1ac9278d1af0e435051650",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "roundtable",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 97266,
+    "sha256": "3ef3546b6966714635120ab6724595c915172ed4f17344d7e48ec87a13a44ec9",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0112-720.webp",
+        "bytes": 45414,
+        "sha256": "1cd06185a8b7d62806b9f0efdb4b678199a43c84d63a365f82e5cf8b9bd45af0"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0112-1200.webp",
+        "bytes": 97266,
+        "sha256": "3ef3546b6966714635120ab6724595c915172ed4f17344d7e48ec87a13a44ec9"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0112-1800.webp",
+        "bytes": 204160,
+        "sha256": "dfe0b21be301841c6b0dc9ad88b94aa07ce2efb02c3626ad7a545aa390ff1fb6"
+      }
+    ]
+  },
+  {
+    "id": "nyvs26-0167",
+    "src": "/images/conference-gallery/nyvs26-0167-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0167-720.webp 720w, /images/conference-gallery/nyvs26-0167-1200.webp 1200w, /images/conference-gallery/nyvs26-0167-1800.webp 1800w",
+    "alt": "Attendees gathered around an exhibitor table.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1zmNdvWU0Z9Q8F3hyqTDUabgICio3U6bM/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0167.jpg",
+    "sourceDriveFileId": "1zmNdvWU0Z9Q8F3hyqTDUabgICio3U6bM",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 5745274,
+    "sourceSha256": "b423bac08f30a96f6f85b415bc5fb591d1579657a9947d8f9a7317d49df15f1b",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "exhibitor",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 70194,
+    "sha256": "8d33e0d6548ab6009ede7ea8927132e59b95ce57b13bfdc9309dac3f9b7fbd2c",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0167-720.webp",
+        "bytes": 37034,
+        "sha256": "3ddce8bafa687bddb14692baae10619f9d3da173b95b77eb9833ef682422a078"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0167-1200.webp",
+        "bytes": 70194,
+        "sha256": "8d33e0d6548ab6009ede7ea8927132e59b95ce57b13bfdc9309dac3f9b7fbd2c"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0167-1800.webp",
+        "bytes": 127898,
+        "sha256": "5ec41962b93d2dadf6b37dfe721dcbdc792cbc814b589bc7173b6af69f17e327"
+      }
+    ]
+  },
+  {
+    "id": "nyvs26-0231",
+    "src": "/images/conference-gallery/nyvs26-0231-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0231-720.webp 720w, /images/conference-gallery/nyvs26-0231-1200.webp 1200w, /images/conference-gallery/nyvs26-0231-1800.webp 1800w",
+    "alt": "A speaker at the New York Venture Summit lectern.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1r45LMrIsB1nD6XpYJG-sYwvHL7jJj1J6/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0231.jpg",
+    "sourceDriveFileId": "1r45LMrIsB1nD6XpYJG-sYwvHL7jJj1J6",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 2560651,
+    "sourceSha256": "2fe78fabf42b5fba18a3a4a036c53a44038c70d76070ca36cc3f96dd564b85be",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "presentation",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 25352,
+    "sha256": "ce0df1cbdb6eb597b6883637f5639038dc2d0043c0efaabcd2f3a4ac7d77a067",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0231-720.webp",
+        "bytes": 13576,
+        "sha256": "782f542559e66de5b934e1e1b5cb4a771942e0f41a92c8707c4bea726a616aea"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0231-1200.webp",
+        "bytes": 25352,
+        "sha256": "ce0df1cbdb6eb597b6883637f5639038dc2d0043c0efaabcd2f3a4ac7d77a067"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0231-1800.webp",
+        "bytes": 43522,
+        "sha256": "a25eec5936f1bac5d01ad5c918f2ce5c4c3b0f2727e74b0fc92d5e06070b6c97"
+      }
+    ]
+  },
+  {
+    "id": "nyvs26-0357",
+    "src": "/images/conference-gallery/nyvs26-0357-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0357-720.webp 720w, /images/conference-gallery/nyvs26-0357-1200.webp 1200w, /images/conference-gallery/nyvs26-0357-1800.webp 1800w",
+    "alt": "An attendee speaking during a question-and-answer exchange in the audience.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1zU8ZD1gxCdsqY0Fjc-yG0mrzFTyQzhD0/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0357.jpg",
+    "sourceDriveFileId": "1zU8ZD1gxCdsqY0Fjc-yG0mrzFTyQzhD0",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 5626318,
+    "sourceSha256": "55823fa93bceec9e3e4da771b8d7ef71294f263cb7a6b48b2fb7e0ffccb3686d",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "audience-qa",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 49028,
+    "sha256": "3571790a8b9dd0cf19e0164ec87c23b4f7f26ac33e2fc5ddc98d484f791f769c",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0357-720.webp",
+        "bytes": 26404,
+        "sha256": "5cd12e5eac5d38764c81a8862401bce8872ce6733c05ad16dbed001b4a011ec0"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0357-1200.webp",
+        "bytes": 49028,
+        "sha256": "3571790a8b9dd0cf19e0164ec87c23b4f7f26ac33e2fc5ddc98d484f791f769c"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0357-1800.webp",
+        "bytes": 86230,
+        "sha256": "feb19e913a4f58284f35a937baf4d49a9297952d3612b65108375df23ae14e5e"
+      }
+    ]
+  },
+  {
+    "id": "nyvs26-0176",
+    "src": "/images/conference-gallery/nyvs26-0176-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0176-720.webp 720w, /images/conference-gallery/nyvs26-0176-1200.webp 1200w, /images/conference-gallery/nyvs26-0176-1800.webp 1800w",
+    "alt": "Two attendees in conversation across a table.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/19hq4_z6WZ0AeKXgXL29UUzV2t6BsLq_d/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0176.jpg",
+    "sourceDriveFileId": "19hq4_z6WZ0AeKXgXL29UUzV2t6BsLq_d",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 4961712,
+    "sourceSha256": "c76e7b41cd51478f5bff44b3d7de8592e61dcee3f91af8f129795ccfb33e1601",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "one-to-one",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 51214,
+    "sha256": "3492715163428ac7ab22ff3a2f313402c746d954292cb68120826851b19b516b",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0176-720.webp",
+        "bytes": 28194,
+        "sha256": "2d2538b13ec0b5260b97690f13e387f09af907790fcc3de482d083f98022a38f"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0176-1200.webp",
+        "bytes": 51214,
+        "sha256": "3492715163428ac7ab22ff3a2f313402c746d954292cb68120826851b19b516b"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0176-1800.webp",
+        "bytes": 91700,
+        "sha256": "a61bf50399c30e085be29c3f3cb90d89932dd85c0cd9e630ecd22a4b0f572777"
+      }
+    ]
+  },
+  {
+    "id": "nyvs26-0285",
+    "src": "/images/conference-gallery/nyvs26-0285-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0285-720.webp 720w, /images/conference-gallery/nyvs26-0285-1200.webp 1200w, /images/conference-gallery/nyvs26-0285-1800.webp 1800w",
+    "alt": "Audience members applauding during a summit session.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1z9HtPj3HeKl7Q7op2rCAx7AugdXFYmsl/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0285.jpg",
+    "sourceDriveFileId": "1z9HtPj3HeKl7Q7op2rCAx7AugdXFYmsl",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 6191174,
+    "sourceSha256": "48d0de437d8fe2058aa90c8987e6bb12525bd1f2916559ac21c22443989a9668",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "audience",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 75640,
+    "sha256": "0188db73f3a02f245bd3c9532ef0e3a6c5272c787f85be314ba1b30db693a066",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0285-720.webp",
+        "bytes": 39574,
+        "sha256": "e85c4e6da3b22155a0d5a261918d885e14a057830458ed95a30ec3aae2be6b6a"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0285-1200.webp",
+        "bytes": 75640,
+        "sha256": "0188db73f3a02f245bd3c9532ef0e3a6c5272c787f85be314ba1b30db693a066"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0285-1800.webp",
+        "bytes": 154202,
+        "sha256": "1c75f01fdc1754a4b687a51b2dbd5c710f6cca1a73428384df7db4bdb89450a8"
+      }
+    ]
+  },
+  {
+    "id": "nyvs26-0366",
+    "src": "/images/conference-gallery/nyvs26-0366-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0366-720.webp 720w, /images/conference-gallery/nyvs26-0366-1200.webp 1200w, /images/conference-gallery/nyvs26-0366-1800.webp 1800w",
+    "alt": "Summit attendees moving through a spacious conference foyer.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1-1uxFeVyJjkjWLkfao8bglfaK9K2LBf9/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0366.jpg",
+    "sourceDriveFileId": "1-1uxFeVyJjkjWLkfao8bglfaK9K2LBf9",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 5997338,
+    "sourceSha256": "9c2089c8c3f364c476781c60189bdd5fb7a7196ced6113f3f788a14958c150b5",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "event-context",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 99944,
+    "sha256": "1cca5308d27c779d4a9fc5f804185cd0fb9010dc18325ac0181501aa10431a8a",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0366-720.webp",
+        "bytes": 51260,
+        "sha256": "d005da34a45b07dead51d0313d1700a86f47975bc51e91821c477b1fd049a590"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0366-1200.webp",
+        "bytes": 99944,
+        "sha256": "1cca5308d27c779d4a9fc5f804185cd0fb9010dc18325ac0181501aa10431a8a"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0366-1800.webp",
+        "bytes": 193490,
+        "sha256": "260c81ed1d2f787fb038fe98380934e84208be7bf4e43236aa7fce99252956b3"
+      }
+    ]
+  },
+  {
+    "id": "nyvs26-0465",
+    "src": "/images/conference-gallery/nyvs26-0465-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0465-720.webp 720w, /images/conference-gallery/nyvs26-0465-1200.webp 1200w, /images/conference-gallery/nyvs26-0465-1800.webp 1800w",
+    "alt": "A speaker presenting from the New York Venture Summit lectern.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1pVPQYYYTlhIXDE_M4or28GmbHUugx0hp/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0465.jpg",
+    "sourceDriveFileId": "1pVPQYYYTlhIXDE_M4or28GmbHUugx0hp",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 5564274,
+    "sourceSha256": "df86c147dc80436cd9b976af88098ffbea9d3a675541c312a9cdeeb975ed4ac9",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "presentation",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 34780,
+    "sha256": "4b0528e155f06810baa6964e860ca6bf5517c16b237c636b72bcac1aa940e4e4",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0465-720.webp",
+        "bytes": 18646,
+        "sha256": "e42e0ed13f0403cb308780c9b66d8be964b0787134c82d82304e8839b2b4c88e"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0465-1200.webp",
+        "bytes": 34780,
+        "sha256": "4b0528e155f06810baa6964e860ca6bf5517c16b237c636b72bcac1aa940e4e4"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0465-1800.webp",
+        "bytes": 61996,
+        "sha256": "914eac9b53f8f5d4f7a1c397dbd7a57a0b4fe81023781500e52006912bca4b81"
+      }
+    ]
+  },
+  {
+    "id": "attendee-conversation",
+    "src": "/images/conference-gallery/nyvs26-0158-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0158-720.webp 720w, /images/conference-gallery/nyvs26-0158-1200.webp 1200w, /images/conference-gallery/nyvs26-0158-1800.webp 1800w",
+    "alt": "Four attendees sharing a conversation in the summit networking area.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1v03I8FH_0FwiRUlT-NiObrn_o4AAXzVA/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0158.jpg",
+    "sourceDriveFileId": "1v03I8FH_0FwiRUlT-NiObrn_o4AAXzVA",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 5863306,
+    "sourceSha256": "8d7bc6f22322662b993b39bb7560bba4d2c72b8ea4ca5080bf0d45b1ffe2683c",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "networking",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 75668,
+    "sha256": "cd3a7804315e4d6490d902b33b0edd92b643a8e7790136d61dfc9cfdc51b4e83",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0158-720.webp",
+        "bytes": 31944,
+        "sha256": "c0f1da355d3f5b444e505228b968c2e2be7b7a6b57c3659d7e0a3da86e20a34c"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0158-1200.webp",
+        "bytes": 75668,
+        "sha256": "cd3a7804315e4d6490d902b33b0edd92b643a8e7790136d61dfc9cfdc51b4e83"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0158-1800.webp",
+        "bytes": 218510,
+        "sha256": "dc1830236d7b656fa456402d086aba242e4d56fbcc9ac063bd092dc7df5a0679"
+      }
+    ]
+  },
+  {
+    "id": "nyvs26-0519",
+    "src": "/images/conference-gallery/nyvs26-0519-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0519-720.webp 720w, /images/conference-gallery/nyvs26-0519-1200.webp 1200w, /images/conference-gallery/nyvs26-0519-1800.webp 1800w",
+    "alt": "A panelist speaking at a microphone with another speaker standing behind.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1MuTG2Cj3iBYOt3BffD8FNtNyYv9B36A4/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0519.jpg",
+    "sourceDriveFileId": "1MuTG2Cj3iBYOt3BffD8FNtNyYv9B36A4",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 2958505,
+    "sourceSha256": "ce9881b0e358559f0964be442646c1733dc7b4955de8302962942b1b2a4ae98e",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "panel",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 48514,
+    "sha256": "4d1082042b45cdd03c251ab3fbfbc35022d7fe01bfdc07b727edab6917b230aa",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0519-720.webp",
+        "bytes": 25218,
+        "sha256": "c9a1c1256f4d80e551c0aa1d314af76030295d079428f6b2ef79dd157ba37dbb"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0519-1200.webp",
+        "bytes": 48514,
+        "sha256": "4d1082042b45cdd03c251ab3fbfbc35022d7fe01bfdc07b727edab6917b230aa"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0519-1800.webp",
+        "bytes": 91448,
+        "sha256": "b9ad4b19a8c4b3fbe1020eb9268c4eaf082268c7aa6e2057ce4f78c1290421e6"
+      }
+    ]
+  },
+  {
+    "id": "nyvs26-0402",
+    "src": "/images/conference-gallery/nyvs26-0402-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0402-720.webp 720w, /images/conference-gallery/nyvs26-0402-1200.webp 1200w, /images/conference-gallery/nyvs26-0402-1800.webp 1800w",
+    "alt": "An attendee using a laptop at a standing table.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1vGF42aD62hmHpvb4ZBWJWx8PS6btz_Wp/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0402.jpg",
+    "sourceDriveFileId": "1vGF42aD62hmHpvb4ZBWJWx8PS6btz_Wp",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 6475732,
+    "sourceSha256": "c54d53a90e683dfa8365a3cd065a082d0f55c840cb9b567de2732cf617fc0f2e",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "attendee-activity",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 86246,
+    "sha256": "62ef71443e6518997f1bafbea71edbd5fecc4946f9f9e978fc6984dbbf9f84bb",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0402-720.webp",
+        "bytes": 37634,
+        "sha256": "bbfd9ed8847a5e8a8688e9efef43e9928c4916126143c12f2f25048b55a62c9e"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0402-1200.webp",
+        "bytes": 86246,
+        "sha256": "62ef71443e6518997f1bafbea71edbd5fecc4946f9f9e978fc6984dbbf9f84bb"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0402-1800.webp",
+        "bytes": 188928,
+        "sha256": "23699bf3ae2e454434d2d7f9f850a16b544b3c4c7e75a596249f3e0ef57da158"
+      }
+    ]
+  },
+  {
+    "id": "nyvs26-0276",
+    "src": "/images/conference-gallery/nyvs26-0276-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0276-720.webp 720w, /images/conference-gallery/nyvs26-0276-1200.webp 1200w, /images/conference-gallery/nyvs26-0276-1800.webp 1800w",
+    "alt": "A panelist speaking into a handheld microphone beside a fellow panelist.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1LXucw9fjNukX6NZo7UJAPu0Humb3cPKR/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0276.jpg",
+    "sourceDriveFileId": "1LXucw9fjNukX6NZo7UJAPu0Humb3cPKR",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 3285383,
+    "sourceSha256": "c09f3ffe0225334b81a884c7cd30daa39d16f56a8fded1a23c3c16dfc423543d",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "panel",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 44082,
+    "sha256": "9f03000c07aeea08e0018ac530c01c8160f32ec5262c504c2878e0d596804e4d",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0276-720.webp",
+        "bytes": 20256,
+        "sha256": "cbd684cce1061a32bb78e4b41084834fafdd669812b131065e99a6de00dfcb95"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0276-1200.webp",
+        "bytes": 44082,
+        "sha256": "9f03000c07aeea08e0018ac530c01c8160f32ec5262c504c2878e0d596804e4d"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0276-1800.webp",
+        "bytes": 83702,
+        "sha256": "7427a34514155048564aee2ff3ef791202a4a67197a57f0e5492e9bf236923ed"
+      }
+    ]
+  },
+  {
+    "id": "nyvs26-0240",
+    "src": "/images/conference-gallery/nyvs26-0240-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0240-720.webp 720w, /images/conference-gallery/nyvs26-0240-1200.webp 1200w, /images/conference-gallery/nyvs26-0240-1800.webp 1800w",
+    "alt": "An attendee smiling and talking with others in the audience.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1XO430xnQ3G2wYVSGDwfss0DXCfgOOkyb/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0240.jpg",
+    "sourceDriveFileId": "1XO430xnQ3G2wYVSGDwfss0DXCfgOOkyb",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 5081489,
+    "sourceSha256": "b35d3e5610b14c801b827cf9208f0548c279c39a1038515e4f99c5837a9e679f",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "audience",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 70042,
+    "sha256": "cc8caea2872e414299f8cf77a597171d950f2ee8102d3b9ce72bfc91187767f8",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0240-720.webp",
+        "bytes": 36242,
+        "sha256": "80c88bb9cd98daed628dffe639c1d50ab33bdc247e455eb5d0597b76d9254f98"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0240-1200.webp",
+        "bytes": 70042,
+        "sha256": "cc8caea2872e414299f8cf77a597171d950f2ee8102d3b9ce72bfc91187767f8"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0240-1800.webp",
+        "bytes": 120776,
+        "sha256": "d4ce9f7b46d0bb1fafbcf0ebd7d3065740b380ab5e56d6615ccbc3733c358a3e"
+      }
+    ]
+  },
+  {
+    "id": "nyvs26-0294",
+    "src": "/images/conference-gallery/nyvs26-0294-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0294-720.webp 720w, /images/conference-gallery/nyvs26-0294-1200.webp 1200w, /images/conference-gallery/nyvs26-0294-1800.webp 1800w",
+    "alt": "Attendees meeting beside an exhibitor’s table.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1ERnIegktVRTnx2tlIuluIVP1Nj7rhbbD/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0294.jpg",
+    "sourceDriveFileId": "1ERnIegktVRTnx2tlIuluIVP1Nj7rhbbD",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 6433461,
+    "sourceSha256": "6b4fcf9eb28803d3bd1b338e97f793c11859faf31d23b63139c1a9ab6e46a5d8",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "exhibitor",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 81390,
+    "sha256": "fc70606b4302a2d186f061389dfdc7c4edce1fce534a90f40e5a8d10feb2974f",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0294-720.webp",
+        "bytes": 38792,
+        "sha256": "6204979a681df54b1c0225c2a632c2cecffb4aba7f9318be21df02f32cbc9051"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0294-1200.webp",
+        "bytes": 81390,
+        "sha256": "fc70606b4302a2d186f061389dfdc7c4edce1fce534a90f40e5a8d10feb2974f"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0294-1800.webp",
+        "bytes": 159250,
+        "sha256": "ef2d8da77100fbf565ba82b270f311ff4ee9ad7e89df162436fe21828d33d23c"
+      }
+    ]
+  },
+  {
+    "id": "nyvs26-0258",
+    "src": "/images/conference-gallery/nyvs26-0258-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0258-720.webp 720w, /images/conference-gallery/nyvs26-0258-1200.webp 1200w, /images/conference-gallery/nyvs26-0258-1800.webp 1800w",
+    "alt": "Attendees seated together during a summit session.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1w8JWoKsKIL_HR-rBgOWrNx3Scrgd_OD9/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0258.jpg",
+    "sourceDriveFileId": "1w8JWoKsKIL_HR-rBgOWrNx3Scrgd_OD9",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 6939575,
+    "sourceSha256": "0a4930f530b01de2dd3f003cf83c271f2266f1e0ef7b66b4a5ef4cd720a5169a",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "audience",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 87456,
+    "sha256": "77fff814fcb36e6af91dad8326d7da022a4a428c3aff4983ec9d349f6a17fdf6",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0258-720.webp",
+        "bytes": 43152,
+        "sha256": "ad0430043224bd4e04333fb386720796d8f36d001549072c60fa7704b1add721"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0258-1200.webp",
+        "bytes": 87456,
+        "sha256": "77fff814fcb36e6af91dad8326d7da022a4a428c3aff4983ec9d349f6a17fdf6"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0258-1800.webp",
+        "bytes": 195152,
+        "sha256": "0a602350944c56cde40aa16c1b38c44de128ad4359c8b71d56a81a7f38073f08"
+      }
+    ]
+  },
+  {
+    "id": "nyvs26-0537",
+    "src": "/images/conference-gallery/nyvs26-0537-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0537-720.webp 720w, /images/conference-gallery/nyvs26-0537-1200.webp 1200w, /images/conference-gallery/nyvs26-0537-1800.webp 1800w",
+    "alt": "A wide view of the audience and panel on the main summit stage.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/19MSVOHGJOdVQrVuwfM7YwVpVvApLTdaS/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0537.jpg",
+    "sourceDriveFileId": "19MSVOHGJOdVQrVuwfM7YwVpVvApLTdaS",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 3095216,
+    "sourceSha256": "d8e7e8e1624dc7bb6084705f63c309b3fcade16d46cd9fdbb9d90dbc0fd221c2",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "panel-wide",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 68666,
+    "sha256": "8229e0c1d64fed51d6ece8d55a59e3209f8c30b6e6ba441976e37e2064f0bfa6",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0537-720.webp",
+        "bytes": 34464,
+        "sha256": "377bae84e470013bc7d7b06741d0363d18a8fd200312b60fe17c8a398b6e1d5d"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0537-1200.webp",
+        "bytes": 68666,
+        "sha256": "8229e0c1d64fed51d6ece8d55a59e3209f8c30b6e6ba441976e37e2064f0bfa6"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0537-1800.webp",
+        "bytes": 132462,
+        "sha256": "4583a255788fb13b1720449844039a14b71837ac5bf72eba433bb96fd2910168"
+      }
+    ]
+  },
+  {
+    "id": "nyvs26-0555",
+    "src": "/images/conference-gallery/nyvs26-0555-1200.webp",
+    "srcSet": "/images/conference-gallery/nyvs26-0555-720.webp 720w, /images/conference-gallery/nyvs26-0555-1200.webp 1200w, /images/conference-gallery/nyvs26-0555-1800.webp 1800w",
+    "alt": "Two attendees smiling on stage while holding a presentation plaque.",
+    "width": 1200,
+    "height": 801,
+    "position": "50% 50%",
+    "sourceType": "user-supplied-event-photograph",
+    "sourceUrl": "https://drive.google.com/file/d/1o_3zdEnztmNX4tUO3Kny_9HuWGc_tbAa/view?usp=drivesdk",
+    "sourceFolderUrl": "https://drive.google.com/drive/folders/1q6hL1dkDuLM-uFX_4EDoHF8JWO8KQKJo?usp=sharing",
+    "sourceFilename": "NYVS26_0555.jpg",
+    "sourceDriveFileId": "1o_3zdEnztmNX4tUO3Kny_9HuWGc_tbAa",
+    "sourceWidth": 6246,
+    "sourceHeight": 4170,
+    "sourceBytes": 2453237,
+    "sourceSha256": "482951c90bb97140ed93c5ad863e111ec16ae6d0cd137f5878b40cca19c64754",
+    "edition": "nyvs26",
+    "editionLabel": "New York Venture Summit 2026",
+    "category": "recognition",
+    "transformation": "Proportionally resized to 720, 1200 and 1800 pixels wide and encoded as WebP at quality 84 with the original color profile. Original photographic content and composition retained.",
+    "bytes": 34200,
+    "sha256": "20fa32c8732bb26b112cf7ce41935651a3550a5cc5fb30ec72471f0334bdeeb9",
+    "variants": [
+      {
+        "width": 720,
+        "height": 481,
+        "src": "/images/conference-gallery/nyvs26-0555-720.webp",
+        "bytes": 18058,
+        "sha256": "257c0c4e21cb2cffa54d8f7eb7ed03bae50cec23858ef403ad0d1f91e456b62d"
+      },
+      {
+        "width": 1200,
+        "height": 801,
+        "src": "/images/conference-gallery/nyvs26-0555-1200.webp",
+        "bytes": 34200,
+        "sha256": "20fa32c8732bb26b112cf7ce41935651a3550a5cc5fb30ec72471f0334bdeeb9"
+      },
+      {
+        "width": 1800,
+        "height": 1202,
+        "src": "/images/conference-gallery/nyvs26-0555-1800.webp",
+        "bytes": 62186,
+        "sha256": "5690e428fab53fc4756b243e62028791d77beae21750cde350d37db293c33679"
+      }
+    ]
   }
 ]
