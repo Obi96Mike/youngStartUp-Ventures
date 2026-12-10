@@ -1,0 +1,138 @@
+---
+import type { Summit } from '../data/site';
+import { summitLinks } from '../data/navigation';
+
+interface Props { event?: Summit; }
+const { event } = Astro.props;
+const links = event ? summitLinks(event) : undefined;
+
+// The four benefits follow the published VSW27 overview. Keep edition-specific
+// ticket access explicit while the photography represents the YSV community.
+const benefits = [
+  {
+    id: 'meetings',
+    title: 'Matchmaking & 1-on-1 Meetings',
+    paragraphs: [
+      event?.id === 'vsw27'
+        ? 'Gold and Platinum ticket holders at Venture Summit West receive access to the Matchmaking & Scheduling app.'
+        : 'Find relevant connections through the summit’s Matchmaking & Scheduling app. Check your chosen event and ticket for access.',
+      'Build your profile, explore suggested matches and request meetings with investors, strategic partners and fellow founders.',
+    ],
+    image: '/images/matchmaking-D3nMfirn.webp',
+    alt: 'Venture Summit participants having a conversation beside a window',
+    width: 1716, height: 1144,
+    action: 'Get Tickets', href: links?.tickets ?? '/summits/',
+    note: 'Meetings depend on acceptance and availability.',
+  },
+  {
+    id: 'innovative-technologies',
+    title: 'Innovative Technologies',
+    paragraphs: [
+      'Discover new technology, innovation and products from an exclusive group of selected startups.',
+      'Every presenting company is pre-vetted before showcasing its business to the venture community.',
+    ],
+    image: '/images/who-we-are.4f4e329cc967608320c1.webp',
+    alt: 'A speaker presenting to a seated audience at a youngStartup event',
+    width: 972, height: 589,
+    action: 'Apply to Present', href: links?.apply ?? '/startups/apply/',
+  },
+  {
+    id: 'exclusive-networking',
+    title: 'Exclusive Networking',
+    paragraphs: [
+      'Meet active investors, founders, corporate leaders and the people supporting startup growth.',
+      'Make connections in the networking area and continue relevant conversations through the matchmaking platform when included with your ticket.',
+    ],
+    image: '/images/conference-gallery/networking-floor.webp',
+    alt: 'Founders and investors talking together in a busy Venture Summit networking area',
+    width: 1280, height: 720,
+    action: 'Get Tickets', href: links?.tickets ?? '/summits/',
+  },
+  {
+    id: 'insightful-content',
+    title: 'Insightful Content',
+    paragraphs: [
+      'Get perspectives from venture capitalists, corporate VCs and angel investors.',
+      'Explore the challenges facing investors and startup CEOs, debate what’s next for technology and hear current analysis from experienced industry voices.',
+    ],
+    image: '/images/conference-gallery/panel-discussion.webp',
+    alt: 'Investors discussing technology and startup growth on a Venture Summit panel',
+    width: 1280, height: 720,
+    action: 'Explore the Programme', href: links?.agenda ?? '/summits/',
+  },
+];
+---
+
+<section class="why-attend-section" id="why-attend" aria-labelledby="why-attend-heading" data-benefit-animations>
+  <div class="why-attend-container">
+    <h2 id="why-attend-heading">Why Attend a Venture Summit?</h2>
+    <div class="why-benefits">
+      {benefits.map((benefit, index) => <article
+        id={benefit.id}
+        class:list={['why-benefit', { 'why-benefit-reverse': index % 2 === 1 }]}
+        aria-labelledby={`benefit-${benefit.id}-heading`}
+        data-benefit-row
+      >
+        <figure class="why-benefit-media" data-benefit-media>
+          <img src={benefit.image} alt={benefit.alt} width={benefit.width} height={benefit.height} loading="lazy" decoding="async" />
+        </figure>
+        <div class="why-benefit-copy" data-benefit-copy>
+          <h3 id={`benefit-${benefit.id}-heading`}>{benefit.id === 'meetings' ? <>Matchmaking & <span class="why-no-wrap">1-on-1</span> Meetings</> : benefit.title}</h3>
+          {benefit.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+          <a class="button" href={benefit.href}>{benefit.action}</a>
+          {benefit.note && <p class="why-benefit-note">{benefit.note}</p>}
+        </div>
+      </article>)}
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/benefit-motion';
+</script>
+
+<style>
+  .why-attend-section { --text: #f3f1ec; --soft: #c5c9cb; --focus: var(--brand-red); color-scheme: dark; color: var(--text); padding-block: var(--home-section-space, 96px); background: radial-gradient(ellipse at 100% 35%, rgb(215 0 38 / .055), transparent 50%), #101113; border-block: 1px solid #292c30; }
+  .why-attend-container { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, 36px); }
+  .why-attend-container > h2 { max-width: 900px; margin: 0 0 64px; font-size: var(--type-section); font-weight: 600; line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
+  .why-benefits { display: grid; gap: 64px; }
+  .why-benefit { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); align-items: center; gap: clamp(32px, 4vw, 64px); padding: 0 40px 32px 0; }
+  .why-benefit::before { content: ''; position: absolute; z-index: -1; inset: 28px 0 0 24px; border: 1px solid #363439; border-radius: 8px; background: radial-gradient(ellipse at 100% 0, rgb(215 0 38 / .11), transparent 60%), #1b1d21; }
+  .why-benefit-media { min-width: 0; margin: 0; overflow: hidden; border-radius: 6px; align-self: start; }
+  .why-benefit-media img { display: block; width: 100%; max-height: 480px; aspect-ratio: 1.55; object-fit: cover; object-position: 50% 50%; }
+  #innovative-technologies .why-benefit-media img { object-position: 25% 50%; }
+  #insightful-content .why-benefit-media img { object-position: 65% 50%; }
+  .why-benefit-copy { min-width: 0; padding-top: 60px; padding-bottom: 8px; }
+  .why-benefit-copy h3 { max-width: 24ch; margin: 0 0 24px; font-size: var(--type-card-title); font-weight: 600; line-height: 1.25; letter-spacing: -.025em; }
+  .why-no-wrap { white-space: nowrap; }
+  .why-benefit-copy p { max-width: 55ch; margin: 0 0 20px; color: var(--soft); font-size: var(--type-body); line-height: 1.65; }
+  .why-benefit-copy .button { margin-top: 8px; background: var(--brand-red); border-color: var(--brand-red); color: #fff; }
+  .why-benefit-copy .button:hover { background: var(--brand-red-hover); border-color: var(--brand-red-hover); }
+  .why-benefit-copy .why-benefit-note { margin: 16px 0 0; font-size: var(--type-label); line-height: 1.6; }
+  .why-benefit-reverse { grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); padding: 0 0 32px 40px; }
+  .why-benefit-reverse::before { inset: 28px 24px 0 0; background: radial-gradient(ellipse at 0 100%, rgb(215 0 38 / .11), transparent 60%), #1b1d21; }
+  .why-benefit-reverse .why-benefit-media { grid-column: 2; grid-row: 1; }
+  .why-benefit-reverse .why-benefit-copy { grid-column: 1; grid-row: 1; }
+  @media (max-width: 1100px) {
+    .why-benefit { gap: 32px; padding-right: 28px; }
+    .why-benefit-reverse { padding-left: 28px; padding-right: 0; }
+    .why-benefit-media img { aspect-ratio: 1.15; }
+    .why-benefit-copy { padding-top: 52px; }
+  }
+  @media (max-width: 800px) {
+    .why-attend-container > h2 { margin-bottom: 40px; }
+    .why-benefits { gap: 40px; }
+    .why-benefit, .why-benefit-reverse { grid-template-columns: minmax(0, 1fr); padding: 0 0 28px; gap: 28px; }
+    .why-benefit::before, .why-benefit-reverse::before { inset: 28px 0 0; }
+    .why-benefit-reverse .why-benefit-media, .why-benefit-reverse .why-benefit-copy { grid-column: auto; grid-row: auto; }
+    .why-benefit-media img { aspect-ratio: 1.65; max-height: 400px; }
+    .why-benefit-copy { padding: 0 28px; }
+    .why-benefit-copy h3 { max-width: none; margin-bottom: 20px; }
+  }
+  @media (max-width: 420px) {
+    .why-benefit-copy { padding-inline: 22px; }
+    .why-benefit-media img { aspect-ratio: 1.45; }
+  }
+  @media (prefers-contrast: more) { .why-attend-section, .why-benefit::before { background-image: none; } .why-benefit::before { border-color: #777; } }
+  @media (forced-colors: active) { .why-attend-section, .why-benefit::before { background: Canvas; color: CanvasText; } .why-benefit::before { border-color: CanvasText; } .why-benefit-copy p { color: CanvasText; } }
+</style>
