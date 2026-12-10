@@ -14,6 +14,7 @@
 - Keep the ChatGPT Site live and unchanged until the local export and tests are verified. Do not delete it or change ownership/sharing settings.
 
 ## Design principles
+- Use title case for page and section headings. Preserve official capitalization for brand names, people, and acronyms.
 - Intentional, premium venture-event website rather than a generic AI-generated landing page. Keep the established dark YSV theme, red accents, light-blue and white sections where approved.
 - No decorative eyebrows, lower-brows, excessive badges, redundant explanatory text, gratuitous rounded cards or filler copy. Use typography, photography, spacing and hierarchy instead.
 - Prefer real conference photography and original brand assets. Do not invent or substitute a photo, partner logo, testimonial, investor identity or event detail without flagging it.
