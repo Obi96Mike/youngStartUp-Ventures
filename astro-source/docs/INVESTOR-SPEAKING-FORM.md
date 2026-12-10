@@ -22,7 +22,7 @@ The new `speaker` kind uses intent `speaking`. Both source and published-preview
 
 The existing preview endpoint still only validates entries. It does not store or deliver applications. Success says: “Preview test passed. Nothing was saved or sent to YSV.” The local source backend retains its existing private test storage behavior. No outbound forms were submitted while inspecting the original page. The shared reCAPTCHA component remains a noninteractive design badge, not live verification.
 
-The new concise note (“This preview checks your entries without sending them to YSV.”) is valid for both preview runtimes; the exporter keeps its existing ten standard notice transformations. The only shared `LeadForm.astro` changes narrow the type of its existing kinds with `Exclude<LeadKind, 'speaker'>`; the separate speaker component owns the new layout.
+The new concise note (“This preview checks your entries without sending them to YSV.”) is valid for both preview runtimes. The subsequent main Partners form replacement brings the remaining standard notice transformations to nine. The only shared `LeadForm.astro` changes narrow the type of its existing kinds with `Exclude<LeadKind, 'speaker'>`; the separate speaker component owns the new layout.
 
 ## Validation
 

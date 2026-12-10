@@ -89,6 +89,58 @@ test('source submission keeps the complete speaker payload in its existing local
   assert.deepEqual(JSON.parse(String(records[0]?.payload_json)), validateLead(input).value);
 });
 
+function partnershipPayload(overrides: Record<string, unknown> = {}) {
+  return payload({ kind: 'sponsor', intent: 'sponsorship', name: undefined, firstName: ' Test ', lastName: ' Partner ', jobTitle: ' Partnerships Director ', phone: ' +254 712 345678 ', companyUrl: 'https://company.example.test', sourcePath: '/partners/', ...overrides });
+}
+
+test('expanded partnership enquiry preserves all eight details and requires each one', () => {
+  const result = validateLead(partnershipPayload());
+  assert.deepEqual(result.errors, {});
+  assert.equal(result.value?.email, 'founder@example.test');
+  assert.equal(result.value?.firstName, 'Test');
+  assert.equal(result.value?.lastName, 'Partner');
+  assert.equal(result.value?.name, 'Test Partner');
+  assert.equal(result.value?.jobTitle, 'Partnerships Director');
+  assert.equal(result.value?.phone, '+254 712 345678');
+  assert.equal(result.value?.organization, 'Example Test Company');
+  assert.equal(result.value?.companyUrl, 'https://company.example.test');
+  assert.equal(result.value?.message, 'A fictional test enquiry about startup attendance.');
+  assert.equal(result.value?.marketingPermission, false);
+  for (const key of ['email', 'firstName', 'lastName', 'jobTitle', 'phone', 'organization', 'companyUrl', 'message']) {
+    const invalid = validateLead(partnershipPayload({ [key]: '' }));
+    assert.equal(invalid.value, undefined, key);
+    assert.ok(invalid.errors[key], key);
+  }
+});
+
+test('partnership phone validation supports international, local and extension formats', () => {
+  for (const phone of ['+254 712 345678', '+1 (212) 555-0100', '+44 20 7946 0123 ext. 204', '020 7946 0123', '020.7946.0123 x204', '+49 (0)30 12345678', '1234567 #123']) {
+    const result = validateLead(partnershipPayload({ phone }));
+    assert.ok(result.value, phone);
+    assert.equal(result.value.phone, phone);
+  }
+  for (const phone of ['12', 'abc', '++254712345678', '+254 call 712345678', '1234567890123456', 254712345678, ['+254712345678']]) {
+    assert.ok(validateLead(partnershipPayload({ phone })).errors.phone, String(phone));
+  }
+});
+
+test('legacy event sponsor enquiries remain valid without split-name partnership-only fields', () => {
+  const result = validateLead(payload({ kind: 'sponsor', intent: 'sponsorship' }));
+  assert.deepEqual(result.errors, {});
+  assert.equal(result.value?.name, 'Test Founder');
+  for (const key of ['firstName', 'lastName', 'jobTitle', 'phone', 'companyUrl']) assert.equal(Object.hasOwn(result.value!, key), false, key);
+});
+
+test('source partnership submission retains separate names, job, phone and company URL', async t => {
+  const options = setup(t);
+  const input = partnershipPayload();
+  const response = await handleLeadRequest(request(input), options);
+  assert.equal(response.status, 201);
+  const records = stored(options.storePath);
+  assert.equal(records.length, 1);
+  assert.deepEqual(JSON.parse(String(records[0]?.payload_json)), validateLead(input).value);
+});
+
 test('updates require explicit subscription permission and reject past-event subscriptions', () => {
   const input = payload({ kind: 'updates', intent: 'ticket', name: '', message: '' });
   assert.ok(validateLead(input).errors.subscriptionPermission);

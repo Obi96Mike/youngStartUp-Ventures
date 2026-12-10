@@ -13,6 +13,7 @@ export const navigation = [
   { label: 'Partners', href: '/partners/' },
   { label: 'Resources', href: '/resources/' },
   { label: 'About', href: '/about-us/' },
+  { label: 'Contact Us', href: '/contact-us/' },
 ];
 
 export interface Summit {

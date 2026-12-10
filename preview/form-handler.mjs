@@ -50,10 +50,11 @@ export function validateLead(input         )                                    
   if (!FORM_KINDS.includes(kindValue            )) errors.kind = 'Choose a supported enquiry type.';
   const subscription = kind === 'updates' || kind === 'newsletter';
   const speaker = kind === 'speaker';
-  // Other enquiry forms still send a single name. Contact's split-name fields
+  // Legacy enquiry forms still send a single name. New split-name forms
   // supply both the separate values and the combined name used by receivers.
   const splitContact = kind === 'contact' && (Object.hasOwn(raw, 'firstName') || Object.hasOwn(raw, 'lastName'));
-  const splitName = splitContact || speaker;
+  const splitSponsor = kind === 'sponsor' && (Object.hasOwn(raw, 'firstName') || Object.hasOwn(raw, 'lastName'));
+  const splitName = splitContact || splitSponsor || speaker;
   const firstName = read('firstName', 60, splitName);
   const lastName = read('lastName', 60, splitName);
   const legacyName = read('name', 120, !subscription && !splitName);
@@ -61,7 +62,7 @@ export function validateLead(input         )                                    
   const email = read('email', 254, true).toLowerCase();
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(email)) errors.email = 'Enter a valid email address, such as name@company.com.';
   const organization = read('organization', 160, kind === 'sponsor' || speaker);
-  const companyUrl = read('companyUrl', 500, splitContact || speaker);
+  const companyUrl = read('companyUrl', 500, splitContact || splitSponsor || speaker);
   if (companyUrl) {
     try {
       const url = new URL(companyUrl);
@@ -72,7 +73,13 @@ export function validateLead(input         )                                    
   }
   const industry = read('industry', 40);
   if (industry && !CONTACT_INDUSTRIES.includes(industry                                       )) errors.industry = 'Choose an industry from the available options.';
-  const jobTitle = speaker ? read('jobTitle', 160, true) : '';
+  const jobTitle = speaker || splitSponsor ? read('jobTitle', 160, true) : '';
+  const phone = splitSponsor ? read('phone', 60, true) : '';
+  if (phone) {
+    const parts = phone.match(/^(\+?[\d\s().-]+?)(?:\s*(?:ext\.?|extension|x|#)\s*(\d{1,8}))?$/iu);
+    const digits = parts?.[1]?.replace(/\D/gu, '') ?? '';
+    if (!parts || digits.length < 7 || digits.length > 15) errors.phone = 'Enter a valid phone number, including a country code where needed.';
+  }
   const category = speaker ? read('category', 80, true) : '';
   if (speaker && category && !SPEAKER_CATEGORIES.includes(category                                       )) errors.category = 'Choose a category from the available options.';
   const linkedInProfile = speaker ? read('linkedInProfile', 500) : '';
@@ -110,8 +117,9 @@ export function validateLead(input         )                                    
   if (!UUID.test(requestId)) errors.form = 'The submission reference is missing. Reload the form and try again.';
   if (read('website', 200)) errors.form = 'We could not accept this submission. Please use the visible form fields.';
   if (Object.keys(errors).length) return { errors };
-  return { value: { kind, name, email, organization, event, intent, message, investorType, marketingPermission, subscriptionPermission, sourcePath, requestId, ...(splitContact ? { firstName, lastName, companyUrl, industry, presentationInterest } : {}), ...(speaker ? { firstName, lastName, jobTitle, companyUrl, category, linkedInProfile, speakingExperience, bio, topicSuggestions } : {}) }, errors };
+  return { value: { kind, name, email, organization, event, intent, message, investorType, marketingPermission, subscriptionPermission, sourcePath, requestId, ...(splitContact ? { firstName, lastName, companyUrl, industry, presentationInterest } : {}), ...(splitSponsor ? { firstName, lastName, jobTitle, phone, companyUrl } : {}), ...(speaker ? { firstName, lastName, jobTitle, companyUrl, category, linkedInProfile, speakingExperience, bio, topicSuggestions } : {}) }, errors };
 }
+
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/gu, character => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[character]);

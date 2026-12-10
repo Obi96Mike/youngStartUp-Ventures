@@ -49,12 +49,22 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
     </a>}
     {eventLinks && <nav class="mobile-event-links" aria-label="Current summit shortcuts"><a href={eventLinks.people}>Investors &amp; speakers</a><a href={eventLinks.agenda}>Programme</a><a href={eventLinks.startups}>For startups</a><a href={eventLinks.venue}>Venue &amp; travel</a></nav>}
     <nav aria-label="Mobile navigation"><ul>{navigation.map(item => <li><a href={item.href} aria-current={navState(item.href)}>{item.label}</a></li>)}</ul></nav>
-    <div class="mobile-menu-bottom"><a class="button" href={ticketHref}>{ticketLabel}</a><a class="button button-secondary" href={applicationAction.href}>{applicationAction.label}</a><a class="text-link" href="/contact-us/">Contact the team</a></div>
+    <div class="mobile-menu-bottom"><a class="button" href={ticketHref}>{ticketLabel}</a><a class="button button-secondary" href={applicationAction.href}>{applicationAction.label}</a></div>
   </dialog>
   <noscript><nav class="no-script-navigation" aria-label="Site navigation">{navigation.map(item => <a href={item.href}>{item.label}</a>)}</nav></noscript>
 </header>
 <style>
-  .desktop-nav > ul > li > a { font-size: var(--type-control); }
+  .desktop-nav > ul { align-items: center; flex-wrap: nowrap; }
+  .desktop-nav > ul > li, .header-inner > .wordmark, .header-actions { flex-shrink: 0; }
+  .desktop-nav > ul > li > a, .summit-menu summary {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 10px 0;
+    font-size: var(--type-control);
+    line-height: 1.5;
+    white-space: nowrap;
+  }
   .header-ticket.button {
     min-width: 144px;
     min-height: 52px;
@@ -68,7 +78,7 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
   }
   .header-ticket.button:hover { background: var(--brand-red-hover); border-color: var(--brand-red); }
   .summit-menu-item { position: relative; }
-  .summit-menu summary { display: flex; align-items: center; gap: 9px; min-height: 44px; font-size: var(--type-control); font-weight: 500; color: var(--soft); cursor: pointer; list-style: none; }
+  .summit-menu summary { gap: 9px; font-weight: 500; color: var(--soft); cursor: pointer; list-style: none; }
   .summit-menu summary::-webkit-details-marker { display: none; }
   .nav-chevron { width: 7px; height: 7px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); }
   .summit-menu[open] .nav-chevron { transform: translateY(2px) rotate(225deg); }
@@ -86,8 +96,12 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
   .mobile-menu .menu-close, .mobile-menu-bottom .button, .mobile-menu-bottom .text-link { font-size: var(--type-control); }
   .no-script-navigation { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 12px var(--page-gutter, 20px); border-top: 1px solid var(--line); }
   .no-script-navigation a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--type-control); }
-  @media(min-width: 1101px) { .no-script-navigation { display: none; } }
-  @media(min-width: 1101px) and (max-width: 1250px) {
+  @media(max-width: 1200px) {
+    .desktop-nav { display: none; }
+    .menu-toggle { display: block; }
+  }
+  @media(min-width: 1201px) { .no-script-navigation { display: none; } }
+  @media(min-width: 1201px) and (max-width: 1250px) {
     .header-inner { gap: 20px; }
     .desktop-nav > ul { gap: 18px; }
   }

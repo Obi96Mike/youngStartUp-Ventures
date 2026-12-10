@@ -30,7 +30,7 @@ if (menu && toggle) {
     const returnTarget = toggle.getClientRects().length ? toggle : siteHeader?.querySelector<HTMLAnchorElement>('a.wordmark');
     returnTarget?.focus();
   });
-  window.matchMedia('(min-width: 1101px)').addEventListener('change', event => { if (event.matches && menu.open) menu.close(); });
+  window.matchMedia('(min-width: 1201px)').addEventListener('change', event => { if (event.matches && menu.open) menu.close(); });
   menu.addEventListener('click', event => { if (event.target === menu) { const r = menu.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) menu.close(); } });
 }
 
@@ -66,7 +66,7 @@ document.querySelectorAll<HTMLDetailsElement>('[data-header-menu]').forEach(disc
   disclosure.addEventListener('focusout', () => {
     requestAnimationFrame(() => { if (!disclosure.contains(document.activeElement)) disclosure.open = false; });
   });
-  window.matchMedia('(max-width: 1100px)').addEventListener('change', event => {
+  window.matchMedia('(max-width: 1200px)').addEventListener('change', event => {
     if (!event.matches) return;
     const hadFocus = disclosure.contains(document.activeElement);
     disclosure.open = false;

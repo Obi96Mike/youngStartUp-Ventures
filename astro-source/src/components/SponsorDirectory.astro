@@ -1,0 +1,160 @@
+---
+import SponsorLogo from './SponsorLogo.astro';
+import sponsors from '../data/sponsors-2026.json';
+
+type Sponsor = (typeof sponsors.events)[number]['tiers'][number]['sponsors'][number];
+type DirectorySponsor = Sponsor & { eventIds: string[]; venues: string[] };
+
+const tierDefinitions = [
+  { id: 'platinum', singular: 'Platinum Partner', plural: 'Platinum Partners' },
+  { id: 'reception', singular: 'Reception Partner', plural: 'Reception Partners' },
+  { id: 'lunch', singular: 'Lunch Partner', plural: 'Lunch Partners' },
+  { id: 'breakfast', singular: 'Breakfast Partner', plural: 'Breakfast Partners' },
+  { id: 'gold', singular: 'Gold Partner', plural: 'Gold Partners' },
+];
+
+// Keep every published event membership while displaying a company once in
+// each shared tier. EisnerAmper uses its first official (New York) logo.
+const tiers = tierDefinitions.map(definition => {
+  const entries = new Map<string, DirectorySponsor>();
+  for (const event of sponsors.events) {
+    const tier = event.tiers.find(tier => tier.id === definition.id);
+    for (const sponsor of tier?.sponsors || []) {
+      const key = sponsor.name.toLocaleLowerCase('en-US');
+      const existing = entries.get(key);
+      if (existing) {
+        existing.eventIds.push(event.id);
+        existing.venues.push(event.location);
+      } else {
+        entries.set(key, { ...sponsor, eventIds: [event.id], venues: [event.location] });
+      }
+    }
+  }
+  return { ...definition, entries: [...entries.values()] };
+}).filter(tier => tier.entries.length > 0);
+
+const filters = [
+  { id: 'all', label: 'All Summits' },
+  ...sponsors.events.map(event => ({ id: event.id, label: event.shortName })),
+];
+---
+
+<section class="sponsors-directory" data-sponsor-directory data-active-filter="all" aria-label="2026 sponsors">
+  <div class="sponsors-directory-inner">
+    <div class="sponsor-filters" data-sponsor-filters role="group" aria-label="Filter sponsors by summit" hidden>
+      {filters.map(filter => <button type="button" data-sponsor-filter={filter.id} aria-pressed={filter.id === 'all' ? 'true' : 'false'} aria-controls="sponsor-directory-logos">{filter.label}</button>)}
+    </div>
+    <p class="sr-only" data-sponsor-status role="status" aria-live="polite" aria-atomic="true"></p>
+    <div class="sponsor-tiers" id="sponsor-directory-logos">
+      {tiers.map(tier => <section class:list={['sponsor-tier', { 'sponsor-tier-full': tier.id === 'platinum' || tier.id === 'gold' }]} data-sponsor-tier={tier.id} data-visible-count={tier.entries.length} aria-labelledby={`sponsor-${tier.id}-title`}>
+        <h2 id={`sponsor-${tier.id}-title`} data-tier-heading data-singular={tier.singular} data-plural={tier.plural}>{tier.entries.length === 1 ? tier.singular : tier.plural}</h2>
+        <ul class="sponsor-logos" data-visible-count={tier.entries.length}>
+          {tier.entries.map(sponsor => <li data-sponsor-entry data-sponsor-id={sponsor.id} data-sponsor-events={sponsor.eventIds.join(' ')} data-sponsor-venues={JSON.stringify(sponsor.venues)}><SponsorLogo sponsor={sponsor} prominent={tier.id === 'platinum'} /></li>)}
+        </ul>
+      </section>)}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sponsor-directory]').forEach(directory => {
+    const controls = directory.querySelector<HTMLElement>('[data-sponsor-filters]');
+    const buttons = Array.from(directory.querySelectorAll<HTMLButtonElement>('[data-sponsor-filter]'));
+    const tiers = Array.from(directory.querySelectorAll<HTMLElement>('[data-sponsor-tier]'));
+    const status = directory.querySelector<HTMLElement>('[data-sponsor-status]');
+    if (!controls || !buttons.length || !tiers.length || !status) return;
+    const liveStatus = status;
+
+    const selectSummit = (button: HTMLButtonElement) => {
+      const selected = button.dataset.sponsorFilter || 'all';
+      let total = 0;
+      for (const tier of tiers) {
+        const entries = Array.from(tier.querySelectorAll<HTMLElement>('[data-sponsor-entry]'));
+        let count = 0;
+        for (const entry of entries) {
+          const matches = selected === 'all' || entry.dataset.sponsorEvents?.split(' ').includes(selected);
+          entry.hidden = !matches;
+          if (matches) count += 1;
+        }
+        tier.hidden = count === 0;
+        tier.dataset.visibleCount = String(count);
+        const logos = tier.querySelector<HTMLElement>('.sponsor-logos');
+        if (logos) logos.dataset.visibleCount = String(count);
+        const heading = tier.querySelector<HTMLElement>('[data-tier-heading]');
+        if (heading) heading.textContent = (count === 1 ? heading.dataset.singular : heading.dataset.plural) || '';
+        total += count;
+      }
+      for (const filter of buttons) filter.setAttribute('aria-pressed', String(filter === button));
+      directory.dataset.activeFilter = selected;
+      liveStatus.textContent = `Showing ${total} sponsors for ${button.textContent?.trim()}.`;
+    };
+
+    for (const button of buttons) button.addEventListener('click', () => selectSummit(button));
+    // All logos are server-rendered. Reveal working controls only after their
+    // handlers are attached, so the directory remains useful without JavaScript.
+    controls.hidden = false;
+  });
+</script>
+
+<style>
+  .sponsors-directory { color-scheme: light; color: #17191d; background: #fff; }
+  .sponsors-directory-inner { width: 100%; max-width: 1440px; margin-inline: auto; padding: 0 var(--page-gutter, clamp(24px, 4vw, 64px)) 80px; }
+  .sponsor-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 44px; padding-block: 24px 0; border-bottom: 1px solid #d9dbdf; }
+  .sponsor-filters[hidden] { display: none; }
+  .sponsor-filters button { padding: 14px 0 18px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #555b65; font-size: var(--type-control); font-weight: 500; line-height: 1.4; text-align: center; }
+  .sponsor-filters button[aria-pressed='true'] { border-bottom-color: #bd0022; color: #a9001e; font-weight: 600; }
+  .sponsor-filters button:hover { color: #a9001e; }
+  .sponsor-filters button:focus-visible { outline: 3px solid #bd0022; outline-offset: 5px; }
+  .sponsor-tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 48px; padding-top: 64px; }
+  .sponsor-tier { min-width: 0; }
+  .sponsor-tier-full, [data-active-filter='all'] .sponsor-tier[data-sponsor-tier='breakfast'] { grid-column: 1 / -1; }
+  .sponsor-tier h2 { display: flex; align-items: center; gap: 24px; margin: 0 0 24px; color: #454b55; font-size: var(--type-subhead); font-weight: 500; line-height: 1.35; text-align: center; }
+  .sponsor-tier h2::before, .sponsor-tier h2::after { content: ''; flex: 1; height: 1px; background: #d6d9df; }
+  .sponsor-tier[data-sponsor-tier='platinum'] h2 { color: #596673; font-weight: 600; }
+  .sponsor-tier[data-sponsor-tier='platinum'] h2::before, .sponsor-tier[data-sponsor-tier='platinum'] h2::after { background: linear-gradient(90deg, #d9e0e6, #8694a2, #d9e0e6); }
+  .sponsor-tier[data-sponsor-tier='gold'] h2 { color: #85621e; font-weight: 600; }
+  .sponsor-tier[data-sponsor-tier='gold'] h2::before, .sponsor-tier[data-sponsor-tier='gold'] h2::after { background: linear-gradient(90deg, #eadcbc, #b4924c, #eadcbc); }
+  /* Available for a future published Silver tier; no Silver group is invented. */
+  .sponsor-tier[data-sponsor-tier='silver'] h2 { color: #62676e; }
+  .sponsor-tier[data-sponsor-tier='silver'] h2::before, .sponsor-tier[data-sponsor-tier='silver'] h2::after { background: #b7bbc2; }
+  .sponsor-logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: 16px 36px; list-style: none; padding: 0; margin: 0 auto; }
+  .sponsor-logos[data-visible-count='1'] { grid-template-columns: minmax(0, 1fr); max-width: 360px; }
+  .sponsor-logos[data-visible-count='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sponsor-logos[data-visible-count='4'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sponsor-logos[data-visible-count='10'] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .sponsor-logos li { min-width: 0; margin: 0; padding: 0; }
+  @media (max-width: 1100px) {
+    .sponsor-logos { gap: 16px 24px; }
+    .sponsor-logos[data-visible-count='4'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sponsor-logos[data-visible-count='10'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    [data-active-filter='all'] .sponsor-tier:not(.sponsor-tier-full) { grid-column: 1 / -1; }
+    .sponsor-logos[data-visible-count='2'] { max-width: 720px; }
+  }
+  @media (max-width: 700px) {
+    .sponsors-directory-inner { padding-bottom: 56px; }
+    .sponsor-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; padding-top: 18px; }
+    .sponsor-filters button { padding: 12px 0 15px; font-size: var(--type-label); }
+    .sponsor-tiers { gap: 32px 20px; padding-top: 40px; }
+    .sponsor-tier h2 { font-size: var(--type-control); gap: 12px; margin-bottom: 16px; }
+    .sponsor-tier:not(.sponsor-tier-full) h2::before, .sponsor-tier:not(.sponsor-tier-full) h2::after { display: none; }
+    .sponsor-tier:not(.sponsor-tier-full) h2 { justify-content: center; padding-top: 20px; border-top: 1px solid #d6d9df; }
+    .sponsor-logos, .sponsor-logos[data-visible-count='10'] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+    .sponsor-tier[data-sponsor-tier='platinum'][data-visible-count='3'] .sponsor-logos li:last-child { grid-column: 1 / -1; width: calc(50% - 10px); justify-self: center; }
+  }
+  @media (forced-colors: active) {
+    .sponsors-directory { background: Canvas; color: CanvasText; }
+    .sponsor-tier h2 { color: CanvasText !important; }
+    .sponsor-tier h2::before, .sponsor-tier h2::after { background: CanvasText !important; }
+    .sponsor-filters button { color: ButtonText; }
+    .sponsor-filters button[aria-pressed='true'] { color: Highlight; border-bottom-color: Highlight; }
+    .sponsor-filters button:focus-visible { outline-color: Highlight; }
+  }
+  @media print {
+    .sponsor-filters { display: none; }
+    .sponsors-directory-inner { padding-bottom: 24px; }
+    .sponsor-tiers { padding-top: 24px; gap: 24px; }
+    .sponsor-tier { break-inside: avoid; }
+  }
+</style>

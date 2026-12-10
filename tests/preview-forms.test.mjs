@@ -71,6 +71,51 @@ test('preview validates all eight mandatory speaking fields and optional fields 
   } finally {globalThis.fetch=previous;}
 });
 
+test('expanded partnership fields match the source validator and still validate without delivery or storage',async()=>{
+  const input=payload('sponsor',{name:undefined,firstName:' Test ',lastName:' Partner ',jobTitle:' Director ',phone:'+1 (212) 555-0100 ext. 12',companyUrl:'https://company.example.invalid',sourcePath:'/partners/'});
+  const parsed=validateLead(input);
+  assert.deepEqual(parsed,validateSourceLead(input));
+  assert.ok(parsed.value);
+  assert.equal(parsed.value.name,'Test Partner');
+  assert.equal(parsed.value.firstName,'Test');
+  assert.equal(parsed.value.lastName,'Partner');
+  assert.equal(parsed.value.jobTitle,'Director');
+  assert.equal(parsed.value.phone,input.phone);
+  assert.equal(parsed.value.companyUrl,input.companyUrl);
+  assert.equal(parsed.value.organization,input.organization);
+  assert.equal(parsed.value.email,input.email);
+  assert.equal(parsed.value.message,input.message);
+  const previous=globalThis.fetch;
+  globalThis.fetch=async()=>{throw new Error('Partnership preview must not send information.');};
+  try {
+    const response=await handlePreviewLead(request(input));
+    assert.equal(response.status,200);
+    const result=await response.json();
+    assert.equal(result.stored,false);
+    assert.equal(result.delivered,false);
+    assert.equal(result.message,'Preview test passed. Nothing was saved or sent to YSV.');
+  } finally {globalThis.fetch=previous;}
+});
+
+test('preview rejects incomplete partnership enquiries while retaining legacy sponsor support',async()=>{
+  const input=payload('sponsor',{name:undefined,firstName:'Test',lastName:'Partner',jobTitle:'Director',phone:'+254 712 345678',companyUrl:'https://company.example.invalid',sourcePath:'/partners/'});
+  for (const key of ['email','firstName','lastName','jobTitle','phone','organization','companyUrl','message']) {
+    const candidate={...input,[key]:''};
+    assert.deepEqual(validateLead(candidate),validateSourceLead(candidate));
+    const response=await handlePreviewLead(request(candidate));
+    assert.equal(response.status,422,key);
+    assert.ok((await response.json()).fieldErrors[key],key);
+  }
+  for (const changes of [{phone:'call me'},{phone:[]},{phone:'1234567890123456'},{jobTitle:'x'.repeat(161)},{companyUrl:'javascript:alert(1)'}]) {
+    const candidate={...input,...changes};
+    assert.deepEqual(validateLead(candidate),validateSourceLead(candidate));
+    assert.equal((await handlePreviewLead(request(candidate))).status,422);
+  }
+  const legacy=payload('sponsor');
+  assert.deepEqual(validateLead(legacy),validateSourceLead(legacy));
+  assert.equal((await handlePreviewLead(request(legacy))).status,200);
+});
+
 test('expanded contact details validate without sending or storing and preserve separate preferences',async()=>{
   const input=payload('contact',{name:undefined,firstName:' Test ',lastName:' Founder ',companyUrl:'https://company.example.invalid',organization:'Example Test Company',industry:'Digital Health',presentationInterest:true,marketingPermission:false});
   const parsed=validateLead(input);

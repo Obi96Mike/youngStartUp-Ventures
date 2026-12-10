@@ -52,14 +52,19 @@ try {
     }
     const formCount=(html.match(/<form\b[^>]*data-lead-form/gi) || []).length;
     if (formCount) {
-      // Contact omits the inline notice at the user's request; its submission
-      // response still describes validation-only behaviour. Other forms retain it.
+      // Contact and Partners omit inline preview notices at the user's request;
+      // their submission responses still describe validation-only behaviour.
       // The About newsletter uses its own concise, equally explicit disclosure.
       const disclosure = path === '/about-us/'
         ? /Preview signup: entries are checked but not saved or subscribed\./
         : /This preview validates test entries without saving or sending them\./;
-      if (path === '/contact-us/') assert.ok(!disclosure.test(html),`${path}: removed inline preview notice returned`);
-      else assert.ok(disclosure.test(html),`${path}: test-only explanation missing`);
+      if (path === '/contact-us/' || path === '/partners/') {
+        assert.ok(!disclosure.test(html),`${path}: removed inline preview notice returned`);
+        if (path === '/partners/') {
+          assert.doesNotMatch(html,/Preview form\./,`${path}: removed preview heading returned`);
+          assert.doesNotMatch(html,/This preview checks your entries without sending them to YSV\./,`${path}: removed short preview note returned`);
+        }
+      } else assert.ok(disclosure.test(html),`${path}: test-only explanation missing`);
       assert.ok(!html.includes('Submissions are saved on this preview’s server.'),`${path}: obsolete storage claim`);
       counts.forms+=formCount;
     }
@@ -148,6 +153,14 @@ try {
   assert.equal(speakerResult.stored,false);
   assert.equal(speakerResult.delivered,false);
   assert.equal(speakerResult.message,'Preview test passed. Nothing was saved or sent to YSV.');
+  counts.formPosts++;
+  const partnership=await post(fixture({kind:'sponsor',intent:'sponsorship',firstName:'Preview',lastName:'Partner',jobTitle:'Partnerships Director',phone:'+1 (212) 555-0100 ext. 12',organization:'Fictional Company',companyUrl:'https://company.example.invalid',sourcePath:'/partners/'}));
+  assert.equal(partnership.status,200);
+  const partnershipResult=await partnership.json();
+  assert.equal(partnershipResult.ok,true);
+  assert.equal(partnershipResult.stored,false);
+  assert.equal(partnershipResult.delivered,false);
+  assert.equal(partnershipResult.message,'Preview test passed. Nothing was saved or sent to YSV.');
   counts.formPosts++;
   const invalid=await post(fixture({email:'invalid'}));
   assert.equal(invalid.status,422);
