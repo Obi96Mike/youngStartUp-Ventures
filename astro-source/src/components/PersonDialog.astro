@@ -5,7 +5,7 @@ interface Props { person: PersonProfile; id: string; featured?: boolean; }
 const { person, id, featured = false } = Astro.props;
 ---
 
-<dialog class:list={['person-dialog', { 'person-dialog-featured': featured }]} id={id} data-person-dialog aria-labelledby={`${id}-title`} aria-describedby={`${id}-context`}>
+<dialog class:list={['person-dialog', { 'person-dialog-featured': featured }]} id={id} data-person-dialog aria-labelledby={`${id}-title`} aria-describedby={featured ? undefined : `${id}-context`}>
   <header class="person-dialog-header">
     <h2 id={`${id}-title`}>{person.name}</h2>
     <button class="person-dialog-close" type="button" data-person-close aria-label={`Close ${person.name}’s profile`}>Close <span aria-hidden="true">×</span></button>

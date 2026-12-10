@@ -1,9 +1,8 @@
 ---
-import { brand, getTicketAction, getApplicationAction, getFeaturedSummit } from '../data/site';
+import { brand, navigation, getFeaturedSummit } from '../data/site';
+import { summitNavigation } from '../data/navigation';
 import { socialProfiles } from '../data/social';
 import SocialIcon from './SocialIcon.astro';
-const { href: ticketHref, label: ticketLabel } = getTicketAction();
-const applicationAction = getApplicationAction();
 const featuredSummit = getFeaturedSummit();
 ---
 <footer class="site-footer">
@@ -15,14 +14,14 @@ const featuredSummit = getFeaturedSummit();
     </nav>
   </div>
   <div class="container footer-links">
-    <div><h2>Take Part</h2><a href={ticketHref}>{ticketLabel}</a><a href={applicationAction.href}>{applicationAction.label}</a><a href="/investors/">Investor participation</a><a href="/partners/">Partner with us</a></div>
-    <div><h2>Explore</h2>{featuredSummit && <a href={`/events/${featuredSummit.id}/`}>{featuredSummit.name}</a>}<a href="/summits/">All Venture Summits</a><a href="/resources/">Prepare for your summit</a><a href="/alumni/">Startup community</a></div>
-    <div><h2>youngStartup</h2><a href="/about-us/">About us</a><a href="/testimonials/">Testimonials</a><a href="/media/">Media enquiries</a><a href="/contact-us/">Contact</a></div>
-    <div><h2>Here to Help</h2><a href="/faq/">Frequently asked questions</a><a href="/accessibility/">Accessibility</a><a href="/signup/">Application account</a><a href="/contact-us/#contact-support">Application support</a><button class="footer-control" type="button" data-cookie-settings>Cookie settings</button></div>
+    <nav aria-labelledby="footer-main-heading"><h2 id="footer-main-heading">Main Navigation</h2>{navigation.map(item => <a href={item.href}>{item.label}</a>)}</nav>
+    {featuredSummit && <nav aria-labelledby="footer-event-heading"><h2 id="footer-event-heading">{featuredSummit.name}</h2>{summitNavigation(featuredSummit).map(item => <a href={item.href}>{item.label}</a>)}</nav>}
+    <nav aria-labelledby="footer-help-heading"><h2 id="footer-help-heading">Event Questions</h2><a href="/faq/">Frequently Asked Questions</a><a href="/contact-us/">Contact Us</a><a href="/signup/">Application Account</a><a href="/contact-us/#contact-support">Application Support</a><a href="/media/">Media Enquiries</a><a href="/accessibility/">Accessibility</a><button class="footer-control" type="button" data-cookie-settings>Cookie Settings</button></nav>
   </div>
   <div class="container footer-bottom"><p>© {new Date().getFullYear()} youngStartup Ventures.</p><div><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/terms/">Terms</a></div></div>
 </footer>
 <style>
+  @media (min-width: 801px) { .footer-links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .footer-top { align-items: start; gap: 36px 56px; }
   .footer-brand p { margin: 20px 0 0; color: var(--soft); font-size: var(--type-body); }
   .footer-social { max-width: 560px; }

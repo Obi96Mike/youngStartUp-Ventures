@@ -1,18 +1,15 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
+import WestStartupPage from '../../../components/WestStartupPage.astro';
 import EventNav from '../../../components/EventNav.astro';
 import FAQ from '../../../components/FAQ.astro';
 import LeadForm from '../../../components/LeadForm.astro';
 import CTA from '../../../components/CTA.astro';
 import RecentWestInvestors from '../../../components/RecentWestInvestors.astro';
 import { getArchiveStartupShowcase } from '../../../data/summit-archive';
-import Testimonials from '../../../components/Testimonials.astro';
 import HomeNewsletter from '../../../components/HomeNewsletter.astro';
-import WestStartupStages from '../../../components/WestStartupStages.astro';
-import StartupBenefits from '../../../components/StartupBenefits.astro';
 import { westAttendanceFaqs } from '../../../data/west-attendance-faqs';
-import WestStartupSectors from '../../../components/WestStartupSectors.astro';
 import EventProgramme from '../../../components/EventProgramme.astro';
 import EventPassSelection from '../../../components/EventPassSelection.astro';
 import EventRegistration from '../../../components/EventRegistration.astro';
@@ -44,7 +41,7 @@ const ended = Boolean(event && !upcoming && !unavailableState);
 const modernRegistration = section === 'registration' && upcoming && isWest && Boolean(offerSnapshot) && !unavailableState;
 if (!validPage) Astro.response.status = 404;
 
-const previousWestShowcase = getArchiveStartupShowcase('vsw26');
+const westStartupPage = isWest && upcoming && !unavailableState && section === 'startups';
 const pastShowcase = event && ended ? getArchiveStartupShowcase(event.id) : undefined;
 const name = event?.name ?? 'Venture Summit';
 const eventBase = event ? `/events/${event.id}/` : '/summits/';
@@ -101,7 +98,8 @@ const pastFaqs = [
 <BaseLayout title={validPage ? `${westExperience ? 'What to Expect' : section === 'speakers' ? 'Investors & Speakers' : section === 'faq' ? 'FAQs' : section.charAt(0).toUpperCase() + section.slice(1)} | ${name} | youngStartup Ventures` : 'Event Page Not Found | youngStartup Ventures'} description={modernRegistration ? 'Choose your Venture Summit West 2027 pass. Compare startup, investor and general attendance, meeting access and team packages for May 18–19 in Silicon Valley.' : validPage ? unavailableState ? `${name} is ${unavailableState}. Find help with an existing booking or explore other summits.` : intros[section] : 'This event page could not be found. Explore the current Venture Summits.'} noindex={!validPage} hideBreadcrumbs={modernRegistration} wideHomepage={modernRegistration}>
   {event && validSection ? (
     <>
-      {!modernRegistration && <><PageHero title={unavailableState ? `${name} Is ${unavailableState === 'postponed' ? 'Postponed' : 'Cancelled'}` : pageTitles[section]} intro={unavailableState ? 'Find support for an existing booking or application, or explore other Venture Summits.' : intros[section]}>
+      {westStartupPage && <WestStartupPage event={event} />}
+      {!westStartupPage && !modernRegistration && <><PageHero title={unavailableState ? `${name} Is ${unavailableState === 'postponed' ? 'Postponed' : 'Cancelled'}` : pageTitles[section]} intro={unavailableState ? 'Find support for an existing booking or application, or explore other Venture Summits.' : intros[section]}>
         {!unavailableState && <div class="event-facts"><p>{event.dates}</p><p>{event.venue} · {event.city}</p></div>}
         {isWest && upcoming && section === 'venue' && <a class="button" href={eventBase + 'registration/'}>Get Tickets</a>}
       </PageHero>
@@ -126,6 +124,7 @@ const pastFaqs = [
           </div></section>}
           {content && <EventParticipants event={event} content={content} showEmpty={!isWest} />}
           {isWest ? <section class="section featured-investors-section" aria-label="Featured Investor Profiles"><div class="container">
+            <h2 class="recent-investor-heading">Investors From Recent Summits</h2>
             <RecentWestInvestors featured showContext={false} />
           </div></section> : <section class="section historical-directory" aria-labelledby="historical-people">
             <div class="container">
@@ -195,17 +194,10 @@ const pastFaqs = [
         </>
       )}
 
-      {!unavailableState && section === 'startups' && (
+      {!westStartupPage && !unavailableState && section === 'startups' && (
         upcoming ? (
           <>
             <section class="section"><div class="container split"><div class="prose"><h2>Call for Top Innovators</h2><p>Venture Summit West is selecting more than 100 Top Innovators to present their companies to venture capitalists, corporate investors and strategic partners. Review the presentation criteria and choose the track that fits your technology.</p><p>Describe your company, the customer problem, your development and commercial progress. Applying starts a selection process; it does not reserve a presentation place or purchase a ticket.</p><div class="button-group"><a class="button" href={`${eventBase}apply/`}>Apply to Present</a><a class="button button-secondary" href={`${eventBase}registration/`}>Explore Startup Passes</a></div></div><div class="prose"><h2>Attend Without Presenting</h2><p>Join the programme and explore conversations with founders, investors and relevant partners. Choose a startup pass based on its included access and ticket quantity.</p><p>Meeting-service access depends on your participation option. Review the offer and registration terms before booking.</p><a class="text-link" href={`${eventBase}speakers/`}>Explore investor and speaker context</a></div></div></section>
-            {isWest && <>
-              <WestStartupStages event={event} />
-              <WestStartupSectors />
-              <StartupBenefits event={event} applicationHref={eventBase + 'apply/'} applicationLabel="Apply to Present" ticketHref={eventBase + 'registration/'} ticketLabel="Compare Startup Passes" />
-              <Testimonials placement="startups" limit={4} carousel id="founder-stories" title="Founders in Their Own Words" intro="Founders share their experiences from past Venture Summits." />
-              <section class="section section-border" id="startup-alumni"><div class="container split"><h2>Startups From Previous Summits</h2><div class="prose"><p>The 2027 startup roster will be published after the event.</p>{previousWestShowcase && <p>The 2026 West lineup included {previousWestShowcase.companies.slice(0, 2).join(' and ')}. <a href={previousWestShowcase.href}>Meet the 2026 West Presenters</a></p>}<a class="text-link" href="/summits/#past-summits">Explore Past Summit Lineups</a></div></div></section>
-            </>}
             <section class="section"><div class="container"><h2>Prepare for the Application</h2><ol class="rule-list"><li><h3>Review the Fit</h3><p>Consider the current stage, sector and other criteria for the summit. Ask the team if your company’s circumstances need clarification.</p></li><li><h3>Prepare the Requested Information</h3><p>Follow the portal’s actual fields and material instructions. Build a clear company story rather than assuming that requirements from another programme apply.</p></li><li><h3>Understand the Costs</h3><p>Check any charge to apply separately from the selected-company package, included tickets and other attendance costs.</p></li><li><h3>Review a Selection Offer</h3><p>If selected, review the presentation terms and confirm your participation. Follow the instructions for your presentation and included activities.</p></li></ol><p class="programme-link"><a class="text-link" href="/resources/company-introduction/">Prepare your company introduction</a></p></div></section>
             <section class="section"><div class="container"><h2>Questions About Presenting</h2><FAQ items={currentFaqs.filter((_, index) => [1, 5, 6].includes(index))} /><p class="programme-link">Application or account help: <a href="mailto:topinnovators@youngstartup.com">topinnovators@youngstartup.com</a>.</p></div></section>
           </>
@@ -240,6 +232,7 @@ const pastFaqs = [
   .experience-details { padding-top: clamp(40px,6vw,82px); }
 
   .featured-investors-section { padding-top: 48px; background: radial-gradient(ellipse at 50% 100%, #d700260a, transparent 72%), #f5f7fa; }
+  .recent-investor-heading { color: #19232c; }
   .featured-investors-section > .container { max-width: 1440px; }
   .historical-directory .person-card img { width: min(100%, 220px); height: auto; aspect-ratio: 1; object-fit: contain; background: transparent; filter: none; }
   .historical-directory .person-card .text-link { margin-top: .8rem; font-size: var(--type-label); }

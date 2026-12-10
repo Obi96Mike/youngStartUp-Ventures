@@ -15,7 +15,6 @@ const biographyParagraphs = (person.biography?.text ?? publishedProfileText(pers
     </div>
     <Heading>Biography</Heading>
     <div class="profile-biography">{biographyParagraphs.map(paragraph => <p>{paragraph}</p>)}</div>
-    <p class="profile-context" id={contextId}>{person.publication.label}. This profile does not confirm participation in Venture Summit West 2027.</p>
   </> : <>
   <p class="profile-context" id={contextId}>{person.publication.label}. {person.publication.note}</p>
   <Heading>{person.biography ? 'Biography' : 'Published Profile'}</Heading>
