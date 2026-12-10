@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import assets from '../../data/verified-assets.json';
 
-const photo = assets.photos.networking;
+const photo = assets.photos.hero;
 ---
 
 <BaseLayout title="Contact youngStartup Ventures" description="Get in touch with youngStartup Ventures about attending, presenting, investing or partnering at a Venture Summit." image={photo.src} hideBreadcrumbs wideHomepage>
@@ -16,9 +16,9 @@ const photo = assets.photos.networking;
 
   <section class="contact-main" id="enquiry" aria-label="Contact the youngStartup team">
     <div class="contact-layout">
-      <figure class="contact-photo">
-        <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} fetchpriority="high" decoding="async" />
-      </figure>
+      <div class="contact-photo" aria-hidden="true">
+        <img src={photo.src} alt="" width={photo.width} height={photo.height} fetchpriority="high" decoding="async" />
+      </div>
       <div class="contact-form-pane" id="contact-support">
         <LeadForm kind="contact" variant="contact" heading="Send Us a Message" />
       </div>
@@ -32,37 +32,32 @@ const photo = assets.photos.networking;
   .contact-hero { padding-block: 56px 60px; color: #f3f1ec; background: radial-gradient(ellipse at 18% 100%, rgb(215 0 38 / .15), transparent 62%), #101113; text-align: center; }
   .contact-hero h1 { margin: 0 0 20px; font-size: var(--type-page); line-height: 1.1; }
   .contact-hero p { max-width: 42ch; margin: 0 auto; color: #d2d3d6; font-size: var(--type-lead); line-height: 1.5; text-wrap: balance; }
-  .contact-main { --text: #111312; --muted: #50575b; --focus: var(--brand-red); color-scheme: light; color: var(--text); background: #fff; }
-  .contact-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; max-width: 1800px; margin-inline: auto; }
-  .contact-photo { position: relative; min-width: 0; min-height: 680px; margin: 0; overflow: hidden; background: #dce1df; }
-  .contact-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 53% 45%; }
-  .contact-form-pane { min-width: 0; padding: 64px clamp(32px, 5vw, 80px); }
-  @media (max-width: 1000px) {
-    .contact-form-pane { padding: 48px 32px; }
-  }
-  @media (max-width: 900px) {
-    .contact-layout { grid-template-columns: minmax(0, 1fr); }
-    .contact-form-pane { grid-row: 1; width: 100%; max-width: 760px; margin-inline: auto; }
-    .contact-photo { grid-row: 2; min-height: 0; aspect-ratio: 16 / 9; max-height: 480px; }
-    .contact-photo img { object-position: 50% 45%; }
-  }
+  .contact-main { color-scheme: dark; color: #f7f7f8; background: #101113; padding: 24px var(--page-gutter, 36px) 72px; }
+  .contact-layout { position: relative; isolation: isolate; max-width: 1280px; margin-inline: auto; border: 1px solid #a63b48; border-radius: 4px; overflow: hidden; background: #111723; }
+  .contact-photo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .contact-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(10 16 27 / .8), rgb(10 16 27 / .75) 48%, rgb(10 16 27 / .88)); }
+  .contact-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .contact-form-pane { width: 100%; max-width: 528px; min-width: 0; margin-inline: auto; padding: 56px 44px; }
   @media (max-width: 700px) {
     .contact-hero { padding-block: 44px; }
     .contact-hero h1 { margin-bottom: 16px; }
-    .contact-form-pane { padding: 40px 20px; }
-    .contact-photo { aspect-ratio: 3 / 2; }
+    .contact-main { padding: 16px 20px 48px; }
+    .contact-form-pane { padding: 36px 24px; }
   }
   @media (max-width: 380px) {
+    .contact-main { padding-inline: 12px; }
     .contact-form-pane { padding-inline: 16px; }
   }
   @media (forced-colors: active) {
     .contact-hero, .contact-main { background: Canvas; color: CanvasText; }
     .contact-hero p { color: CanvasText; }
+    .contact-layout { border-color: CanvasText; background: Canvas; }
+    .contact-photo { display: none; }
   }
   @media print {
     .contact-hero, .contact-main { padding-block: 24px; background: #fff; color: #111; }
     .contact-hero p { color: #111; }
-    .contact-layout { display: block; }
+    .contact-layout { display: block; border: 0; background: #fff; }
     .contact-photo { display: none; }
     .contact-form-pane { padding: 0; }
   }
