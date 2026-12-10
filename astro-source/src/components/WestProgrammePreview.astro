@@ -3,7 +3,6 @@ import archive from '../data/nyvs26-programme.json';
 import { formatSessionTime } from '../lib/event-content';
 import type { Summit } from '../data/site';
 import EventNav from './EventNav.astro';
-import LeadForm from './LeadForm.astro';
 interface Props { event: Summit }
 const { event } = Astro.props;
 const people: Record<string, (typeof archive.people)[keyof typeof archive.people]> = archive.people;
@@ -59,7 +58,6 @@ const time = (s:string) => formatSessionTime(s.slice(11,16));
     <p data-empty hidden>No sessions match these filters. Try another day, room or search term.</p>
   </div>
 </div></div></section>
-<section class="section" id="programme-updates"><div class="container"><LeadForm kind="updates" heading="Get Venture Summit West Programme Announcements" defaultEvent={event.id} defaultIntent="general" /></div></section>
 <script>
   import '../scripts/programme-filters';
 </script>

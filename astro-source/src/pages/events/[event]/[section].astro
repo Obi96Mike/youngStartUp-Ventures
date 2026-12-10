@@ -43,6 +43,8 @@ const ended = Boolean(event && !upcoming && !unavailableState);
 const modernRegistration = section === 'registration' && upcoming && isWest && Boolean(offerSnapshot) && !unavailableState;
 if (!validPage) Astro.response.status = 404;
 
+const westPartnersPage = isWest && section === 'partners';
+const westSpeakersPage = isWest && section === 'speakers';
 const westProgrammePage = isWest && upcoming && !unavailableState && section === 'agenda';
 const westStartupPage = isWest && upcoming && !unavailableState && section === 'startups';
 const pastShowcase = event && ended ? getArchiveStartupShowcase(event.id) : undefined;
@@ -98,8 +100,13 @@ const pastFaqs = [
 ];
 ---
 
-<BaseLayout title={validPage ? `${westExperience ? 'What to Expect' : section === 'speakers' ? 'Investors & Speakers' : section === 'faq' ? 'FAQs' : section.charAt(0).toUpperCase() + section.slice(1)} | ${name} | youngStartup Ventures` : 'Event Page Not Found | youngStartup Ventures'} description={westProgrammePage ? 'Explore the New York Venture Summit 2026 programme as a preview for Venture Summit West. Browse both days by session, track, room and speaker.' : modernRegistration ? 'Choose your Venture Summit West 2027 pass. Compare startup, investor and general attendance, meeting access and team packages for May 18–19 in Silicon Valley.' : validPage ? unavailableState ? `${name} is ${unavailableState}. Find help with an existing booking or explore other summits.` : intros[section] : 'This event page could not be found. Explore the current Venture Summits.'} noindex={!validPage} hideBreadcrumbs={modernRegistration} wideHomepage={modernRegistration}>
-  {event && validSection ? (
+<BaseLayout title={validPage ? `${westExperience ? 'What to Expect' : section === 'speakers' ? 'Investors & Speakers' : section === 'faq' ? 'FAQs' : section.charAt(0).toUpperCase() + section.slice(1)} | ${name} | youngStartup Ventures` : 'Event Page Not Found | youngStartup Ventures'} description={westProgrammePage ? 'Explore the New York Venture Summit 2026 programme as a preview for Venture Summit West. Browse both days by session, track, room and speaker.' : modernRegistration ? 'Choose your Venture Summit West 2027 pass. Compare startup, investor and general attendance, meeting access and team packages for May 18–19 in Silicon Valley.' : validPage ? unavailableState ? `${name} is ${unavailableState}. Find help with an existing booking or explore other summits.` : intros[section] : 'This event page could not be found. Explore the current Venture Summits.'} noindex={!validPage} hideBreadcrumbs={modernRegistration || westPartnersPage} wideHomepage={modernRegistration}>
+  {event && westPartnersPage ? (
+    <>
+      <h1 class="sr-only">{pageTitles.partners}</h1>
+      <EventNav event={event} />
+    </>
+  ) : event && validSection ? (
     <>
       {westStartupPage && <WestStartupPage event={event} />}
       {westProgrammePage && <WestProgrammePreview event={event} />}
@@ -138,8 +145,10 @@ const pastFaqs = [
               <p class="proof-note">Published directory source: New York Venture Summit 2026. A profile does not guarantee contact access or a meeting.</p>
             </div>
           </section>}
-          <section class="section"><div class="container split"><div class="prose"><h2>Find the Relevance for Your Startup</h2><p>Consider a person’s published experience and the event context. Build your participation plan around the current programme and the people confirmed for your chosen edition.</p><a class="text-link" href="/resources/summit-preparation/">Plan your summit participation</a></div><div class="prose"><h2>Interested in Participating as an Investor?</h2><p>Share your investment focus and the event you would like to attend. Investor participation has its own enquiry route.</p><a class="text-link" href="/investors/">Explore investor participation</a></div></div></section>
-          {upcoming && <section class="section"><div class="container"><LeadForm kind="updates" heading="Get Venture Summit West Updates" defaultEvent={event.id} defaultIntent="general" /></div></section>}
+          {!isWest && <>
+            <section class="section"><div class="container split"><div class="prose"><h2>Find the Relevance for Your Startup</h2><p>Consider a person’s published experience and the event context. Build your participation plan around the current programme and the people confirmed for your chosen edition.</p><a class="text-link" href="/resources/summit-preparation/">Plan your summit participation</a></div><div class="prose"><h2>Interested in Participating as an Investor?</h2><p>Share your investment focus and the event you would like to attend. Investor participation has its own enquiry route.</p><a class="text-link" href="/investors/">Explore investor participation</a></div></div></section>
+            {upcoming && <section class="section"><div class="container"><LeadForm kind="updates" heading="Get Venture Summit West Updates" defaultEvent={event.id} defaultIntent="general" /></div></section>}
+          </>}
         </>
       )}
 
@@ -216,7 +225,7 @@ const pastFaqs = [
       )}
 
       {isWest && upcoming && section === 'venue' && <HomeNewsletter id="venue-newsletter" eventUpdates />}
-      {upcoming && !westProgrammePage && !['registration', 'partners', 'startups', 'apply', 'venue'].includes(section) && <CTA title="Choose How Your Startup Takes Part" description="Compare startup passes or review the presentation process for Venture Summit West." />}
+      {upcoming && !westSpeakersPage && !westProgrammePage && !['registration', 'partners', 'startups', 'apply', 'venue'].includes(section) && <CTA title="Choose How Your Startup Takes Part" description="Compare startup passes or review the presentation process for Venture Summit West." />}
     </>
   ) : (
     <PageHero title="That Event Page Could Not Be Found" intro="The link may have changed, or the event section may no longer be available. Explore the current summits or contact the team for help.">
