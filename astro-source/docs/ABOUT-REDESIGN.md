@@ -4,7 +4,7 @@
 
 Rebuild `/about-us/` as a photo-led introduction to youngStartup Ventures using the homepage's typography, white surfaces and charcoal sections. The hero introduces the company with an authentic event photograph and the user's wording about hosting events, connecting early-stage companies with active investors, and meeting the right people. It contains no buttons or ticket promotion. The rest of the page explains the company story and impact, shows a real Venture Summit film, offers Attend / Pitch / Sponsor paths, introduces the team and closes with a newsletter signup.
 
-The opening pairs left-aligned introductory copy with a large photograph on a charcoal background; it stacks on smaller screens. The following sequence draws on TechBBQ's About page: centered company introduction, summit film, impact figures, three purpose panels and a horizontally scrolling gallery. Use 4YFN's alternating image-and-copy community bands for Attend / Pitch / Sponsor and closely packed team cards. Keep youngStartup's own content, photographs, navigation and design tokens.
+The opening photograph fills the entire hero from edge to edge, with left-aligned company copy over a dark gradient for readability. The image remains behind the text on smaller screens. The following sequence draws on TechBBQ's About page: centered company introduction, summit film, impact figures, three purpose panels and a horizontally scrolling gallery. Use 4YFN's alternating image-and-copy community bands for Attend / Pitch / Sponsor and closely packed team cards. Keep youngStartup's own content, photographs, navigation and design tokens.
 
 ## Source content and media
 
@@ -30,17 +30,25 @@ The opening pairs left-aligned introductory copy with a large photograph on a ch
 ## Decisions
 
 - Eight identical Joe Benjamin cards are intentional temporary layout placeholders explicitly requested by the user: four columns and two rows on desktop; two columns on phones. They do not represent eight different staff members.
-- The hero heading is “We are youngStartup Ventures.” The supporting introduction starts “We host events.” and retains the user's wording about innovative early-stage companies, active investors and like-minded individuals. The photograph and text are the only hero elements; sitewide navigation remains available.
+- The hero heading is “We are youngStartup Ventures.” The supporting introduction starts “We host events.” and retains the user's wording about innovative early-stage companies, active investors and like-minded individuals. The photograph spans the complete hero width and height behind the text, with a dark gradient and no hero buttons; sitewide navigation remains available.
 - The team section has the site's light blue background. Each portrait fills the complete card, with square edges and no circular inset. A stable dark gradient rises from the bottom, carrying a subtle red tone behind the name, role and LinkedIn link. The photograph remains visible above the text.
 - Team cards fill their grid tracks, with 12px desktop gaps and 10px phone gaps. Names remain at least 18px on phones and can wrap at narrow widths. A 44px LinkedIn icon link sits to the right of each role and opens the verified profile in a new tab with `noopener noreferrer` and an accessible label. The narrowest phone layout reduces only the gap beside the icon, preserving readable type and the touch target.
 - Attend / Pitch / Sponsor now use alternating dark / white / dark full-width bands with an authentic event photograph beside the copy; photographs appear before the copy on phones.
 - The gallery uses verified frames from YSV's official montage. Exact photographed event editions are unverified, so the captions and alt text do not assign them a year.
 - Body text uses existing shared 18px mobile / 20px desktop tokens. Major headings use the same site type scale. The large `25+` follows the existing homepage treatment.
 - The summit video loads its YouTube iframe only after the visitor clicks. Closing removes the iframe and restores focus to the play button. The player has a descriptive title and an optional external fallback.
+- The below-video caption “Inside Venture Summit West 2026” and the “3 min 33 sec” duration are removed at the user's request. Playback controls and accessible player labels are retained.
 - Newsletter fields use the site's existing validation-only preview endpoint. The form explicitly says entries are checked but not saved or subscribed. No subscription delivery or storage integration is implied.
 - Ticket, pitch and sponsorship destinations are derived from the current featured summit so the page remains consistent with site navigation.
 
-## Company introduction and full-image cards — 2026-12-10
+## Full-width hero and clean video frame — 2026-12-10
+
+- The photograph now fills the complete hero behind the company introduction, with a dark gradient for readability and no hero actions.
+- Desktop preview measurements confirmed identical hero and photograph bounds: 1348 × 640 pixels, reaching both viewport edges, with no horizontal overflow.
+- The caption and duration beneath the video are absent from the rendered page.
+- A repeat team-image audit confirmed that the source and packaged speaking portrait exactly match the user's uploaded image. All eight team cards reference this asset; the old circular portrait has no references in the About export.
+
+## Earlier company introduction and full-image cards — 2026-12-10
 
 - Desktop browser review confirmed the image-and-text hero, the company introduction and zero links or buttons inside the hero.
 - Team photographs loaded in all eight existing cards. Cards have square corners, full-area portraits and a stable bottom gradient; every LinkedIn target remains 44px wide.
