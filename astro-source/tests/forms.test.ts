@@ -5,7 +5,7 @@ import { existsSync, mkdtempSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { handleLeadRequest, LeadRateLimiter, validateLead, type LeadRequestOptions } from '../src/lib/leads.ts';
+import { handleLeadRequest, LeadRateLimiter, SPEAKER_CATEGORIES, validateLead, type LeadRequestOptions } from '../src/lib/leads.ts';
 
 const origin = 'https://preview.example.test';
 function payload(overrides: Record<string, unknown> = {}) {
@@ -29,6 +29,64 @@ test('validation keeps individual investors eligible and marketing optional', ()
   assert.deepEqual(result.errors, {});
   assert.equal(result.value?.marketingPermission, false);
   assert.equal(result.value?.organization, '');
+});
+
+function speakerPayload(overrides: Record<string, unknown> = {}) {
+  return payload({ kind: 'speaker', intent: 'speaking', name: undefined, firstName: ' Test ', lastName: ' Speaker ', jobTitle: ' Investment Partner ', companyUrl: 'https://example.test', category: 'Investor', linkedInProfile: 'https://www.linkedin.com/in/fictional-speaker', speakingExperience: 'A fictional panel and workshop presentation.', bio: 'A fictional professional biography.', topicSuggestions: 'Early stage investment trends', sourcePath: '/investors/', ...overrides });
+}
+
+test('speaking application preserves all eleven fields and derives the receiver name and message', () => {
+  const result = validateLead(speakerPayload());
+  assert.deepEqual(result.errors, {});
+  assert.equal(result.value?.firstName, 'Test');
+  assert.equal(result.value?.lastName, 'Speaker');
+  assert.equal(result.value?.name, 'Test Speaker');
+  assert.equal(result.value?.jobTitle, 'Investment Partner');
+  assert.equal(result.value?.email, 'founder@example.test');
+  assert.equal(result.value?.organization, 'Example Test Company');
+  assert.equal(result.value?.companyUrl, 'https://example.test');
+  assert.equal(result.value?.category, 'Investor');
+  assert.equal(result.value?.linkedInProfile, 'https://www.linkedin.com/in/fictional-speaker');
+  assert.equal(result.value?.speakingExperience, 'A fictional panel and workshop presentation.');
+  assert.equal(result.value?.message, result.value?.speakingExperience);
+  assert.equal(result.value?.bio, 'A fictional professional biography.');
+  assert.equal(result.value?.topicSuggestions, 'Early stage investment trends');
+  assert.equal(result.value?.marketingPermission, false);
+  assert.equal(result.value?.subscriptionPermission, false);
+});
+
+test('speaking application requires exactly its eight required details and permits empty optional fields', () => {
+  for (const key of ['firstName', 'lastName', 'jobTitle', 'email', 'organization', 'companyUrl', 'category', 'speakingExperience']) {
+    const result = validateLead(speakerPayload({ [key]: '' }));
+    assert.equal(result.value, undefined, key);
+    assert.ok(result.errors[key], key);
+  }
+  assert.ok(validateLead(speakerPayload({ linkedInProfile: '', bio: '', topicSuggestions: '' })).value);
+  for (const category of SPEAKER_CATEGORIES) assert.ok(validateLead(speakerPayload({ category })).value, category);
+});
+
+test('speaking application rejects unsupported categories, unsafe URLs and oversized details', () => {
+  for (const changes of [
+    { category: 'Unsupported' }, { category: [] }, { jobTitle: 42 }, { jobTitle: 'x'.repeat(161) },
+    { speakingExperience: 'x'.repeat(3001) }, { bio: 'x'.repeat(3001) }, { topicSuggestions: 'x'.repeat(501) },
+    { companyUrl: 'javascript:alert(1)' }, { linkedInProfile: 'javascript:alert(1)' },
+    { linkedInProfile: 'https://linkedin.com.evil.test/in/profile' }, { linkedInProfile: 'https://user:password@www.linkedin.com/in/profile' },
+    { event: 'nyvs26' }, { intent: 'investor-participation' },
+  ]) {
+    const result = validateLead(speakerPayload(changes));
+    assert.equal(result.value, undefined, JSON.stringify(changes));
+    assert.ok(Object.keys(result.errors).length, JSON.stringify(changes));
+  }
+});
+
+test('source submission keeps the complete speaker payload in its existing local test store', async t => {
+  const options = setup(t);
+  const input = speakerPayload();
+  const response = await handleLeadRequest(request(input), options);
+  assert.equal(response.status, 201);
+  const records = stored(options.storePath);
+  assert.equal(records.length, 1);
+  assert.deepEqual(JSON.parse(String(records[0]?.payload_json)), validateLead(input).value);
 });
 
 test('updates require explicit subscription permission and reject past-event subscriptions', () => {

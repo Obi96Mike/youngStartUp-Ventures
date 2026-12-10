@@ -1,0 +1,40 @@
+---
+interface Sponsor {
+  name: string;
+  website: string;
+  logo: { src: string; width: number; height: number; inkBounds: number[] };
+}
+interface Props { sponsor: Sponsor; prominent?: boolean; }
+const { sponsor, prominent = false } = Astro.props;
+const { logo } = sponsor;
+// Mask the original canvas's blank margins with a safety inset. Keep all
+// official PNG bytes and proportions unchanged.
+const [inkX, inkY, inkWidth, inkHeight] = logo.inkBounds;
+const left = Math.max(0, inkX - 3);
+const top = Math.max(0, inkY - 3);
+const width = Math.min(logo.width, inkX + inkWidth + 3) - left;
+const height = Math.min(logo.height, inkY + inkHeight + 3) - top;
+const scale = Math.min((prominent ? 236 : 214) / width, (prominent ? 106 : 88) / height);
+const frameStyle = `width:${width * scale}px;aspect-ratio:${width}/${height};`;
+const imageStyle = `width:${logo.width / width * 100}%;left:${-left / width * 100}%;top:${-top / height * 100}%;`;
+---
+
+<a class:list={['sponsor-link', { 'sponsor-link-prominent': prominent }]} href={sponsor.website} aria-label={`Visit ${sponsor.name}`}>
+  <span class="sponsor-logo-frame" style={frameStyle}>
+    <img src={logo.src} alt={sponsor.name} width={logo.width} height={logo.height} style={imageStyle} loading="lazy" decoding="async" />
+  </span>
+</a>
+
+<style>
+  .sponsor-link { display: flex; align-items: center; justify-content: center; min-height: 132px; padding: 18px 12px; background: #fff; text-decoration: none; }
+  .sponsor-link-prominent { min-height: 156px; padding-block: 24px; }
+  .sponsor-link:hover { outline: 1px solid #dddfe3; outline-offset: -1px; }
+  .sponsor-link:focus-visible { outline: 3px solid #b90022; outline-offset: 3px; }
+  .sponsor-logo-frame { display: block; position: relative; max-width: 100%; flex-shrink: 1; overflow: hidden; }
+  .sponsor-logo-frame img { position: absolute; display: block; max-width: none; height: auto; }
+  @media (max-width: 700px) {
+    .sponsor-link { min-height: 112px; padding: 16px 6px; }
+    .sponsor-link-prominent { min-height: 132px; }
+  }
+  @media (forced-colors: active) { .sponsor-link { forced-color-adjust: none; } }
+</style>

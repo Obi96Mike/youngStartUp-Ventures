@@ -1,0 +1,451 @@
+{
+  "checkedOn": "2026-12-10",
+  "events": [
+    {
+      "id": "nyvs26",
+      "name": "New York Venture Summit 2026",
+      "shortName": "New York Venture Summit",
+      "dates": "November 18–19, 2026",
+      "location": "New York City",
+      "sourceUrl": "https://youngstartup.com/events/nyvs26/partners",
+      "tiers": [
+        {
+          "id": "platinum",
+          "label": "Platinum Partners",
+          "sponsors": [
+            {
+              "id": "nyvs26-eisneramper",
+              "name": "EisnerAmper",
+              "website": "https://www.eisneramper.com/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6a3bba247d29c.png",
+              "logo": {
+                "src": "/images/sponsors-2026/nyvs26-eisneramper.png",
+                "width": 250,
+                "height": 100,
+                "inkBounds": [
+                  11,
+                  34,
+                  227,
+                  32
+                ],
+                "sha256": "aeaba452eda7987549e88f01e43119b87d69c3209d771d0d05d073d8afdc3646"
+              }
+            },
+            {
+              "id": "nyvs26-morgan-lewis",
+              "name": "Morgan, Lewis & Bockius LLP",
+              "website": "https://www.morganlewis.com/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6a7d8246b4e7f.png",
+              "logo": {
+                "src": "/images/sponsors-2026/nyvs26-morgan-lewis.png",
+                "width": 250,
+                "height": 100,
+                "inkBounds": [
+                  0,
+                  6,
+                  241,
+                  87
+                ],
+                "sha256": "f6b12c2982a97cfd01007843703cf4c89bcccfefa8b9219b696fc16b2c308449"
+              }
+            },
+            {
+              "id": "nyvs26-neuco-academy",
+              "name": "NeuCo Academy",
+              "website": "https://www.neucoacademy.com/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6ab3be4ce4093.png",
+              "logo": {
+                "src": "/images/sponsors-2026/nyvs26-neuco-academy.png",
+                "width": 139,
+                "height": 127,
+                "inkBounds": [
+                  15,
+                  14,
+                  111,
+                  110
+                ],
+                "sha256": "9a4f0a2825878e694d2ba8b1ed6435a98eaf753cba81176e1c34a816040f319f"
+              }
+            },
+            {
+              "id": "nyvs26-kleinberg-kaplan",
+              "name": "Kleinberg, Kaplan, Wolff & Cohen, P.C.",
+              "website": "https://www.kkwc.com/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6ac754e4da6db.png",
+              "logo": {
+                "src": "/images/sponsors-2026/nyvs26-kleinberg-kaplan.png",
+                "width": 250,
+                "height": 100,
+                "inkBounds": [
+                  13,
+                  17,
+                  225,
+                  65
+                ],
+                "sha256": "c381bbbb5acc03c3848e5196ae7d8aaa4861fd975b874d43cda514e287815704"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lunch",
+          "label": "Lunch Partner",
+          "sponsors": [
+            {
+              "id": "nyvs26-insperity",
+              "name": "Insperity",
+              "website": "https://hr-solutions.insperity.com/capital-markets/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6a7d8483b67da.png",
+              "logo": {
+                "src": "/images/sponsors-2026/nyvs26-insperity.png",
+                "width": 250,
+                "height": 100,
+                "inkBounds": [
+                  18,
+                  22,
+                  205,
+                  56
+                ],
+                "sha256": "2854617d8f05c00edbea623650b108588b577336301c2ede04b4b0d08afc2008"
+              }
+            }
+          ]
+        },
+        {
+          "id": "breakfast",
+          "label": "Breakfast Partner",
+          "sponsors": [
+            {
+              "id": "nyvs26-brown-rudnick",
+              "name": "Brown Rudnick",
+              "website": "https://brownrudnick.com/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6a9944f448a1f.png",
+              "logo": {
+                "src": "/images/sponsors-2026/nyvs26-brown-rudnick.png",
+                "width": 319,
+                "height": 107,
+                "inkBounds": [
+                  29,
+                  36,
+                  261,
+                  34
+                ],
+                "sha256": "7681e7bc598cd57898e2fdbd86468e4b830c94ddd44e146c775d449a8db1269c"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gold",
+          "label": "Gold Partners",
+          "sponsors": [
+            {
+              "id": "nyvs26-vacare-group",
+              "name": "Vacaré Group",
+              "website": "https://www.vacaregroup.com/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6a3bb612d5bbe.png",
+              "logo": {
+                "src": "/images/sponsors-2026/nyvs26-vacare-group.png",
+                "width": 250,
+                "height": 100,
+                "inkBounds": [
+                  25,
+                  19,
+                  195,
+                  62
+                ],
+                "sha256": "8fc99796dc6e6468f07f8d81cdd8da87b9fdf329fac51ab72795327f6dab8be7"
+              }
+            },
+            {
+              "id": "nyvs26-magnetude-consulting",
+              "name": "Magnetude Consulting",
+              "website": "https://www.magnetudeconsulting.com/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6ade1d7d7e118.png",
+              "logo": {
+                "src": "/images/sponsors-2026/nyvs26-magnetude-consulting.png",
+                "width": 299,
+                "height": 218,
+                "inkBounds": [
+                  77,
+                  22,
+                  200,
+                  190
+                ],
+                "sha256": "74436e8790e60666d2b26b8669e3cdc5fb5a839ed9bb1b2eb0a83f45eae6fd49"
+              }
+            },
+            {
+              "id": "nyvs26-nakama-venture-solutions",
+              "name": "Nakama Venture Solutions",
+              "website": "https://nakama.solutions/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6ade1ac8a2438.png",
+              "logo": {
+                "src": "/images/sponsors-2026/nyvs26-nakama-venture-solutions.png",
+                "width": 230,
+                "height": 100,
+                "inkBounds": [
+                  7,
+                  3,
+                  116,
+                  95
+                ],
+                "sha256": "99f92b64aee39f5159aca2ab41d0843cca27ff47b68df7df0138f5cf235dfd66"
+              }
+            },
+            {
+              "id": "nyvs26-morrison-foerster",
+              "name": "Morrison Foerster",
+              "website": "https://www.mofo.com/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6ae31e8d914f1.png",
+              "logo": {
+                "src": "/images/sponsors-2026/nyvs26-morrison-foerster.png",
+                "width": 250,
+                "height": 100,
+                "inkBounds": [
+                  30,
+                  25,
+                  190,
+                  49
+                ],
+                "sha256": "2ccfa676940a3bedf967ca713a6ca10df4dc291ae212301a46d6bdba2f92f4a5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vsw26",
+      "name": "Venture Summit West 2026",
+      "shortName": "Venture Summit West",
+      "dates": "June 16–17, 2026",
+      "location": "Silicon Valley",
+      "sourceUrl": "https://youngstartup.com/events/vsw26/partners",
+      "tiers": [
+        {
+          "id": "platinum",
+          "label": "Platinum Partners",
+          "sponsors": [
+            {
+              "id": "vsw26-eisneramper",
+              "name": "EisnerAmper",
+              "website": "https://www.eisneramper.com/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_69651728a1636.png",
+              "logo": {
+                "src": "/images/sponsors-2026/vsw26-eisneramper.png",
+                "width": 250,
+                "height": 101,
+                "inkBounds": [
+                  13,
+                  41,
+                  223,
+                  32
+                ],
+                "sha256": "1bd79c39deeed935d2751659a7e0a38e50057e9c4f0c56a03d99346e5f8a76d5"
+              }
+            },
+            {
+              "id": "vsw26-seward-kissel",
+              "name": "Seward & Kissel LLP",
+              "website": "https://www.sewkis.com/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_698dc59610a83.png",
+              "logo": {
+                "src": "/images/sponsors-2026/vsw26-seward-kissel.png",
+                "width": 231,
+                "height": 100,
+                "inkBounds": [
+                  23,
+                  25,
+                  176,
+                  47
+                ],
+                "sha256": "f058ec3220be42eb3dc784d988ebb4c6081063b253cdc4a10d79c935e380f441"
+              }
+            },
+            {
+              "id": "vsw26-nexus-ventures",
+              "name": "Nexus Ventures",
+              "website": "https://nexusinnovationscapital.com/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6a0c40603b2d6.png",
+              "logo": {
+                "src": "/images/sponsors-2026/vsw26-nexus-ventures.png",
+                "width": 1200,
+                "height": 400,
+                "inkBounds": [
+                  258,
+                  85,
+                  696,
+                  224
+                ],
+                "sha256": "06d9c1a7e37cf543e76e439f98c93dc5fc32d27c65113a0d1e79c2287555c522"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reception",
+          "label": "Reception Partner",
+          "sponsors": [
+            {
+              "id": "vsw26-reed-smith",
+              "name": "Reed Smith",
+              "website": "https://www.reedsmith.com/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_698dc5ac4351d.png",
+              "logo": {
+                "src": "/images/sponsors-2026/vsw26-reed-smith.png",
+                "width": 250,
+                "height": 100,
+                "inkBounds": [
+                  9,
+                  26,
+                  211,
+                  38
+                ],
+                "sha256": "9ef6b60998e12a61bc6ce1da65e7472cc8d4add775c6659b05fc230dc6d7db64"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lunch",
+          "label": "Lunch Partner",
+          "sponsors": [
+            {
+              "id": "vsw26-singerlewak",
+              "name": "SingerLewak",
+              "website": "https://singerlewak.com/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_697b2f2384726.png",
+              "logo": {
+                "src": "/images/sponsors-2026/vsw26-singerlewak.png",
+                "width": 250,
+                "height": 100,
+                "inkBounds": [
+                  14,
+                  19,
+                  222,
+                  62
+                ],
+                "sha256": "6a05ffdd69134c6d824c9e9f8ec0772b55f766c524ee813790dd93555b27db08"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gold",
+          "label": "Gold Partners",
+          "sponsors": [
+            {
+              "id": "vsw26-sherwood-partners",
+              "name": "Sherwood Partners",
+              "website": "https://www.sherwoodpartners.com/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6971ed232b7e2.png",
+              "logo": {
+                "src": "/images/sponsors-2026/vsw26-sherwood-partners.png",
+                "width": 250,
+                "height": 100,
+                "inkBounds": [
+                  15,
+                  22,
+                  221,
+                  58
+                ],
+                "sha256": "e36d457ae45a410d2aa69b23ad98f127746e0e6ac54b863e969ee1c145c700b5"
+              }
+            },
+            {
+              "id": "vsw26-carta",
+              "name": "Carta",
+              "website": "https://www.carta.com/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_69ad4a52c526c.png",
+              "logo": {
+                "src": "/images/sponsors-2026/vsw26-carta.png",
+                "width": 250,
+                "height": 100,
+                "inkBounds": [
+                  41,
+                  8,
+                  168,
+                  84
+                ],
+                "sha256": "30b12936c73f983e76d273a171fb96e7b8a1079846cc1c6ee0212dd56d503dba"
+              }
+            },
+            {
+              "id": "vsw26-invest-hong-kong",
+              "name": "Invest Hong Kong",
+              "website": "https://www.investhk.gov.hk/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_69b6bc78e22af.png",
+              "logo": {
+                "src": "/images/sponsors-2026/vsw26-invest-hong-kong.png",
+                "width": 250,
+                "height": 100,
+                "inkBounds": [
+                  18,
+                  22,
+                  216,
+                  53
+                ],
+                "sha256": "19e152494a28a9936b85926bf5adf05f2965096897dcd1a651d4dbdc82a05b3f"
+              }
+            },
+            {
+              "id": "vsw26-my-next-raise",
+              "name": "My NEXT Raise",
+              "website": "https://www.mynextraise.com/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6a2533cc97c25.png",
+              "logo": {
+                "src": "/images/sponsors-2026/vsw26-my-next-raise.png",
+                "width": 250,
+                "height": 100,
+                "inkBounds": [
+                  41,
+                  23,
+                  167,
+                  55
+                ],
+                "sha256": "0822db500e861463d6761ad40f7a313072d0dc6e64c3b0ef9c6253ad3f7ef1f0"
+              }
+            },
+            {
+              "id": "vsw26-harmonized-hemispheres",
+              "name": "Harmonized Hemispheres",
+              "website": "https://www.harmonizedhemispheres.com/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6a218c3bb86d5.png",
+              "logo": {
+                "src": "/images/sponsors-2026/vsw26-harmonized-hemispheres.png",
+                "width": 213,
+                "height": 101,
+                "inkBounds": [
+                  36,
+                  14,
+                  143,
+                  78
+                ],
+                "sha256": "38291c77c59de9e1586150492c8f49b42c40ce392f2af321ff93594f70c75aa3"
+              }
+            },
+            {
+              "id": "vsw26-cartika",
+              "name": "Cartika",
+              "website": "https://www.cartika.com/",
+              "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_69651ab89d6d5.png",
+              "logo": {
+                "src": "/images/sponsors-2026/vsw26-cartika.png",
+                "width": 250,
+                "height": 100,
+                "inkBounds": [
+                  27,
+                  11,
+                  210,
+                  68
+                ],
+                "sha256": "d28b226fb392b1fe0f177bace478d5253af567f6123bf0d7ed2f88367a6a80c5"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

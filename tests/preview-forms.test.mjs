@@ -1,19 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { handlePreviewLead, validateLead } from '../preview/form-handler.mjs';
+import { handlePreviewLead, SPEAKER_CATEGORIES, validateLead } from '../preview/form-handler.mjs';
 import { validateLead as validateSourceLead } from '../astro-source/src/lib/leads.ts';
 
 const origin='https://ysv-preview.example';
 function payload(kind='contact',overrides={}) {
-  const intent={contact:'general',sponsor:'sponsorship',investor:'investor-participation',updates:'general',newsletter:'newsletter'}[kind];
-  return {kind,name:'Preview Tester',email:'preview@example.invalid',organization:kind==='sponsor'?'Example Test Company':'',event:'general',intent,message:'This is a fictional preview test message.',investorType:kind==='investor'?'angel':'',marketingPermission:false,subscriptionPermission:['updates','newsletter'].includes(kind),sourcePath:'/contact-us/',requestId:crypto.randomUUID(),website:'',...overrides};
+  const intent={contact:'general',sponsor:'sponsorship',investor:'investor-participation',speaker:'speaking',updates:'general',newsletter:'newsletter'}[kind];
+  return {kind,name:'Preview Tester',email:'preview@example.invalid',organization:['sponsor','speaker'].includes(kind)?'Example Test Company':'',event:'general',intent,message:'This is a fictional preview test message.',investorType:kind==='investor'?'angel':'',marketingPermission:false,subscriptionPermission:['updates','newsletter'].includes(kind),sourcePath:'/contact-us/',requestId:crypto.randomUUID(),website:'',...(kind==='speaker'?{firstName:'Preview',lastName:'Speaker',jobTitle:'Partner',companyUrl:'https://company.example.invalid',category:'Investor',speakingExperience:'A fictional workshop presentation.',linkedInProfile:'',bio:'',topicSuggestions:''}:{}),...overrides};
 }
 function request(data,headers={}) {
   return new Request(`${origin}/api/leads/`,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',Accept:'application/json',...headers},body:JSON.stringify(data)});
 }
 
-test('all five form kinds pass with an explicit no-storage/no-delivery test response',async()=>{
-  for (const kind of ['contact','sponsor','investor','updates','newsletter']) {
+test('all six form kinds pass with an explicit no-storage/no-delivery test response',async()=>{
+  for (const kind of ['contact','sponsor','investor','speaker','updates','newsletter']) {
     const response=await handlePreviewLead(request(payload(kind)));
     assert.equal(response.status,200);
     const result=await response.json();
@@ -24,6 +24,51 @@ test('all five form kinds pass with an explicit no-storage/no-delivery test resp
     assert.match(result.receipt,/^PREVIEW-[0-9a-f-]+$/);
     assert.equal(response.headers.get('cache-control'),'no-store');
   }
+});
+
+test('source and preview validators preserve every speaking application detail consistently',()=>{
+  const input=payload('speaker',{name:undefined,firstName:' Preview ',lastName:' Speaker ',jobTitle:' Partner ',linkedInProfile:'https://www.linkedin.com/in/fictional-speaker',bio:'A fictional biography.',topicSuggestions:'Seed investing',sourcePath:'/investors/'});
+  for (const category of SPEAKER_CATEGORIES) {
+    const candidate={...input,category};
+    const result=validateLead(candidate);
+    assert.deepEqual(result,validateSourceLead(candidate));
+    assert.ok(result.value);
+    assert.equal(result.value.firstName,'Preview');
+    assert.equal(result.value.lastName,'Speaker');
+    assert.equal(result.value.jobTitle,'Partner');
+    assert.equal(result.value.companyUrl,input.companyUrl);
+    assert.equal(result.value.category,category);
+    assert.equal(result.value.linkedInProfile,input.linkedInProfile);
+    assert.equal(result.value.speakingExperience,input.speakingExperience);
+    assert.equal(result.value.bio,input.bio);
+    assert.equal(result.value.topicSuggestions,input.topicSuggestions);
+  }
+});
+
+test('preview validates all eight mandatory speaking fields and optional fields without outbound requests',async()=>{
+  const previous=globalThis.fetch;
+  globalThis.fetch=async()=>{throw new Error('Speaking application preview must not send information.');};
+  try {
+    const input=payload('speaker');
+    for (const key of ['firstName','lastName','jobTitle','email','organization','companyUrl','category','speakingExperience']) {
+      const candidate={...input,[key]:''};
+      assert.deepEqual(validateLead(candidate),validateSourceLead(candidate));
+      const response=await handlePreviewLead(request(candidate));
+      assert.equal(response.status,422,key);
+      assert.ok((await response.json()).fieldErrors[key],key);
+    }
+    for (const changes of [{category:'unknown'},{linkedInProfile:'https://linkedin.com.invalid/in/example'},{jobTitle:[]},{bio:'x'.repeat(3001)},{topicSuggestions:'x'.repeat(501)}]) {
+      const candidate={...input,...changes};
+      assert.deepEqual(validateLead(candidate),validateSourceLead(candidate));
+      assert.equal((await handlePreviewLead(request(candidate))).status,422);
+    }
+    const response=await handlePreviewLead(request(input));
+    assert.equal(response.status,200);
+    const result=await response.json();
+    assert.equal(result.stored,false);
+    assert.equal(result.delivered,false);
+    assert.equal(result.message,'Preview test passed. Nothing was saved or sent to YSV.');
+  } finally {globalThis.fetch=previous;}
 });
 
 test('expanded contact details validate without sending or storing and preserve separate preferences',async()=>{

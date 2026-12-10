@@ -141,6 +141,14 @@ try {
   assert.equal(result.delivered,false);
   assert.match(result.receipt,/^PREVIEW-/);
   counts.formPosts++;
+  const speaker=await post(fixture({kind:'speaker',intent:'speaking',firstName:'Preview',lastName:'Speaker',jobTitle:'Partner',organization:'Fictional Company',companyUrl:'https://company.example.invalid',category:'Investor',linkedInProfile:'https://www.linkedin.com/in/fictional-speaker',speakingExperience:'A fictional workshop presentation.',bio:'Fictional professional background.',topicSuggestions:'Early stage investing',sourcePath:'/investors/'}));
+  assert.equal(speaker.status,200);
+  const speakerResult=await speaker.json();
+  assert.equal(speakerResult.ok,true);
+  assert.equal(speakerResult.stored,false);
+  assert.equal(speakerResult.delivered,false);
+  assert.equal(speakerResult.message,'Preview test passed. Nothing was saved or sent to YSV.');
+  counts.formPosts++;
   const invalid=await post(fixture({email:'invalid'}));
   assert.equal(invalid.status,422);
   const invalidResult=await invalid.json();

@@ -1,72 +1,139 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
 import LeadForm from '../../components/LeadForm.astro';
+import SponsorLogo from '../../components/SponsorLogo.astro';
+import sponsors from '../../data/sponsors-2026.json';
+import { conferenceGalleryPhotos } from '../../data/conference-gallery';
 import { getFeaturedSummit } from '../../data/site';
 const featuredSummit = getFeaturedSummit();
+const partnershipPhoto = conferenceGalleryPhotos.find(photo => photo.id === 'nyvs26-0167')!;
 ---
 
-<BaseLayout title="Reach Startups & Investors | youngStartup Ventures Partnerships" description="Discuss sponsorship, exhibiting and partnership opportunities that put your business in front of startups and the investment community.">
-  <PageHero title="Put Your Business in Front of Startups and Investors" intro="Introduce your business to startup founders, venture capital firms and the wider investment community. Explore sponsorship, exhibiting and partnership opportunities for your chosen Venture Summit." image="/images/who-we-are.4f4e329cc967608320c1.webp" imageAlt="A speaker addressing an audience at a previous Venture Summit">
-    <div class="button-group"><a class="button" href="#partnership-enquiry">Discuss Sponsorship Opportunities</a>{featuredSummit && <a class="text-link" href={`/events/${featuredSummit.id}/partners/`}>Partner with {featuredSummit.shortName}</a>}</div>
-  </PageHero>
-
-  {featuredSummit && <section class="section-tight"><div class="container"><div class="context-panel"><h2>Reach the Community at {featuredSummit.shortName}.</h2><p>{featuredSummit.dates} · {featuredSummit.venue} · {featuredSummit.city}</p><div class="button-group"><a class="text-link" href={`/events/${featuredSummit.id}/partners/`}>Explore this edition’s partnership route</a><a class="text-link" href={`/events/${featuredSummit.id}/startups/`}>Understand the startup programme</a></div></div></div></section>}
-
-  <section class="section" aria-labelledby="partner-audience">
-    <div class="container split">
-      <div class="prose">
-        <h2 id="partner-audience">Connect Your Expertise With the People Who Need It</h2>
-        <p>Startup teams need experienced partners as they build, raise capital and grow. Investment firms also work with specialists who understand their companies and business priorities.</p>
-        <p>Whether you provide legal advice, finance services, technology or business support, introduce your expertise to the founders and investment firms it serves. Tell us the audience you want to reach and the summit you are considering.</p>
-      </div>
-      <ul class="rule-list">
-        <li><h3>Exposure</h3><p>Put your brand, products or expertise in front of the startups and investors you want to reach.</p></li>
-        <li><h3>Value</h3><p>Consider the available participation options in relation to your audience and business-development goals.</p></li>
-        <li><h3>Recognition</h3><p>Make your role in the summit clear through the branding and recognition included in your agreed package.</p></li>
-      </ul>
+<BaseLayout title="2026 Sponsors | youngStartup Ventures" description="Meet the sponsors of New York Venture Summit 2026 and Venture Summit West 2026, and explore sponsorship opportunities for an upcoming Venture Summit." hideBreadcrumbs wideHomepage>
+  <section class="sponsors-hero" aria-labelledby="sponsors-title">
+    <div class="sponsors-shell">
+      <h1 id="sponsors-title"><span>2026</span> Sponsors</h1>
+      <p>Thank you to the organizations that supported our Venture Summits and brought our startup and investor community together.</p>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="partner-conversation">
-    <div class="container">
-      <h2 id="partner-conversation">Shape a Useful Partnership Conversation</h2>
-      <div class="grid-2">
-        <div class="prose">
-          <h3>The Audience You Want to Reach</h3>
-          <p>Describe the company stages, sectors or investment community you serve. Explain the challenge your organization helps them address and the relationships you want to build.</p>
-          <h3>The Summit That Fits Your Plans</h3>
-          <p>Choose an event and share your timing. Sponsorship, exhibiting and other participation formats depend on that edition’s available opportunities.</p>
-        </div>
-        <div class="prose">
-          <h3>The Deliverables That Matter</h3>
-          <p>Discuss branding, exhibiting, content and participation opportunities that help your team start useful conversations. The current proposal sets out the available deliverables, dates and costs.</p>
-          <h3>A Clear Agreed Package</h3>
-          <p>Your agreement should explain the audience, format, included access and responsibilities. Stage time, contact information and other benefits are included only where expressly agreed.</p>
-        </div>
+  <div class="sponsors-directory">
+    <nav class="sponsors-jump sponsors-shell" aria-label="2026 sponsor conferences">
+      {sponsors.events.map(event => <a href={`#${event.id}-sponsors`}>{event.shortName}</a>)}
+    </nav>
+    {sponsors.events.map(event => <section class="sponsor-event sponsors-shell" id={`${event.id}-sponsors`} aria-labelledby={`${event.id}-title`}>
+      <header class="sponsor-event-heading">
+        <h2 id={`${event.id}-title`}>{event.name}</h2>
+        <p>{event.dates} <span aria-hidden="true">·</span> {event.location}</p>
+      </header>
+      <div class="sponsor-tiers">
+        {event.tiers.map(tier => <section class:list={['sponsor-tier', { 'sponsor-tier-featured': tier.id === 'platinum', 'sponsor-tier-full': tier.id === 'platinum' || tier.id === 'gold' }]} aria-labelledby={`${event.id}-${tier.id}-title`}>
+          <h3 id={`${event.id}-${tier.id}-title`}>{tier.label}</h3>
+          <ul class:list={['sponsor-logos', { 'sponsor-logos-four': tier.sponsors.length === 4 }]}>
+            {tier.sponsors.map(sponsor => <li><SponsorLogo sponsor={sponsor} prominent={tier.id === 'platinum'} /></li>)}
+          </ul>
+        </section>)}
       </div>
-    </div>
-  </section>
+    </section>)}
+  </div>
 
-  <section class="section" aria-labelledby="partner-history">
-    <div class="container grid-2">
-      <div class="prose">
-        <h2 id="partner-history">Explore a Past Partnership Edition</h2>
-        <p>The New York Venture Summit 2026 partner page introduces firms that served the startup and investment community at that edition.</p>
-        <p>Use it to explore the kinds of organizations involved. Past participation does not establish a current sponsorship or an endorsement by an investor.</p>
-        <a class="text-link" href="/events/nyvs26/partners/">Explore the 2026 partner page</a>
+  <section class="become-sponsor" id="partnership-enquiry" aria-labelledby="become-sponsor-title">
+    <div class="sponsors-shell become-sponsor-layout">
+      <div class="become-sponsor-intro">
+        <h2 id="become-sponsor-title">Become a Sponsor</h2>
+        <p>Connect your business with founders and investors at an upcoming Venture Summit. Tell us who you want to reach, and we’ll help you explore the sponsorship opportunities.</p>
+        {featuredSummit && <div class="next-sponsor-event">
+          <h3>{featuredSummit.name}</h3>
+          <p>{featuredSummit.dates}<br />{featuredSummit.venue} · {featuredSummit.city}</p>
+          <a href={`/events/${featuredSummit.id}/partners/`}>Explore sponsorship at {featuredSummit.shortName}</a>
+        </div>}
+        <img class="partnership-photo" src={partnershipPhoto.src} srcset={partnershipPhoto.srcSet} sizes="(max-width: 1000px) calc(100vw - 48px), (max-width: 1440px) 44vw, 580px" alt={partnershipPhoto.alt} width={partnershipPhoto.width} height={partnershipPhoto.height} loading="lazy" decoding="async" />
       </div>
-      <div class="prose">
-        <h2>Looking for Funding for Your Startup?</h2>
-        <p>Startup participation has its own route. Explore attendance and presentation opportunities to decide how your company can take part.</p>
-        <a class="text-link" href="/startups/">Explore startup opportunities</a>
+      <div class="sponsorship-form">
+        <LeadForm kind="sponsor" heading="Sponsorship Enquiry" defaultEvent={featuredSummit?.id || 'general'} defaultIntent="sponsorship" />
       </div>
-    </div>
-  </section>
-
-  <section class="section" id="partnership-enquiry">
-    <div class="container">
-      <LeadForm kind="sponsor" heading="Tell Us Who You Want to Reach" defaultEvent={featuredSummit?.id || 'general'} defaultIntent="sponsorship" />
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .sponsors-shell { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
+  .sponsors-hero { padding-block: 80px 88px; color: #fff; text-align: center; background: radial-gradient(ellipse at 50% 110%, rgb(215 0 38 / .16), transparent 66%), #101113; }
+  .sponsors-hero h1 { margin: 0 0 24px; font-size: var(--type-page); line-height: 1.08; letter-spacing: -.035em; }
+  .sponsors-hero h1 span { color: #ef4055; }
+  .sponsors-hero p { max-width: 51ch; margin: 0 auto; font-size: var(--type-lead); line-height: 1.55; color: #e1e2e5; text-wrap: balance; }
+  .sponsors-directory { color-scheme: light; color: #17191d; background: #fff; }
+  .sponsors-jump { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 48px; padding-block: 25px; border-bottom: 1px solid #d9dbdf; }
+  .sponsors-jump a { padding: 8px 0; color: #272a30; font-size: var(--type-control); font-weight: 600; text-underline-offset: 7px; text-decoration-color: #d70026; }
+  .sponsors-jump a:hover { color: #a9001e; }
+  .sponsor-event { padding-block: 80px; scroll-margin-top: calc(var(--site-header-offset, 100px) + 24px); }
+  .sponsor-event + .sponsor-event { border-top: 1px solid #d9dbdf; }
+  .sponsor-event-heading { margin-bottom: 52px; text-align: center; }
+  .sponsor-event-heading h2 { max-width: 26ch; margin: 0 auto 18px; font-size: var(--type-section); line-height: 1.13; letter-spacing: -.035em; text-wrap: balance; }
+  .sponsor-event-heading p { margin: 0; color: #555b65; font-size: var(--type-body); line-height: 1.6; }
+  .sponsor-event-heading p span { padding-inline: 7px; }
+  .sponsor-tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 48px; }
+  .sponsor-tier { min-width: 0; }
+  .sponsor-tier-full { grid-column: 1 / -1; }
+  .sponsor-tier h3 { display: flex; align-items: center; gap: 24px; margin: 0 0 24px; color: #343943; font-size: var(--type-subhead); font-weight: 500; line-height: 1.35; text-align: center; }
+  .sponsor-tier h3::before, .sponsor-tier h3::after { content: ''; flex: 1; height: 1px; background: #d6d9df; }
+  .sponsor-tier-featured h3 { color: #a9001e; font-weight: 600; }
+  .sponsor-tier-featured h3::before, .sponsor-tier-featured h3::after { background: #c88b96; }
+  .sponsor-logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: 16px 36px; list-style: none; padding: 0; margin: 0; }
+  .sponsor-logos-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sponsor-tier:not(.sponsor-tier-full) .sponsor-logos { grid-template-columns: minmax(0, 1fr); }
+  .sponsor-logos li { min-width: 0; margin: 0; }
+  .become-sponsor { padding-block: 96px; scroll-margin-top: var(--site-header-offset, 100px); color-scheme: dark; color: #fff; border-block: 1px solid #303136; background: radial-gradient(ellipse at 0 100%, rgb(215 0 38 / .14), transparent 65%), #101113; }
+  .become-sponsor-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 72px; align-items: start; }
+  .become-sponsor-intro, .sponsorship-form { min-width: 0; }
+  .become-sponsor-intro h2 { margin: 0 0 24px; font-size: var(--type-section); line-height: 1.13; letter-spacing: -.035em; }
+  .become-sponsor-intro > p { max-width: 39ch; margin: 0; color: #dedfe3; font-size: var(--type-body); line-height: 1.65; }
+  .next-sponsor-event { margin-block: 36px; }
+  .next-sponsor-event h3 { margin: 0 0 12px; font-size: var(--type-subhead); line-height: 1.35; }
+  .next-sponsor-event p { margin: 0 0 18px; color: #c6c9cf; font-size: var(--type-control); line-height: 1.65; }
+  .next-sponsor-event a { color: #fff; text-underline-offset: 6px; text-decoration-color: #ee5369; font-size: var(--type-control); line-height: 1.65; }
+  .partnership-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .sponsorship-form :global(.lead-panel) { padding: 0; border: 0; border-radius: 0; background: transparent; }
+  .sponsorship-form :global(.lead-mode) { color: #c6c9cf; background: transparent; border-color: #6b3d46; font-size: var(--type-label); padding: 0 0 0 16px; }
+  .sponsorship-form :global(.lead-field input), .sponsorship-form :global(.lead-field select), .sponsorship-form :global(.lead-field textarea) { min-height: 58px; padding: 15px 16px; border-color: #85888e; background: #fff; color: #111312; color-scheme: light; }
+  .sponsorship-form :global(.lead-field input:focus-visible), .sponsorship-form :global(.lead-field select:focus-visible), .sponsorship-form :global(.lead-field textarea:focus-visible), .sponsorship-form :global(.lead-check input:focus-visible) { outline-color: #ff718a; }
+  .sponsorship-form :global(.lead-submit) { width: 100%; min-height: 58px; }
+  .sponsors-jump a:focus-visible, .next-sponsor-event a:focus-visible { outline: 3px solid #d70026; outline-offset: 6px; }
+  @media (max-width: 1100px) {
+    .sponsor-logos { gap: 16px 24px; }
+    .sponsor-logos-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .become-sponsor-layout { gap: 40px; }
+  }
+  @media (max-width: 1000px) {
+    .become-sponsor-layout { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .become-sponsor-intro > p { max-width: 58ch; }
+    .partnership-photo { aspect-ratio: 16 / 7; }
+  }
+  @media (max-width: 700px) {
+    .sponsors-hero { padding-block: 52px 56px; }
+    .sponsors-jump { gap: 8px 24px; padding-block: 18px; }
+    .sponsors-jump a { font-size: var(--type-label); }
+    .sponsor-event { padding-block: 56px; }
+    .sponsor-event-heading { margin-bottom: 36px; }
+    .sponsor-event-heading p { max-width: 29ch; margin-inline: auto; }
+    .sponsor-tiers { gap: 32px 20px; }
+    .sponsor-tier h3 { font-size: var(--type-control); gap: 12px; margin-bottom: 16px; }
+    .sponsor-tier:not(.sponsor-tier-full) h3::before, .sponsor-tier:not(.sponsor-tier-full) h3::after { display: none; }
+    .sponsor-tier:not(.sponsor-tier-full) h3 { justify-content: center; padding-top: 20px; border-top: 1px solid #d6d9df; }
+    .sponsor-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+    .sponsor-tier-featured .sponsor-logos:not(.sponsor-logos-four) li:last-child { grid-column: 1 / -1; width: calc(50% - 10px); justify-self: center; }
+    .become-sponsor { padding-block: 64px; }
+    .partnership-photo { aspect-ratio: 4 / 3; }
+  }
+  @media (forced-colors: active) {
+    .sponsors-hero, .sponsors-directory, .become-sponsor { background: Canvas; color: CanvasText; }
+    .sponsors-hero h1 span, .sponsors-hero p, .sponsor-event-heading p, .sponsor-tier h3, .become-sponsor-intro > p, .next-sponsor-event p { color: CanvasText; }
+    .sponsors-jump a, .next-sponsor-event a { color: LinkText; }
+  }
+  @media print {
+    .sponsors-hero, .sponsors-directory, .become-sponsor { color: #111; background: #fff; padding-block: 24px; }
+    .sponsors-hero p, .become-sponsor-intro > p, .next-sponsor-event p, .next-sponsor-event a { color: #111; }
+    .sponsors-jump { display: none; }
+    .sponsor-tier { break-inside: avoid; }
+  }
+</style>

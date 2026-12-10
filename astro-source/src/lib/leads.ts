@@ -3,7 +3,7 @@ import { chmodSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
-export const FORM_KINDS = ['contact', 'sponsor', 'investor', 'updates', 'newsletter'] as const;
+export const FORM_KINDS = ['contact', 'sponsor', 'investor', 'speaker', 'updates', 'newsletter'] as const;
 export type LeadKind = (typeof FORM_KINDS)[number];
 export type FormMode = 'local' | 'webhook';
 export const EVENT_IDS = ['general', 'vsw27', 'nyvs26'] as const;
@@ -11,11 +11,15 @@ export const INTENTS: Record<LeadKind, readonly string[]> = {
   contact: ['general', 'startup-attendance', 'presentation', 'investor-participation', 'sponsorship', 'media', 'accessibility', 'venture-nurturing'],
   sponsor: ['sponsorship'],
   investor: ['investor-participation'],
+  speaker: ['speaking'],
   updates: ['general', 'ticket', 'application', 'nurturing'],
   newsletter: ['newsletter'],
 };
 export const INVESTOR_TYPES = ['venture-capital', 'corporate-venture', 'angel', 'family-office', 'private-equity', 'other-investor'] as const;
 export const CONTACT_INDUSTRIES = ['AI', 'Cleantech', 'Digital Health', 'Fintech', 'Life Sciences/BioTech', 'Medtech', 'Tech'] as const;
+// Values are retained from the official Apply to Speak form. Its two internal
+// “(manual)” suffixes are omitted from the public-facing option labels.
+export const SPEAKER_CATEGORIES = ['Service Provider', 'Press (manual)', 'Startup', 'Investor', 'University Venture Fund (manual)'] as const;
 
 export interface LeadPayload {
   kind: LeadKind;
@@ -35,6 +39,12 @@ export interface LeadPayload {
   companyUrl?: string;
   industry?: string;
   presentationInterest?: boolean;
+  jobTitle?: string;
+  category?: string;
+  linkedInProfile?: string;
+  speakingExperience?: string;
+  bio?: string;
+  topicSuggestions?: string;
 }
 
 export interface LeadResult {
@@ -84,17 +94,19 @@ export function validateLead(input: unknown): { value?: LeadPayload; errors: Rec
   const kind = FORM_KINDS.includes(kindValue as LeadKind) ? kindValue as LeadKind : 'contact';
   if (!FORM_KINDS.includes(kindValue as LeadKind)) errors.kind = 'Choose a supported enquiry type.';
   const subscription = kind === 'updates' || kind === 'newsletter';
+  const speaker = kind === 'speaker';
   // Other enquiry forms still send a single name. Contact's split-name fields
   // supply both the separate values and the combined name used by receivers.
   const splitContact = kind === 'contact' && (Object.hasOwn(raw, 'firstName') || Object.hasOwn(raw, 'lastName'));
-  const firstName = read('firstName', 60, splitContact);
-  const lastName = read('lastName', 60, splitContact);
-  const legacyName = read('name', 120, !subscription && !splitContact);
-  const name = splitContact ? `${firstName} ${lastName}`.trim() : legacyName;
+  const splitName = splitContact || speaker;
+  const firstName = read('firstName', 60, splitName);
+  const lastName = read('lastName', 60, splitName);
+  const legacyName = read('name', 120, !subscription && !splitName);
+  const name = splitName ? `${firstName} ${lastName}`.trim() : legacyName;
   const email = read('email', 254, true).toLowerCase();
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(email)) errors.email = 'Enter a valid email address, such as name@company.com.';
-  const organization = read('organization', 160, kind === 'sponsor');
-  const companyUrl = read('companyUrl', 500, splitContact);
+  const organization = read('organization', 160, kind === 'sponsor' || speaker);
+  const companyUrl = read('companyUrl', 500, splitContact || speaker);
   if (companyUrl) {
     try {
       const url = new URL(companyUrl);
@@ -105,14 +117,32 @@ export function validateLead(input: unknown): { value?: LeadPayload; errors: Rec
   }
   const industry = read('industry', 40);
   if (industry && !CONTACT_INDUSTRIES.includes(industry as (typeof CONTACT_INDUSTRIES)[number])) errors.industry = 'Choose an industry from the available options.';
+  const jobTitle = speaker ? read('jobTitle', 160, true) : '';
+  const category = speaker ? read('category', 80, true) : '';
+  if (speaker && category && !SPEAKER_CATEGORIES.includes(category as (typeof SPEAKER_CATEGORIES)[number])) errors.category = 'Choose a category from the available options.';
+  const linkedInProfile = speaker ? read('linkedInProfile', 500) : '';
+  if (linkedInProfile) {
+    try {
+      const url = new URL(linkedInProfile);
+      if (!/^https?:\/\//iu.test(linkedInProfile) || /\s/u.test(linkedInProfile) || !['http:', 'https:'].includes(url.protocol) || url.username || url.password || !/(^|\.)linkedin\.com$/iu.test(url.hostname)) throw new Error('Invalid LinkedIn URL');
+    } catch {
+      errors.linkedInProfile = 'Enter your full LinkedIn profile URL, beginning with https://www.linkedin.com/.';
+    }
+  }
+  const speakingExperience = speaker ? read('speakingExperience', 3000, true) : '';
+  const bio = speaker ? read('bio', 3000) : '';
+  const topicSuggestions = speaker ? read('topicSuggestions', 500) : '';
   const event = read('event', 40, true);
   if (!EVENT_IDS.includes(event as (typeof EVENT_IDS)[number])) errors.event = 'Choose an event from the available options.';
   let intent = read('intent', 50, true);
   if (kind === 'updates' && intent === 'venture-nurturing') intent = 'nurturing';
   if (!INTENTS[kind].includes(intent)) errors.intent = 'Choose an available reason for this request.';
   if (kind === 'updates' && event === 'nyvs26') errors.event = 'That edition has ended. Choose an upcoming event or general updates.';
-  const message = read('message', 3000, !subscription);
-  if (!subscription && message && message.length < 10) errors.message = 'Add a little more detail (at least 10 characters) so the request can be routed.';
+  if (speaker && event === 'nyvs26') errors.event = 'That edition has ended. Choose an upcoming event or general speaking enquiry.';
+  // Keep a message for existing receivers, and preserve speaking experience in
+  // its own named field along with all other visible application fields.
+  const message = speaker ? speakingExperience : read('message', 3000, !subscription);
+  if (!subscription && !speaker && message && message.length < 10) errors.message = 'Add a little more detail (at least 10 characters) so the request can be routed.';
   const investorType = read('investorType', 40, kind === 'investor');
   if (kind === 'investor' && !INVESTOR_TYPES.includes(investorType as (typeof INVESTOR_TYPES)[number])) errors.investorType = 'Choose the investor type that best describes you.';
   const marketingPermission = bool('marketingPermission');
@@ -125,7 +155,7 @@ export function validateLead(input: unknown): { value?: LeadPayload; errors: Rec
   if (!UUID.test(requestId)) errors.form = 'The submission reference is missing. Reload the form and try again.';
   if (read('website', 200)) errors.form = 'We could not accept this submission. Please use the visible form fields.';
   if (Object.keys(errors).length) return { errors };
-  return { value: { kind, name, email, organization, event, intent, message, investorType, marketingPermission, subscriptionPermission, sourcePath, requestId, ...(splitContact ? { firstName, lastName, companyUrl, industry, presentationInterest } : {}) }, errors };
+  return { value: { kind, name, email, organization, event, intent, message, investorType, marketingPermission, subscriptionPermission, sourcePath, requestId, ...(splitContact ? { firstName, lastName, companyUrl, industry, presentationInterest } : {}), ...(speaker ? { firstName, lastName, jobTitle, companyUrl, category, linkedInProfile, speakingExperience, bio, topicSuggestions } : {}) }, errors };
 }
 
 /** In-memory limits are bounded and never retain the original network address. */
