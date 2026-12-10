@@ -18,11 +18,6 @@ const intro = 'Bring your startup into the venture community. Connect with inves
           <video id="summit-hero-video" class="summit-hero-video" muted loop playsinline preload="none" tabindex="-1" data-hero-video data-desktop="/media/ysv-hero-desktop.mp4" data-mobile="/media/ysv-hero-mobile.mp4"></video>
         </div>
         <div class="summit-hero-shade" aria-hidden="true"></div>
-        <button class="hero-video-toggle" type="button" data-hero-toggle aria-controls="summit-hero-video" aria-label="Pause video" hidden>
-          <span data-video-pause aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></span>
-          <span data-video-play aria-hidden="true" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="m5 2 9 6-9 6z" /></svg></span>
-          <span data-video-label>Pause video</span>
-        </button>
       </div>
       {event && <div class="summit-hero-event">
         <p class="summit-hero-name">{event.name}</p>
@@ -74,8 +69,6 @@ const intro = 'Bring your startup into the venture community. Connect with inves
   .summit-hero-actions .button:hover { background: var(--brand-red-hover); border-color: var(--brand-red-hover); }
   .summit-hero-actions .button-secondary { background: rgb(17 19 18 / 55%); border-color: #d8dcd4; }
   .summit-hero-actions .button-secondary:hover { background: #282d33; border-color: #fff; }
-  .hero-video-toggle { position: absolute; right: var(--page-gutter, clamp(24px, 5vw, 88px)); bottom: var(--home-copy-gap, 22px); z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; min-height: 44px; border: 1px solid #8e958f; border-radius: 2px; color: #f3f1ec; background: rgb(17 19 18 / 70%); font-size: var(--type-control); line-height: 1.3; white-space: nowrap; }
-  .hero-video-toggle:hover { background: #282d33; border-color: #f3f1ec; }
   .event-hero-countdown { margin-top: 12px; max-width: 360px; }
   .hero-featured-summit { display: grid; grid-template-columns: minmax(0,1fr) 18rem; align-items: center; gap: 24px 32px; max-width: 1160px; border-top: 1px solid #a6aaa5; padding-top: var(--home-copy-gap, 22px); margin-top: var(--home-content-gap, 36px); }
   .hero-featured-details, .hero-featured-copy { min-width: 0; }
@@ -96,7 +89,7 @@ const intro = 'Bring your startup into the venture community. Connect with inves
   @media(max-width: 1200px) { .hero-featured-summit { grid-template-columns: 1fr; gap: var(--home-copy-gap, 24px); } }
   @media(max-width: 760px) { .hero-featured-summit { grid-template-columns: 1fr; gap: 12px; margin-top: var(--home-content-gap, 28px); padding-top: var(--home-copy-gap, 20px); } .hero-featured-action { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; } .hero-featured-facts { flex-direction: column; } }
   @media(max-width: 600px) { .hero-featured-details-with-logo { grid-template-columns: minmax(0,1fr); gap: 1rem; } .hero-featured-logo { width: 11rem; } }
-  @media(min-width: 1700px) { .summit-hero-content { max-width: none; padding-inline: var(--page-gutter, 7vw); } .hero-video-toggle { right: var(--page-gutter, 7vw); } }
+  @media(min-width: 1700px) { .summit-hero-content { max-width: none; padding-inline: var(--page-gutter, 7vw); } }
   @media(max-width: 900px) { .summit-hero { min-height: 700px; } .summit-hero h1 { font-size: var(--type-hero); } .summit-hero-content { padding-top: var(--home-hero-inset, 64px); gap: var(--home-content-gap, 44px); } .summit-hero-facts { display: grid; gap: 5px; } .summit-hero-facts span + span { padding-left: 0; border: 0; } }
   @media(max-width: 600px) { .summit-hero { min-height: 700px; } .summit-hero-content { padding: var(--home-hero-inset, 46px) var(--page-gutter, 24px) calc(var(--home-copy-gap, 18px) + 44px + var(--home-content-gap, 36px)); } .summit-hero h1 { font-size: var(--type-hero); letter-spacing: -.03em; line-height: 1.15; margin-bottom: var(--home-copy-gap, 27px); } .summit-hero-name { font-size: var(--type-card-title); } .summit-hero-event { margin-bottom: 18px; } .summit-hero-intro { font-size: var(--type-lead); line-height: 1.65; } .summit-hero-actions { gap: var(--home-button-gap, 10px); margin-top: var(--home-content-gap, 24px); } .summit-hero-actions .button { min-width: 0; flex: 1 1 135px; padding: 14px 16px; } .summit-hero-shade { background: rgb(0 0 0 / 68%); } }
   @media(max-width: 700px) {
@@ -110,8 +103,6 @@ const intro = 'Bring your startup into the venture community. Connect with inves
     .summit-hero-home .summit-hero-media { position: absolute; inset: 0; z-index: -1; aspect-ratio: auto; border-radius: 0; }
     .summit-hero-home .summit-hero-shade { display: block; background: linear-gradient(180deg, rgb(5 9 14 / 8%) 0%, rgb(5 9 14 / 12%) 16%, rgb(5 9 14 / 68%) 28%, rgb(5 9 14 / 88%) 62%, rgb(5 9 14 / 94%) 100%); }
     .summit-hero-home h1 { margin: 0; }
-    .summit-hero-home .hero-video-toggle { right: 12px; top: 12px; bottom: auto; width: 44px; height: 44px; padding: 12px; }
-    .summit-hero-home [data-video-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .summit-hero-home .summit-hero-actions { margin-top: 24px; gap: 12px; }
     .summit-hero-home .summit-hero-actions .button { min-height: 48px; padding-block: 11px; }
     .summit-hero-home .hero-featured-summit { margin-top: 24px; padding-top: 20px; gap: 20px; border-color: rgb(243 241 236 / 40%); }

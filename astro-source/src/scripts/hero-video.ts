@@ -5,7 +5,7 @@ document.querySelectorAll<HTMLElement>('[data-hero-media]').forEach(hero => {
   const label = hero.querySelector<HTMLElement>('[data-video-label]');
   const playIcon = hero.querySelector<HTMLElement>('[data-video-play]');
   const pauseIcon = hero.querySelector<HTMLElement>('[data-video-pause]');
-  if (!video || !toggle || !label || !playIcon || !pauseIcon) return;
+  if (!video) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
@@ -14,6 +14,7 @@ document.querySelectorAll<HTMLElement>('[data-hero-media]').forEach(hero => {
   let unavailable = false;
 
   const updateControl = () => {
+    if (!toggle || !label || !playIcon || !pauseIcon) return;
     const playing = !video.paused && !video.ended;
     toggle.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
     label.textContent = playing ? 'Pause video' : 'Play video';
@@ -38,8 +39,8 @@ document.querySelectorAll<HTMLElement>('[data-hero-media]').forEach(hero => {
     void video.play().catch(() => { updateControl(); });
   };
 
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => {
+  if (toggle) toggle.hidden = false;
+  toggle?.addEventListener('click', () => {
     userIntent = video.paused ? 'play' : 'pause';
     reconcilePlayback();
   });
@@ -51,10 +52,10 @@ document.querySelectorAll<HTMLElement>('[data-hero-media]').forEach(hero => {
   video.addEventListener('error', () => {
     unavailable = true;
     hero.removeAttribute('data-video-ready');
-    toggle.hidden = true;
+    if (toggle) toggle.hidden = true;
   });
   reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) userIntent = 'pause';
+    if (toggle && reducedMotion.matches) userIntent = 'pause';
     reconcilePlayback();
   });
   document.addEventListener('visibilitychange', reconcilePlayback);
