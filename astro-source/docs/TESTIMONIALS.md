@@ -127,3 +127,13 @@ The local originals are Stephen 750×750 JPEG (70,478 bytes), Scott 400×400 JPE
 Stephen's homepage excerpt now uses the source sentence about meeting potential investors. VSW27 and NYVS25 retain 23 quoted words each across the collection. The three featured cards have visible opening/closing quotation marks, names and companies. Per-card source labels for exact homepage excerpts are consolidated into the existing section-level publication note; the directory retains the detailed source context, and summaries remain visibly labelled and unquoted.
 
 Validation: all six existing testimonial tests passed after updating the initial no-media assertion for the three featured portraits. Astro check reported no errors, warnings or hints across 122 files. Astro build, in-process export and Worker build passed. Focused Worker requests verified both home routes, three quote/portrait cards, original image checksums and JPEG/GIF MIME types, all 13 directory accounts and the distinction between six excerpts and seven labelled summaries. The same checks confirmed four text-only city labels without location pins, with current-summit emphasis retained. No new browser/device visual or screen-reader acceptance check was performed.
+
+
+## Directory Simplification — 10 December 2026
+
+The organiser requested that `/testimonials/` display the testimonial cards without filters. The page now contains its page heading followed by the complete published card grid. Search, audience/topic/collection dropdowns, reset controls, counts and filter instructions are removed, along with the page-only filtering script import. The duplicate section introduction, source-review metadata and secondary advice/CTA blocks are omitted from this page so the focus remains on the cards.
+
+`directory` still selects every published testimonial and retains the responsive directory layout. The new `cardsOnly` option suppresses duplicate section chrome while retaining an accessible region name. Shared card markup, portraits, full quotations, media dialogs, carousel scripts and media scripts are preserved. Homepage and Startups placements use their existing defaults. Directory links now point to `/testimonials/`; old collection query strings no longer hide cards.
+
+
+Verification: Astro check returned zero errors, warnings or hints. The browser preview showed one page heading, all 23 published cards, zero filter controls/counts and zero hidden cards, including when opened with a legacy `?collection=nyvs25` query. Margaret Seeley's original LinkedIn post loaded inside its dialog, and the YouTube video player loaded inside the on-site video dialog. Both dialogs closed normally. The card components and carousel/media scripts are unchanged.
