@@ -1,6 +1,6 @@
 {
   "source": "YSV Astro rebuild 1.0.0",
-  "exportedAt": "2026-12-10T16:24:03.524Z",
+  "exportedAt": "2026-12-10T16:35:36.852Z",
   "publicRoutes": 42,
   "pageEntries": 52,
   "assetEntries": 275,
@@ -13,7 +13,7 @@
   "formMessagesSent": false,
   "modifications": {
     "Submissions are saved on this preview’s server. They are not sent to youngStartup Ventures and do not create an email subscription. Use test details when trying the form.": 11,
-    "Your details are used to handle this request and the email preferences you choose.": 11,
+    "Your details are used to handle this request and the email preferences you choose.": 10,
     "Your receipt will open on a separate page after submission.": 11,
     "We record the page path, request reference, submission time and the permissions you select. We do not include page-query parameters, pitch files, payment details or analytics identifiers in a form submission. Please do not send sensitive personal information or confidential pitch material through these forms.": 1,
     "<strong>This deployment is in local preview mode.</strong> A valid submission is saved to a private database on the preview server. The application does not send it to youngStartup Ventures or an email platform. A local receipt is not a sent enquiry, active subscription, purchased ticket or presentation application.": 1,
@@ -28,6 +28,6 @@
     "Request recorded": 1,
     "Reference: ": 1
   },
-  "pagesBytes": 2600261,
-  "assetsBytes": 32635454
+  "pagesBytes": 2600432,
+  "assetsBytes": 32641766
 }
