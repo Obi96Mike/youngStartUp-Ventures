@@ -7,7 +7,7 @@ import feed from '../data/testimonials.json';
 import StartupPresentation from './StartupPresentation.astro';
 import { availablePackages } from '../data/presentation-pricing';
 import WestStartupPricing from './WestStartupPricing.astro';
-import { brand, type Summit } from '../data/site';
+import type { Summit } from '../data/site';
 interface Props { event: Summit }
 const { event } = Astro.props;
 const participants = ['Dave Gwozdz','Cora Leibig','Daniel Ellis','Samantha Scott','Igal Ladabaum','Daniel J. Schultz','Mo Hamzian'];
@@ -16,7 +16,13 @@ const stories = { ...feed, records: feed.records.filter(person => participants.i
 <section class="startup-hero" data-hero-media aria-labelledby="startup-title">
   <img class="hero-image" src="/images/startups-banner-desktop-B1huye5A.webp" alt="" fetchpriority="high" />
   <video id="west-startup-video" aria-hidden="true" muted loop playsinline preload="none" data-hero-video data-desktop="/media/ysv-hero-desktop.mp4" data-mobile="/media/ysv-hero-mobile.mp4"></video>
-  <div class="container hero-content"><h1 id="startup-title">Present</h1><p>Get Noticed. Get Funded. Grow Faster</p><div class="button-group"><a class="button" href="#startup-pricing">Attend as a Startup</a>{availablePackages.length > 0 && <a class="button button-secondary" href={brand.portal}>Apply Now</a>}</div></div>
+  <div class="container hero-content">
+    <h1 id="startup-title">Get Noticed. Get Funded. Grow Faster</h1>
+    <div class="button-group">
+      <a class="button" href="#startup-pricing">Attend as a Startup</a>
+      {availablePackages.length > 0 && <a class="button button-secondary" href="#apply-to-present">Present as a Startup</a>}
+    </div>
+  </div>
   <button class="playback" hidden data-hero-toggle aria-controls="west-startup-video"><span data-video-pause aria-hidden="true">Ⅱ</span><span data-video-play aria-hidden="true" hidden>▷</span> <span data-video-label>Pause video</span></button>
 </section>
 <EventNav event={event} />
@@ -37,6 +43,6 @@ video { opacity:0; }
 .hero-content { width:100%; }
 .hero-content h1 { max-width:17ch; margin:0; color:white; font-size:var(--type-page); line-height:1.04; }
 .hero-content .button-secondary { color:white; border-color:white; background:#15181ccc; }
-.hero-content p { font-size:var(--type-lead); margin:20px 0 25px; }
+.hero-content .button-group { margin-top:24px; }
 .playback { position:absolute; right:24px; bottom:18px; background:#111312; color:white; border:1px solid #babfc4; border-radius:4px; padding:8px 12px; min-height:44px; cursor:pointer; font:inherit; }
 </style>
