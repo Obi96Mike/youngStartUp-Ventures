@@ -59,14 +59,14 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
     <div class="registration-shell">
       <div class="registration-section-heading">
         <div><h2 id="tickets-title">Choose Your Pass.</h2><p>Find the right access for you and your team.</p></div>
-        <a href="#compare-passes" class="registration-text-link">Compare all benefits</a>
+        <a href="#compare-passes" data-pass-only class="registration-text-link">Compare all benefits</a>
       </div>
 
-      <div class="registration-savings">
+      <div class="registration-savings" data-pass-only>
         <p><strong>Save $400.</strong> Super Early Bird pricing</p>
         <span>Through <time datetime="2027-03-25">March 25, 2027</time></span>
       </div>
-      <details class="registration-schedule-details"><summary>View registration dates<span aria-hidden="true"></span></summary>
+      <details class="registration-schedule-details" data-pass-only><summary>View registration dates<span aria-hidden="true"></span></summary>
       <ol class="registration-schedule" aria-label="Published registration deadlines for 2027">
         {registrationSchedule.map((stage, index) => <li class:list={{ 'schedule-current': index === 0 }}>
           <strong>{stage.label}</strong>
@@ -85,15 +85,16 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
             <h3>Attend as a Startup</h3>
             <strong class="choice-price">From {money(Math.min(...category.passes.map(pass => pass.price)))} + fees</strong>
             <p>Choose a pass to attend workshops, watch startup pitches and meet investors.</p>
-            <a class="registration-text-link" href="#startup-attendance-passes">View Startup Passes</a>
+            <a class="registration-text-link" href="#startup-attendance-passes" data-startup-choice="attend" aria-controls="startup-attend-content">View Startup Passes</a>
           </article>
           <article class="pitch-choice">
             <h3>Present as a Startup</h3>
             {availablePackages.length > 0 && <strong class="choice-price">From {money(Math.min(...availablePackages.map(card => card.price)))} if selected</strong>}
             <p>{availablePackages.length ? 'Apply at no cost for a Top Innovator presentation slot. Selected founders pitch on stage.' : 'All presentation slots are filled.'}</p>
-            {availablePackages.length > 0 && <a class="registration-text-link" href="#apply-to-present">View Presentation Packages</a>}
+            <a class="registration-text-link" href="#apply-to-present" data-startup-choice="present" aria-controls="startup-present-content">View Presentation Packages</a>
           </article>
         </div>}
+        <div id={category.id === 'startups' ? 'startup-attend-content' : undefined}>
         <div class="registration-category-heading" id={category.id === 'startups' ? 'startup-attendance-passes' : undefined}><h3 id={`category-heading-${category.id}`}>{categoryTitle[category.id]}</h3>{category.id !== 'startups' && <p>{category.description}</p>}</div>
         <div class="registration-cards">
           {category.passes.map(pass => category.id === 'startups' ? <StartupPassCard pass={pass} checkoutUrl={category.checkoutUrl} /> : <article class:list={['registration-card', { 'registration-card-featured': pass.featured }]} data-registration-card={`${category.id}-${pass.id}`} data-pass-price={money(pass.price)} data-pass-quantity={pass.quantityLabel} data-pass-category={category.label}>
@@ -109,15 +110,17 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
             </div>
           </article>)}
         </div>
-        {category.id === 'startups' && <><AttendanceSteps /><StartupPresentation embedded /></>}
+        {category.id === 'startups' && <AttendanceSteps />}
+        </div>
+        {category.id === 'startups' && <div id="startup-present-content"><StartupPresentation embedded /></div>}
       </section>)}
-      <p class="registration-price-note">{feeNote} Prices checked <time datetime={registrationPricingMeta.checkedOn}>10 December 2026</time>.</p>
+      <p class="registration-price-note" data-pass-only>{feeNote} Prices checked <time datetime={registrationPricingMeta.checkedOn}>10 December 2026</time>.</p>
     </div>
   </section>
 
   <RegistrationTestimonials />
 
-  <section class="registration-comparison" id="compare-passes" aria-labelledby="comparison-title">
+  <section class="registration-comparison" data-pass-only id="compare-passes" aria-labelledby="comparison-title">
     <div class="registration-shell">
       <div class="registration-section-heading"><div><h2 id="comparison-title">Every Detail. Side by Side.</h2><p>The same pass benefits apply across all three attendee categories.</p></div><a href="#ticket-options" class="registration-text-link">Choose your category</a></div>
       <p class="registration-table-hint">Scroll across to compare all three passes.</p>
@@ -226,6 +229,11 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   .startup-choices h3 { margin:0; color:inherit; font-size:var(--type-card-title); }
   .startup-choices .choice-price { display:inline-block; margin-top:10px; padding:4px 10px; border-radius:4px; color:white; background:#a7082a; font-weight:650; }
   .pitch-choice .choice-price { color:#19232c; background:#e1eff8; }
+  .startup-choices article { position:relative; }
+  .startup-choices a::after { content:''; position:absolute; inset:0; border-radius:8px; }
+  .startup-choices article:has([aria-pressed="true"]) { outline:2px solid var(--brand-red); outline-offset:-2px; }
+  .startup-choices article:focus-within { outline:3px solid var(--brand-red); outline-offset:3px; }
+  .registration-page [hidden] { display:none !important; }
   .startup-choices p { margin:8px 0 12px; color:inherit; line-height:1.5; }
   .startup-choices a { margin-top:auto; color:inherit; text-decoration:underline; }
   .startup-choices .pitch-choice a:hover { color:#c7e7ff; }
