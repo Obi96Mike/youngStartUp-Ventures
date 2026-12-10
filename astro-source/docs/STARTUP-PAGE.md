@@ -26,7 +26,7 @@ The existing static testimonial placement is replaced with one curated slider di
 | `ysv-t-mo-hamzian-01` | Mo Hamzian | VEL |
 | `ysv-t-scott-larson-01` | Scott Larson | Helios Wire Group |
 
-These are selected by explicit record IDs because the feed's `startups` placement indicates audience relevance, not the speaker's professional role. The heading is now “Founders & Investors. In Their Own Words.” to reflect the expanded selection accurately. Daniel Ellis and Daniel J. Schultz retain investor audience classifications. Local priority overrides preserve other placements' order.
+These are selected by explicit record IDs because the feed's `startups` placement indicates audience relevance, not the speaker's professional role. The organiser requested the heading “Founders. In Their Own Words.” for this Startups-page testimonial section. The requested eight-card selection remains intact; Daniel Ellis and Daniel J. Schultz retain investor audience classifications in the source data. Local priority overrides preserve other placements' order.
 
 Dave Gwozdz, Igal Ladabaum and Daniel J. Schultz were added to the shared feed with Startups placement and official YSV portraits. Mo Hamzian's complete published quote is restored verbatim, including the first sentence shown in the screenshot. No publication collection is interpreted as an attendance-date claim.
 
