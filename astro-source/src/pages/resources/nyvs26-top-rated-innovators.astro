@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { brand } from '../../data/site';
+import articleData from '../../data/nyvs26-innovators.json';
+
+interface ArticleImage {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption?: string;
+}
+interface ArticleCompany {
+  id: string;
+  title: string;
+  bylineHtml: string;
+  summaryHtml?: string;
+  paragraphsHtml: string[];
+  image?: ArticleImage | null;
+}
+interface InnovatorArticle {
+  title: string;
+  publisher: string;
+  publishedAt: string;
+  description: string;
+  readingMinutes: number;
+  cover?: ArticleImage | null;
+  introHtml: string[];
+  tracks: { id: string; title: string; introHtml: string[]; companies: ArticleCompany[] }[];
+  closing: { title: string; paragraphsHtml: string[] };
+}
+
+const article = articleData as InnovatorArticle;
+const articlePath = '/resources/nyvs26-top-rated-innovators/';
+const canonicalUrl = new URL(articlePath, brand.site).href;
+const publishedLabel = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+}).format(new Date(article.publishedAt));
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.description,
+  datePublished: article.publishedAt,
+  author: { '@type': 'Organization', name: article.publisher, url: brand.site },
+  publisher: {
+    '@type': 'Organization', name: article.publisher, url: brand.site,
+    logo: { '@type': 'ImageObject', url: new URL('/images/ysv-wordmark.webp', brand.site).href },
+  },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+  articleSection: article.tracks.map(track => track.title),
+  image: article.cover ? {
+    '@type': 'ImageObject', url: new URL(article.cover.src, brand.site).href,
+    width: article.cover.width, height: article.cover.height,
+  } : undefined,
+};
+---
+
+<BaseLayout title={`${article.title} | youngStartup Ventures`} description={article.description} image={article.cover?.src} canonicalPath={articlePath} schema={articleSchema} hideBreadcrumbs wideHomepage>
+  <article class="innovators-article" aria-labelledby="innovators-article-title">
+    <header class="innovators-article-header">
+      <div class="innovators-article-shell">
+        <a class="innovators-back-link" href="/resources/">Back to Resources</a>
+        <h1 id="innovators-article-title">{article.title}</h1>
+        <div class="innovators-article-meta">
+          <span>By {article.publisher}</span>
+          <time datetime={article.publishedAt}>{publishedLabel}</time>
+          <span>{article.readingMinutes} min read</span>
+        </div>
+        {article.cover && <figure class="innovators-article-cover">
+          <img src={article.cover.src} width={article.cover.width} height={article.cover.height} alt={article.cover.alt} fetchpriority="high" decoding="async" />
+          {article.cover.caption && <figcaption>{article.cover.caption}</figcaption>}
+        </figure>}
+      </div>
+    </header>
+
+    <div class="innovators-article-shell innovators-article-layout">
+      <aside class="innovators-article-sidebar">
+        <nav class="innovators-article-nav" aria-labelledby="innovators-article-contents">
+          <h2 id="innovators-article-contents">In This Article</h2>
+          <ul>{article.tracks.map(track => <li><a href={`#${track.id}`}>{track.title}</a></li>)}</ul>
+        </nav>
+      </aside>
+
+      <div class="innovators-article-body">
+        <div class="innovators-article-intro">
+          {article.introHtml.map(paragraph => <p set:html={paragraph} />)}
+        </div>
+
+        {article.tracks.map(track => <section class="innovators-track" id={track.id} aria-labelledby={`track-${track.id}-title`}>
+          <header class="innovators-track-header">
+            <h2 id={`track-${track.id}-title`}>{track.title}</h2>
+            {track.introHtml.map(paragraph => <p set:html={paragraph} />)}
+          </header>
+
+          {track.companies.map(company => <section class="innovator-profile" id={company.id} aria-labelledby={`company-${company.id}-title`}>
+            <h3 id={`company-${company.id}-title`}>{company.title}</h3>
+            <p class="innovator-byline" set:html={company.bylineHtml} />
+            {company.image && <figure class="innovator-profile-image">
+              <img src={company.image.src} width={company.image.width} height={company.image.height} alt={company.image.alt} loading="lazy" decoding="async" />
+              {company.image.caption && <figcaption>{company.image.caption}</figcaption>}
+            </figure>}
+            {company.summaryHtml && <p class="innovator-summary" set:html={company.summaryHtml} />}
+            {company.paragraphsHtml.map(paragraph => <p set:html={paragraph} />)}
+          </section>)}
+        </section>)}
+
+        <section class="innovators-closing" aria-labelledby="innovators-closing-title">
+          <h2 id="innovators-closing-title">{article.closing.title}</h2>
+          {article.closing.paragraphsHtml.map(paragraph => <p set:html={paragraph} />)}
+        </section>
+
+        <div class="innovators-article-end">
+          <a class="innovators-back-link" href="/resources/">Explore All Resources</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .innovators-article { --focus: var(--brand-red); color-scheme: light; color: #111312; background: #fff; }
+  .innovators-article-shell { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: var(--page-gutter, 36px); }
+  .innovators-article-header { padding-block: 48px 56px; background: linear-gradient(135deg, #fff 20%, #f0f5ff 100%); border-bottom: 1px solid #dce1e9; }
+  .innovators-back-link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--type-control); font-weight: 600; line-height: 1.4; color: var(--brand-red); text-underline-offset: 5px; }
+  .innovators-back-link:hover { color: var(--brand-red-hover); }
+  .innovators-article-header h1 { max-width: 1100px; margin: 24px 0; font-size: var(--type-section); font-weight: 600; line-height: 1.15; letter-spacing: -.03em; text-wrap: initial; overflow-wrap: break-word; }
+  .innovators-article-meta { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; color: #575e66; font-size: var(--type-label); line-height: 1.5; }
+  .innovators-article-meta span:first-child { color: #252a30; font-weight: 500; }
+  .innovators-article-cover { margin: 36px 0 0; }
+  .innovators-article-cover img { display: block; width: 100%; height: auto; border-radius: 4px; background: #e9edf4; }
+  .innovators-article :global(figcaption) { margin: 10px 0 0; color: #646b73; font-size: var(--type-label); line-height: 1.5; overflow-wrap: anywhere; }
+  .innovators-article-layout { display: grid; grid-template-columns: 224px minmax(0, 820px); align-items: start; justify-content: space-between; gap: 64px; padding-block: 64px 88px; }
+  .innovators-article-sidebar { position: sticky; top: calc(var(--site-header-offset, 96px) + 20px); min-width: 0; }
+  .innovators-article-nav { max-height: calc(100dvh - var(--site-header-offset, 96px) - 40px); overflow-y: auto; }
+  .innovators-article-nav h2 { margin: 0 0 16px; font-size: var(--type-subhead); line-height: 1.3; }
+  .innovators-article-nav ul { list-style: none; margin: 0; padding: 0; border-left: 1px solid #cdd5df; }
+  .innovators-article-nav li { padding: 0; margin: 0; }
+  .innovators-article-nav a { display: flex; align-items: center; min-height: 44px; padding: 8px 16px; margin-left: -1px; border-left: 2px solid transparent; color: #505761; font-size: var(--type-label); line-height: 1.45; text-decoration: none; }
+  .innovators-article-nav a:hover, .innovators-article-nav a:focus-visible { border-left-color: var(--brand-red); color: var(--brand-red); background: #f6f8fc; }
+  .innovators-article-body { min-width: 0; max-width: 820px; }
+  .innovators-article-body p { margin: 0 0 24px; color: #363d45; font-size: var(--type-body); line-height: 1.75; overflow-wrap: break-word; }
+  .innovators-article-body :global(a) { color: var(--brand-red); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .innovators-article-body :global(a:hover) { color: var(--brand-red-hover); }
+  .innovators-article-body :global(strong) { color: #151a1f; font-weight: 600; }
+  .innovators-article-intro p:first-child { color: #252b32; font-size: var(--type-lead); line-height: 1.65; }
+  .innovators-track { margin-top: 64px; padding-top: 32px; border-top: 2px solid var(--brand-red); scroll-margin-top: 24px; }
+  .innovators-track-header h2, .innovators-closing h2 { margin: 0 0 24px; color: #111312; font-size: var(--type-section); line-height: 1.15; overflow-wrap: break-word; }
+  .innovators-track-header > p { margin-bottom: 0; }
+  .innovator-profile { margin-top: 48px; scroll-margin-top: 24px; }
+  .innovator-profile + .innovator-profile { padding-top: 40px; border-top: 1px solid #dce1e9; }
+  .innovator-profile h3 { margin: 0 0 14px; color: #151a1f; font-size: var(--type-card-title); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; text-wrap: initial; overflow-wrap: break-word; }
+  .innovator-profile .innovator-byline { margin-bottom: 24px; color: #555d66; font-size: var(--type-label); line-height: 1.6; }
+  .innovator-profile-image { margin: 0 0 28px; }
+  .innovator-profile-image img { display: block; width: 100%; height: auto; border-radius: 4px; background: #eef1f5; }
+  .innovator-profile .innovator-summary { color: #252b32; }
+  .innovator-profile > p:last-child { margin-bottom: 0; }
+  .innovators-closing { margin-top: 64px; padding-top: 40px; border-top: 2px solid var(--brand-red); }
+  .innovators-closing p:last-child { margin-bottom: 0; }
+  .innovators-article-end { margin-top: 40px; padding-top: 28px; border-top: 1px solid #dce1e9; }
+  @media (max-width: 1100px) {
+    .innovators-article-layout { grid-template-columns: 200px minmax(0, 1fr); gap: 40px; }
+  }
+  @media (max-width: 1000px) {
+    .innovators-article-layout { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 40px; }
+    .innovators-article-sidebar { position: static; }
+    .innovators-article-nav { max-height: none; overflow: visible; padding-bottom: 28px; border-bottom: 1px solid #dce1e9; }
+    .innovators-article-nav ul { display: flex; flex-wrap: wrap; gap: 4px 24px; border-left: 0; }
+    .innovators-article-nav a { padding: 7px 0; margin: 0; border-left: 0; text-decoration: underline; text-underline-offset: 5px; }
+    .innovators-article-nav a:hover, .innovators-article-nav a:focus-visible { background: transparent; }
+    .innovators-article-body { max-width: none; }
+  }
+  @media (max-width: 700px) {
+    .innovators-article-header { padding-block: 28px 36px; }
+    .innovators-article-header h1 { margin-block: 20px; }
+    .innovators-article-meta { align-items: flex-start; gap: 8px 20px; }
+    .innovators-article-meta span:first-child { flex-basis: 100%; }
+    .innovators-article-cover { margin-top: 28px; }
+    .innovators-article-layout { gap: 28px; padding-block: 32px 56px; }
+    .innovators-article-nav { padding-bottom: 24px; }
+    .innovators-article-nav ul { gap: 4px 20px; }
+    .innovators-article-body p { margin-bottom: 20px; line-height: 1.7; }
+    .innovators-track { margin-top: 48px; padding-top: 28px; }
+    .innovators-track-header h2, .innovators-closing h2 { margin-bottom: 20px; }
+    .innovator-profile { margin-top: 36px; }
+    .innovator-profile + .innovator-profile { padding-top: 32px; }
+    .innovator-profile-image { margin-bottom: 24px; }
+    .innovators-closing { margin-top: 48px; padding-top: 32px; }
+    .innovators-article-end { margin-top: 32px; }
+  }
+  @media (max-height: 600px) { .innovators-article-sidebar { position: static; } .innovators-article-nav { max-height: none; } }
+  @media (forced-colors: active) {
+    .innovators-article, .innovators-article-header { color: CanvasText; background: Canvas; }
+    .innovators-article h1, .innovators-article h2, .innovators-article h3, .innovators-article p, .innovators-article-meta, .innovators-article-meta span:first-child, .innovators-article :global(figcaption), .innovators-article-body :global(strong) { color: CanvasText; }
+    .innovators-article :global(a), .innovators-article :global(a:hover) { color: LinkText; }
+    .innovators-track, .innovators-closing, .innovators-article-nav ul, .innovator-profile + .innovator-profile, .innovators-article-end { border-color: CanvasText; }
+  }
+  @media print {
+    .innovators-article, .innovators-article-header { color: #111; background: #fff; }
+    .innovators-article-header { padding-block: 0 24px; }
+    .innovators-article-shell { max-width: none; padding-inline: 0; }
+    .innovators-article-layout { display: block; padding-block: 24px; }
+    .innovators-article-sidebar, .innovators-back-link, .innovators-article-end { display: none; }
+    .innovators-article-body { max-width: none; }
+    .innovators-article h1, .innovators-track-header h2, .innovators-closing h2, .innovator-profile h3 { break-after: avoid; }
+    .innovators-article figure { break-inside: avoid; }
+    .innovators-article :global(img) { max-height: none; height: auto; object-fit: contain; }
+  }
+</style>

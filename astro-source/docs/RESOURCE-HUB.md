@@ -1,39 +1,61 @@
 # Resources Hub
 
-The resources index uses the Venture Atlanta resource hub's hierarchy as a visual reference: a concise page introduction, a large image-led featured article, then browsing controls and editorial cards. It preserves YSV's Inter type tokens, white and subtle blue surfaces, charcoal sections, and ticket red (`#D70026`). The reference site's copy, imagery, exact CSS and proprietary artwork are not reused.
+The Resources index uses a concise page introduction and one large image-led featured article. It preserves YSV's Inter type tokens, white and subtle blue surfaces, charcoal sections, and ticket red (`#D70026`). The earlier three guide cards, guide heading, search and topic filters were removed at the user's request. The newsletter remains before the footer.
 
 ## Featured Article
 
 - Title: **200+ Startups Presented: Meet The 21 Top-Rated Innovators From The New York Venture Summit 2026**
 - Publisher: youngStartup Ventures
 - Original article: https://www.linkedin.com/pulse/200-startups-presented-meet-21-top-rated-innovators-ujutf/
-- Public corroboration: the organisation's indexed LinkedIn post confirms over 200 presenting startups, 21 top-rated innovators and seven presentation tracks. Reviewed December 10, 2026.
-- The descriptive sentence is an original paraphrase of that post, not an extract from an assumed article body.
-- The direct LinkedIn article body, exact publication date, reading time and original cover image could not be verified. They are not invented or displayed.
-- The feature uses `nyvs26-0555` from the user's supplied NYVS26 Drive photo collection. It is a summit recognition scene, not presented as the original article cover. The image, headline and action share one accessible link to the original article in a new tab. The tracking query is omitted.
+- Native article route: `/resources/nyvs26-top-rated-innovators/`. The featured image, headline and Read Article action share one accessible internal link in the same tab.
+- Publication date: November 30, 2026, verified in the original article's structured metadata. Reading time is calculated from its approximately 2,927 words, including captions.
+- The complete original article was retrieved from its public HTML. Its 150 text blocks, all seven tracks and all 21 company profiles are retained. Company-reported results, preclinical status and other qualifications remain intact.
+- One source typo was corrected: the Foli Bio byline ended in “CEO & CTO of s.” The company name was restored to Foli Bio using that same article's heading, caption, link and surrounding body text. Track headings follow the site's title casing.
+- Tracking parameters are removed from company/profile links. External reference links open separately with `noopener noreferrer`; the closing youngStartup summit link stays within the site.
+- The original cover and 21 inline images were recovered through the visible public article's browser media API after direct image requests were refused. Original image bytes, dimensions and captions are retained. All 22 images are served locally; the article has no iframe or dependency on LinkedIn to render its content.
+- The cover is displayed in full, without cropping. Below-the-fold company images are lazy-loaded with explicit intrinsic dimensions. The prior generic event photograph is no longer the featured article cover.
 
-## Existing Guides
+## Article Design
 
-The existing three full guides and their URLs are unchanged. Each now has a distinct real summit photo, a topic label, calculated reading time, full title and description. The guide library supports topic filters and text search, with a clear/reset state, visible result count and accessible empty state. Controls are progressive enhancements: without JavaScript, every guide remains visible and usable.
+The article has a light blue/white introduction, original cover, publisher, date and reading time. Its white reading area uses the shared 20px desktop and 18px phone body type. Red rules separate the seven presentation tracks; each company has a heading, byline, image, caption and full description.
 
-Only topics with available content are shown. There are no empty content-type tabs, fake pagination or fabricated additional articles. Filtering applies to the guide library; the featured article remains at the top. The shared newsletter design appears before the footer and retains the existing design-only form behavior.
+A compact contents list stays beside the article on desktop and wraps above the body on smaller screens. Native anchor links work without JavaScript. H1, H2 and H3 distinguish the article, tracks and companies. Article structured data and a direct canonical route are included. Existing standalone guide URLs remain available for existing links, but their cards and browsing controls are absent from the Resources index.
 
 ## Implementation
 
-- `src/data/resource-hub.ts`: featured metadata and presentation mappings for existing guides.
-- `src/components/ResourceHub.astro`: responsive featured story and guide cards.
-- `src/scripts/resource-hub.ts`: combined search/topic filtering with Astro lifecycle cleanup.
+- `src/data/resource-hub.ts`: featured metadata and native destination.
+- `src/components/ResourceHub.astro`: responsive featured story.
 - `src/pages/resources/index.astro`: integrates the hub and existing newsletter.
+- `src/pages/resources/nyvs26-top-rated-innovators.astro`: full native article.
+- `src/data/nyvs26-innovators.json`: sanitized article copy and local image references.
+- `src/data/nyvs26-innovator-assets.json`: original image URLs, dimensions, byte counts and SHA-256 provenance.
+- `public/images/resources/nyvs26-innovators/`: original cover and 21 company images.
 
 ## Sources
 
 - Design reference: https://www.ventureatlanta.org/resource-hub/
 - Official publisher post index: https://bo.linkedin.com/company/youngstartup-ventures
 - User-provided article: https://www.linkedin.com/pulse/200-startups-presented-meet-21-top-rated-innovators-ujutf/
-- Image provenance: `src/data/conference-gallery-additions.json` and `docs/ABOUT-GALLERY.md`.
+- Current article image provenance: `src/data/nyvs26-innovator-assets.json`.
 
 
-## Verification — December 10, 2026
+## Native Article Content Verification — December 10, 2026
+
+- All 150 article text blocks match the source, allowing only heading casing and the documented Foli Bio typo correction. No company profile or descriptive paragraph is truncated.
+- All 22 downloaded image files decoded successfully. They retain their original bytes and dimensions, with a total size of 5,157,002 bytes.
+- The article route is included in the public route manifest and sitemap. The existing preview route-count gate now expects 42 pages.
+
+## Version 94 Browser And Build Verification
+
+- The featured Resources story opens the native article in the same tab. The three lower guide cards, their heading and browsing controls are absent.
+- The article renders all seven tracks, 21 company profiles and 22 local images. Its cover and first company image were visually reviewed, and the contents navigation was exercised.
+- At 320, 390, 768, 1024, 1440 and 1920px, the article has no horizontal or heading overflow. Phone body type is 18px; larger layouts retain 20px.
+- Astro validation passed with zero errors, warnings or hints. Production build, static export and the Worker integration gate passed for 42 public routes and 274 assets. The integration gate made 349 local requests with no network requests or persistent test records.
+- The same release reduces the Startups hero's vertical padding and gives the photograph a landscape aspect ratio with a 480px desktop height cap. Copy, standard font sizes, application and attendance actions, and the Venture Summit West logo are retained.
+- Startups responsive checks passed without horizontal overflow at the same six widths. At 1440px and 1920px the hero is approximately 602px high; its photo is 392px and 480px high respectively. On phones the image stacks beneath the content at 16:9.
+- Visual evidence: `docs/screenshots/article-native-v94.jpg` and `docs/screenshots/startup-hero-v94.jpg`.
+
+## Earlier Hub Verification — December 10, 2026
 
 - Astro checked 150 files with zero errors, warnings or hints; production build and static export passed.
 - Browser reviewed the Resources layout at 320, 390, 768, 1024, 1440 and 1920px. No document horizontal overflow. Feature image and full headline stack on mobile; the guide grid changes from one to two to three columns.

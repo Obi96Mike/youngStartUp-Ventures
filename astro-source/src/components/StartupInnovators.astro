@@ -64,16 +64,16 @@ const sectors = [
 
 <style>
   .innovators-container { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, 36px); }
-  .innovators-hero { color-scheme: dark; color: #f3f1ec; padding-block: var(--home-section-space, 96px); background: radial-gradient(ellipse at 0 100%, rgb(215 0 38 / .08), transparent 55%), #111214; }
-  .innovators-hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--home-column-gap, 64px); align-items: center; }
+  .innovators-hero { color-scheme: dark; color: #f3f1ec; padding-block: 56px; background: radial-gradient(ellipse at 0 100%, rgb(215 0 38 / .08), transparent 55%), #111214; }
+  .innovators-hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); align-items: center; }
   .innovators-intro { min-width: 0; }
-  .innovators-intro h1 { margin: 0 0 28px; font-size: var(--type-page); font-weight: 600; line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
+  .innovators-intro h1 { margin: 0 0 24px; font-size: var(--type-page); font-weight: 600; line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
   .innovators-intro h1 span { color: var(--brand-red); }
   .innovators-intro > p { max-width: 54ch; margin: 0; color: #c5c9cb; font-size: var(--type-body); line-height: 1.65; }
-  .innovators-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+  .innovators-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
   .innovators-actions .button-secondary { color: #f3f1ec; background: transparent; border-color: #84878c; }
   .innovators-actions .button-secondary:hover { border-color: #f3f1ec; background: #24272c; }
-  .innovators-event { margin-top: 28px; }
+  .innovators-event { margin-top: 24px; }
   .innovators-event-with-logo { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 24px; }
   .innovators-event-logo { display: block; flex: 0 0 184px; width: 184px; max-width: 100%; height: auto; object-fit: contain; }
   .innovators-event-details { min-width: 0; }
@@ -81,7 +81,7 @@ const sectors = [
   .innovators-event p { margin: 8px 0 0; color: #c5c9cb; font-size: var(--type-control); line-height: 1.5; }
   .innovators-event p span { display: block; }
   .innovators-photo { min-width: 0; margin: 0; }
-  .innovators-photo img { display: block; width: 100%; aspect-ratio: 1.2; object-fit: cover; object-position: 25% 50%; border-radius: 4px; }
+  .innovators-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; max-height: 480px; object-fit: cover; object-position: 25% 50%; border-radius: 4px; }
   .innovators-sectors { --text: #111312; --soft: #50555a; --focus: var(--brand-red); color-scheme: light; color: var(--text); padding-block: 48px; border-bottom: 1px solid #cdd5e2; background: linear-gradient(135deg, #fff 0%, #f5f8ff 32%, #e7efff 68%, #e9f7ff 100%); }
   .innovators-sector-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px 48px; margin-bottom: 24px; }
   .innovators-sector-heading h2 { margin: 0 0 12px; font-size: var(--type-section); font-weight: 600; line-height: 1.15; }
@@ -107,10 +107,11 @@ const sectors = [
   .innovators-sector-body li::before { content: ''; position: absolute; top: .65em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--brand-red); }
   .innovators-sectors .text-link { min-height: 44px; display: inline-flex; align-items: center; font-size: var(--type-control); }
   .innovators-sectors .text-link:hover { color: var(--brand-red); }
-  @media (max-width: 1100px) { .innovators-sector-body ul { grid-template-columns: minmax(0, 1fr); } .innovators-sector-heading { align-items: start; flex-direction: column; gap: 16px; } }
+  @media (max-width: 1100px) { .innovators-hero { padding-block: 44px; } .innovators-photo img { max-height: 380px; } .innovators-sector-body ul { grid-template-columns: minmax(0, 1fr); } .innovators-sector-heading { align-items: start; flex-direction: column; gap: 16px; } }
   @media (max-width: 800px) {
-    .innovators-hero-layout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-    .innovators-photo img { aspect-ratio: 1.65; max-height: 450px; }
+    .innovators-hero { padding-block: 36px; }
+    .innovators-hero-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .innovators-photo img { aspect-ratio: 16 / 9; max-height: 360px; }
     .innovators-sectors { padding-block: 36px; }
     .innovators-sector-grid { gap: 0 28px; }
     .innovators-sector-heading { margin-bottom: 20px; }
