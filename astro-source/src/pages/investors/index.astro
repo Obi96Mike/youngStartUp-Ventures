@@ -5,6 +5,7 @@ import SpeakerApplication from '../../components/SpeakerApplication.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import { conferenceGalleryPhotos } from '../../data/conference-gallery';
 import audiences from '../../data/investor-audiences.json';
+import { summitLinks } from '../../data/navigation';
 import { getFeaturedSummit, getTicketAction } from '../../data/site';
 
 function photo(id: string) {
@@ -16,14 +17,19 @@ const audienceProfiles = audiences.map(audience => ({ ...audience, photo: photo(
 const heroPhoto = photo('nyvs26-0537');
 const speakingPhoto = photo('panel-discussion');
 const summit = getFeaturedSummit();
-const ticketHref = summit ? `/events/${summit.id}/registration/#tickets-investors` : getTicketAction().href;
+const links = summit ? summitLinks(summit) : undefined;
+const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketAction().href;
 ---
 <BaseLayout title="Investor Participation | youngStartup Ventures" description="Meet founders and investors at the Venture Summits, hear from leading speakers and apply to join a panel." hideBreadcrumbs wideHomepage>
   <section class="investor-hero" aria-labelledby="investor-title">
     <div class="investor-hero-copy">
       <h1 id="investor-title">Where Investors <span>Meet Innovation.</span></h1>
       <p>Discover promising startups, connect with founders and build relationships with fellow investors at our Venture Summits.</p>
-      <a class="button" href={ticketHref}>Get Your Ticket</a>
+      <div class="button-group investor-actions">
+        <a class="button" href={ticketHref}>Get Your Ticket</a>
+        <a class="button button-secondary" href="#apply-to-speak">Apply to Speak</a>
+        {links && <a class="button button-secondary" href={links.agenda}>Agenda</a>}
+      </div>
     </div>
     <img src={heroPhoto.src} srcset={heroPhoto.srcSet} sizes="(max-width: 700px) 100vw, 52vw" width={heroPhoto.width} height={heroPhoto.height} alt={heroPhoto.alt} fetchpriority="high" />
   </section>
@@ -83,6 +89,8 @@ const ticketHref = summit ? `/events/${summit.id}/registration/#tickets-investor
     line-height: 1.02;
     letter-spacing: -.055em;
   }
+  .investor-actions { display:flex; flex-flow:row wrap; gap:10px; }
+  .investor-actions .button { padding-inline:16px; }
   .investor-hero-copy h1 span { display: block; }
   .investor-hero-copy p, .invitation-copy p {
     max-width: 37ch;
