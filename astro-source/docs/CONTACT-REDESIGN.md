@@ -27,7 +27,7 @@ The page opts into a contact-only variant of the existing `LeadForm`. Shared spo
 
 The new `RecaptchaPreview` component matches the newsletter cards' badge layout using their existing local logo. The newsletter currently has a design-only badge rather than an active integration. The contact badge therefore visibly says “Preview only” and does not claim active verification, call Google or simulate a completed CAPTCHA. Live reCAPTCHA verification still requires a production integration.
 
-The public review site remains validation-only. Its existing export transforms the preview notice to explain that entries are not saved or sent. The notice is placed below the button, and the successful response continues to describe the actual preview behaviour. Production email delivery is not implied by the button label.
+The public review site remains validation-only. At the user's request, the Contact form no longer displays the preview notice below its button. The successful response continues to describe the actual preview behaviour, and notices elsewhere on the site remain unchanged. Production email delivery is not implied by the button label.
 
 ## Verification scope
 

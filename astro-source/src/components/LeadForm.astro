@@ -151,7 +151,6 @@ const messageLabel = kind === 'sponsor' ? 'Who do you want to reach, and what ar
         : <p class="lead-privacy">Your details are used to handle this request and the email preferences you choose. Read the <a href="/privacy/">privacy notice</a>. Submitting an enquiry does not purchase a pass or reserve a presentation place.</p>}
       {compactContact && <div class="contact-recaptcha"><RecaptchaPreview /></div>}
       <button class="button lead-submit" type="submit" data-submit-label={submitLabel}>{submitLabel}{!compactContact && <>{' '}<span aria-hidden="true">↗</span></>}</button>
-      {isLocal && compactContact && <p class="lead-mode" data-form-mode="local"><strong>Preview form.</strong> Submissions are saved on this preview’s server. They are not sent to youngStartup Ventures and do not create an email subscription. Use test details when trying the form.</p>}
       <noscript><p class="lead-privacy">Your receipt will open on a separate page after submission.</p></noscript>
     </fieldset>
     <div class="form-status" data-form-status role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
@@ -227,8 +226,6 @@ const messageLabel = kind === 'sponsor' ? 'Who do you want to reach, and what ar
   .lead-panel-contact .lead-submit { display: flex; justify-content: center; width: fit-content; max-width: 100%; min-width: 176px; min-height: 52px; margin: 0 auto; padding: 12px 24px; border: 1px solid var(--brand-red); border-radius: 3px; background: var(--brand-red); color: #fff; font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
   .lead-panel-contact .lead-submit:hover { border-color: var(--brand-red-hover); background: var(--brand-red-hover); }
   .lead-panel-contact .lead-submit:focus-visible, .lead-panel-contact .lead-again:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-  .lead-panel-contact .lead-mode { margin: 24px 0 0; padding: 0; border: 0; background: transparent; color: #d1d6df; font-size: .875rem; line-height: 1.6; text-align: center; }
-  .lead-panel-contact .lead-mode strong { font-weight: 600; }
   .lead-panel-contact .form-status:not(:empty) { border-color: #9aa6bb; background: #111c2c; color: #fff; }
   .lead-panel-contact .form-error-summary { border-color: #ed8b97; background: #321b25; color: #fff; }
   .lead-panel-contact .form-status:focus, .lead-panel-contact .form-error-summary:focus { outline: 2px solid #fff; outline-offset: 3px; }

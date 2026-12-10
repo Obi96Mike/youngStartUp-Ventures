@@ -52,11 +52,14 @@ try {
     }
     const formCount=(html.match(/<form\b[^>]*data-lead-form/gi) || []).length;
     if (formCount) {
-      // The About newsletter uses its own concise, equally explicit preview disclosure.
+      // Contact omits the inline notice at the user's request; its submission
+      // response still describes validation-only behaviour. Other forms retain it.
+      // The About newsletter uses its own concise, equally explicit disclosure.
       const disclosure = path === '/about-us/'
         ? /Preview signup: entries are checked but not saved or subscribed\./
         : /This preview validates test entries without saving or sending them\./;
-      assert.ok(disclosure.test(html),`${path}: test-only explanation missing`);
+      if (path === '/contact-us/') assert.ok(!disclosure.test(html),`${path}: removed inline preview notice returned`);
+      else assert.ok(disclosure.test(html),`${path}: test-only explanation missing`);
       assert.ok(!html.includes('Submissions are saved on this preview’s server.'),`${path}: obsolete storage claim`);
       counts.forms+=formCount;
     }
