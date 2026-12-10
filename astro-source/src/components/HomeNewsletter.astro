@@ -1,20 +1,28 @@
 ---
-const id = 'home-newsletter';
-const audiences = ['Startup', 'Investor', 'Student', 'Corporate', 'Consultancy'];
+const audiences = ['Startup', 'Investor', 'Student', 'Corporate', 'Consultancy'] as const;
+interface Props {
+  id?: string;
+  fixedAudience?: typeof audiences[number];
+}
+const { id = 'home-newsletter', fixedAudience } = Astro.props;
+const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
 ---
 
-<section class="home-newsletter" id="newsletter" aria-labelledby={`${id}-heading`}>
-  <span class="newsletter-anchor" id="updates" aria-hidden="true"></span>
-  <span class="newsletter-anchor" id="take-part" aria-hidden="true"></span>
+<section class="home-newsletter" id={sectionId} aria-labelledby={`${id}-heading`}>
+  {id === 'home-newsletter' && <>
+    <span class="newsletter-anchor" id="updates" aria-hidden="true"></span>
+    <span class="newsletter-anchor" id="take-part" aria-hidden="true"></span>
+  </>}
   <div class="newsletter-container">
     <div class="newsletter-intro">
       <h2 id={`${id}-heading`}>Join Over <span>300K</span><br />Investors and Innovators</h2>
       <p>Sign up now to stay up to date with all our events, news, deals and more!</p>
     </div>
 
-    <form class="newsletter-form" method="post" data-newsletter-design aria-labelledby={`${id}-heading`}>
+    <form class="newsletter-form" method="post" data-newsletter-design data-fixed-audience={fixedAudience} aria-labelledby={`${id}-heading`}>
       <fieldset class="newsletter-fieldset">
         <legend class="newsletter-sr-only">Sign up for the youngStartup Ventures newsletter</legend>
+        {fixedAudience && <input id={`${id}-audience`} type="hidden" name="audience" value={fixedAudience} />}
         <div class="newsletter-fields">
           <div class="newsletter-field">
             <label for={`${id}-firstname`}>First name <span>(required)</span></label>
@@ -31,7 +39,7 @@ const audiences = ['Startup', 'Investor', 'Student', 'Corporate', 'Consultancy']
             <input id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="you@company.com" aria-describedby={`${id}-email-error`} />
             <span id={`${id}-email-error`} class="newsletter-field-error" data-field-error="email"></span>
           </div>
-          <div class="newsletter-field newsletter-audience">
+          {!fixedAudience && <div class="newsletter-field newsletter-audience">
             <label for={`${id}-audience`}>Tell us who you are <span>(optional)</span></label>
             <div class="newsletter-select-wrap">
               <select id={`${id}-audience`} name="audience" aria-describedby={`${id}-audience-error`}>
@@ -40,7 +48,7 @@ const audiences = ['Startup', 'Investor', 'Student', 'Corporate', 'Consultancy']
               </select>
             </div>
             <span id={`${id}-audience-error`} class="newsletter-field-error" data-field-error="audience"></span>
-          </div>
+          </div>}
         </div>
         <div class="newsletter-bottom">
           <div class="newsletter-notices">

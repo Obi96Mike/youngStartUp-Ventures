@@ -1,35 +1,41 @@
-# Startup Benefits
+# Startup Page and Benefits
 
-The `/startups/` page replaces its combined “Get Noticed | Get Funded | Grow Faster” block with three full-width editorial sections. Its existing hero, Venture Summit West logo, sector content, founder testimonials and other participation content are retained.
+The `/startups/` page follows the requested compact sequence:
+
+1. Call for Top Innovators, with the Venture Summit West logo and application action.
+2. Featured Sectors, using eight compact disclosure rows with all original focus areas retained.
+3. Get Noticed / Get Funded / Grow Faster, grouped in one full-width charcoal section.
+4. What You Get From a Venture Summit, with a real summit photograph and four concise benefits.
+5. Founders. In Their Own Words., with eight original testimonials in one horizontal carousel.
+6. Newsletter signup, with Startup preset and no audience dropdown.
+
+Repeated participation, journey, fit, FAQ and final CTA sections have been removed to shorten the page.
 
 ## Design and Motion
 
-The layout uses the existing Inter type scale, page gutters, section spacing and ticket red (`#D70026`). Large two-part headings sit above an image and benefit description. Light, charcoal and light sections separate the three ideas without introducing a new palette. The second section reverses the image and copy on desktop; every section returns to image then copy on mobile.
+The layout uses the existing Inter type scale, page gutters and ticket red (`#D70026`). The [Bits & Pretzels homepage](https://www.bitsandpretzels.com/) supplied the reference for the large two-part headings and independently moving second word. Its copy and media have not been used.
 
-The [Bits & Pretzels homepage](https://www.bitsandpretzels.com/) supplied the visual reference for the large split heading and moving second word. Its copy and media have not been used. A local GSAP / ScrollTrigger enhancement moves a red copy of the second word from below into alignment as the visitor scrolls. The full semantic heading remains in place underneath, so neither comprehension nor accessibility depends on the animation. The heading has a short sticky interval on tall desktop viewports.
+Each heading has exactly one visible second word. GSAP / ScrollTrigger moves that word vertically while the visitor scrolls through the row, in either direction. There is no duplicate text beneath it and no extended pinned section. The complete heading is exposed as its accessible name. Direct heading anchors reveal the complete heading.
 
-Without JavaScript, in reduced-motion mode, in forced-colors mode and in print, complete headings are static. Keyboard focus completes the relevant heading motion. Match-media cleanup and Astro page-swap cleanup remove component-owned animations and listeners.
+Without JavaScript, with reduced motion, with forced colors, and in print, the headings remain static. Match-media and Astro page-swap cleanup remove the component's animation and listeners.
 
-## Content Fidelity
+## Benefits and Content Fidelity
 
-- **Get Noticed:** Applying for Top Innovator consideration, pre-vetted presenting companies, and the opportunity to present to investors and potential strategic partners. The copy describes selection; it does not promise acceptance.
-- **Get Funded:** Meeting potential investors and the published Venture Summit West Gold / Platinum Matchmaking & Scheduling app access. Visitors can create a profile, review suggested matches and request meetings. Acceptance and availability remain explicit; funding is not promised.
-- **Grow Faster:** Investor perspectives, emerging technologies, issues facing startup CEOs, founder peers and potential strategic partner relationships.
+- **A Platform for Your Startup:** Selected, pre-vetted Top Innovators present their technology, innovation and products to investors and potential strategic partners.
+- **Matchmaking & One-on-One Meetings:** Venture Summit West Gold / Platinum tickets include the Matchmaking & Scheduling app. Visitors can upload a profile, review matches and request meetings. Acceptance and availability are explicit.
+- **Connections Beyond the Pitch:** Conversations with investors, founders, corporate teams and potential strategic partners.
+- **Investor Insights You Can Use:** VC, corporate VC and angel investor perspectives on emerging technologies, market trends and startup challenges.
 
-Copy follows the existing `HomeWhyAttend.astro` benefit content and its published [Venture Summit West overview source](https://www.youngstartup.com/events/vsw27/). Edition-specific Gold / Platinum language is used only when the featured event is `vsw27`; other editions direct visitors to their own pass inclusions.
+Copy follows the existing `HomeWhyAttend.astro` benefit content and its published [Venture Summit West overview](https://www.youngstartup.com/events/vsw27/). Edition-specific Gold / Platinum language appears only when the featured event is `vsw27`; other editions direct visitors to their own pass inclusions. Neither selection nor funding is promised.
 
-## Photography
+The benefit photograph comes from `conferenceGalleryPhotos`, using the `window-conversation` entry. It is a real event scene from the user's supplied photo collection.
 
-All photographs come from the existing verified `conferenceGalleryPhotos` data. No new or generated imagery is introduced.
+## Testimonials
 
-| Section | Gallery ID | Provenance |
-| --- | --- | --- |
-| Get Noticed | `presentation` | Official YSV presentation photograph in `verified-assets.json` |
-| Get Funded | `window-conversation` | Official YSV matchmaking photograph in `verified-assets.json` |
-| Grow Faster | `panel-discussion` | Official YSV overview-video still in `conference-gallery-additions.json` |
+The existing quotations, circular portraits, names and companies are retained for Dave Gwozdz, Cora Leibig, Daniel Ellis, Samantha Scott, Igal Ladabaum, Daniel J. Schultz, Mo Hamzian and Scott Larson. The seven people in the supplied screenshots appear first. All eight testimonials fit in a single horizontal collection.
 
-These are general YSV event scenes. They do not claim to depict a specific edition or year.
+The optional `visibleCards={4}` layout is scoped to this carousel. It uses four card widths from 1280px, three from 1000px, two from 700px and one on mobile. The existing 8px/s automatic movement, hover/focus pause, manual scrolling and reduced-motion behavior remain. Homepage and testimonial directory layouts are unchanged.
 
-## Integration Checks
+## Newsletter
 
-Parent integration should verify responsive spacing, red-word alignment while scrolling in both directions, static reduced-motion behavior, and the three CTA destinations. This change does not build, export or publish the site.
+`HomeNewsletter` accepts an optional `fixedAudience` and unique `id`. The startup instance uses `fixedAudience="Startup"`, renders a hidden audience input and omits the dropdown. First name and email are required; last name is optional. The shared homepage form keeps its existing audience dropdown. Both forms remain design previews as requested, without an activated subscription service.

@@ -2,63 +2,59 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
-
 const cleanups = new Map<HTMLElement, () => void>();
 
 function initialiseStartupBenefits(): void {
   document.querySelectorAll<HTMLElement>('[data-startup-benefits]').forEach(root => {
     if (cleanups.has(root)) return;
-    const sections = [...root.querySelectorAll<HTMLElement>('[data-startup-benefit]')];
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-startup-benefit]')];
     const animations = new Map<HTMLElement, gsap.core.Tween>();
     const media = gsap.matchMedia();
 
     media.add('(prefers-reduced-motion: no-preference) and (forced-colors: none)', () => {
-      sections.forEach(section => {
-        const track = section.querySelector<HTMLElement>('[data-startup-heading-track]');
-        const word = section.querySelector<HTMLElement>('[data-startup-motion-word]');
-        if (!track || !word) return;
-
-        section.dataset.startupBenefitMotion = 'ready';
-        // The semantic heading stays fully readable. Only its red overlay moves.
-        const animation = gsap.fromTo(word, { yPercent: 150 }, {
-          yPercent: 0,
+      rows.forEach(row => {
+        const word = row.querySelector<HTMLElement>('[data-startup-motion-word]');
+        if (!word) return;
+        row.dataset.startupBenefitMotion = 'ready';
+        // One visible word moves independently of its first word throughout
+        // the row's passage through the viewport, in both scroll directions.
+        const animation = gsap.fromTo(word, { yPercent: 90 }, {
+          yPercent: -40,
           ease: 'none',
           scrollTrigger: {
-            trigger: track,
-            start: 'top 90%',
-            end: 'top 38%',
-            scrub: .6,
+            trigger: row,
+            start: 'top 95%',
+            end: 'bottom 15%',
+            scrub: .3,
             invalidateOnRefresh: true,
           },
         });
-        animations.set(section, animation);
+        animations.set(row, animation);
       });
-
       return () => {
         animations.clear();
-        sections.forEach(section => { delete section.dataset.startupBenefitMotion; });
+        rows.forEach(row => { delete row.dataset.startupBenefitMotion; });
       };
     });
 
-    const finishFocusedSection = (event: FocusEvent): void => {
-      const section = event.target instanceof Element
-        ? event.target.closest<HTMLElement>('[data-startup-benefit]')
-        : null;
-      const animation = section ? animations.get(section) : undefined;
+    const revealAnchor = (): void => {
+      const id = window.location.hash.slice(1);
+      const row = rows.find(item => item.id === id);
+      if (!row) return;
+      const animation = animations.get(row);
       if (!animation) return;
       animation.scrollTrigger?.kill();
-      animation.progress(1);
+      animation.progress(90 / 130);
     };
-    root.addEventListener('focusin', finishFocusedSection);
-
-    // Font metrics may settle after this module; refresh this component's triggers only.
+    window.addEventListener('hashchange', revealAnchor);
     void document.fonts.ready.then(() => {
-      if (root.isConnected) animations.forEach(animation => animation.scrollTrigger?.refresh());
+      if (!root.isConnected) return;
+      animations.forEach(animation => animation.scrollTrigger?.refresh());
+      revealAnchor();
     });
-
     cleanups.set(root, () => {
       media.revert();
-      root.removeEventListener('focusin', finishFocusedSection);
+      window.removeEventListener('hashchange', revealAnchor);
     });
   });
 }

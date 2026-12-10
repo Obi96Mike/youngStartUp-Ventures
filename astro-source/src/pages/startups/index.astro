@@ -2,90 +2,34 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StartupInnovators from '../../components/StartupInnovators.astro';
 import StartupBenefits from '../../components/StartupBenefits.astro';
-import CTA from '../../components/CTA.astro';
 import Testimonials from '../../components/Testimonials.astro';
-import EventJourney from '../../components/EventJourney.astro';
+import HomeNewsletter from '../../components/HomeNewsletter.astro';
 import { getFeaturedSummit, getTicketAction, getApplicationAction } from '../../data/site';
 import testimonialFeed from '../../data/testimonials.json';
 
 const featuredSummit = getFeaturedSummit();
 const { href: ticketHref, label: ticketLabel } = getTicketAction();
-const speakersHref = featuredSummit ? `/events/${featuredSummit.id}/speakers/` : '/summits/';
 const applicationAction = getApplicationAction();
-// The organiser's seven requested accounts appear first, followed by Scott's existing card.
-// Local priority overrides leave the ordering of every other testimonial placement intact.
+// Keep all requested accounts in the scrolling collection, showing at most four
+// cards at once on larger screens. Other testimonial placements are unchanged.
 const startupTestimonialIds = [
   'ysv-t-dave-gwozdz-01', 'ysv-t-cora-leibig-01', 'ysv-t-daniel-ellis-01',
-  'ysv-t-samantha-scott-01', 'ysv-t-igal-ladabaum-01', 'ysv-t-daniel-j-schultz-01',
-  'ysv-t-mo-hamzian-01', 'ysv-t-scott-larson-01',
+  'ysv-t-samantha-scott-01', 'ysv-t-igal-ladabaum-01',
+  'ysv-t-daniel-j-schultz-01', 'ysv-t-mo-hamzian-01', 'ysv-t-scott-larson-01',
 ];
 const startupTestimonials = {
   ...testimonialFeed,
   records: testimonialFeed.records.filter(record => startupTestimonialIds.includes(record.id))
     .map(record => ({ ...record, featuredPriority: startupTestimonialIds.indexOf(record.id) })),
 };
-
 ---
 
-<BaseLayout title="Present Your Startup at a Venture Summit | youngStartup Ventures" description="Explore Top Innovator presentation opportunities, featured sectors and experiences from founders and investors at a youngStartup Venture Summit." hideBreadcrumbs wideHomepage>
+<BaseLayout title="Present Your Startup at a Venture Summit | youngStartup Ventures" description="Explore Top Innovator presentation opportunities, featured sectors and experiences from founders at a youngStartup Venture Summit." hideBreadcrumbs wideHomepage>
   <StartupInnovators event={featuredSummit} applicationHref={applicationAction.href} applicationLabel={applicationAction.label} ticketHref={ticketHref} ticketLabel={featuredSummit ? 'Attend a Summit' : ticketLabel} />
-
-  <Testimonials feed={startupTestimonials} placement="startups" limit={startupTestimonialIds.length} carousel={true} layout="split" id="founder-testimonials" title="Founders." accentTitle="In Their Own Words." intro="" />
-
-  <section class="section" aria-labelledby="startup-participation">
-    <div class="container">
-      <h2 id="startup-participation">Choose How Your Startup Takes Part</h2>
-      <div class="grid-2">
-        <article class="prose">
-          <h3>Present Your Company</h3>
-          <p>Put your startup forward for consideration as a Top Innovator and introduce your business to an audience of investors, industry decision-makers and potential partners.</p>
-          <p>Applying starts a review process. A presentation place and its included benefits depend on selection and the terms of your confirmed package.</p>
-          <a class="text-link" href={applicationAction.href}>Review the application process</a>
-        </article>
-        <article class="prose">
-          <h3>Attend Without Presenting</h3>
-          <p>You can attend a summit without applying to present. Explore the programme, hear investor perspectives and meet founders and professionals working with growing companies.</p>
-          <p>Compare the available startup passes for ticket quantities, programme access and networking options.</p>
-          <a class="text-link" href={ticketHref}>{featuredSummit ? 'Explore startup passes' : ticketLabel}</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  {featuredSummit && <EventJourney event={featuredSummit} compact id="startup-summit-path" />}
 
   <StartupBenefits event={featuredSummit} applicationHref={applicationAction.href} applicationLabel={applicationAction.label} ticketHref={ticketHref} ticketLabel={ticketLabel} />
 
-  <section class="section" aria-labelledby="startup-fit">
-    <div class="container grid-2">
-      <div class="prose">
-        <h2 id="startup-fit">Is This Summit Right for Your Startup?</h2>
-        <p>Start with the event’s programme and investor participation. Consider your company’s sector, stage of development, commercial progress and fundraising plans, then review the presentation criteria for that edition.</p>
-        <p>If you are unsure where your company fits, tell us about your business and the summit you are considering.</p>
-        <a class="text-link" href="/contact-us/#enquiry">Ask about your startup’s fit</a>
-      </div>
-      <div class="prose">
-        <h3>Find Relevant Investor Perspectives</h3>
-        <p>Explore investor and speaker profiles to understand the firms, interests and experience represented. Read each profile’s event context: a past participant is not automatically confirmed for a future summit.</p>
-        <a class="text-link" href={speakersHref}>{featuredSummit ? 'Explore investors and speakers' : 'Explore Venture Summits'}</a>
-        <h3>Plan Your Participation</h3>
-        <p>Prepare a concise company introduction, compare pass inclusions and check the instructions for any meeting service included with your registration.</p>
-        <a class="text-link" href="/resources/">Prepare for your Venture Summit</a>
-      </div>
-    </div>
-  </section>
+  <Testimonials feed={startupTestimonials} placement="startups" limit={8} carousel={true} visibleCards={4} id="founder-testimonials" title="Founders." accentTitle="In Their Own Words." intro="" />
 
-  <section class="section" aria-labelledby="startup-questions">
-    <div class="container">
-      <h2 id="startup-questions">Questions Before You Decide</h2>
-      <div class="faq-list">
-        <details><summary>Does applying guarantee a presentation place?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>No. Applications are reviewed under the chosen event’s selection process. Submitting an application does not confirm selection or purchase a ticket.</p></div></details>
-        <details><summary>What will it cost to present?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>Review the application terms and selected-presenter package for your chosen summit. Check any application charge separately from presentation fees, included tickets and additional attendance costs. <a href="/startups/apply/">Review the application entry page</a> before continuing.</p></div></details>
-        <details><summary>Can I meet investors without presenting?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>Attending and presenting are separate routes. Networking opportunities and meeting-service access depend on the event and your participation option. A meeting request needs the other person’s agreement; access does not guarantee a meeting.</p></div></details>
-        <details><summary>What is Venture Nurturing?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>Venture Nurturing is an attendance-support programme for eligible startups when offered. It is separate from selection to present. <a href="/startups/venture-nurturing/">Explore the programme and request updates</a>.</p></div></details>
-      </div>
-    </div>
-  </section>
-
-  <CTA title="Find Your Next Venture Summit" description="Review the event, compare how your startup can take part and choose your next step." />
+  <HomeNewsletter id="startup-newsletter" fixedAudience="Startup" />
 </BaseLayout>
