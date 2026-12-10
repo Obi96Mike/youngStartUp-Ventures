@@ -33,27 +33,27 @@ export interface RegistrationCategory {
 }
 
 const silverBenefits = [
-  'Access to workshops',
-  'Access to startup pitches',
-  'Access to panels',
-  'Dedicated networking breaks',
-  'Discounted hotel rates, while available',
+  'Access to Workshops',
+  'Access to Startup Pitches',
+  'Access to Panels',
+  'Dedicated Networking Breaks',
+  'Discounted Hotel Rates *While they last',
 ] as const;
 
 const goldBenefits = [
   ...silverBenefits,
-  'Access to the event app',
-  'Digital event guide',
-  'Access to matchmaking',
-  'Opening reception',
-  'Email support',
+  'Access to Event App',
+  'Digital Event Guide',
+  'Access to Matchmaking',
+  'Opening Reception',
+  'Email Support',
 ] as const;
 
 const platinumBenefits = [
   ...goldBenefits,
-  'Early networking access, seven days before Gold ticket holders',
-  'VIP seating at the main stage',
-  'Priority email support',
+  'Early Access to Networking *7 days before Gold ticket holders',
+  'VIP Seating | Main Stage',
+  'Priority Email Support',
 ] as const;
 
 export const registrationTiers: readonly RegistrationTier[] = [
@@ -99,6 +99,12 @@ function passesWithPrices(prices: TierPrices, fullPrices: TierPrices): Registrat
   }));
 }
 
+const startupDescriptions: Record<RegistrationTierId, string> = {
+  silver: 'Base ticket, grants access to the summit.',
+  gold: 'Full Access Ticket, grants full access to the summit.',
+  platinum: 'Team Premium Access Package, grants premium access for three attendees to the summit.',
+};
+
 export const registrationCategories: readonly RegistrationCategory[] = [
   {
     id: 'startups',
@@ -106,7 +112,12 @@ export const registrationCategories: readonly RegistrationCategory[] = [
     description: 'For founders and startup teams joining the summit.',
     sourceUrl: 'https://www.youngstartup.com/events/vsw27/registration/startups',
     checkoutUrl: 'https://www.youngstartup.com/events/vsw27/registration/startups',
-    passes: passesWithPrices([397, 497, 1297], [797, 897, 1697]),
+    passes: passesWithPrices([397, 497, 1297], [797, 897, 1697]).map(pass => ({
+      ...pass,
+      name: pass.id === 'platinum' ? 'Platinum Package' : pass.name,
+      quantityLabel: pass.attendees === 3 ? 'Includes 3 Tickets' : pass.quantityLabel,
+      description: startupDescriptions[pass.id],
+    })),
   },
   {
     id: 'investors',

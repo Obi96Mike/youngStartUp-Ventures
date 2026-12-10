@@ -1,5 +1,6 @@
 ---
 import type { Summit } from '../data/site';
+import StartupPassCard from './StartupPassCard.astro';
 import EventNav from './EventNav.astro';
 import RegistrationTestimonials from './RegistrationTestimonials.astro';
 import {
@@ -78,7 +79,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
       {registrationCategories.map(category => <section id={`tickets-${category.id}`} class="registration-category" data-category-panel={category.id} aria-labelledby={`category-heading-${category.id}`}>
         <div class="registration-category-heading"><h3 id={`category-heading-${category.id}`}>{categoryTitle[category.id]}</h3><p>{category.description}</p></div>
         <div class="registration-cards">
-          {category.passes.map(pass => <article class:list={['registration-card', { 'registration-card-featured': pass.featured }]} data-registration-card={`${category.id}-${pass.id}`} data-pass-price={money(pass.price)} data-pass-quantity={pass.quantityLabel} data-pass-category={category.label}>
+          {category.passes.map(pass => category.id === 'startups' ? <StartupPassCard pass={pass} checkoutUrl={category.checkoutUrl} /> : <article class:list={['registration-card', { 'registration-card-featured': pass.featured }]} data-registration-card={`${category.id}-${pass.id}`} data-pass-price={money(pass.price)} data-pass-quantity={pass.quantityLabel} data-pass-category={category.label}>
             <div class="registration-card-topline"><h4 data-pass-title><span class={`registration-tier-name registration-tier-${pass.id}`}>{pass.name}</span></h4>{pass.featured && <strong>Most popular</strong>}</div>
             <p class="registration-card-quantity">{pass.quantityLabel}</p>
             <p class="registration-card-description">{pass.description}</p>
