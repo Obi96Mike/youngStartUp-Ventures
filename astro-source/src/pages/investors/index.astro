@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AboutSummitVideo from '../../components/AboutSummitVideo.astro';
-import HomeNewsletter from '../../components/HomeNewsletter.astro';
 import SpeakerApplication from '../../components/SpeakerApplication.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import { conferenceGalleryPhotos } from '../../data/conference-gallery';
@@ -64,7 +63,6 @@ const { href: ticketHref } = getTicketAction();
 
   <Testimonials placement="investors" limit={8} carousel continuousMotion visibleCards={4} requireMedia id="investor-testimonials" title="What Our Investors Say" intro="" />
   <SpeakerApplication eventId={getFeaturedSummit()?.id || 'general'} />
-  <HomeNewsletter id="investor-newsletter" fixedAudience="Investor" />
 </BaseLayout>
 
 <style>
