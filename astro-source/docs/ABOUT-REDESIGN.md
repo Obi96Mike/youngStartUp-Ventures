@@ -2,9 +2,9 @@
 
 ## Refined brief
 
-Rebuild `/about-us/` as a photo-led introduction to youngStartup Ventures using the homepage's typography, ticket-button red, white surfaces and charcoal sections. Lead with a ticket CTA, explain the company story and impact, show a real Venture Summit film, offer clear Attend / Pitch / Sponsor paths, introduce the team and close with a newsletter signup.
+Rebuild `/about-us/` as a photo-led introduction to youngStartup Ventures using the homepage's typography, white surfaces and charcoal sections. The hero introduces the company with an authentic event photograph and the user's wording about hosting events, connecting early-stage companies with active investors, and meeting the right people. It contains no buttons or ticket promotion. The rest of the page explains the company story and impact, shows a real Venture Summit film, offers Attend / Pitch / Sponsor paths, introduces the team and closes with a newsletter signup.
 
-Follow TechBBQ's About sequence from the opening statement through the photograph strip before its History section: left-aligned opening and ticket CTA, a wide event photo, centered company introduction, summit film, impact figures, three purpose panels and a horizontally scrolling gallery. Use 4YFN's alternating image-and-copy community bands for Attend / Pitch / Sponsor, and TechBBQ's closely packed complete team cards. Keep youngStartup's own content, photographs, navigation and design tokens.
+The opening pairs left-aligned introductory copy with a large photograph on a charcoal background; it stacks on smaller screens. The following sequence draws on TechBBQ's About page: centered company introduction, summit film, impact figures, three purpose panels and a horizontally scrolling gallery. Use 4YFN's alternating image-and-copy community bands for Attend / Pitch / Sponsor and closely packed team cards. Keep youngStartup's own content, photographs, navigation and design tokens.
 
 ## Source content and media
 
@@ -12,7 +12,8 @@ Follow TechBBQ's About sequence from the opening statement through the photograp
 - Established in 1999: https://www.linkedin.com/company/youngstartup-ventures
 - Newsletter headline and CTA: https://youngstartup.com/ — “Join over 300K investors and innovators”; “Subscribe Now”.
 - Joe Benjamin's Founder & CEO role: https://www.youngstartup.com/events/newengland2018/ (official historical event source), with current CEO attribution at https://www.youngstartup.com/events/nyvs23/agenda/0.
-- Official Joe portrait: https://youngstartup.io/storage/uploads/speaker_headshots/headshot_Joe_Benjamin_2023_02_12_11_13_15.png
+- Current Joe portrait: the user's supplied speaking photograph, `Screenshot 2026-12-10 at 18.58.00.webp`, copied unchanged to `public/images/about/joe-benjamin-speaking.webp` (271 × 299 pixels).
+- Previous Joe portrait: https://youngstartup.io/storage/uploads/speaker_headshots/headshot_Joe_Benjamin_2023_02_12_11_13_15.png
 - Joe Benjamin's LinkedIn profile: https://www.linkedin.com/in/joe-benjamin — verified through the official youngStartup Ventures company page and the public profile search result.
 - Film: https://www.youtube.com/watch?v=RnGcaDW2o7w — Venture Summit West 2026, Youngstartup Ventures Inc, approximately 3 minutes 33 seconds.
 - Film poster: https://i.ytimg.com/vi/RnGcaDW2o7w/sddefault.jpg (640×480 source with letterboxing; larger official variants returned 404).
@@ -29,7 +30,8 @@ Follow TechBBQ's About sequence from the opening statement through the photograp
 ## Decisions
 
 - Eight identical Joe Benjamin cards are intentional temporary layout placeholders explicitly requested by the user: four columns and two rows on desktop; two columns on phones. They do not represent eight different staff members.
-- The team section has the site's light blue background. Each color portrait, name and role is inside one black card, with a subtle red gradient rising from the bottom. Hover and keyboard focus increase its opacity slightly, using the same #D70026 brand red as Get Tickets. The redundant introductory sentence is removed.
+- The hero heading is “We are youngStartup Ventures.” The supporting introduction starts “We host events.” and retains the user's wording about innovative early-stage companies, active investors and like-minded individuals. The photograph and text are the only hero elements; sitewide navigation remains available.
+- The team section has the site's light blue background. Each portrait fills the complete card, with square edges and no circular inset. A stable dark gradient rises from the bottom, carrying a subtle red tone behind the name, role and LinkedIn link. The photograph remains visible above the text.
 - Team cards fill their grid tracks, with 12px desktop gaps and 10px phone gaps. Names remain at least 18px on phones and can wrap at narrow widths. A 44px LinkedIn icon link sits to the right of each role and opens the verified profile in a new tab with `noopener noreferrer` and an accessible label. The narrowest phone layout reduces only the gap beside the icon, preserving readable type and the touch target.
 - Attend / Pitch / Sponsor now use alternating dark / white / dark full-width bands with an authentic event photograph beside the copy; photographs appear before the copy on phones.
 - The gallery uses verified frames from YSV's official montage. Exact photographed event editions are unverified, so the captions and alt text do not assign them a year.
@@ -38,7 +40,13 @@ Follow TechBBQ's About sequence from the opening statement through the photograp
 - Newsletter fields use the site's existing validation-only preview endpoint. The form explicitly says entries are checked but not saved or subscribed. No subscription delivery or storage integration is implied.
 - Ticket, pitch and sponsorship destinations are derived from the current featured summit so the page remains consistent with site navigation.
 
-## Team color and profile-link refinement — 2026-12-10
+## Company introduction and full-image cards — 2026-12-10
+
+- Desktop browser review confirmed the image-and-text hero, the company introduction and zero links or buttons inside the hero.
+- Team photographs loaded in all eight existing cards. Cards have square corners, full-area portraits and a stable bottom gradient; every LinkedIn target remains 44px wide.
+- The current desktop layout has no horizontal document overflow. Existing single-column hero and two-column team breakpoints are retained for narrower screens.
+
+## Earlier team color and profile-link refinement — 2026-12-10
 
 - Astro check: 150 files; zero errors, warnings or hints. Production Astro build and static export completed.
 - Browser layout checks at 320, 390, 768, 1024, 1440 and 1920px showed no horizontal document overflow. Team cards retain four desktop columns and two phone/tablet columns.

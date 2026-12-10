@@ -6,6 +6,7 @@ import {
   getCarouselState,
   getCarouselTarget,
   getTestimonialDriftDistance,
+  isHorizontalCarouselWheel,
   TESTIMONIAL_ROTATION_DELAY,
   type CarouselGeometry,
 } from '../src/scripts/testimonial-carousel.ts';
@@ -16,6 +17,13 @@ const row: CarouselGeometry = {
   scrollWidth: 1580,
   cards: [0, 320, 640, 960, 1280].map(start => ({ start, end: start + 300 })),
 };
+
+test('ordinary vertical page scrolling does not suspend continuous testimonials', () => {
+  assert.equal(isHorizontalCarouselWheel({ deltaX: 0, deltaY: 80, shiftKey: false }), false);
+  assert.equal(isHorizontalCarouselWheel({ deltaX: 2, deltaY: 80, shiftKey: false }), false);
+  assert.equal(isHorizontalCarouselWheel({ deltaX: 80, deltaY: 2, shiftKey: false }), true);
+  assert.equal(isHorizontalCarouselWheel({ deltaX: 0, deltaY: 80, shiftKey: true }), true);
+});
 
 test('slow drift covers the same distance at normal and sparse foreground frame rates', () => {
   for (const interval of [1000 / 60, 100, 500, 1000]) {

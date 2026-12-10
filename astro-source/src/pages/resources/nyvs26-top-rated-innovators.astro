@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { brand } from '../../data/site';
+import { brand, getSummit } from '../../data/site';
 import articleData from '../../data/nyvs26-innovators.json';
 
 interface ArticleImage {
@@ -31,6 +31,7 @@ interface InnovatorArticle {
 }
 
 const article = articleData as InnovatorArticle;
+const nextSummit = getSummit('vsw27');
 const articlePath = '/resources/nyvs26-top-rated-innovators/';
 const canonicalUrl = new URL(articlePath, brand.site).href;
 const publishedLabel = new Intl.DateTimeFormat('en-US', {
@@ -110,9 +111,19 @@ const articleSchema = {
           {article.closing.paragraphsHtml.map(paragraph => <p set:html={paragraph} />)}
         </section>
 
-        <div class="innovators-article-end">
-          <a class="innovators-back-link" href="/resources/">Explore All Resources</a>
-        </div>
+        {nextSummit && <section class="innovators-next-step" aria-labelledby="innovators-next-step-title">
+          <h2 id="innovators-next-step-title">Join Us at {nextSummit.name}</h2>
+          <p>Inspired by the innovators above? Continue the conversation in Silicon Valley. Explore opportunities to present your company, meet investors and discover emerging technologies.</p>
+          <p class="innovators-next-step-meta">
+            <time datetime={nextSummit.startDate}>{nextSummit.dates}</time>
+            <span>{nextSummit.venue}</span>
+            <span>{nextSummit.navigationLocation ?? nextSummit.city}</span>
+          </p>
+          <div class="innovators-next-step-actions">
+            <a class="button" href={`/events/${nextSummit.id}/`}>Explore {nextSummit.name}</a>
+            <a class="innovators-next-step-secondary" href="/summits/">View All Upcoming Summits</a>
+          </div>
+        </section>}
       </div>
     </div>
   </article>
@@ -157,7 +168,14 @@ const articleSchema = {
   .innovator-profile > p:last-child { margin-bottom: 0; }
   .innovators-closing { margin-top: 64px; padding-top: 40px; border-top: 2px solid var(--brand-red); }
   .innovators-closing p:last-child { margin-bottom: 0; }
-  .innovators-article-end { margin-top: 40px; padding-top: 28px; border-top: 1px solid #dce1e9; }
+  .innovators-next-step { margin-top: 48px; padding: 32px; border: 1px solid #dce1e9; border-radius: 4px; background: #f3f6fc; }
+  .innovators-next-step h2 { margin: 0 0 16px; color: #111312; font-size: var(--type-card-title); line-height: 1.25; text-wrap: initial; }
+  .innovators-next-step > p { margin-bottom: 24px; }
+  .innovators-next-step .innovators-next-step-meta { display: flex; flex-wrap: wrap; gap: 6px 20px; color: #505761; font-size: var(--type-label); line-height: 1.6; }
+  .innovators-next-step-meta time { color: #252b32; font-weight: 600; }
+  .innovators-next-step-actions { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  .innovators-next-step .button, .innovators-next-step .button:hover { color: #fff; text-decoration: none; }
+  .innovators-next-step-secondary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: var(--type-control); line-height: 1.4; }
   @media (max-width: 1100px) {
     .innovators-article-layout { grid-template-columns: 200px minmax(0, 1fr); gap: 40px; }
   }
@@ -186,21 +204,26 @@ const articleSchema = {
     .innovator-profile + .innovator-profile { padding-top: 32px; }
     .innovator-profile-image { margin-bottom: 24px; }
     .innovators-closing { margin-top: 48px; padding-top: 32px; }
-    .innovators-article-end { margin-top: 32px; }
+    .innovators-next-step { margin-top: 36px; padding: 24px; }
+    .innovators-next-step-actions { align-items: stretch; flex-direction: column; gap: 12px; }
+    .innovators-next-step-secondary { justify-content: center; text-align: center; }
   }
   @media (max-height: 600px) { .innovators-article-sidebar { position: static; } .innovators-article-nav { max-height: none; } }
   @media (forced-colors: active) {
     .innovators-article, .innovators-article-header { color: CanvasText; background: Canvas; }
     .innovators-article h1, .innovators-article h2, .innovators-article h3, .innovators-article p, .innovators-article-meta, .innovators-article-meta span:first-child, .innovators-article :global(figcaption), .innovators-article-body :global(strong) { color: CanvasText; }
     .innovators-article :global(a), .innovators-article :global(a:hover) { color: LinkText; }
-    .innovators-track, .innovators-closing, .innovators-article-nav ul, .innovator-profile + .innovator-profile, .innovators-article-end { border-color: CanvasText; }
+    .innovators-track, .innovators-closing, .innovators-article-nav ul, .innovator-profile + .innovator-profile, .innovators-next-step { border-color: CanvasText; }
+    .innovators-next-step { background: Canvas; }
+    .innovators-next-step .button, .innovators-next-step .button:hover { color: ButtonText; background: ButtonFace; border-color: ButtonText; }
+    .innovators-next-step .innovators-next-step-meta, .innovators-next-step-meta time { color: CanvasText; }
   }
   @media print {
     .innovators-article, .innovators-article-header { color: #111; background: #fff; }
     .innovators-article-header { padding-block: 0 24px; }
     .innovators-article-shell { max-width: none; padding-inline: 0; }
     .innovators-article-layout { display: block; padding-block: 24px; }
-    .innovators-article-sidebar, .innovators-back-link, .innovators-article-end { display: none; }
+    .innovators-article-sidebar, .innovators-back-link, .innovators-next-step { display: none; }
     .innovators-article-body { max-width: none; }
     .innovators-article h1, .innovators-track-header h2, .innovators-closing h2, .innovator-profile h3 { break-after: avoid; }
     .innovators-article figure { break-inside: avoid; }

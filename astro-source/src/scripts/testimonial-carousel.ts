@@ -95,9 +95,14 @@ function visibleRange(visible: number[], total: number): string {
 export const TESTIMONIAL_SCROLL_SPEED = 8;
 
 /** Keep the same gentle speed on slower foreground devices without a large catch-up jump. */
-export function getTestimonialDriftDistance(previousTick: number | undefined, now: number): number {
+export function getTestimonialDriftDistance(previousTick: number | undefined, now: number, speed = TESTIMONIAL_SCROLL_SPEED): number {
   if (previousTick === undefined) return 0;
-  return TESTIMONIAL_SCROLL_SPEED * Math.max(0, Math.min((now - previousTick) / 1000, 1));
+  return speed * Math.max(0, Math.min((now - previousTick) / 1000, 1));
+}
+
+/** Vertical page scrolling is not an attempt to operate a horizontal carousel. */
+export function isHorizontalCarouselWheel(event: Pick<WheelEvent, 'deltaX' | 'deltaY' | 'shiftKey'>): boolean {
+  return event.shiftKey && event.deltaY !== 0 || Math.abs(event.deltaX) > Math.abs(event.deltaY);
 }
 
 function initialiseTestimonialCarousels(): void {
@@ -108,6 +113,11 @@ function initialiseTestimonialCarousels(): void {
     const announcement = section.querySelector<HTMLElement>('[data-carousel-announcement]');
     if (!list || slides.length < 2 || !announcement) return;
 
+    const continuousMotion = section.dataset.carouselAutoplay === 'continuous';
+    const motionToggle = section.querySelector<HTMLButtonElement>('[data-carousel-motion-toggle]');
+    const motionLabel = motionToggle?.querySelector<HTMLElement>('[data-carousel-motion-label]');
+    const pauseIcon = motionToggle?.querySelector<HTMLElement>('[data-carousel-pause-icon]');
+    const playIcon = motionToggle?.querySelector<HTMLElement>('[data-carousel-play-icon]');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const listeners = new AbortController();
     const { signal } = listeners;
@@ -123,6 +133,8 @@ function initialiseTestimonialCarousels(): void {
     let restUntil = 0;
     let offset = list.scrollLeft;
     let direction: -1 | 1 = 1;
+    let pointerStart: { x: number; y: number } | undefined;
+    let horizontalPointer = false;
     let stopped = false;
     let disposed = false;
 
@@ -133,6 +145,7 @@ function initialiseTestimonialCarousels(): void {
       cards,
     });
     const measureCards = () => {
+      list.style.removeProperty('--testimonial-drift-offset');
       const viewportLeft = list.getBoundingClientRect().left + list.clientLeft;
       const scrollLeft = list.scrollLeft;
       cards = slides.map(slide => {
@@ -146,16 +159,20 @@ function initialiseTestimonialCarousels(): void {
       if (animationFrame !== undefined) window.cancelAnimationFrame(animationFrame);
       animationFrame = undefined;
       lastTick = undefined;
+      list.style.removeProperty('--testimonial-drift-offset');
     };
     const drift = (now: number) => {
       animationFrame = undefined;
       if (!canMove()) return;
-      const distance = getTestimonialDriftDistance(lastTick, now);
+      const distance = getTestimonialDriftDistance(lastTick, now, continuousMotion ? 12 : TESTIMONIAL_SCROLL_SPEED);
       lastTick = now;
       const maximum = Math.max(0, list.scrollWidth - list.clientWidth);
       if (now >= restUntil && maximum > SCROLL_TOLERANCE) {
         offset = Math.max(0, Math.min(maximum, offset + direction * distance));
         list.scrollLeft = offset;
+        // Some engines round scrollLeft to physical pixels. Retain the small
+        // fractional remainder visually so a slow row does not step or jitter.
+        if (continuousMotion) list.style.setProperty('--testimonial-drift-offset', `${list.scrollLeft - offset}px`);
         if (offset >= maximum || offset <= 0 && direction === -1) {
           // A brief rest and reversal avoids an abrupt rewind or duplicated links.
           direction = direction === 1 ? -1 : 1;
@@ -171,6 +188,13 @@ function initialiseTestimonialCarousels(): void {
     const syncMotion = () => {
       const moving = canMove();
       section.dataset.carouselMoving = String(moving);
+      section.dataset.carouselPaused = String(stopped);
+      if (motionToggle) {
+        motionToggle.hidden = reducedMotion.matches || list.scrollWidth - list.clientWidth <= SCROLL_TOLERANCE;
+        if (motionLabel) motionLabel.textContent = stopped ? 'Resume movement' : 'Pause movement';
+        pauseIcon?.toggleAttribute('hidden', stopped);
+        playIcon?.toggleAttribute('hidden', !stopped);
+      }
       if (reducedMotion.matches) list.removeAttribute('aria-keyshortcuts');
       else list.setAttribute('aria-keyshortcuts', stopped ? 'Enter' : 'Escape');
       if (moving && animationFrame === undefined) {
@@ -204,7 +228,7 @@ function initialiseTestimonialCarousels(): void {
       block('manual', true);
       if (manualTimer !== undefined) window.clearTimeout(manualTimer);
       // Give touch and scrollbar users time to read before the quiet drift resumes.
-      manualTimer = window.setTimeout(() => { manualTimer = undefined; block('manual', false); }, 20_000);
+      manualTimer = window.setTimeout(() => { manualTimer = undefined; block('manual', false); }, continuousMotion ? 4000 : 20_000);
     };
     const interruptScroll = () => {
       if (requestedLeft !== undefined) list.scrollTo({ left: list.scrollLeft, behavior: 'instant' });
@@ -233,7 +257,7 @@ function initialiseTestimonialCarousels(): void {
     const syncDocumentVisibility = () => block('document', document.hidden);
     const isCarouselInteraction = (target: EventTarget | null) => target instanceof Node
       && list.contains(target);
-    const syncHoverPause = () => block('hover', window.matchMedia('(hover: hover)').matches
+    const syncHoverPause = () => block('hover', !continuousMotion && window.matchMedia('(hover: hover)').matches
       && list.matches(':hover'));
     // A touch or mouse activation can leave DOM focus behind after closing a
     // story. Only keyboard-visible focus should hold the row indefinitely.
@@ -255,8 +279,45 @@ function initialiseTestimonialCarousels(): void {
     }, { signal });
     list.addEventListener('scroll', scheduleUpdate, { passive: true, signal });
     list.addEventListener('scrollend', () => { requestedLeft = undefined; scheduleUpdate(); }, { signal });
-    list.addEventListener('pointerdown', interact, { passive: true, signal });
-    list.addEventListener('wheel', interact, { passive: true, signal });
+    list.addEventListener('pointerdown', event => {
+      if (!continuousMotion) { interact(); return; }
+      pointerStart = { x: event.clientX, y: event.clientY };
+      horizontalPointer = false;
+      block('pointer', true);
+      interruptScroll();
+    }, { passive: true, signal });
+    const trackPointer = (event: PointerEvent) => {
+      if (!pointerStart) return;
+      const x = Math.abs(event.clientX - pointerStart.x);
+      const y = Math.abs(event.clientY - pointerStart.y);
+      if (x > 8 && x > y) horizontalPointer = true;
+    };
+    const releasePointer = (event: PointerEvent) => {
+      if (!blockers.has('pointer')) return;
+      trackPointer(event);
+      if (horizontalPointer) holdAfterInteraction();
+      pointerStart = undefined;
+      horizontalPointer = false;
+      block('pointer', false);
+    };
+    window.addEventListener('pointermove', trackPointer, { passive: true, signal });
+    window.addEventListener('pointerup', releasePointer, { passive: true, signal });
+    window.addEventListener('pointercancel', releasePointer, { passive: true, signal });
+    list.addEventListener('wheel', event => {
+      if (!continuousMotion || isHorizontalCarouselWheel(event)) interact();
+    }, { passive: true, signal });
+    motionToggle?.addEventListener('click', () => {
+      stopped = !stopped;
+      interruptScroll();
+      if (!stopped) {
+        if (manualTimer !== undefined) window.clearTimeout(manualTimer);
+        manualTimer = undefined;
+        restUntil = 0;
+        block('manual', false);
+      }
+      syncMotion();
+      announcement.textContent = stopped ? 'Automatic testimonial movement paused.' : 'Automatic testimonial movement resumed.';
+    }, { signal });
     section.addEventListener('keydown', event => {
       // Escape belongs to an open dialog, not to the row behind it. Treating
       // that key as a carousel pause leaves auto motion stopped after closing.
@@ -324,6 +385,7 @@ function initialiseTestimonialCarousels(): void {
       if (manualTimer !== undefined) window.clearTimeout(manualTimer);
       delete section.dataset.carouselReady;
       delete section.dataset.carouselMoving;
+      delete section.dataset.carouselPaused;
     }, { once: true, signal });
 
     section.dataset.carouselReady = 'true';

@@ -26,18 +26,16 @@ const participation = [
 ];
 ---
 
-<BaseLayout title="About youngStartup Ventures" description="Since 1999, youngStartup Ventures has connected founders and investors through Venture Summits. Discover our story, meet the team and find your way to take part." image={assets.photos.hero.src} hideBreadcrumbs wideHomepage>
+<BaseLayout title="About youngStartup Ventures" description="youngStartup Ventures hosts events that connect innovative, early-stage companies with active investors. Learn who we are, our story and the people behind the company." image={assets.photos.hero.src} hideBreadcrumbs wideHomepage>
   <div class="about-page">
     <section class="about-hero" aria-labelledby="about-title">
-      <div class="about-container about-hero-opening">
+      <div class="about-container about-hero-grid">
         <div class="about-hero-copy">
-          <h1 id="about-title">Where Innovation<br />Meets <span>Capital.</span></h1>
-          <p>We bring founders, investors and big ideas together. Be part of the conversations shaping what comes next.</p>
-          <div class="about-actions"><a class="button" href={ticketHref}>Get Your Ticket</a><a class="about-text-link" href="#our-story">Discover youngStartup</a></div>
+          <h1 id="about-title">We are <span>youngStartup Ventures.</span></h1>
+          <p class="about-hero-lead">We host events. Our Venture Summits connect innovative, early-stage companies with active investors.</p>
+          <p>We understand how important it is to meet the right people and network with like-minded individuals.</p>
         </div>
-      </div>
-      <div class="about-container about-hero-image-wrap">
-        <figure class="about-hero-photo"><img src={assets.photos.hero.src} alt={assets.photos.hero.alt} width={assets.photos.hero.width} height={assets.photos.hero.height} fetchpriority="high" /></figure>
+        <figure class="about-hero-photo"><img src={assets.photos.hero.src} alt={assets.photos.hero.alt} width={assets.photos.hero.width} height={assets.photos.hero.height} fetchpriority="high" decoding="async" /></figure>
       </div>
     </section>
 
@@ -113,17 +111,15 @@ const participation = [
   .about-page p { font-size: var(--type-body); line-height: 1.65; color: var(--muted); }
   .about-page .button { font-size: var(--type-control); min-height: 54px; padding: 14px 24px; background: var(--brand-red); border-color: var(--brand-red); color: #fff; }
   .about-page .button:hover { background: var(--brand-red-hover); border-color: var(--brand-red-hover); }
-  .about-text-link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--type-control); font-weight: 600; text-underline-offset: 6px; }
-  .about-text-link:hover { text-decoration-color: var(--brand-red-on-dark); text-decoration-thickness: 2px; }
-  .about-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 28px; margin-top: 28px; }
-  .about-hero { --muted: #d2d5d8; --focus: #fff; color: #fff; color-scheme: dark; background: radial-gradient(ellipse at 90% 20%,rgb(var(--brand-red-rgb)/.16),transparent 50%),#0e1010; padding-bottom: 24px; }
-  .about-hero-opening { min-height: 470px; display: flex; align-items: end; padding-block: 72px 48px; }
-  .about-hero-copy { max-width: 850px; }
-  .about-hero h1 { font-size: var(--type-page); line-height: 1.08; margin: 0 0 24px; max-width: 17ch; }
-  .about-hero h1 span { color: var(--brand-red); }
-  .about-hero-copy > p { max-width: 48ch; font-size: var(--type-lead); line-height: 1.5; margin: 0; }
-  .about-hero-photo { margin: 0; }
-  .about-hero-photo img { width: 100%; height: auto; aspect-ratio: 2.5; object-fit: cover; object-position: 52% 50%; border-radius: 10px; }
+  .about-hero { --muted: #cbd0d2; color: #fff; color-scheme: dark; background: #0e1010; padding-block: 64px; }
+  .about-hero-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: stretch; gap: clamp(40px,5vw,80px); }
+  .about-hero-copy { display: flex; flex-direction: column; justify-content: center; min-width: 0; max-width: 640px; padding-block: 24px; }
+  .about-hero h1 { font-size: var(--type-page); line-height: 1.08; margin: 0 0 32px; max-width: 16ch; letter-spacing: -.04em; text-wrap: initial; }
+  .about-hero h1 span { display: block; }
+  .about-hero-copy > p { max-width: 44ch; font-size: var(--type-body); line-height: 1.65; margin: 0; }
+  .about-hero-copy > .about-hero-lead { color: #fff; font-size: var(--type-lead); line-height: 1.55; margin-bottom: 24px; }
+  .about-hero-photo { position: relative; min-width: 0; min-height: 560px; margin: 0; overflow: hidden; background: #232627; }
+  .about-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 50%; border-radius: 0; }
   .about-centered-intro { max-width: 980px; margin: 0 auto 40px; text-align: center; }
   .about-centered-intro h2 { margin-bottom: 28px; }
   .about-centered-intro p { max-width: 64ch; margin: 0 auto; font-size: var(--type-lead); line-height: 1.65; }
@@ -163,8 +159,8 @@ const participation = [
   .about-newsletter-copy h2 span { color: var(--brand-red); }
   .about-newsletter-copy p { max-width: 40ch; margin: 0; }
   @media (max-width: 1100px) { .about-participation-grid { gap: 32px; } .about-purpose-card { padding: 24px; } .about-newsletter-grid { gap: 40px; } }
-  @media (max-width: 900px) { .about-section { padding-block: 56px; } .about-hero-opening { min-height: 420px; padding-top: 56px; } .about-section-heading { align-items: start; flex-direction: column; gap: 18px; } .about-section-heading p { max-width: 55ch; } .about-purpose-card { min-height: 280px; } .about-purpose-card p { font-size: var(--type-control); } .about-participation-band { padding-block: 48px; } .about-participation-copy h2 { font-size: var(--type-title); } .about-newsletter-grid { grid-template-columns: 1fr; gap: 32px; } }
-  @media (max-width: 700px) { .about-container { padding-inline: 20px; } .about-section { padding-block: 48px; } .about-hero { padding-bottom: 20px; } .about-hero-opening { min-height: 0; padding-block: 40px 32px; } .about-hero h1 { margin-bottom: 20px; } .about-hero-copy > p { font-size: var(--type-lead); } .about-actions { gap: 12px 20px; margin-top: 24px; } .about-hero-photo img { aspect-ratio: 1.45; } .about-centered-intro { margin-bottom: 28px; text-align: left; } .about-centered-intro h2 { margin-bottom: 20px; } .about-centered-intro p { font-size: var(--type-body); } .about-impact-heading { margin-block: 40px 28px; gap: 20px; } .about-impact-heading .about-years { font-size: 5rem; } .about-impact-heading h3 { font-size: var(--type-subhead); } .about-purpose-grid { grid-template-columns: 1fr; gap: 10px; } .about-purpose-card { flex-direction: row; justify-content: start; align-items: start; min-height: 0; padding: 24px; gap: 24px; } .about-purpose-icon { flex: 0 0 44px; width: 44px; height: 44px; } .about-purpose-card p { font-size: var(--type-body); } .about-gallery-carousel { padding-inline: 20px; } .about-participation-band { padding-block: 40px; } .about-participation-grid { grid-template-columns: 1fr; gap: 28px; } .about-participation-grid figure,.about-participation-reverse figure { grid-column: 1; grid-row: 1; } .about-participation-copy,.about-participation-reverse .about-participation-copy { grid-column: 1; grid-row: 2; } .about-participation-copy h2 { font-size: var(--type-section); max-width: 19ch; } .about-participation-copy p { margin-bottom: 24px; } }
+  @media (max-width: 900px) { .about-section { padding-block: 56px; } .about-hero { padding-block: 48px; } .about-hero-grid { grid-template-columns: minmax(0,1fr); gap: 32px; } .about-hero-copy { max-width: 720px; padding-block: 0; } .about-hero-photo { min-height: 0; aspect-ratio: 16 / 9; } .about-section-heading { align-items: start; flex-direction: column; gap: 18px; } .about-section-heading p { max-width: 55ch; } .about-purpose-card { min-height: 280px; } .about-purpose-card p { font-size: var(--type-control); } .about-participation-band { padding-block: 48px; } .about-participation-copy h2 { font-size: var(--type-title); } .about-newsletter-grid { grid-template-columns: 1fr; gap: 32px; } }
+  @media (max-width: 700px) { .about-container { padding-inline: 20px; } .about-section { padding-block: 48px; } .about-hero { padding-block: 36px 40px; } .about-hero-grid { gap: 28px; } .about-hero h1 { margin-bottom: 24px; } .about-hero-copy > .about-hero-lead { margin-bottom: 20px; } .about-hero-photo { aspect-ratio: 4 / 3; } .about-centered-intro { margin-bottom: 28px; text-align: left; } .about-centered-intro h2 { margin-bottom: 20px; } .about-centered-intro p { font-size: var(--type-body); } .about-impact-heading { margin-block: 40px 28px; gap: 20px; } .about-impact-heading .about-years { font-size: 5rem; } .about-impact-heading h3 { font-size: var(--type-subhead); } .about-purpose-grid { grid-template-columns: 1fr; gap: 10px; } .about-purpose-card { flex-direction: row; justify-content: start; align-items: start; min-height: 0; padding: 24px; gap: 24px; } .about-purpose-icon { flex: 0 0 44px; width: 44px; height: 44px; } .about-purpose-card p { font-size: var(--type-body); } .about-gallery-carousel { padding-inline: 20px; } .about-participation-band { padding-block: 40px; } .about-participation-grid { grid-template-columns: 1fr; gap: 28px; } .about-participation-grid figure,.about-participation-reverse figure { grid-column: 1; grid-row: 1; } .about-participation-copy,.about-participation-reverse .about-participation-copy { grid-column: 1; grid-row: 2; } .about-participation-copy h2 { font-size: var(--type-section); max-width: 19ch; } .about-participation-copy p { margin-bottom: 24px; } }
   @media (max-width: 380px) { .about-container { padding-inline: 16px; } .about-impact-heading { gap: 14px; } .about-impact-heading .about-years { font-size: 4.5rem; } .about-impact-heading h3 { font-size: var(--type-body); } .about-purpose-card { padding: 20px; gap: 16px; } .about-purpose-icon { flex-basis: 36px; width: 36px; height: 36px; } }
   @media (forced-colors: active) { .about-purpose-card { border-color: CanvasText; } .about-page .button { color: ButtonText; background: ButtonFace; border-color: ButtonText; } }
 </style>
