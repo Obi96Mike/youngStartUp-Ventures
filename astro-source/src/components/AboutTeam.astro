@@ -6,6 +6,7 @@ const people = Array.from({ length: 8 }, (_, index) => ({
   name: 'Joe Benjamin',
   role: 'Founder & CEO',
   image: '/images/about/joe-benjamin.png',
+  linkedin: 'https://www.linkedin.com/in/joe-benjamin',
 }));
 ---
 
@@ -13,12 +14,17 @@ const people = Array.from({ length: 8 }, (_, index) => ({
   <div class="team-container">
     <div class="team-heading">
       <h2 id="about-team-title">Meet Our Team.</h2>
-      <p>The people bringing founders and investors together.</p>
     </div>
     <div class="team-grid">
       {people.map(person => <article class="team-card" data-team-preview={person.id}>
         <div class="team-card-photo"><img src={person.image} alt={person.name} width="220" height="220" loading="lazy" decoding="async" /></div>
-        <div class="team-card-details"><h3>{person.name}</h3><p>{person.role}</p></div>
+        <div class="team-card-details">
+          <h3>{person.name}</h3>
+          <p>{person.role}</p>
+          <a class="team-linkedin" href={person.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} on LinkedIn — opens in a new tab`}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96C2 21.32 2.69 22 3.55 22h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.85H15.8V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.51V9.2h2.83v1.31h.04c.39-.75 1.36-1.55 2.79-1.55 2.99 0 3.58 1.97 3.58 4.53v5.26Z" /></svg>
+          </a>
+        </div>
       </article>)}
     </div>
     <div class="team-footer"><p>Let’s find the right way for you to get involved.</p><a href="/contact-us/">Contact our team</a></div>
@@ -26,28 +32,30 @@ const people = Array.from({ length: 8 }, (_, index) => ({
 </section>
 
 <style>
-  .about-team { --focus: #fff; color-scheme: dark; color: #fff; background: #0e1010; padding-block: 72px; }
+  .about-team { --focus: var(--brand-red); color-scheme: light; color: #111312; background: var(--brand-light-gradient, linear-gradient(135deg, #f3f7ff, #e6efff 65%, #e6f5fc)); padding-block: 72px; }
   .team-container { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--page-gutter,40px); }
   .team-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; margin-bottom: 28px; }
   .team-heading h2 { margin: 0; font-size: var(--type-section); line-height: 1.14; }
-  .team-heading p { max-width: 34ch; margin: 0; color: #c5c9cc; font-size: var(--type-body); line-height: 1.6; }
   .team-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
-  .team-card { position: relative; isolation: isolate; min-width: 0; overflow: hidden; padding: 16px; border: 1px solid #2d3031; border-radius: 10px; background: #191c1d; }
-  .team-card::before { position: absolute; z-index: -1; content: ''; inset: 35% 0 0; background: radial-gradient(ellipse at 12% 100%,rgb(var(--brand-red-rgb)/.28),rgb(var(--brand-red-rgb)/.09) 45%,transparent 78%); opacity: 0; transition: opacity 200ms ease; pointer-events: none; }
+  .team-card { --focus: #fff; position: relative; isolation: isolate; min-width: 0; overflow: hidden; padding: 16px; border: 1px solid #2a2b30; border-radius: 8px; color-scheme: dark; color: #fff; background: #101113; }
+  .team-card::before { position: absolute; z-index: -1; content: ''; inset: 38% 0 0; background: linear-gradient(0deg, rgb(var(--brand-red-rgb) / .25), rgb(var(--brand-red-rgb) / .06) 50%, transparent 100%); opacity: .72; transition: opacity 200ms ease; pointer-events: none; }
   .team-card-photo { display: grid; place-items: center; aspect-ratio: 1; }
-  .team-card-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; filter: grayscale(1); }
-  .team-card-details { position: relative; padding: 16px 4px 6px; }
-  .team-card h3 { margin: 0 0 6px; color: #fff; font-size: var(--type-subhead); line-height: 1.25; }
+  .team-card-photo img { display: block; width: 100%; max-width: 240px; height: auto; aspect-ratio: 1; object-fit: contain; }
+  .team-card-details { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 4px 12px; padding: 16px 4px 6px; }
+  .team-card h3 { grid-column: 1 / -1; margin: 0; color: #fff; font-size: var(--type-subhead); line-height: 1.25; text-wrap: initial; }
   .team-card p { margin: 0; color: #c5c9cc; font-size: var(--type-label); line-height: 1.5; }
+  .team-linkedin { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff40; border-radius: 4px; color: #fff; background: #1011134d; text-decoration: none; }
+  .team-linkedin:hover { color: #fff; background: var(--brand-red); border-color: var(--brand-red); }
+  .team-linkedin:focus-visible { outline-offset: 3px; }
   .team-card:focus-within::before { opacity: 1; }
-  .team-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-top: 28px; padding-top: 24px; border-top: 1px solid #363a3b; }
-  .team-footer p { margin: 0; color: #c5c9cc; font-size: var(--type-body); line-height: 1.6; }
-  .team-footer a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-size: var(--type-control); font-weight: 600; text-underline-offset: 6px; }
-  .team-footer a:hover { text-decoration-color: var(--brand-red-on-dark); }
+  .team-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-top: 28px; padding-top: 24px; border-top: 1px solid #afbcd0; }
+  .team-footer p { margin: 0; color: #4d5456; font-size: var(--type-body); line-height: 1.6; }
+  .team-footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand-red); font-size: var(--type-control); font-weight: 600; text-underline-offset: 6px; }
+  .team-footer a:hover { color: var(--brand-red-hover); }
   @media (hover:hover) { .team-card:hover::before { opacity: 1; } }
   @media (max-width: 900px) { .team-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .team-container { max-width: 760px; } }
   @media (max-width: 700px) { .about-team { padding-block: 48px; } .team-container { padding-inline: 20px; } .team-heading { margin-bottom: 24px; gap: 16px; } .team-grid { gap: 10px; } .team-card { padding: 12px; } .team-card-photo { aspect-ratio: 1; } .team-card-details { padding: 12px 0 2px; } .team-card h3 { font-size: var(--type-control); } }
-  @media (max-width: 360px) { .team-container { padding-inline: 16px; } .team-card { padding: 10px; } }
+  @media (max-width: 360px) { .team-container { padding-inline: 16px; } .team-card { padding: 10px; } .team-card-details { column-gap: 4px; } }
   @media (prefers-reduced-motion:reduce) { .team-card::before { transition: none; } }
-  @media (forced-colors:active) { .team-card { border-color: CanvasText; } .team-card::before { display: none; } .team-card-photo img { filter: none; } }
+  @media (forced-colors:active) { .about-team, .team-card { background: Canvas; color: CanvasText; } .team-card, .team-footer { border-color: CanvasText; } .team-card::before { display: none; } .team-card h3, .team-card p, .team-footer p { color: CanvasText; } .team-linkedin { color: LinkText; border-color: LinkText; background: Canvas; } }
 </style>

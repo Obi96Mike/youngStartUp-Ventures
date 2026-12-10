@@ -13,6 +13,7 @@ Follow TechBBQ's About sequence from the opening statement through the photograp
 - Newsletter headline and CTA: https://youngstartup.com/ — “Join over 300K investors and innovators”; “Subscribe Now”.
 - Joe Benjamin's Founder & CEO role: https://www.youngstartup.com/events/newengland2018/ (official historical event source), with current CEO attribution at https://www.youngstartup.com/events/nyvs23/agenda/0.
 - Official Joe portrait: https://youngstartup.io/storage/uploads/speaker_headshots/headshot_Joe_Benjamin_2023_02_12_11_13_15.png
+- Joe Benjamin's LinkedIn profile: https://www.linkedin.com/in/joe-benjamin — verified through the official youngStartup Ventures company page and the public profile search result.
 - Film: https://www.youtube.com/watch?v=RnGcaDW2o7w — Venture Summit West 2026, Youngstartup Ventures Inc, approximately 3 minutes 33 seconds.
 - Film poster: https://i.ytimg.com/vi/RnGcaDW2o7w/sddefault.jpg (640×480 source with letterboxing; larger official variants returned 404).
 - Existing event photographs reuse the source/provenance already tracked in `src/data/verified-assets.json`.
@@ -28,7 +29,8 @@ Follow TechBBQ's About sequence from the opening statement through the photograp
 ## Decisions
 
 - Eight identical Joe Benjamin cards are intentional temporary layout placeholders explicitly requested by the user: four columns and two rows on desktop; two columns on phones. They do not represent eight different staff members.
-- Each team portrait, name and role is inside one charcoal card. The cards fill their grid tracks, with 12px desktop gaps and 10px phone gaps. Hover adds a contained red gradient in the lower card, using the same #D70026 brand red as Get Tickets. Names remain at least 18px on phones and can wrap at narrow widths.
+- The team section has the site's light blue background. Each color portrait, name and role is inside one black card, with a subtle red gradient rising from the bottom. Hover and keyboard focus increase its opacity slightly, using the same #D70026 brand red as Get Tickets. The redundant introductory sentence is removed.
+- Team cards fill their grid tracks, with 12px desktop gaps and 10px phone gaps. Names remain at least 18px on phones and can wrap at narrow widths. A 44px LinkedIn icon link sits to the right of each role and opens the verified profile in a new tab with `noopener noreferrer` and an accessible label. The narrowest phone layout reduces only the gap beside the icon, preserving readable type and the touch target.
 - Attend / Pitch / Sponsor now use alternating dark / white / dark full-width bands with an authentic event photograph beside the copy; photographs appear before the copy on phones.
 - The gallery uses verified frames from YSV's official montage. Exact photographed event editions are unverified, so the captions and alt text do not assign them a year.
 - Body text uses existing shared 18px mobile / 20px desktop tokens. Major headings use the same site type scale. The large `25+` follows the existing homepage treatment.
@@ -36,7 +38,14 @@ Follow TechBBQ's About sequence from the opening statement through the photograp
 - Newsletter fields use the site's existing validation-only preview endpoint. The form explicitly says entries are checked but not saved or subscribed. No subscription delivery or storage integration is implied.
 - Ticket, pitch and sponsorship destinations are derived from the current featured summit so the page remains consistent with site navigation.
 
-## Current refinement validation — 2026-12-10
+## Team color and profile-link refinement — 2026-12-10
+
+- Astro check: 150 files; zero errors, warnings or hints. Production Astro build and static export completed.
+- Browser layout checks at 320, 390, 768, 1024, 1440 and 1920px showed no horizontal document overflow. Team cards retain four desktop columns and two phone/tablet columns.
+- After the narrow-phone spacing adjustment, role text fits at 320px and 390px while every LinkedIn target remains 44 × 44px. All eight portraits loaded in the phone review.
+- Desktop review confirmed the light blue section, black cards and restrained red gradient. The removed introductory sentence is absent. Every profile link uses the verified destination, opens a new tab and carries `noopener noreferrer`.
+
+## Earlier refinement validation — 2026-12-10
 
 - Astro check: 138 files; zero errors, warnings or hints.
 - Browser review of the desktop opening, photo gallery, purpose cards, team and checkout testimonials.
