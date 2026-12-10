@@ -6,7 +6,7 @@ Updated 2026-12-10.
 
 `/summits/` now contains the upcoming summit, the complete past-event grid and the existing update form. Its upcoming section uses a white background; the archive uses the homepage charcoal, white typography and Get Tickets red for interactions.
 
-The past grid follows the original [YSV summit directory](https://youngstartup.com/summits): portrait city photographs with compact city and date text at the bottom. It uses five columns from 1200 px, three below 1200 px, two below 801 px, and one below 521 px. Year/location filters leave every edition present in the document and progressively enhance without hiding content when JavaScript is unavailable.
+The previous-edition grid follows the original [YSV summit directory](https://youngstartup.com/summits): portrait city photographs with city and date text at the bottom. It uses five columns from 1200 px, three below 1200 px, two below 801 px, and one below 521 px. The latest cleanup places the cards directly after the heading, with no filters, count, reset control or secondary navigation. City names use the standard 28px card-title step on every screen; dates use the shared 18px control token. Long labels wrap naturally without truncation.
 
 ## Content provenance
 
@@ -19,12 +19,12 @@ The past grid follows the original [YSV summit directory](https://youngstartup.c
 
 ## Routing
 
-The separate past page is removed from content routes, breadcrumbs and sitemap. The old `/summits/past/` URL returns a permanent redirect to `/summits/`. The redirect deliberately has no fragment, allowing browsers to retain an incoming `#summit-ID` bookmark. Fragmentless old links land on the unified directory. New menu, footer and discovery links use `/summits/#past-summits`, while edition links use `/summits/#summit-ID`.
+The separate past page is removed from content routes, breadcrumbs and sitemap. The old `/summits/past/` URL returns a permanent redirect to `/summits/`. The redirect deliberately has no fragment, allowing browsers to retain an incoming `#summit-ID` bookmark. Fragmentless old links land on the unified directory. Menu and footer expose only All Venture Summits; the homepage links to View all summits at `/summits/`. Separate Past summits links/buttons and that wording in authored interface copy have been removed. The archive heading is Previous editions. Edition links continue to use `/summits/#summit-ID`.
 
-The older `#past` and `#earlier-editions` anchors remain available on the unified page. Filters automatically clear when a fragment targets an edition hidden by the current filter.
+The older `#past-summits`, `#past` and `#earlier-editions` anchors remain available on the unified page for existing bookmarks. Every edition is always present and visible, so no filtering script is necessary.
 
 ## Verification
 
 `tests/summit-archive.test.ts` verifies inventory completeness/order, unique IDs, correct local versus official destinations, image-file presence, the corrected West 2017 date, expiry behavior and sitemap removal. The existing preview validation also checks the old archive URL's 301 redirect. Integrated build and browser layout/filter checks are performed by the main task.
 
-Browser review confirmed five 232px-wide portrait cards per row at the 1348px content viewport, all 70 records, and no horizontal document overflow at desktop, 768px, 390px or 320px wrappers. Selecting 2025 + Boston produces one card; 2006 produces three; 2006 + Miami shows the empty state; Clear filters restores all 70. At narrow phone widths, the filter selects stack and the reset/result count share a row.
+Browser review after the cleanup confirmed five 232px-wide portrait cards per row at the 1348px content viewport, all 70 records, and no horizontal document overflow at desktop, 768px, 390px or 320px wrappers. City names compute to 28px and dates to 18px at every checked width; no card heading or date overflows. The filter controls and archive heading link are absent, and the desktop dropdown exposes only All Venture Summits in its footer.

@@ -9,7 +9,7 @@ import { getFeaturedSummit } from '../../data/site';
 const featuredSummit = getFeaturedSummit();
 const summitHref = featuredSummit ? `/events/${featuredSummit.id}/` : '/summits/';
 const agendaHref = featuredSummit ? `/events/${featuredSummit.id}/agenda/` : '/summits/';
-const speakersHref = featuredSummit ? `/events/${featuredSummit.id}/speakers/` : '/summits/#past-summits';
+const speakersHref = featuredSummit ? `/events/${featuredSummit.id}/speakers/` : '/summits/';
 ---
 
 <BaseLayout title="Investor Participation | youngStartup Ventures" description="Explore investor participation at youngStartup Venture Summits, including startup presentations, programme information and participation enquiries.">
@@ -66,7 +66,7 @@ const speakersHref = featuredSummit ? `/events/${featuredSummit.id}/speakers/` :
     <div class="container prose">
       <h2 id="investor-founder-route">Are you a founder exploring the investors?</h2>
       <p>Use the investor and speaker directory to assess the summit’s relevance to your company. Current participants and historical profiles have different event contexts.</p>
-      <p><a class="text-link" href={speakersHref}>{featuredSummit ? 'Explore investors and speakers' : 'Explore past summit editions'}</a> · <a class="text-link" href="/startups/">Explore startup participation</a></p>
+      <p><a class="text-link" href={speakersHref}>{featuredSummit ? 'Explore investors and speakers' : 'Explore Venture Summits'}</a> · <a class="text-link" href="/startups/">Explore startup participation</a></p>
     </div>
   </section>
 </BaseLayout>

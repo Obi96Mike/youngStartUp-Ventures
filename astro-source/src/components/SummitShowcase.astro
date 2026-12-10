@@ -48,8 +48,8 @@ function registeredCard(summit: Summit, kind: SummitCard['kind']): SummitCard {
     city: cityLabel(summit.navigationLocation ?? summit.city), kind,
     href: links.overview,
     actionHref: kind === 'upcoming' ? links.tickets : links.overview,
-    action: kind === 'upcoming' ? 'Buy tickets' : 'View past summit',
-    actionLabel: kind === 'upcoming' ? `Buy tickets for ${summit.name}` : `View past summit: ${summit.name}`,
+    action: kind === 'upcoming' ? 'Buy tickets' : 'View edition',
+    actionLabel: kind === 'upcoming' ? `Buy tickets for ${summit.name}` : `View edition: ${summit.name}`,
     photo, position: photo.position,
   };
 }
@@ -77,7 +77,7 @@ const cards = [...upcoming.map(summit => registeredCard(summit, 'upcoming')), ..
       <div>
         <h2 id="next-summit-heading">Explore our Venture Summits.</h2>
       </div>
-      <a class="showcase-all-link" href="/summits/#past-summits">View past summits <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="showcase-all-link" href="/summits/">View all summits <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
 
     {!upcoming.length && <div class="showcase-updates">
@@ -87,7 +87,7 @@ const cards = [...upcoming.map(summit => registeredCard(summit, 'upcoming')), ..
 
     <p id="summit-scroll-instructions" class="sr-only">On large screens, scroll horizontally to see additional summits. With a keyboard, use the Left and Right Arrow keys when this area is focused.</p>
     <div class="summit-scroller" role="region" aria-labelledby="next-summit-heading" aria-describedby="summit-scroll-instructions" tabindex="0">
-    <ul class="summit-grid" role="list" aria-label="Upcoming and recent past Venture Summits" data-summit-grid>
+    <ul class="summit-grid" role="list" aria-label="Venture Summits" data-summit-grid>
       {cards.map(card => <li>
         <article
           class:list={['summit-card', { 'summit-card-current': card.id === currentSummitId }]}
@@ -106,7 +106,7 @@ const cards = [...upcoming.map(summit => registeredCard(summit, 'upcoming')), ..
             </a></h3>
             <div class="summit-card-date">
               {card.startDate ? <time datetime={card.startDate}>{card.dateLabel}</time> : <span>{card.dateLabel}</span>}
-              <span class="summit-state">{card.id === currentSummitId ? 'Next summit' : card.kind === 'upcoming' ? 'Upcoming summit' : 'Past summit'}</span>
+              <span class="summit-state">{card.id === currentSummitId ? 'Next summit' : card.kind === 'upcoming' ? 'Upcoming summit' : 'Previous edition'}</span>
             </div>
             <a class:list={['summit-card-action', { 'summit-ticket-action': card.id === currentSummitId }]}
               href={card.actionHref} aria-label={card.actionLabel}>

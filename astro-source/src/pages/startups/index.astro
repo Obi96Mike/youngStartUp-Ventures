@@ -8,7 +8,7 @@ import { getFeaturedSummit, getTicketAction, getApplicationAction } from '../../
 
 const featuredSummit = getFeaturedSummit();
 const { href: ticketHref, label: ticketLabel } = getTicketAction();
-const speakersHref = featuredSummit ? `/events/${featuredSummit.id}/speakers/` : '/summits/#past-summits';
+const speakersHref = featuredSummit ? `/events/${featuredSummit.id}/speakers/` : '/summits/';
 const applicationAction = getApplicationAction();
 
 const benefits = [
@@ -71,7 +71,7 @@ const benefits = [
       <div class="prose">
         <h3>Find relevant investor perspectives</h3>
         <p>Explore investor and speaker profiles to understand the firms, interests and experience represented. Read each profile’s event context: a past participant is not automatically confirmed for a future summit.</p>
-        <a class="text-link" href={speakersHref}>{featuredSummit ? 'Explore investors and speakers' : 'Explore past summit editions'}</a>
+        <a class="text-link" href={speakersHref}>{featuredSummit ? 'Explore investors and speakers' : 'Explore Venture Summits'}</a>
         <h3>Plan your participation</h3>
         <p>Prepare a concise company introduction, compare pass inclusions and check the instructions for any meeting service included with your registration.</p>
         <a class="text-link" href="/resources/">Prepare for your Venture Summit</a>

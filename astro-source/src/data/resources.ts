@@ -104,7 +104,7 @@ export const resources: ResourceGuide[] = [
         title: 'Find relevant people and perspectives',
         paragraphs: [
           'Review the programme and available participant profiles. Identify people whose stated interests or experience relate to your company. Note why each conversation could be useful and prepare a thoughtful question.',
-          'Read historical labels carefully. An investor shown from a past summit is not automatically confirmed for the next edition. A profile also does not establish that a meeting is available. Where your pass includes a meeting service, follow its instructions and wait for a request to be accepted before treating it as scheduled.',
+          'Read historical labels carefully. An investor shown from a previous edition is not automatically confirmed for the next edition. A profile also does not establish that a meeting is available. Where your pass includes a meeting service, follow its instructions and wait for a request to be accepted before treating it as scheduled.',
         ],
       },
       {

@@ -20,7 +20,7 @@ const currentEvent = getFeaturedSummit();
     </div>
     <p id="past-keynote-scroll-instructions" class="sr-only">Scroll horizontally to see all seven speakers. With a keyboard, use the Left and Right Arrow keys when this area is focused.</p>
     <div class="past-keynote-scroller" role="region" aria-labelledby="past-keynote-heading" aria-describedby="past-keynote-scroll-instructions" tabindex="0">
-    <ul class="past-keynote-grid" role="list" aria-label="Past Venture Summit keynote speakers">
+    <ul class="past-keynote-grid" role="list" aria-label="Keynote speakers from previous Venture Summit editions">
       {pastKeynoteSpeakers.map(person => <li>
         <article class="past-keynote-card" aria-labelledby={`keynote-${person.id}`} data-keynote-id={person.id}>
           <div class="past-keynote-portrait">
