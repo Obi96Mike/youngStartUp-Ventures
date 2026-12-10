@@ -33,7 +33,7 @@ async function post(input) {
 
 try {
   assert.equal(typeof worker.fetch,'function');
-  assert.equal(publicRoutes.length,42);
+  assert.equal(publicRoutes.length,43);
   assert.equal(manifest.publicRoutes,publicRoutes.length);
   assert.equal(Object.keys(assets).length,manifest.assetEntries);
   for (const path of publicRoutes) {

@@ -28,7 +28,8 @@ const comparisonRows = offerSnapshot ? getOfferComparison(offerSnapshot) : [];
 const agendaDays = content && event ? getAgendaDays(content, event) : [];
 const section = Astro.params.section ?? '';
 const knownSections = ['speakers', 'agenda', 'registration', 'venue', 'faq', 'partners', 'startups', 'apply'];
-const validSection = knownSections.includes(section);
+const westExperience = event?.id === 'vsw27' && section === 'what-to-expect';
+const validSection = knownSections.includes(section) || westExperience;
 const validPage = Boolean(event && validSection);
 const upcoming = event ? isUpcoming(event) : false;
 const isWest = event?.id === 'vsw27';
@@ -41,6 +42,7 @@ const name = event?.name ?? 'Venture Summit';
 const eventBase = event ? `/events/${event.id}/` : '/summits/';
 const localTimezone = content?.timezoneLabel ?? event?.timezone ?? '';
 const pageTitles: Record<string, string> = {
+  'what-to-expect': 'What to Expect at Venture Summit West',
   speakers: isWest ? 'Featured Investors' : 'Historical Investor and Speaker Profiles',
   agenda: upcoming ? `${event?.shortName} Programme` : `Revisit the ${event?.year} Programme`,
   registration: upcoming ? `Choose Your ${event?.shortName} Pass` : `${name} Registration Is Closed`,
@@ -51,6 +53,7 @@ const pageTitles: Record<string, string> = {
   apply: upcoming ? `Apply to Present at ${event?.shortName}` : `${name} Applications Are Closed`,
 };
 const intros: Record<string, string> = {
+  'what-to-expect': 'From the first pitch to the conversation after a panel, here is how to make the most of two days with the venture community.',
   speakers: isWest ? 'Meet investors featured at recent Venture Summits.' : 'Explore a selection of investor profiles published for New York Venture Summit 2026, with their original event and role context.',
   agenda: agendaDays.length > 0 ? `Explore the ${event?.year} programme by day, session, room and participation access. All times follow the event’s local timezone.` : upcoming ? 'Startup presentations, investor perspectives and relevant conversations. Explore the programme and keep the event details close as you plan your visit.' : 'Explore the presentation, discussion and networking formats associated with this past edition.',
   registration: upcoming ? 'Compare startup passes, review what each includes and choose the option that fits your plans.' : 'This event has ended. Find help with an existing registration or explore a future Venture Summit.',
@@ -87,7 +90,7 @@ const pastFaqs = [
 ];
 ---
 
-<BaseLayout title={validPage ? `${section === 'speakers' ? 'Investors & Speakers' : section === 'faq' ? 'FAQs' : section.charAt(0).toUpperCase() + section.slice(1)} | ${name} | youngStartup Ventures` : 'Event Page Not Found | youngStartup Ventures'} description={modernRegistration ? 'Choose your Venture Summit West 2027 pass. Compare startup, investor and general attendance, meeting access and team packages for May 18–19 in Silicon Valley.' : validPage ? unavailableState ? `${name} is ${unavailableState}. Find help with an existing booking or explore other summits.` : intros[section] : 'This event page could not be found. Explore the current Venture Summits.'} noindex={!validPage} hideBreadcrumbs={modernRegistration} wideHomepage={modernRegistration}>
+<BaseLayout title={validPage ? `${westExperience ? 'What to Expect' : section === 'speakers' ? 'Investors & Speakers' : section === 'faq' ? 'FAQs' : section.charAt(0).toUpperCase() + section.slice(1)} | ${name} | youngStartup Ventures` : 'Event Page Not Found | youngStartup Ventures'} description={modernRegistration ? 'Choose your Venture Summit West 2027 pass. Compare startup, investor and general attendance, meeting access and team packages for May 18–19 in Silicon Valley.' : validPage ? unavailableState ? `${name} is ${unavailableState}. Find help with an existing booking or explore other summits.` : intros[section] : 'This event page could not be found. Explore the current Venture Summits.'} noindex={!validPage} hideBreadcrumbs={modernRegistration} wideHomepage={modernRegistration}>
   {event && validSection ? (
     <>
       {!modernRegistration && <><PageHero title={unavailableState ? `${name} Is ${unavailableState === 'postponed' ? 'Postponed' : 'Cancelled'}` : pageTitles[section]} intro={unavailableState ? 'Find support for an existing booking or application, or explore other Venture Summits.' : intros[section]}>
@@ -120,6 +123,13 @@ const pastFaqs = [
         </>
       )}
 
+      {!unavailableState && westExperience && <section class="section west-experience"><div class="container">
+        <div class="split experience-first"><div><h2>From the Stage to the Networking Floor</h2><p>Start with a Top Innovator presentation in a sector you follow. Listen for the problem the founder is solving, who uses the product, and what the company wants to do next.</p><p>At the investor panels, hear how venture funds, corporate investors, and angels approach those same markets. Workshops offer another way to explore a topic in more depth.</p><a class="text-link" href={eventBase + 'agenda/'}>Explore the programme</a></div>
+          <img src="/images/conference-gallery/panel-discussion.webp" alt="Investors in discussion on a Venture Summit panel" loading="lazy" /></div>
+        <div class="grid-2 experience-details"><div><h2>Make Time for Meetings</h2><p>Use networking breaks to follow up with a presenter or introduce yourself to another attendee. With Gold or Platinum access, you can also build a profile in the matchmaking app, review suggested matches, and request meetings. Both participants must accept.</p><a class="text-link" href={eventBase + 'registration/'}>Compare meeting access</a></div>
+          <div><h2>Find Your Sector</h2><p>Follow startups across {event.sectors.slice(0,-1).join(', ')}, and {event.sectors.at(-1)}. Founders interested in presenting can explore the Top Innovator selection process before applying.</p><a class="text-link" href={eventBase + 'startups/'}>Explore startup participation</a></div></div>
+      </div></section>}
+
       {!unavailableState && section === 'agenda' && content && <EventProgramme event={event} content={content} />}
 
       {!unavailableState && section === 'registration' && !modernRegistration && (
@@ -144,6 +154,7 @@ const pastFaqs = [
       {!unavailableState && section === 'venue' && (
         <>
           <section class="section" aria-labelledby="event-location"><div class="container split"><div class="venue-card"><h2 id="event-location">{event.venue}</h2><address class="venue-address">{event.address ?? event.city}</address><p>{event.dates}<br />{localTimezone}</p><a class="button button-secondary" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.address ? `${event.venue}, ${event.address}` : `${event.venue}, ${event.city}`)}`}>Open Venue Directions</a></div><div class="prose"><h2>{upcoming ? 'Plan Your Journey' : 'Historical Venue Information'}</h2><p>{upcoming ? 'Use the venue address when planning your journey. Check current route conditions and allow time to find the entrance and registration area.' : `${event.venue} is the venue recorded for ${event.name}. For a future summit, use the venue information published for that event.`}</p><p>{upcoming ? 'Review any arrival and check-in instructions supplied with your registration. Confirm parking, transit or other practical requirements before your visit.' : 'If you need assistance with something connected to this past event, include the edition name in your message to the team.'}</p><a class="text-link" href="/contact-us/#enquiry">Ask about arrival or venue access</a></div></div></section>
+          {isWest && upcoming && <section class="section section-border" id="hotel-blocks"><div class="container split"><h2>Hotel Room Blocks</h2><div class="prose"><p>Staying near the Computer History Museum? Discounted summit rates are subject to availability. Ask the youngStartup team which hotels have rooms for May 18–19 and how to reserve at the attendee rate.</p><a class="text-link" href="/contact-us/#enquiry">Ask about the summit hotel block</a></div></div></section>}
           {content && <EventVenueGuidance event={event} content={content} />}
           <section class="section"><div class="container grid-2"><div class="prose"><h2>Accessibility and Participation Support</h2><p>Tell the team which summit you are asking about and the practical support that would help you take part. You do not need to provide a diagnosis or medical history.</p><a class="text-link" href="/contact-us/#enquiry">Ask about accessibility support</a></div><div class="prose"><h2>Coordinate Your Event Plan</h2><p>{upcoming ? 'Review your pass, programme and any accepted meeting arrangements before organizing your day. Keep your booking information accessible and agree a plan with any colleagues attending.' : 'For a future event, review its dates, venue and programme together before making arrangements.'}</p><a class="text-link" href={upcoming ? `${eventBase}agenda/` : '/summits/'}>{upcoming ? 'Explore the programme' : 'Explore future events'}</a></div></div></section>
         </>
@@ -187,6 +198,13 @@ const pastFaqs = [
 </BaseLayout>
 
 <style>
+  .west-experience { background: #f7fafc; color: #19232c; }
+  .west-experience p { color: #42515d; }
+  .west-experience .text-link { color: #a60928; }
+  .experience-first { align-items: center; }
+  .experience-first img { width: 100%; border-radius: 14px; }
+  .experience-details { padding-top: clamp(40px,6vw,82px); }
+
   .featured-investors-section { padding-top: 48px; background: radial-gradient(ellipse at 50% 100%, #d700260a, transparent 72%), #f5f7fa; }
   .featured-investors-section > .container { max-width: 1440px; }
   .historical-directory .person-card img { width: min(100%, 220px); height: auto; aspect-ratio: 1; object-fit: contain; background: transparent; filter: none; }

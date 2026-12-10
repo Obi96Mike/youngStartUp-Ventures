@@ -5,7 +5,7 @@ interface Props { event: Summit; }
 const { event } = Astro.props;
 const links = summitNavigation(event);
 const applicationPage = Astro.url.pathname === `/events/${event.id}/apply/`;
-const currentLabel = applicationPage ? 'Apply to Present' : links.find(item => Astro.url.pathname === item.href)?.label ?? 'Overview';
+const currentLabel = applicationPage ? 'Apply to Present' : Astro.url.pathname === '/events/vsw27/what-to-expect/' ? 'What to Expect' : links.find(item => Astro.url.pathname === item.href)?.label ?? 'Overview';
 ---
 <nav class="event-nav" aria-label={`${event.name} navigation`}>
   <div class="container">

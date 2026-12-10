@@ -1,27 +1,23 @@
 ---
 import AboutSummitVideo from './AboutSummitVideo.astro';
-import SummitCountdown from './SummitCountdown.astro';
-import SummitHighlights from './SummitHighlights.astro';
-import PersonCards from './PersonCards.astro';
-import Testimonials from './Testimonials.astro';
-import FAQ from './FAQ.astro';
+import EventNav from './EventNav.astro';
 import LeadForm from './LeadForm.astro';
+import Testimonials from './Testimonials.astro';
 import type { Summit } from '../data/site';
 import { summitLinks } from '../data/navigation';
-import { getLandingContent } from '../data/landing-content';
-import { historicalInvestorProfiles } from '../data/investor-profiles';
 
 interface Props { event: Summit; }
 const { event } = Astro.props;
-const content = getLandingContent(event.id);
 const links = summitLinks(event);
-const sections = [
-  { label: 'The Experience', href: '#programme' },
-  { label: 'Who Should Attend', href: '#audiences' },
-  { label: 'Matchmaking', href: '#meetings' },
-  { label: 'Startup Showcase', href: '#startup-presentations' },
-  { label: 'Tickets', href: '#participation' },
-  { label: 'Venue & Travel', href: '#venue' },
+const cards = [
+  { id: 'experience', title: 'What to Expect', text: 'See founders pitch, hear investors weigh in, and find the conversations worth continuing after the session.', href: links.overview + 'what-to-expect/', action: 'Discover the experience', photo: '/images/conference-gallery/nyvs26-0055-720.webp' },
+  { id: 'agenda', title: 'The Programme', text: 'Build your two days around startup showcases, investor panels, workshops, and time to meet between sessions.', href: links.agenda, action: 'Explore the programme', photo: '/images/conference-gallery/nyvs26-0537-720.webp' },
+  { id: 'community-investors', title: 'Investors & Speakers', text: 'Hear how venture capitalists, corporate investors, and angels evaluate emerging companies. Explore the investor community or put yourself forward to speak.', href: '/investors/', action: 'Explore the investors page', photo: '/images/conference-gallery/nyvs26-0483-720.webp' },
+  { id: 'startup-presentations', title: 'For Startups', text: 'Bring your company to the Top Innovator showcase. Explore the seven sectors and see how to apply for a place on stage.', href: links.startups, action: 'Discover the startup showcase', photo: '/images/conference-gallery/nyvs26-0339-720.webp' },
+  { id: 'participation', title: 'Tickets & Pricing', text: 'Coming alone or with your team? Compare passes, networking access, and what each ticket includes.', href: links.tickets, action: 'Compare summit passes', photo: '/images/conference-gallery/nyvs26-0001-720.webp' },
+  { id: 'partners', title: 'Partners', text: 'Put your team in the room with founders and investors. Explore how to share your expertise at Venture Summit West.', href: links.partners, action: 'Explore partnerships', photo: '/images/conference-gallery/nyvs26-0167-720.webp' },
+  { id: 'venue', title: 'Venue & Travel', text: 'Join us at the Computer History Museum in Mountain View. Find directions and arrival information for your visit to Silicon Valley.', href: links.venue, action: 'Plan your visit', photo: '/images/summit-locations/san-francisco-bay.png' },
+  { id: 'questions', title: 'FAQs', text: 'Can you attend without pitching? How do meeting requests work? Get practical answers before you choose a pass.', href: links.faq, action: 'Read the summit FAQs', photo: '/images/conference-gallery/nyvs26-0357-720.webp' },
 ];
 const audiences = [
   { title: 'Startup Founders', text: 'Raising a round? Hear what investors look for, compare notes with other founders, and apply to put your company on stage as a Top Innovator.', href: links.startups, action: 'Explore startup participation' },
@@ -30,376 +26,107 @@ const audiences = [
   { title: 'Sponsors and Partners', text: 'Meet the founders and investors your organization serves. Explore ways to introduce your expertise and support the community at the West summit.', href: links.partners, action: 'Explore West partnerships' },
 ];
 ---
-
-<div class="current-summit-landing">
-  <section class="west-hero" aria-labelledby="west-title">
-    <div class="west-hero-copy">
-      <p class="west-date">{event.dates}</p>
-      <h1 id="west-title">{event.name}</h1>
-      <p class="west-location">{event.venue} · {event.city}</p>
-      <p class="west-intro">Spend two days in Silicon Valley with the founders building new companies and the investors backing them. Discover startups on stage, hear investors debate the market, and meet face to face between sessions.</p>
-      <div class="west-actions"><a class="button" href={links.tickets}>Get Tickets</a><a class="text-link" href="#programme">Explore the Summit</a></div>
+<div class="west-overview">
+  <section class="hero shell" aria-labelledby="west-title">
+    <div>
+      <p class="date">{event.dates}</p>
+      <h1 id="west-title">{event.shortName} <span>{event.year}</span></h1>
+      <p class="place">{event.venue} · {event.city}</p>
+      <p class="intro">Spend two days in Silicon Valley with the founders building new companies and the investors backing them. Discover startups on stage, hear investors debate the market, and meet face to face between sessions.</p>
+      <div class="actions"><a class="button" href={links.tickets}>Get Tickets</a><a class="text-link" href="#explore-summit">Explore the Summit</a></div>
     </div>
-    <img class="west-hero-image" src="/images/venture-summit-west-networking.webp" alt="Attendees meeting on the floor at a previous Venture Summit West" width="2048" height="1365" fetchpriority="high" />
+    <img class="hero-photo" src="/images/venture-summit-west-networking.webp" alt="Attendees meeting at a previous Venture Summit West" width="2048" height="1365" fetchpriority="high" />
   </section>
-  <SummitHighlights items={content.highlights} eventName={event.name} />
-
-  <nav class="landing-section-nav" aria-label="Explore this summit">
-    <div class="landing-container"><ul>{sections.map(section => <li><a href={section.href}>{section.label}</a></li>)}</ul></div>
-  </nav>
-
-  <section class="landing-section programme-section" id="programme" aria-labelledby="programme-heading">
-    <div class="landing-container">
-      <div class="experience-layout">
-        <div><h2 id="programme-heading">Inside Venture Summit West</h2>
-          <p class="landing-intro">A founder has a few minutes on stage to make the case for a company. An investor panel brings another perspective. Then the room opens up for the conversations those sessions start.</p>
-          <a class="text-link" href={links.agenda}>Explore the 2027 programme</a>
-        </div>
-        <figure class="recap"><AboutSummitVideo videoId="RnGcaDW2o7w" title="Venture Summit West 2026 highlights" poster="/images/about/venture-summit-west-2026-thumbnail.jpg" /><figcaption>Highlights from Venture Summit West 2026</figcaption></figure>
-      </div>
-      <div class="programme-formats">
-        {content.programme.formats.map(format => <article><h3>{format.title}</h3><p>{format.text}</p></article>)}
-      </div>
+  <EventNav event={event} />
+  <section class="directory band" id="explore-summit" aria-labelledby="explore-title">
+    <div class="shell"><h2 id="explore-title">Explore Venture Summit West</h2>
+      <div class="card-grid">{cards.map(card => <a class="summit-card" id={card.id} href={card.href} aria-labelledby={card.id + '-title'}>
+        <img src={card.photo} alt="" loading="lazy" decoding="async" />
+        <div class="card-copy"><h3 id={card.id + '-title'}>{card.title}</h3><p>{card.text}</p><span>{card.action} <b aria-hidden="true">→</b></span></div>
+      </a>)}</div>
     </div>
   </section>
-
-  <section class="landing-section audience-section" id="audiences" aria-labelledby="audience-heading">
-    <div class="landing-container">
-      <h2 id="audience-heading">Who Should Attend?</h2>
+  <section class="band recap" id="programme" aria-labelledby="programme-heading">
+    <div class="shell split-layout">
+      <div><h2 id="programme-heading">Inside Venture Summit West</h2>
+        <p class="intro">A founder makes the case for a company on stage. An investor panel brings another perspective. Then the room opens up for the conversations those sessions start.</p>
+        <a class="text-link" href={cards[0].href}>See what to expect in 2027</a>
+      </div>
+      <figure><AboutSummitVideo videoId="RnGcaDW2o7w" title="Venture Summit West 2026 highlights" poster="/images/about/venture-summit-west-2026-thumbnail.jpg" /><figcaption>Highlights from Venture Summit West 2026</figcaption></figure>
+    </div>
+  </section>
+  <section class="band" id="audiences" aria-labelledby="audience-heading">
+    <div class="shell"><h2 id="audience-heading">Who Should Attend?</h2>
       <div class="audience-grid">{audiences.map(audience => <article>
         <h3>{audience.title}</h3><p>{audience.text}</p><a class="text-link" href={audience.href}>{audience.action}</a>
       </article>)}</div>
     </div>
   </section>
-
-  <section class="landing-section meetings-section" id="meetings" aria-labelledby="meetings-heading">
-    <div class="landing-container">
-      <div class="landing-section-head">
-        <h2 id="meetings-heading">One-on-One Meetings</h2>
-        <p>{content.meetings.intro}</p>
-      </div>
-      <div class="meetings-layout">
-        <figure class="landing-photo meetings-photo">
-          <img src="/images/matchmaking-D3nMfirn.webp" alt="Two Venture Summit participants having a focused conversation beside a window" width="1716" height="1144" loading="lazy" decoding="async" />
-
-        </figure>
-        <div class="meetings-process">
-          <ol role="list">
-            {content.meetings.steps.map(step => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}
-          </ol>
-          <p class="landing-note">{content.meetings.access}</p>
-          <a class="text-link" href={links.tickets}>Compare matchmaking access</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="landing-section startup-section" id="startup-presentations" aria-labelledby="startup-presentations-heading">
-    <div class="landing-container startup-layout">
-      <div class="startup-copy">
-        <h2 id="startup-presentations-heading">The Top Innovator Showcase</h2>
-        <p class="landing-intro">{content.startups.intro}</p>
-        <p>{content.startups.selection}</p>
-        <div class="landing-actions">
-          <a class="button" href={links.apply}>Apply to present</a>
-          <a class="text-link" href={links.startups}>Explore startup participation</a>
-        </div>
-      </div>
-      <div class="startup-sectors">
-        <h3>Seven Sectors on Stage</h3>
-        <ul>{event.sectors.map(sector => <li>{sector}</li>)}</ul>
-        <p><a class="text-link" href={links.startups + '#sectors'}>Explore sectors and specialisms</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="landing-section investors-section" id="community-investors" aria-labelledby="community-investors-heading">
-    <div class="landing-container">
-      <div class="landing-section-head">
-        <h2 id="community-investors-heading">Meet the Venture Summit Community</h2>
-        <div><p>Get to know investors listed for New York Venture Summit 2026, part of the wider youngStartup Ventures community.</p><a class="text-link" href={links.people}>Explore West 2027 investor information</a></div>
-      </div>
-      <PersonCards people={historicalInvestorProfiles} limit={4} columns={4} id="landing-investor-profiles" />
-      <p class="proof-note">Names, firms and roles reflect the New York 2026 listings. These historical profiles do not confirm participation in {event.name}.</p>
-      <div class="investor-participation-link"><p>Interested in taking part as an investor?</p><a class="text-link" href="/investors/">Explore investor participation</a></div>
-    </div>
-  </section>
-
-  <div class="landing-testimonials">
-    <Testimonials placement="home" limit={3} id="testimonials" title="Connections That Stay With You." intro="Founders and investors share their experiences across the youngStartup Ventures community." />
-  </div>
-
-  <section class="landing-section participation-section" id="participation" aria-labelledby="participation-heading">
-    <div class="landing-container">
-      <div class="landing-section-head"><h2 id="participation-heading">Startup Passes and Presenter Applications</h2><p>Join the summit programme with a startup pass, or apply for the opportunity to present your company.</p></div>
-      <div class="participation-layout">
-        <article class="attend-path" aria-labelledby="attend-heading">
-          <h3 id="attend-heading">Attend the Summit</h3>
-          <p>Find the access that fits your plans for {event.shortName}. Compare the programme, networking and meeting benefits before choosing your pass.</p>
-          <dl class="landing-pass-list">
-            {content.passes.map(pass => <div><dt>{pass.name}</dt><dd>{pass.description}</dd></div>)}
-          </dl>
-          <a class="button" href={links.tickets}>Explore startup passes</a>
-        </article>
-        <article class="present-path" aria-labelledby="present-heading">
-          <h3 id="present-heading">Take the Stage</h3>
-          <p>Introduce your company through the Top Innovator presentation programme. Start with the application information and prepare your company details for review.</p>
-          <ul class="presentation-points"><li>Explain what you are building and the market you serve.</li><li>Review the selection process and participation requirements.</li><li>Apply for your company to be considered.</li></ul>
-          <p class="landing-note">Presentation opportunities are subject to selection. A pass and a presentation application serve different purposes.</p>
-          <a class="button button-secondary" href={links.apply}>Explore the application</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="landing-section venue-section" id="venue" aria-labelledby="venue-heading">
-    <div class="landing-container venue-layout">
-      <div><h2 id="venue-heading">Meet in Silicon Valley</h2><p class="landing-intro">Join us at the {event.venue} in {event.city}, on {event.dates}.</p><a class="text-link" href={links.venue}>Plan your visit</a></div>
-      <div class="venue-details">
-        <h3>{event.venue}</h3>
-        <address>{event.address ?? event.city}</address>
-        <div class="venue-countdown"><SummitCountdown event={event} /></div>
-        <p class="venue-guidance">Find the venue address, map and travel information together. Check access arrangements with the team before making plans.</p>
-        <div class="landing-actions"><a class="button button-secondary" href={links.venue}>Venue &amp; travel</a><a class="text-link" href={links.calendar}>Add to calendar</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="landing-section landing-faq" id="questions" aria-labelledby="questions-heading">
-    <div class="landing-container faq-layout">
-      <div><h2 id="questions-heading">Frequently Asked Questions</h2><p>A few practical answers to help you plan your participation.</p><div class="faq-links"><a class="text-link" href={links.faq}>All summit FAQs</a><a class="text-link" href="/contact-us/">Contact the team</a></div></div>
-      <FAQ items={content.faqs} />
-    </div>
-  </section>
-
-  <section class="landing-section landing-updates" id="updates" aria-labelledby="landing-closing-heading">
-    <div class="landing-container closing-layout">
-      <div class="closing-copy">
-        <h2 id="landing-closing-heading">Join Us in Silicon Valley</h2>
-        <p class="landing-intro">Make your plans for {event.name}. Choose a pass for the two-day summit or apply to present your startup.</p>
-        <p class="closing-event">{event.dates}<br />{event.venue}<br />{event.city}</p>
-        <div class="landing-actions"><a class="button" href={links.tickets}>Explore startup passes</a><a class="button button-secondary" href={links.apply}>Apply to present</a></div>
-        <p class="closing-updates-copy">Still making plans? Choose the summit announcements or application updates you would like to receive.</p>
-      </div>
-      <LeadForm kind="updates" heading="Keep Up With the Summit" defaultEvent={event.id} defaultIntent="general" />
-    </div>
-  </section>
+  <section class="meeting-band" id="meetings"><div class="shell split-layout">
+    <img src="/images/matchmaking-D3nMfirn.webp" width="1716" height="1144" alt="Two participants in conversation at a Venture Summit" loading="lazy" />
+    <div><h2>One-on-One Meetings</h2><p class="intro">When a pitch or a panel sparks a question, make time for a conversation. Gold and Platinum passes include the app for finding relevant people and requesting a meeting.</p><a class="text-link" href={links.tickets}>Compare matchmaking access</a></div>
+  </div></section>
+  <Testimonials placement="home" limit={3} id="testimonials" title="Connections That Stay With You" intro="Founders and investors share their experiences across the youngStartup Ventures community." />
+  <section class="band" id="updates"><div class="shell split-layout closing">
+    <div><h2>Join Us in Silicon Valley</h2><p class="intro">{event.dates}<br />{event.venue}<br />{event.city}</p><div class="actions"><a class="button" href={links.tickets}>Get Tickets</a><a class="text-link" href={links.apply}>Apply to present</a></div><p class="calendar"><a class="text-link" href={links.calendar}>Add to calendar</a></p></div>
+    <LeadForm kind="updates" heading="Keep Up With the Summit" defaultEvent={event.id} defaultIntent="general" />
+  </div></section>
 </div>
 
 <style>
-  .current-summit-landing { --landing-muted: #c5c9cb; --landing-line: #3c4247; --landing-charcoal: #1c2024; --landing-graphite: #282d33; background: #111312; }
-  .west-hero { max-width: 1600px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; color: #f7f5ef; }
-  .west-hero-copy { padding: clamp(42px, 5.5vw, 88px) clamp(24px, 4vw, 64px); align-self: center; }
-  .west-date { display: flex; align-items: center; gap: 12px; font-weight: 650; }
-  .west-date::before { content: ''; width: 36px; height: 3px; background: var(--brand-red); }
-  .west-hero h1 { max-width: 11ch; margin: 24px 0 18px; font-size: clamp(3rem, 5.8vw, 5.8rem); line-height: 1.02; letter-spacing: -.05em; text-wrap: balance; }
-  .west-location { font-weight: 600; line-height: 1.55; }
-  .west-intro { max-width: 48ch; color: #d0d3d4; line-height: 1.65; }
-  .west-hero-image { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 53% center; }
-  .west-actions { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin-top: 26px; }
-  .west-actions .button { background: var(--brand-red); border-color: var(--brand-red); color: white; }
-  .west-actions .button:hover { background: var(--brand-red-hover); }
-  .experience-layout { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: clamp(32px, 5vw, 80px); }
-  .recap { margin: 0; min-width: 0; }
-  .recap figcaption { margin-top: 10px; color: var(--landing-muted); font-size: var(--type-label); }
-  .current-summit-landing .audience-section { background: #e8f0f3; color: #161b20; }
-  .audience-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px clamp(28px, 6vw, 90px); }
-  .audience-grid article { border-top: 1px solid #9caaaf; padding-top: 25px; }
-  .audience-section .audience-grid p { max-width: 53ch; color: #39464c; margin: 0 0 9px; }
-  .audience-section .audience-grid a { color: #172027; }
-  .venue-countdown { max-width: 340px; margin-block: 24px; }
-  @media (max-width: 760px) {
-    .west-hero, .experience-layout { grid-template-columns: 1fr; }
-    .west-hero h1 { max-width: 16ch; }
-    .west-hero-image { height: clamp(200px, 44vw, 300px); object-position: center 34%; }
-  }
-  @media (max-width: 560px) { .audience-grid { grid-template-columns: 1fr; } }
-  .landing-container { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: clamp(24px, 4vw, 64px); }
-  .landing-section { padding-block: clamp(68px, 7.3vw, 112px); }
-  .landing-section h2 { max-width: 760px; margin: 0 0 26px; font-size: var(--type-section); line-height: 1.15; font-weight: 600; letter-spacing: -.03em; text-wrap: balance; }
-  .landing-section h3 { margin: 0 0 12px; font-size: var(--type-card-title); line-height: 1.22; letter-spacing: -.025em; font-weight: 600; }
-  .landing-section p { font-size: var(--type-body); color: var(--landing-muted); line-height: 1.75; }
-  .landing-section .landing-intro { font-size: var(--type-lead); line-height: 1.7; color: #e3e4e1; }
-  .landing-section .landing-note { font-size: var(--type-label); line-height: 1.65; }
-  .landing-section-head { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(36px, 7vw, 110px); align-items: end; margin-bottom: 48px; }
-  .landing-section-head h2, .landing-section-head p { margin-bottom: 0; }
-  .landing-section-head p { max-width: 530px; }
-  .landing-section-head > div > .text-link { margin-top: 16px; }
-  .landing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 25px; margin-top: 28px; }
-  .landing-section .button { min-height: 52px; padding: 14px 23px; border-radius: 3px; font-size: var(--type-body); }
-  .landing-section .button:not(.button-secondary), .landing-updates :global(.lead-submit) { border-color: var(--brand-red); background: var(--brand-red); color: #fff; }
-  .landing-section .button:not(.button-secondary):hover, .landing-updates :global(.lead-submit:hover) { background: var(--brand-red-hover); border-color: var(--brand-red-hover); }
-  .landing-section .button-secondary { border-color: #858b90; background: transparent; }
-  .landing-section .button-secondary:hover { background: #282d33; border-color: #c5c9cb; }
-  .landing-section .text-link { color: #f3f1ec; min-height: 44px; display: inline-flex; align-items: center; font-size: var(--type-body); }
-  .landing-photo { margin: 0; }
-  .landing-photo img { width: 100%; object-fit: cover; }
-
-  .landing-section-nav { border-bottom: 1px solid var(--landing-line); background: #111312; }
-  .landing-section-nav ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 28px; list-style: none; padding: 0; margin: 0; }
-  .landing-section-nav li { padding: 0; margin: 0; }
-  .landing-section-nav a { display: flex; align-items: center; min-height: 64px; padding-block: 16px; font-size: var(--type-label); font-weight: 500; text-decoration: none; color: #d1d5d6; }
-  .landing-section-nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 7px; }
-
-  .meetings-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(36px, 7vw, 110px); align-items: start; }
-  .meetings-photo img { aspect-ratio: 1.03; object-position: 54% center; }
-  .meetings-process ol { padding: 0; margin: 0 0 24px; list-style: none; }
-  .meetings-process li { margin: 0; padding: 24px 0; border-bottom: 1px solid var(--landing-line); }
-  .meetings-process li:first-child { padding-top: 0; }
-  .meetings-process li h3 { font-size: var(--type-subhead); }
-  .meetings-process li p { margin: 0; }
-  .meetings-process > p { margin: 0 0 12px; }
-
-  .startup-section { background: var(--landing-charcoal); border-block: 1px solid var(--landing-line); }
-  .startup-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(40px, 9vw, 140px); align-items: start; }
-  .startup-copy > p { max-width: 630px; }
-  .startup-sectors { border-top: 1px solid #687078; padding-top: 26px; }
-  .startup-sectors h3 { margin-bottom: 24px; font-size: var(--type-card-title); }
-  .startup-sectors ul { list-style: none; padding: 0; margin: 0; }
-  .startup-sectors li { font-size: var(--type-body); color: #e7e6e2; padding: 13px 0; margin: 0; border-bottom: 1px solid var(--landing-line); }
-  .startup-sectors p { font-size: var(--type-label); margin: 22px 0 0; }
-
-  .investors-section { padding-bottom: 76px; }
-  .investors-section :global(.person-profile-card) { background: #1c2024; border-color: #3c4247; border-radius: 2px; }
-  .investors-section :global(.person-portrait) { background: #282d33; border-color: #3c4247; border-radius: 1px 1px 0 0; }
-  .investors-section :global(.proof-note) { max-width: 960px; margin: 24px 0 0; font-size: var(--type-label); color: var(--landing-muted); }
-  .investor-participation-link { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 24px; border-top: 1px solid var(--landing-line); margin-top: 28px; padding-top: 22px; }
-  .investor-participation-link p { margin: 0; }
-  .landing-testimonials { background: var(--landing-graphite); }
-  .landing-testimonials :global(.testimonials-section) { border-color: #48505a; padding-block: 88px; }
-  .landing-testimonials :global(.container) { max-width: 1440px; padding-inline: clamp(24px, 4vw, 64px); }
-  .landing-testimonials :global(.section-head) { align-items: start; gap: 52px; margin-bottom: 42px; }
-  .landing-testimonials :global(.section-head h2) { max-width: 650px; font-size: var(--type-section); line-height: 1.1; letter-spacing: -.03em; }
-  .landing-testimonials :global(.section-head p) { color: #cbd0d3; font-size: var(--type-body); }
-  .landing-testimonials :global(.testimonials-list > li) { border-color: #5a626b; }
-  .landing-testimonials :global(.testimonial blockquote p), .landing-testimonials :global(.testimonial-summary) { font-size: var(--type-body); line-height: 1.55; }
-  .landing-testimonials :global(.proof-note), .landing-testimonials :global(.testimonial-source), .landing-testimonials :global(.testimonial-attribution span) { color: #c5c9cb; }
-
-  .programme-photo img { aspect-ratio: 3.3; object-position: center 45%; }
-  .programme-formats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 42px; }
-  .programme-formats article { border-top: 1px solid var(--landing-line); padding-top: 24px; }
-  .programme-formats h3 { font-size: var(--type-card-title); }
-  .programme-formats p { margin-bottom: 0; }
-  .programme-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 30px; margin-top: 34px; }
-  .programme-footer p { max-width: 530px; font-size: var(--type-label); margin: 0; }
-
-  .participation-section { background: var(--landing-charcoal); border-block: 1px solid var(--landing-line); }
-  .participation-layout { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #596169; }
-  .participation-layout > article { padding-top: 36px; }
-  .participation-layout > article > h3 { font-size: var(--type-title); }
-  .attend-path { padding-right: clamp(32px, 6vw, 88px); }
-  .present-path { padding-left: clamp(32px, 6vw, 88px); border-left: 1px solid var(--landing-line); }
-  .landing-pass-list { margin: 26px 0 30px; }
-  .landing-pass-list > div { display: grid; grid-template-columns: 90px 1fr; gap: 18px; padding: 16px 0; border-top: 1px solid var(--landing-line); }
-  .landing-pass-list > div:last-child { border-bottom: 1px solid var(--landing-line); }
-  .landing-pass-list dt { font-size: var(--type-body); font-weight: 600; color: #f3f1ec; }
-  .landing-pass-list dd { margin: 0; font-size: var(--type-body); line-height: 1.65; color: var(--landing-muted); }
-  .presentation-points { padding-left: 19px; margin: 28px 0; color: #dce0e1; font-size: var(--type-body); }
-  .presentation-points li { padding-left: 7px; margin: 0 0 14px; }
-  .present-path .landing-note { margin-bottom: 28px; }
-
-  .venue-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 8vw, 120px); }
-  .venue-layout h2 { max-width: 580px; }
-  .venue-details { border-left: 1px solid var(--landing-line); padding-left: clamp(32px, 6vw, 88px); }
-  .venue-details h3 { font-size: var(--type-title); }
-  .venue-details address { font-style: normal; font-size: var(--type-body); line-height: 1.7; color: #d0d5d7; }
-  .venue-details .venue-dates { font-size: var(--type-lead); font-weight: 500; color: #f3f1ec; margin: 24px 0 16px; }
-  .venue-details .venue-guidance { font-size: var(--type-body); }
-
-  .community-section { background: var(--landing-charcoal); border-block: 1px solid var(--landing-line); }
-  .community-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 8vw, 120px); }
-  .community-content article + article { margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--landing-line); }
-  .community-content p { margin-bottom: 10px; }
-
-  .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 7vw, 100px); }
-  .faq-layout > div > p { max-width: 350px; }
-  .faq-links { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 24px; }
-  .landing-faq :global(.faq-list) { border-color: #3c4247; }
-  .landing-faq :global(.faq-list details) { border-color: #3c4247; }
-  .landing-faq :global(.faq-list summary) { font-size: var(--type-body); padding-block: 24px; }
-  .landing-faq :global(.faq-answer p) { font-size: var(--type-body); color: #c5c9cb; }
-
-  .landing-updates { background: var(--landing-graphite); border-top: 1px solid #48505a; }
-  .closing-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 100px); align-items: start; }
-  .closing-copy h2 { max-width: 600px; font-size: var(--type-section); }
-  .closing-copy .closing-event { font-size: var(--type-body); line-height: 1.85; color: #e0e3e4; margin-top: 30px; }
-  .closing-copy .closing-updates-copy { margin: 34px 0 0; max-width: 450px; font-size: var(--type-body); }
-  .landing-updates :global(.lead-panel) { background: #1c2024; border-color: #4b535b; margin: 0; }
-  .landing-updates :global(.lead-panel h2) { font-size: var(--type-title); line-height: 1.2; }
-  .landing-updates :global(.lead-submit > span[aria-hidden]) { display: none; }
-  .landing-updates :global(.lead-panel input), .landing-updates :global(.lead-panel select) { background: #111312; }
-
-  @media (max-width: 1050px) {
-    .landing-section-head, .meetings-layout, .startup-layout, .venue-layout, .community-layout, .faq-layout, .closing-layout { gap: 40px; }
-    .meetings-photo img { aspect-ratio: .8; }
-    .programme-formats { gap: 25px; }
-    .landing-section-nav ul { justify-content: flex-start; gap: 0 25px; }
-    .attend-path { padding-right: 35px; }
-    .present-path, .venue-details { padding-left: 35px; }
-    .landing-section .landing-actions { gap: 13px; }
-    .landing-section .button { padding-inline: 18px; }
-    .investors-section :global(.person-cards-list.person-cards-four) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 800px) {
-    .landing-section { padding-block: 68px; }
-    .landing-section h2 { font-size: var(--type-section); }
-    .landing-section-head, .meetings-layout, .startup-layout, .venue-layout, .community-layout, .faq-layout, .closing-layout { grid-template-columns: 1fr; gap: 30px; }
-    .landing-section-head { margin-bottom: 34px; }
-    .landing-section-head p { max-width: 680px; }
-    .landing-section-nav a { min-height: 52px; padding-block: 12px; }
-    .landing-section-nav ul { column-gap: 22px; }
-    .meetings-photo img { aspect-ratio: 1.55; }
-    .meetings-process li:first-child { padding-top: 0; }
-    .startup-sectors { margin-top: 10px; }
-    .startup-sectors ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
-    .startup-sectors li { padding-block: 16px; }
-    .landing-testimonials :global(.testimonials-section) { padding-block: 68px; }
-    .landing-testimonials :global(.section-head) { gap: 22px; }
-    .landing-testimonials :global(.testimonial blockquote p), .landing-testimonials :global(.testimonial-summary) { font-size: var(--type-body); }
-    .programme-photo img { aspect-ratio: 2.2; }
-    .programme-formats { grid-template-columns: 1fr; gap: 24px; margin-top: 30px; }
-    .programme-formats article { display: grid; grid-template-columns: .85fr 1.15fr; gap: 25px; padding-top: 24px; }
-    .programme-formats p { margin: 0; }
-    .participation-layout { grid-template-columns: 1fr; }
-    .attend-path { padding-right: 0; }
-    .present-path { padding-left: 0; border-left: 0; border-top: 1px solid #596169; margin-top: 38px; }
-    .landing-pass-list > div { grid-template-columns: 110px 1fr; }
-    .venue-details { padding: 28px 0 0; border-left: 0; border-top: 1px solid #596169; }
-    .community-content article + article { margin-top: 30px; padding-top: 28px; }
-    .faq-layout { gap: 24px; }
-    .faq-links { flex-direction: row; flex-wrap: wrap; gap: 4px 22px; margin-top: 10px; }
-    .closing-copy h2 { font-size: var(--type-section); }
-    .closing-copy .closing-updates-copy { max-width: 580px; }
-    .closing-layout { gap: 38px; }
-  }
-  @media (max-width: 520px) {
-    .landing-container { padding-inline: 20px; }
-    .landing-section { padding-block: 56px; }
-    .landing-section h2 { font-size: var(--type-section); letter-spacing: -.03em; }
-    .landing-section h3 { font-size: var(--type-card-title); }
-    .landing-section p, .landing-section .landing-intro { font-size: var(--type-body); }
-    .landing-section-nav ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; padding-block: 7px; }
-    .landing-section-nav a { min-height: 44px; font-size: var(--type-label); padding-block: 9px; }
-    .landing-section .landing-actions { flex-direction: column; align-items: stretch; gap: 12px; }
-    .landing-section .landing-actions .text-link { align-self: flex-start; }
-    .meetings-photo img { aspect-ratio: 1.2; }
-    .startup-sectors ul { grid-template-columns: 1fr; }
-    .startup-sectors li { font-size: var(--type-body); padding-block: 13px; }
-    .landing-testimonials :global(.container) { padding-inline: 20px; }
-    .landing-testimonials :global(.testimonials-section) { padding-block: 56px; }
-    .landing-testimonials :global(.section-head h2) { font-size: var(--type-section); }
-    .investor-participation-link { gap: 2px; }
-    .investors-section :global(.person-cards-list.person-cards-four) { grid-template-columns: 1fr; }
-    .programme-photo img { aspect-ratio: 1.55; }
-    .programme-formats article { grid-template-columns: 1fr; gap: 0; }
-    .programme-formats h3 { margin-bottom: 12px; }
-    .programme-footer { align-items: flex-start; gap: 18px; }
-    .programme-footer .button { width: 100%; }
-    .participation-layout > article > h3 { font-size: var(--type-title); }
-    .landing-pass-list > div { grid-template-columns: 86px 1fr; gap: 15px; }
-    .attend-path > .button, .present-path > .button { width: 100%; }
-    .landing-faq :global(.faq-list summary) { font-size: var(--type-body); }
-    .closing-copy h2 { font-size: var(--type-section); }
-    .closing-copy .closing-updates-copy { margin-top: 26px; }
-  }
+  .west-overview { --bg: #fff; --surface: #f1f5fa; --text: #19232c; --muted: #465461; --soft: #354552; --line: #cfdae1; --focus: #ba0026; --accent: #b60023; color: var(--text); color-scheme: light; background: #fffcf7; }
+  .shell { width: min(100%, 1440px); margin-inline: auto; padding-inline: clamp(20px, 5vw, 76px); }
+  .band { padding-block: clamp(46px, 6vw, 88px); }
+  h2 { margin: 0 0 clamp(24px,3vw,42px); }
+  h3 { font-size: clamp(1.3rem, 2.2vw, 1.85rem); }
+  p { color: var(--muted); }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(26px, 4vw, 64px); align-items: center; padding-block: clamp(32px, 4vw, 64px); }
+  .hero-photo { width: 100%; height: clamp(360px, 35vw, 520px); object-fit: cover; object-position: 52% center; border-radius: 22px 76px 22px 22px; }
+  .date { display: flex; gap: 12px; align-items: center; color: #a90928; font-weight: 650; margin-bottom: 18px; }
+  .date::before { content: ''; background: var(--brand-red); width: 32px; height: 3px; }
+  .hero h1 { max-width: 11ch; font-size: clamp(3.2rem, 6vw, 6.2rem); letter-spacing: -.059em; line-height: .99; margin-bottom: .25em; }
+  .hero h1 span { color: var(--brand-red); }
+  .place { font-weight: 650; color: var(--text); margin-bottom: 14px; }
+  .intro { max-width: 55ch; font-size: clamp(1.05rem, 1.4vw, 1.23rem); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 22px; }
+  .west-overview .text-link { color: #9f0825; font-weight: 600; }
+  .directory { background: #eef4f9; }
+  .card-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(16px, 2vw, 28px); }
+  .summit-card { grid-column: span 2; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: #fff; border: 1px solid #d4dfe4; color: var(--text); text-decoration: none; box-shadow: 0 5px 16px rgb(29 55 74 / 5%); }
+  .summit-card:nth-child(-n+2) { grid-column: span 3; }
+  .summit-card img { width: 100%; height: auto; aspect-ratio: 2.35; object-fit: cover; object-position: 50% 40%; }
+  .card-copy { padding: clamp(18px, 2vw, 30px); display: flex; flex: 1; flex-direction: column; }
+  .card-copy p { line-height: 1.6; margin: 0 0 22px; }
+  .card-copy span { margin-top: auto; display: flex; gap: 14px; justify-content: space-between; align-items: center; font-weight: 650; color: #a60928; }
+  .card-copy b { font-size: 1.3em; }
+  .summit-card:hover, .summit-card:focus-visible { border-color: #be304b; box-shadow: 0 6px 22px rgb(29 55 74 / 12%); }
+  .summit-card:hover h3, .summit-card:focus-visible h3 { color: #a60928; }
+  .split-layout { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(28px, 6vw, 90px); }
+  .split-layout > * { min-width: 0; }
+  .split-layout h2 { margin-bottom: 20px; }
+  .recap { background: #fff; }
+  .audience-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px 6vw; }
+  .audience-grid article { border-top: 2px solid #e7c5bd; padding-top: 22px; }
+  .audience-grid p { max-width: 57ch; }
+  .meeting-band { background: #e7f1f6; padding-block: clamp(40px, 5vw, 76px); }
+  .meeting-band img { width: 100%; aspect-ratio: 1.8; object-fit: cover; border-radius: 14px; }
+  .closing { align-items: start; }
+  .calendar { margin-top: 18px; }
+  .closing :global(.lead-panel) { background: white; color: var(--text); border-color: #c9d4dc; border-radius: 14px; }
+  .closing :global(.lead-field input), .closing :global(.lead-field select) { background: #fff; color: var(--text); border-color: #8595a1; color-scheme: light; }
+  .closing :global(.lead-panel a), .closing :global(.lead-intro), .closing :global(.lead-required), .closing :global(.lead-privacy), .closing :global(.lead-fallback), .closing :global(.field-optional), .closing :global(.lead-field small) { color: var(--muted); }
+  .closing :global(.lead-mode) { background: #f1f5f8; }
+  .closing :global(.form-status:not(:empty)) { color: #243442; background: #edf4f8; }
+  .closing :global(.form-error-summary) { color: #85162a; background: #fff2f5; }
+  .closing :global(.form-error-summary a) { color: inherit; }
+  .closing :global(.field-error) { color: #a60928; }
+  .closing :global(.lead-check input) { accent-color: var(--brand-red); }
+  .closing :global(.lead-submit) { color: white; background: var(--brand-red); border-color: var(--brand-red); }
+  .closing :global(:focus-visible) { outline-color: #a60928; }
+  .west-overview :global(.event-nav) { background: #fff; border-color: var(--line); color: var(--text); }
+  .west-overview :global(.event-nav a), .west-overview :global(.event-nav summary), .west-overview :global(.event-nav-current) { color: #354552; }
+  .west-overview :global(.event-nav a[aria-current]) { color: #a60928; }
+  @media (max-width: 900px) { .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .summit-card, .summit-card:nth-child(-n+2) { grid-column: auto; } }
+  @media (max-width: 720px) { .hero, .split-layout { grid-template-columns: 1fr; } .hero h1 { max-width: 15ch; } .hero-photo { height: clamp(205px, 48vw, 300px); border-top-right-radius: 48px; } }
+  @media (max-width: 540px) { .card-grid, .audience-grid { grid-template-columns: 1fr; } .summit-card img { aspect-ratio: 2.7; } }
 </style>

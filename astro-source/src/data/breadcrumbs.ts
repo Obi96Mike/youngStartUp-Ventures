@@ -11,7 +11,7 @@ const pageNames: Record<string, string> = {
   '/terms/': 'Terms', '/accessibility/': 'Accessibility', '/signup/': 'Create an Account',
 };
 const eventNames: Record<string, string> = {
-  speakers: 'Investors & Speakers', agenda: 'Programme', registration: 'Startup Passes',
+  'what-to-expect': 'What to Expect', speakers: 'Investors & Speakers', agenda: 'Programme', registration: 'Startup Passes',
   venue: 'Venue & Travel', faq: 'FAQs', partners: 'Partners', startups: 'For Startups', apply: 'Apply to Present',
 };
 
