@@ -7,13 +7,14 @@ const featuredSummit = getFeaturedSummit();
 const eventLinks = featuredSummit ? summitLinks(featuredSummit) : undefined;
 const tickets = getTicketAction();
 const application = getApplicationAction();
+const showInvitation = Astro.url.pathname !== '/events/vsw27/startups/';
 ---
 <footer class="site-footer" id="site-footer">
-  <div class="footer-invitation"><div class="container invitation-inner">
+  {showInvitation && <div class="footer-invitation"><div class="container invitation-inner">
     <div><h2>{featuredSummit?.name ?? 'Upcoming Venture Summits'}</h2>
       {featuredSummit && <p>{featuredSummit.dates} · {featuredSummit.venue}</p>}</div>
     <div class="footer-actions"><a class="button" href={tickets.href}>{featuredSummit ? 'Get Tickets' : tickets.label}</a><a class="button button-secondary" href={application.href}>{application.label}</a></div>
-  </div></div>
+  </div></div>}
   <div class="container footer-layout">
     <div class="brand-panel">
       {featuredSummit?.heroLogo && <span class="footer-event-logo"><img src={featuredSummit.heroLogo.src} width={featuredSummit.heroLogo.width} height={featuredSummit.heroLogo.height} alt={featuredSummit.name} loading="lazy" /></span>}
