@@ -5,33 +5,37 @@ interface Props {
   videoId: string;
   title: string;
   poster: string;
-  loadOnly?: boolean;
   playLabel?: string;
 }
 
-const { videoId, title, poster, loadOnly = false, playLabel } = Astro.props;
+const { videoId, title, poster, playLabel } = Astro.props;
 if (!isYouTubeVideoId(videoId)) throw new Error('AboutSummitVideo requires a valid YouTube video ID.');
 const id = `summit-video-${crypto.randomUUID()}`;
 ---
 
-<div class="about-summit-video" data-about-summit-video data-video-id={videoId} data-video-title={title} data-load-only={loadOnly || undefined}>
+<div class="about-summit-video" data-about-summit-video>
   <div class="summit-video-stage">
-    <div class="summit-video-poster" data-summit-video-poster>
+    <div class="summit-video-poster">
       <img src={poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />
       <noscript><p class="summit-video-notice">Enable JavaScript to play this video here.</p></noscript>
-      <button class="summit-video-trigger" type="button" data-summit-video-play aria-label={`${loadOnly ? 'Load player for' : (playLabel ?? 'Play')} ${title}`} aria-controls={`${id}-player`} hidden>
+      <button class="summit-video-trigger" type="button" data-summit-video-play aria-label={`${playLabel ?? 'Play'} ${title}`} aria-haspopup="dialog" aria-controls={id} hidden>
         <span class="summit-video-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" /></svg></span>
-        <span>{loadOnly ? 'Load video' : (playLabel ?? 'Play video')}</span>
+        <span>{playLabel ?? 'Play video'}</span>
       </button>
     </div>
-    <div class="summit-video-player" id={`${id}-player`} data-summit-video-player hidden></div>
   </div>
-  <div class="summit-video-controls" data-summit-video-controls hidden>
-    <button type="button" class="summit-video-close" data-summit-video-close>Close video</button>
-    <a href={`https://www.youtube.com/watch?v=${videoId}`} target="_self">Open on YouTube</a>
-  </div>
-  <p class="summit-video-status" data-summit-video-status role="status" aria-live="polite" hidden></p>
-  <p class="summit-video-error" data-summit-video-error role="alert" hidden>The video could not load. Use the video button to try again.</p>
+  <dialog class="summit-video-dialog" id={id} aria-label={title}>
+    <div class="summit-video-controls">
+      <button type="button" class="summit-video-close" data-summit-video-close aria-label="Close video">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+      <a href={`https://www.youtube.com/watch?v=${videoId}`}>Open on YouTube</a>
+    </div>
+    <div class="summit-video-player" data-summit-video-player></div>
+    <template>
+      <iframe title={title} src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0&cc_load_policy=1`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </template>
+  </dialog>
 </div>
 
 <script src="../scripts/about-summit-video.ts"></script>
@@ -39,7 +43,7 @@ const id = `summit-video-${crypto.randomUUID()}`;
 <style>
   .about-summit-video { position: relative; width: 100%; min-width: 0; overflow: hidden; color: #fff; background: #111312; border-radius: 8px; }
   .summit-video-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #111312; }
-  .summit-video-poster, .summit-video-player { position: absolute; inset: 0; }
+  .summit-video-poster { position: absolute; inset: 0; }
   .summit-video-poster img { width: 100%; height: 100%; object-fit: cover; }
   .summit-video-poster::after { position: absolute; inset: 0; content: ''; pointer-events: none; background: linear-gradient(0deg, rgb(0 0 0/.32), rgb(0 0 0/.04) 65%); }
   .summit-video-notice { position: absolute; z-index: 1; inset: auto 0 0; margin: 0; padding: 1rem; text-align: center; color: white; background: #17191d; }
@@ -49,13 +53,15 @@ const id = `summit-video-${crypto.randomUUID()}`;
   .summit-video-icon svg { width: 28px; height: 28px; margin-left: -3px; fill: currentColor; }
   .summit-video-trigger:hover .summit-video-icon { background: var(--brand-red-hover); }
   .summit-video-trigger:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+  .summit-video-dialog { position: fixed; inset: 0; margin: auto; padding: 0; width: min(960px, calc(100vw - 24px), calc((100dvh - 88px) * 1.7778)); max-width: none; height: fit-content; border: 1px solid #515558; background: #000; color: #fff; }
+  .summit-video-dialog::backdrop { background: rgb(0 0 0 / 85%); }
+  .summit-video-player { width: 100%; aspect-ratio: 16 / 9; }
   .summit-video-player :global(iframe) { display: block; width: 100%; height: 100%; border: 0; }
-  .summit-video-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; padding: 12px 20px; border-top: 1px solid #3c4247; }
-  .summit-video-close { min-height: 44px; padding: 10px 16px; color: #fff; background: #24282e; border: 1px solid #737a80; border-radius: 3px; font-size: var(--type-control); font-weight: 600; }
-  .summit-video-close:hover { background: var(--brand-red); border-color: var(--brand-red); }
+  .summit-video-controls { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; padding: 4px 8px 4px 16px; }
+  .summit-video-close { display: grid; place-items: center; width: 44px; height: 44px; color: #fff; background: transparent; border: 0; cursor: pointer; }
+  .summit-video-close:hover { background: var(--brand-red); }
   .summit-video-controls a { color: #fff; font-size: var(--type-label); text-underline-offset: .2em; }
-  .summit-video-controls :focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-  .summit-video-status, .summit-video-error { margin: 0; padding: 12px 20px; color: #e3e7eb; font-size: var(--type-label); line-height: 1.5; }
+  .summit-video-controls :focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
   [hidden] { display: none !important; }
   @media (max-width: 600px) { .summit-video-icon { width: 64px; height: 64px; } .summit-video-trigger { gap: 10px; } .summit-video-controls { padding-inline: 16px; } }
   @media (prefers-reduced-motion: reduce) { .summit-video-icon { transition: none; } }
