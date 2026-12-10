@@ -33,7 +33,7 @@ test('uninitialized signup markup cannot serialize preview fields into native su
   const page = readFileSync(new URL('../src/pages/signup/index.astro', import.meta.url), 'utf8');
   const form = page.match(/<form\b[^>]*data-signup-preview[\s\S]*?<\/form>/u)?.[0];
   assert.ok(form);
-  const inputs = [...form.matchAll(/<input\b([^>]+)>/gu)];
+  const inputs = [...form.matchAll(/<(?:input|select)\b([^>]+)>/gu)];
   assert.equal(inputs.length, 7);
   for (const input of inputs) assert.doesNotMatch(input[1], /\bname\s*=/u);
   assert.match(form, /<button\b[^>]*type="submit"[^>]*data-signup-submit[^>]*disabled/u);

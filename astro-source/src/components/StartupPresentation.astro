@@ -12,7 +12,7 @@ import { brand } from '../data/site';
         <h2 id="apply-to-present">Startup Presentation Opportunities</h2>
         <p>{availablePackages.length ? 'No cost to apply. Packages close when all presentation slots for that stage are filled.' : 'All presentation slots are filled.'}</p>
       </div>
-      {availablePackages.length > 0 && <a class="button" href={brand.portal} aria-label="Apply Now for Venture Summit West">Apply Now</a>}
+      {availablePackages.length > 0 && <a class="button" href={brand.signup} aria-label="Apply Now for Venture Summit West">Apply Now</a>}
     </header>
     {availablePackages.length > 0 && <>
       <div class="packages">

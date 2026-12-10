@@ -16,7 +16,7 @@ export function validateSignupPreview(values: SignupPreviewValues): SignupPrevie
   if (!values.lastName.trim()) errors.lastName = 'Enter a last name for the preview.';
   if (!values.email.trim()) errors.email = 'Enter an email address for the preview.';
   else if (!/^[^\s@]+@[^\s@]+$/u.test(values.email.trim())) errors.email = 'Enter an email address in the format name@example.com.';
-  if (!values.companyStage.trim()) errors.companyStage = 'Enter a company stage for the preview.';
+  if (!values.companyStage.trim()) errors.companyStage = 'Select a company stage for the preview.';
   if (!values.password) errors.password = 'Enter a sample password for the preview.';
   else if ([...values.password].length < 8 || !/\p{Lu}/u.test(values.password) || !/\p{Ll}/u.test(values.password) || !/\p{Nd}/u.test(values.password) || !/[^\p{L}\p{N}\s]/u.test(values.password)) {
     errors.password = 'Use at least 8 characters, including uppercase and lowercase letters, a number and a special character.';
@@ -32,7 +32,7 @@ export function initialiseSignupPreview(): void {
     const submit = form.querySelector<HTMLButtonElement>('[data-signup-submit]');
     const summary = form.querySelector<HTMLElement>('[data-signup-error-summary]');
     const status = form.querySelector<HTMLElement>('[data-signup-status]');
-    const fields = Object.fromEntries([...form.querySelectorAll<HTMLInputElement>('[data-signup-field]')].map(field => [field.dataset.signupField!, field])) as Record<keyof SignupPreviewValues | 'referral', HTMLInputElement>;
+    const fields = Object.fromEntries([...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-signup-field]')].map(field => [field.dataset.signupField!, field])) as Record<keyof SignupPreviewValues | 'referral', HTMLInputElement | HTMLSelectElement> & { password: HTMLInputElement; confirmPassword: HTMLInputElement };
     const fieldOrder: (keyof SignupPreviewValues)[] = ['firstName', 'lastName', 'email', 'companyStage', 'password', 'confirmPassword'];
     if (!submit || !summary || !status || fieldOrder.some(key => !fields[key])) return;
 
@@ -104,7 +104,7 @@ export function initialiseSignupPreview(): void {
         return;
       }
 
-      status.textContent = 'Preview checked successfully. Nothing was sent or saved, and no account was created. Both password fields have been cleared. You can review the company preparation guide below or explore the presentation process.';
+      status.textContent = 'Preview complete. No account was created. Your sample passwords have been cleared.';
       status.focus();
     });
 

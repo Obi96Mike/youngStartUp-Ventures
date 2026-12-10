@@ -3,7 +3,7 @@ export const brand = {
   site: 'https://youngstartup.com',
   tagline: 'Where Innovation Meets Capital',
   portal: 'https://account.youngstartup.com/',
-  signup: 'https://account.youngstartup.com/signup',
+  signup: '/signup/',
 };
 
 export const navigation = [

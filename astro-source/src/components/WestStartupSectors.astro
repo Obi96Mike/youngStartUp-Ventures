@@ -10,7 +10,6 @@ const svgUrl = (source: string) => 'data:image/svg+xml;charset=utf-8,' + encodeU
     <h2 id="innovator-call">Call for Top Innovators</h2>
     <p class="intro">A select group of more than 100 Top Innovators from the following sectors will be chosen to showcase their breakthrough investment opportunities to an exclusive audience of Venture Capitalists, Corporate Investors, Private Investors, Investment Bankers, and Strategic Partners.</p>
     <h3>Featured Sectors</h3>
-    <p class="guide">Explore the sectors featured at New York Venture Summit 2026, or <a href="/startups/#featured-sectors">view the Venture Summit West 2027 tracks</a>.</p>
     <div class="tracks-grid">
       {sectors.map(sector => <article class="track" id={sector.icon === 'seed' ? 'seed-stage' : undefined}>
         <img src={svgUrl(icons['../assets/top-innovators/' + sector.icon + '.svg'])} width="64" height="64" loading="lazy" alt="" />
@@ -27,9 +26,7 @@ const svgUrl = (source: string) => 'data:image/svg+xml;charset=utf-8,' + encodeU
 .badge { display:block; width:clamp(142px,13vw,214px); height:auto; margin:0 auto 16px; }
 .tracks-inner h2 { margin:0; color:white; font-size:var(--type-section); }
 .tracks-inner .intro { max-width:76ch; margin:14px auto 28px; line-height:1.5; color:#f2f7fc; }
-.tracks-inner h3 { margin:0; font-size:var(--type-title); color:#7fe1ff; }
-.tracks-inner .guide { margin:6px auto 26px; max-width:75ch; color:#e3effa; }
-.guide a { text-decoration:underline; color:inherit; }
+.tracks-inner h3 { margin:0 0 26px; font-size:var(--type-title); color:#7fe1ff; }
 .tracks-grid { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:clamp(8px,1vw,18px); }
 .track { min-width:0; padding:clamp(20px,1.75vw,32px) clamp(10px,1vw,18px); color:white; background:#111a28; border-radius:clamp(20px,2.2vw,40px); }
 .track img { width:clamp(46px,4.2vw,70px); height:clamp(46px,4.2vw,70px); margin:0 auto; object-fit:contain; }
