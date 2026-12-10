@@ -31,10 +31,11 @@ function initialiseAboutSummitVideos(root: Document) {
       if (player.querySelector('iframe')) return;
       const frame = root.createElement('iframe');
       frame.title = container.dataset.videoTitle?.trim() || 'youngStartup Ventures summit video';
-      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      const loadOnly = container.hasAttribute('data-load-only');
+      frame.allow = (loadOnly ? '' : 'autoplay; ') + 'encrypted-media; picture-in-picture; fullscreen';
       frame.allowFullscreen = true;
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      frame.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0&cc_load_policy=1`;
+      frame.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=${loadOnly ? 0 : 1}&playsinline=1&rel=0&cc_load_policy=1`;
       frame.addEventListener('load', () => {
         if (!player.contains(frame)) return;
         player.removeAttribute('aria-busy');

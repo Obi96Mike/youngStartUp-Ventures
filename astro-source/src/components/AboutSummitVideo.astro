@@ -5,15 +5,16 @@ interface Props {
   videoId: string;
   title: string;
   poster: string;
+  loadOnly?: boolean;
 }
 
-const { videoId, title, poster } = Astro.props;
+const { videoId, title, poster, loadOnly = false } = Astro.props;
 if (!isYouTubeVideoId(videoId)) throw new Error('AboutSummitVideo requires a valid YouTube video ID.');
 const id = `summit-video-${crypto.randomUUID()}`;
 const videoUrl = `https://www.youtube.com/watch?v=${videoId}`;
 ---
 
-<div class="about-summit-video" data-about-summit-video data-video-id={videoId} data-video-title={title}>
+<div class="about-summit-video" data-about-summit-video data-video-id={videoId} data-video-title={title} data-load-only={loadOnly || undefined}>
   <div class="summit-video-stage">
     <div class="summit-video-poster" data-summit-video-poster>
       <img src={poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />
@@ -21,9 +22,9 @@ const videoUrl = `https://www.youtube.com/watch?v=${videoId}`;
         <span class="summit-video-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" /></svg></span>
         <span>Watch video</span>
       </a>
-      <button class="summit-video-trigger" type="button" data-summit-video-play aria-label={`Play ${title}`} aria-controls={`${id}-player`} hidden>
+      <button class="summit-video-trigger" type="button" data-summit-video-play aria-label={`${loadOnly ? 'Load player for' : 'Play'} ${title}`} aria-controls={`${id}-player`} hidden>
         <span class="summit-video-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" /></svg></span>
-        <span>Play video</span>
+        <span>{loadOnly ? 'Load video' : 'Play video'}</span>
       </button>
     </div>
     <div class="summit-video-player" id={`${id}-player`} data-summit-video-player hidden></div>

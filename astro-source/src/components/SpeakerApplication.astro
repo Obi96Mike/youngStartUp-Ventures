@@ -1,6 +1,5 @@
 ---
 import { SPEAKER_CATEGORIES } from '../lib/leads';
-import RecaptchaPreview from './RecaptchaPreview.astro';
 
 interface Props {
   applicationHref: string;
@@ -23,7 +22,7 @@ const fields = [
   <div class="speaker-container">
     <div class="speaker-intro">
       <h2 id={`${id}-heading`}>Apply to <span>Speak</span></h2>
-      <p>Fill out the form below if you’re interested in speaking or hosting a workshop.</p>
+      <p>Fill out the form below if you’re interested in speaking or hosting a workshop at one of our Venture Summits.</p>
       <p class="speaker-founder-note">Startup CEOs and founders should <a href={applicationHref}>apply to present their company</a>.</p>
     </div>
 
@@ -80,8 +79,7 @@ const fields = [
         </div>
         <div class="speaker-bottom">
           <p class="speaker-legal">Please read our <a href="/privacy/">Privacy Policy</a>.</p>
-          <RecaptchaPreview />
-          <button class="button speaker-submit" type="submit" data-submit-label="Submit">Submit</button>
+          <button class="button speaker-submit" type="submit" data-submit-label="Submit Application">Submit Application</button>
           {isLocal && <p class="speaker-preview-note">This preview checks your entries without sending them to YSV.</p>}
           <noscript><p class="speaker-legal">Your receipt will open on a separate page after submission.</p></noscript>
         </div>
