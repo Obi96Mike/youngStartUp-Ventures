@@ -79,7 +79,7 @@ export const registrationTiers: readonly RegistrationTier[] = [
   },
   {
     id: 'platinum',
-    name: 'Platinum Package',
+    name: 'Platinum',
     description: 'Premium access for three attendees, with earlier networking and VIP seating.',
     attendees: 3,
     quantityLabel: '3 attendees included',

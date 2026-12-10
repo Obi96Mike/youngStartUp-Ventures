@@ -1,71 +1,185 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
-import CTA from '../../components/CTA.astro';
-import HistoricalKeynotes from '../../components/HistoricalKeynotes.astro';
 import OrganisationImpactStats from '../../components/OrganisationImpactStats.astro';
+import AboutSummitVideo from '../../components/AboutSummitVideo.astro';
+import AboutNewsletter from '../../components/AboutNewsletter.astro';
+import { getFeaturedSummit, getApplicationAction } from '../../data/site';
+import { summitLinks } from '../../data/navigation';
+import { organisationImpactEvidence } from '../../data/organisation-impact';
+import assets from '../../data/verified-assets.json';
+
+const event = getFeaturedSummit();
+const links = event ? summitLinks(event) : undefined;
+const ticketHref = links?.tickets ?? '/summits/';
+const applicationHref = getApplicationAction().href;
+const sponsorHref = links?.partners ?? '/partners/';
+const experiences = [
+  { title: 'Ideas take the stage.', text: 'Selected startups share what they are building. Investors get a closer look at emerging companies, technologies and opportunities.', image: assets.photos.presenting },
+  { title: 'Experience meets ambition.', text: 'Investor panels and conversations bring practical perspectives on the questions shaping the venture community.', image: assets.photos.panel },
+  { title: 'Connections get personal.', text: 'Networking brings founders, investors and potential partners together for conversations that can continue beyond the summit.', image: assets.photos.networking },
+];
+// The user requested eight repeated Joe Benjamin cards to preview two desktop
+// team rows. These are layout placeholders, not eight different staff members.
+const teamPreview = Array.from({ length: 8 }, (_, index) => ({
+  id: `joe-benjamin-${index + 1}`, name: 'Joe Benjamin', role: 'Founder & CEO',
+  image: '/images/about/joe-benjamin.png',
+}));
 ---
 
-<BaseLayout title="About youngStartup Ventures" description="youngStartup Ventures brings emerging companies and active investors together through Venture Summits, startup presentations and relevant conversations.">
-  <PageHero title="Bringing founders and investors together" intro="Our Venture Summits connect venture-backed, emerging and early-stage companies with the investment community. We create opportunities for founders to share what they are building and develop relationships for their next stage." image="/images/who-we-are.4f4e329cc967608320c1.webp" imageAlt="An audience listening to a presentation at a previous Venture Summit" />
-
-  <section class="section about-impact-summary" aria-labelledby="about-impact-heading">
-    <div class="container">
-      <h2 id="about-impact-heading">Connecting founders and investors since 1999.</h2>
-      <OrganisationImpactStats />
-      <p class="proof-note">youngStartup’s published impact figures. These describe the wider community, not attendance at a single summit.</p>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="about-purpose">
-    <div class="container split">
-      <div class="prose">
-        <h2 id="about-purpose">Where Innovation Meets Capital</h2>
-        <p>We host Venture Summits that drive innovation and investment.</p>
-        <p>For a founder, a relevant conversation can begin with a presentation, a question after a panel or a thoughtful introduction. Our events bring company presentations, investor perspectives and opportunities to connect into one programme.</p>
+<BaseLayout title="About youngStartup Ventures" description="Since 1999, youngStartup Ventures has connected founders and investors through Venture Summits. Discover our story, meet the team and find your way to take part." image={assets.photos.hero.src} hideBreadcrumbs wideHomepage>
+  <div class="about-page">
+    <section class="about-hero" aria-labelledby="about-title">
+      <div class="about-container">
+        <div class="about-hero-copy">
+          <h1 id="about-title">Where innovation<br />meets <span>capital.</span></h1>
+          <div class="about-hero-intro">
+            <p>We bring founders, investors and big ideas together. Meet the people behind youngStartup Ventures—and find your place in the conversation.</p>
+            <div class="about-actions"><a class="button" href={ticketHref}>Get Your Ticket</a><a class="about-text-link" href="#our-story">Our story</a></div>
+          </div>
+        </div>
+        <figure class="about-hero-photo"><img src={assets.photos.hero.src} alt="Founders and investors in conversation at a youngStartup Ventures event" width={assets.photos.hero.width} height={assets.photos.hero.height} fetchpriority="high" /></figure>
       </div>
-      <div class="prose">
-        <h3>A place to introduce your business</h3>
-        <p>Startups can explore attendance and apply for selected presentation opportunities. Each route gives founders a different way to approach the summit and the people taking part.</p>
-        <h3>A community with different perspectives</h3>
-        <p>Venture capitalists, corporate investors, angels and other investment professionals contribute their perspectives. Partners introduce products, services and expertise to startups and investors.</p>
+    </section>
+
+    <section class="about-story about-section" id="our-story" aria-labelledby="about-story-title">
+      <div class="about-container">
+        <div class="about-story-grid">
+          <h2 id="about-story-title"><span class="about-years">{organisationImpactEvidence.historyLabel}</span><span>years connecting<br />founders and investors.</span></h2>
+          <div class="about-story-copy">
+            <p>Since 1999, youngStartup Ventures has brought emerging companies and the investment community together.</p>
+            <p>Our Venture Summits connect founders with venture capitalists, corporate investors and strategic partners through startup presentations, investor insights and networking. We create space to exchange ideas, meet relevant people and build relationships for what comes next.</p>
+            <a class="about-text-link" href="/summits/">Explore our Venture Summits</a>
+          </div>
+        </div>
+        <div class="about-impact"><OrganisationImpactStats /></div>
+        <p class="about-impact-note">Across the youngStartup community.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" aria-labelledby="about-summits">
-    <div class="container">
-      <h2 id="about-summits">How a Venture Summit comes together</h2>
-      <ul class="rule-list">
-        <li><h3>Companies and ideas</h3><p>Selected startups introduce their businesses through the event’s presentation programme. Founders attending the summit can explore ideas, people and perspectives relevant to their plans.</p></li>
-        <li><h3>Investor perspectives</h3><p>Panels and discussions bring investment experience into the programme. Event profiles help attendees understand who is participating and the perspective they bring.</p></li>
-        <li><h3>Opportunities to connect</h3><p>Networking and eligible meeting services help participants arrange conversations. The value of a connection develops through the interests and decisions of the people involved.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <HistoricalKeynotes />
-
-  <section class="section" aria-labelledby="about-community">
-    <div class="container grid-2">
-      <div class="prose">
-        <h2 id="about-community">Get to know the community</h2>
-        <p>Explore accounts from past participants and the history of individual summit editions. Each event has its own people, programme and context.</p>
-        <p><a class="text-link" href="/alumni/">Explore company experiences</a></p>
-        <p><a class="text-link" href="/testimonials/">Read participant testimonials</a></p>
-        <p><a class="text-link" href="/summits/past/">Explore past summit editions</a></p>
+    <section class="about-film about-section" aria-labelledby="about-film-title">
+      <div class="about-container">
+        <div class="about-section-heading"><h2 id="about-film-title">Step inside<br />a Venture Summit.</h2><p>The ideas on stage. The people in the room. A look at Venture Summit West 2026.</p></div>
+        <AboutSummitVideo videoId="RnGcaDW2o7w" title="Venture Summit West 2026 — youngStartup Ventures" poster="/images/about/venture-summit-west-2026-thumbnail.jpg" />
+        <div class="about-film-caption"><span>Venture Summit West 2026</span><span>3 min 33 sec</span></div>
       </div>
-      <div class="prose">
-        <h2>Talk to the team</h2>
-        <p>Whether you are planning to attend, considering a presentation or exploring a partnership, start with the event and participation route that fit your goals.</p>
-        <a class="text-link" href="/contact-us/">Contact youngStartup Ventures</a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <CTA title="Find your next Venture Summit" description="Explore the programme, investor participation and opportunities for your startup." />
+    <section class="about-experience about-section" aria-labelledby="about-experience-title">
+      <div class="about-container">
+        <div class="about-section-heading"><h2 id="about-experience-title">Built around<br />the right conversations.</h2><p>Founders bring the ambition. Investors bring perspective. The summit brings them together.</p></div>
+        <div class="about-experience-grid">
+          {experiences.map(experience => <article class="about-experience-card">
+            <img src={experience.image.src} alt={experience.image.alt} width={experience.image.width} height={experience.image.height} loading="lazy" decoding="async" />
+            <h3>{experience.title}</h3><p>{experience.text}</p>
+          </article>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="about-participation about-section" id="take-part" aria-labelledby="about-participation-title">
+      <div class="about-container">
+        <h2 id="about-participation-title">Choose how you take part.</h2>
+        <div class="about-participation-grid">
+          <article class="about-attend">
+            <div class="about-participation-copy"><h3>Attend.</h3><p>Put yourself in the room with founders, investors and potential partners. Explore new ideas, hear investor perspectives and start your next conversation.</p>{event && <p class="about-attend-event">{event.dates} · {event.navigationLocation ?? event.city}</p>}<a class="button" href={ticketHref}>Get Your Ticket</a></div>
+            <img src={assets.photos.networking.src} alt={assets.photos.networking.alt} width={assets.photos.networking.width} height={assets.photos.networking.height} loading="lazy" decoding="async" />
+          </article>
+          <article class="about-pitch about-participation-copy"><h3>Pitch.</h3><p>Bring your company into focus. Apply to be considered for a Top Innovator presentation and introduce your business to the venture community.</p><a class="button" href={applicationHref}>Apply to Pitch</a></article>
+          <article class="about-sponsor about-participation-copy"><h3>Sponsor.</h3><p>Connect your organisation with the people building and backing new businesses. Explore a partnership that puts your expertise in the conversation.</p><a class="button" href={sponsorHref}>Become a Sponsor</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-team about-section" id="our-team" aria-labelledby="about-team-title">
+      <div class="about-container">
+        <div class="about-section-heading"><h2 id="about-team-title">Meet our team.</h2><p>The people bringing founders, investors and the venture community together.</p></div>
+        <div class="about-team-grid">
+          {teamPreview.map(person => <article class="about-person" data-team-preview={person.id}>
+            <img src={person.image} alt={person.name} width="220" height="220" loading="lazy" decoding="async" />
+            <h3>{person.name}</h3><p>{person.role}</p>
+          </article>)}
+        </div>
+        <div class="about-team-footer"><p>Let’s find the right way for you to get involved.</p><a class="about-text-link" href="/contact-us/">Contact our team</a></div>
+      </div>
+    </section>
+
+    <section class="about-newsletter about-section" id="newsletter" aria-labelledby="about-newsletter-title">
+      <div class="about-container about-newsletter-grid">
+        <div class="about-newsletter-copy"><h2 id="about-newsletter-title">Join over <span>300K</span><br />investors and innovators.</h2><p>Stay up to date with our events, news, deals and more.</p><p class="about-newsletter-detail">Your next introduction starts with staying connected.</p></div>
+        <AboutNewsletter />
+      </div>
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
-  .about-impact-summary h2 { max-width: 780px; margin-bottom: 48px; }
+  .about-page { --text: #111312; --muted: #4d5456; --line: #d3d6d9; --focus: var(--brand-red); --impact-ink: #111312; --impact-muted: #4d5456; --impact-line: #c7cbd0; --impact-accent: var(--brand-red); color-scheme: light; background: #fff; color: var(--text); }
+  .about-container { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, 40px); }
+  .about-section { padding-block: 88px; }
+  .about-page h2 { font-size: var(--type-section); line-height: 1.14; margin: 0; }
+  .about-page h3 { font-size: var(--type-card-title); line-height: 1.22; }
+  .about-page p { font-size: var(--type-body); line-height: 1.65; color: var(--muted); }
+  .about-page .button { font-size: var(--type-control); min-height: 54px; padding: 14px 24px; background: var(--brand-red); border-color: var(--brand-red); color: #fff; }
+  .about-page .button:hover { background: var(--brand-red-hover); border-color: var(--brand-red-hover); }
+  .about-text-link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--type-control); font-weight: 600; text-underline-offset: 6px; }
+  .about-text-link:hover { text-decoration-color: var(--brand-red); text-decoration-thickness: 2px; }
+  .about-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 28px; margin-top: 28px; }
+  .about-hero { padding-block: 64px 0; background: radial-gradient(ellipse at 95% 0%,#fbecef 0%,transparent 52%),#fff; }
+  .about-hero-copy { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: end; padding-bottom: 48px; }
+  .about-hero h1 { font-size: var(--type-page); line-height: 1.08; margin: 0; max-width: 14ch; }
+  .about-hero h1 > span { color: var(--brand-red); }
+  .about-hero-intro > p { max-width: 45ch; font-size: var(--type-lead); line-height: 1.5; margin: 0; }
+  .about-hero-photo { margin: 0; }
+  .about-hero-photo img { width: 100%; height: auto; aspect-ratio: 2.6; object-fit: cover; object-position: center; border-radius: 4px; }
+  .about-story-grid { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 88px; }
+  .about-story h2 { display: grid; gap: 20px; }
+  .about-story h2 > span:last-child { font-size: var(--type-title); line-height: 1.2; }
+  .about-years { color: var(--brand-red); font-size: 8rem; font-weight: 600; line-height: .95; letter-spacing: -.05em; }
+  .about-story-copy p { max-width: 62ch; }
+  .about-story-copy p:first-child { color: var(--text); font-size: var(--type-lead); }
+  .about-impact { margin-top: 64px; }
+  .about-impact-note { margin: 20px 0 0; font-size: var(--type-label) !important; }
+  .about-film { --muted: #c8cdd1; --focus: #fff; color-scheme: dark; color: #fff; background: radial-gradient(ellipse at 100% 0%,#32151d 0%,transparent 48%),#111312; }
+  .about-section-heading { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: end; margin-bottom: 40px; }
+  .about-section-heading > p { max-width: 45ch; margin: 0; }
+  .about-film-caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 18px; font-size: var(--type-label); color: #c8cdd1; }
+  .about-experience-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px; }
+  .about-experience-card { min-width: 0; }
+  .about-experience-card img { width: 100%; aspect-ratio: 1.5; object-fit: cover; border-radius: 4px; }
+  .about-experience-card:nth-child(2) img { object-position: 25% center; }
+  .about-experience-card h3 { margin: 24px 0 14px; }
+  .about-experience-card p { margin: 0; }
+  .about-participation { background: #f3f3f3; border-block: 1px solid #e1e2e3; }
+  .about-participation h2 { margin-bottom: 36px; }
+  .about-participation-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+  .about-participation-grid article { overflow: hidden; border-radius: 6px; }
+  .about-participation-copy { display: flex; flex-direction: column; align-items: start; padding: 48px; min-width: 0; }
+  .about-participation-copy h3 { font-size: var(--type-title); margin: 0 0 20px; }
+  .about-participation-copy p { max-width: 49ch; margin-bottom: 28px; }
+  .about-participation-copy .button { margin-top: auto; }
+  .about-attend { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; background: #151718; color: #fff; --muted: #c8cdd1; --focus: #fff; }
+  .about-attend img { width: 100%; height: 100%; min-height: 380px; object-fit: cover; }
+  .about-attend .about-attend-event { font-size: var(--type-label); color: #fff; }
+  .about-pitch { background: #fff; border: 1px solid #d3d6d9; }
+  .about-sponsor { background: #222528; color: #fff; --muted: #c8cdd1; --focus: #fff; }
+  .about-team { --muted: #c8cdd1; --focus: #fff; color-scheme: dark; background: #111312; color: #fff; }
+  .about-team-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 48px 40px; }
+  .about-person { min-width: 0; max-width: 280px; }
+  .about-person img { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 6px; filter: grayscale(1); }
+  .about-person h3 { font-size: var(--type-subhead); margin: 20px 0 6px; }
+  .about-person p { font-size: var(--type-label); margin: 0; }
+  .about-team-footer { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 16px 32px; border-top: 1px solid #44494c; margin-top: 48px; padding-top: 28px; }
+  .about-team-footer p { margin: 0; }
+  .about-newsletter { background: linear-gradient(135deg,#fff 0%,#fff 50%,#f2f4f8 100%); }
+  .about-newsletter-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 80px; align-items: center; }
+  .about-newsletter-copy h2 { max-width: 20ch; margin-bottom: 24px; }
+  .about-newsletter-copy h2 span { color: var(--brand-red); }
+  .about-newsletter-copy p { max-width: 40ch; }
+  .about-newsletter-copy .about-newsletter-detail { font-size: var(--type-label); }
+  @media (min-width: 1600px) { .about-section { padding-block: 104px; } .about-hero { padding-top: 80px; } .about-years { font-size: 10rem; } .about-team-grid { gap: 56px; } }
+  @media (max-width: 1100px) { .about-hero-copy,.about-story-grid,.about-section-heading { gap: 40px; } .about-newsletter-grid { gap: 48px; } .about-participation-copy { padding: 36px; } .about-team-grid { gap: 40px 24px; } .about-experience-grid { gap: 24px; } }
+  @media (max-width: 900px) { .about-section { padding-block: 64px; } .about-hero-copy { grid-template-columns: 1fr; align-items: start; gap: 28px; } .about-hero-intro p { max-width: 55ch; } .about-story-grid { grid-template-columns: 1fr; } .about-story h2 { grid-template-columns: auto 1fr; align-items: center; gap: 32px; } .about-story-copy p { max-width: none; } .about-impact { margin-top: 40px; } .about-section-heading { grid-template-columns: 1fr; gap: 22px; } .about-section-heading p { max-width: 55ch; } .about-experience-grid { grid-template-columns: 1fr; gap: 40px; } .about-experience-card { display: grid; grid-template-columns: .9fr 1fr; grid-template-rows: auto 1fr; column-gap: 28px; } .about-experience-card img { grid-row: 1/3; height: 100%; min-height: 200px; } .about-experience-card h3 { margin-top: 0; } .about-attend { grid-template-columns: 1.1fr 1fr; } .about-team-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 36px 20px; } .about-person h3 { font-size: var(--type-body); } .about-newsletter-grid { grid-template-columns: 1fr; gap: 32px; } }
+  @media (max-width: 700px) { .about-container { padding-inline: 24px; } .about-section { padding-block: 48px; } .about-hero { padding-top: 36px; } .about-hero-copy { padding-bottom: 32px; gap: 24px; } .about-hero h1 { max-width: 14ch; } .about-hero-intro p { font-size: var(--type-body); } .about-actions { margin-top: 24px; gap: 12px 24px; } .about-hero-photo img { aspect-ratio: 1.45; object-position: 52% center; } .about-story h2 { grid-template-columns: 1fr; gap: 18px; } .about-years { font-size: 6rem; } .about-story h2 > span:last-child { font-size: var(--type-title); } .about-story-grid { gap: 28px; } .about-story-copy p:first-child { font-size: var(--type-lead); } .about-impact { margin-top: 36px; } .about-section-heading { margin-bottom: 28px; } .about-experience-card { display: block; } .about-experience-card img { height: auto; min-height: 0; aspect-ratio: 1.5; } .about-experience-card h3 { margin-top: 22px; } .about-participation-grid { grid-template-columns: 1fr; gap: 20px; } .about-participation-copy { padding: 28px; } .about-attend { grid-template-columns: 1fr; } .about-attend img { height: auto; min-height: 0; aspect-ratio: 1.5; } .about-participation-copy p { margin-bottom: 24px; } .about-participation-copy .button { min-width: 0; } .about-team-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px 20px; } .about-person h3 { margin-top: 16px; } .about-team-footer { margin-top: 36px; padding-top: 24px; } .about-newsletter-copy h2 { max-width: 18ch; } }
+  @media (max-width: 380px) { .about-container { padding-inline: 20px; } .about-person h3 { font-size: var(--type-control); } .about-team-grid { gap: 28px 16px; } .about-participation-copy { padding: 24px; } }
+  @media (forced-colors: active) { .about-person img { filter: none; } .about-page .button { color: ButtonText; background: ButtonFace; border-color: ButtonText; } }
 </style>

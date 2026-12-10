@@ -36,7 +36,7 @@ export const eventContent: Record<string, EventContent> = {
       offers: [
         { id: 'silver', name: 'Silver', price: '$397', unit: 'Per ticket, before additional fees', attendees: 1, quantityLabel: '1 attendee', description: 'A startup ticket for the summit’s core programme.', benefits: ['Workshops, startup pitches and panels', 'Dedicated networking breaks', 'Hotel-rate offers while available'] },
         { id: 'gold', name: 'Gold', price: '$497', unit: 'Per ticket, before additional fees', attendees: 1, quantityLabel: '1 attendee', description: 'Programme access with the published networking and meeting tools.', benefits: ['Silver programme benefits', 'Event app and digital event guide', 'Matchmaking service', 'Opening reception and email support'] },
-        { id: 'platinum', name: 'Platinum Package', price: '$1,297', unit: 'Per package, before additional fees', attendees: 3, quantityLabel: '3 attendees included', description: 'The published team package with earlier networking access.', benefits: ['Gold programme and networking benefits', 'Networking access seven days before Gold holders', 'Main-stage VIP seating', 'Priority email support'] },
+        { id: 'platinum', name: 'Platinum', price: '$1,297', unit: 'Per package, before additional fees', attendees: 3, quantityLabel: '3 attendees included', description: 'The published team package with earlier networking access.', benefits: ['Gold programme and networking benefits', 'Networking access seven days before Gold holders', 'Main-stage VIP seating', 'Priority email support'] },
       ],
       comparison: [
         { label: 'Workshops, startup pitches and panels', values: { silver: 'Included', gold: 'Included', platinum: 'Included' } },
