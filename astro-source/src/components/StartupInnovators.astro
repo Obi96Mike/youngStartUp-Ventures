@@ -20,6 +20,10 @@ const sectors = [
 ---
 
 <section class="innovators-hero" aria-labelledby="innovators-title">
+  <div class="innovators-photo" aria-hidden="true">
+    <img src="/images/who-we-are.4f4e329cc967608320c1.webp" alt="" width="972" height="589" fetchpriority="high" decoding="async" />
+  </div>
+  <div class="innovators-shade" aria-hidden="true"></div>
   <div class="innovators-container innovators-hero-layout">
     <div class="innovators-intro">
       <h1 id="innovators-title">Call for<br /><span>Top Innovators</span></h1>
@@ -38,9 +42,6 @@ const sectors = [
         </div>
       </div>}
     </div>
-    <figure class="innovators-photo">
-      <img src="/images/who-we-are.4f4e329cc967608320c1.webp" alt="A speaker presenting to a seated audience at a youngStartup Venture Summit" width="972" height="589" fetchpriority="high" />
-    </figure>
   </div>
 </section>
 
@@ -64,24 +65,25 @@ const sectors = [
 
 <style>
   .innovators-container { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, 36px); }
-  .innovators-hero { color-scheme: dark; color: #f3f1ec; padding-block: 56px; background: radial-gradient(ellipse at 0 100%, rgb(215 0 38 / .08), transparent 55%), #111214; }
-  .innovators-hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); align-items: center; }
-  .innovators-intro { min-width: 0; }
+  .innovators-hero { position: relative; isolation: isolate; overflow: hidden; display: flex; min-height: 620px; min-height: clamp(620px, calc(100svh - 140px), 760px); color-scheme: dark; color: #f3f1ec; background: #111214; }
+  .innovators-hero-layout { display: flex; flex-direction: column; justify-content: flex-end; padding-block: 64px 56px; }
+  .innovators-intro { min-width: 0; width: 100%; max-width: 640px; }
   .innovators-intro h1 { margin: 0 0 24px; font-size: var(--type-page); font-weight: 600; line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
   .innovators-intro h1 span { color: var(--brand-red); }
-  .innovators-intro > p { max-width: 54ch; margin: 0; color: #c5c9cb; font-size: var(--type-body); line-height: 1.65; }
+  .innovators-intro > p { max-width: 54ch; margin: 0; color: #f3f1ec; font-size: var(--type-body); line-height: 1.65; }
   .innovators-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
-  .innovators-actions .button-secondary { color: #f3f1ec; background: transparent; border-color: #84878c; }
+  .innovators-actions .button-secondary { color: #f3f1ec; background: rgb(17 19 18 / .55); border-color: #d8dcd4; }
   .innovators-actions .button-secondary:hover { border-color: #f3f1ec; background: #24272c; }
-  .innovators-event { margin-top: 24px; }
+  .innovators-event { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgb(243 241 236 / .35); }
   .innovators-event-with-logo { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 24px; }
   .innovators-event-logo { display: block; flex: 0 0 184px; width: 184px; max-width: 100%; height: auto; object-fit: contain; }
   .innovators-event-details { min-width: 0; }
   .innovators-event a { font-size: var(--type-control); font-weight: 600; }
-  .innovators-event p { margin: 8px 0 0; color: #c5c9cb; font-size: var(--type-control); line-height: 1.5; }
+  .innovators-event p { margin: 8px 0 0; color: #f3f1ec; font-size: var(--type-control); line-height: 1.5; }
   .innovators-event p span { display: block; }
-  .innovators-photo { min-width: 0; margin: 0; }
-  .innovators-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; max-height: 480px; object-fit: cover; object-position: 25% 50%; border-radius: 4px; }
+  .innovators-photo, .innovators-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .innovators-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+  .innovators-shade { background: linear-gradient(90deg, rgb(5 9 14 / .97) 0%, rgb(5 9 14 / .88) 33%, rgb(5 9 14 / .42) 66%, rgb(5 9 14 / .18) 100%), linear-gradient(0deg, rgb(5 9 14 / .76), transparent 58%); }
   .innovators-sectors { --text: #111312; --soft: #50555a; --focus: var(--brand-red); color-scheme: light; color: var(--text); padding-block: 48px; border-bottom: 1px solid #cdd5e2; background: linear-gradient(135deg, #fff 0%, #f5f8ff 32%, #e7efff 68%, #e9f7ff 100%); }
   .innovators-sector-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px 48px; margin-bottom: 24px; }
   .innovators-sector-heading h2 { margin: 0 0 12px; font-size: var(--type-section); font-weight: 600; line-height: 1.15; }
@@ -107,11 +109,13 @@ const sectors = [
   .innovators-sector-body li::before { content: ''; position: absolute; top: .65em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--brand-red); }
   .innovators-sectors .text-link { min-height: 44px; display: inline-flex; align-items: center; font-size: var(--type-control); }
   .innovators-sectors .text-link:hover { color: var(--brand-red); }
-  @media (max-width: 1100px) { .innovators-hero { padding-block: 44px; } .innovators-photo img { max-height: 380px; } .innovators-sector-body ul { grid-template-columns: minmax(0, 1fr); } .innovators-sector-heading { align-items: start; flex-direction: column; gap: 16px; } }
+  @media (max-width: 1100px) { .innovators-hero-layout { padding-block: 56px 44px; } .innovators-intro { max-width: 580px; } .innovators-shade { background: linear-gradient(90deg, rgb(5 9 14 / .96), rgb(5 9 14 / .84) 45%, rgb(5 9 14 / .28)), linear-gradient(0deg, rgb(5 9 14 / .7), transparent 60%); } .innovators-sector-body ul { grid-template-columns: minmax(0, 1fr); } .innovators-sector-heading { align-items: start; flex-direction: column; gap: 16px; } }
   @media (max-width: 800px) {
-    .innovators-hero { padding-block: 36px; }
-    .innovators-hero-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-    .innovators-photo img { aspect-ratio: 16 / 9; max-height: 360px; }
+    .innovators-hero { min-height: 0; }
+    .innovators-hero-layout { padding-block: clamp(100px, 28vw, 144px) 36px; }
+    .innovators-intro { max-width: 640px; }
+    .innovators-photo img { object-position: 18% top; }
+    .innovators-shade { background: linear-gradient(180deg, rgb(5 9 14 / .12) 0%, rgb(5 9 14 / .5) 11%, rgb(5 9 14 / .94) 23%, rgb(5 9 14 / .96) 100%); }
     .innovators-sectors { padding-block: 36px; }
     .innovators-sector-grid { gap: 0 28px; }
     .innovators-sector-heading { margin-bottom: 20px; }
@@ -119,10 +123,15 @@ const sectors = [
   @media (max-width: 640px) { .innovators-sector-grid { grid-template-columns: minmax(0, 1fr); } .innovators-sector summary { min-height: 64px; padding-block: 16px; } .innovators-sector-body ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 520px) {
     .innovators-actions { flex-direction: column; align-items: stretch; }
-    .innovators-event-with-logo { align-items: flex-start; flex-direction: column; gap: 16px; }
-    .innovators-event-logo { flex-basis: auto; width: 176px; }
+    .innovators-hero-layout { padding-bottom: 32px; }
+    .innovators-intro h1 { margin-bottom: 20px; }
+    .innovators-intro > p { line-height: 1.6; }
+    .innovators-event { margin-top: 24px; padding-top: 20px; }
+    .innovators-event-with-logo { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; }
+    .innovators-event-logo { width: 112px; }
     .innovators-sector summary { gap: 18px; }
     .innovators-sector-body ul { grid-template-columns: minmax(0, 1fr); }
   }
-  @media (forced-colors: active) { .innovators-hero, .innovators-sectors, .innovators-sector { background: Canvas; color: CanvasText; } .innovators-intro h1 span, .innovators-sector[open] summary { color: CanvasText; } .innovators-sector, .innovators-sector-grid { border-color: CanvasText; } .sector-toggle { color: ButtonText; } }
+  @media (forced-colors: active) { .innovators-photo, .innovators-shade { display: none; } .innovators-hero, .innovators-sectors, .innovators-sector { background: Canvas; color: CanvasText; } .innovators-intro h1 span, .innovators-intro > p, .innovators-event p, .innovators-sector[open] summary { color: CanvasText; } .innovators-sector, .innovators-sector-grid, .innovators-event { border-color: CanvasText; } .sector-toggle { color: ButtonText; } }
+  @media print { .innovators-photo, .innovators-shade { display: none; } .innovators-hero { min-height: 0; color: #111; background: #fff; } .innovators-hero-layout { padding-block: 24px; } .innovators-actions { display: none; } .innovators-event { border-color: #777; } }
 </style>

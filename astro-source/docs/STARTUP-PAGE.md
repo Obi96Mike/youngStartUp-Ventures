@@ -64,3 +64,11 @@ New portrait assets, downloaded from the exact image paths associated with the n
 - Visually checked the new three portraits against the supplied screenshots and verified all eight portraits load as their cards come into view. Keyboard navigation reaches the end of the expanded rail.
 - Desktop uses a logo alongside the event details; phones stack the logo and details. The original logo colours are unchanged.
 - Astro checks completed with zero errors, warnings or hints, and the export includes all three new portrait files.
+
+## Full-Width Hero Follow-up — December 10, 2026
+
+The user subsequently requested the homepage's overlaid image treatment. The hero now uses the existing summit photograph as a full-inset decorative background, with normal-flow text, the two actions and Venture Summit West details over it. A stronger left shade protects the red heading and white body copy while the right side shows the event photograph. The secondary action has a translucent dark background and light border.
+
+The desktop composition sits toward the lower left and uses a responsive minimum height bounded between 620px and 760px. It has no fixed maximum content height. On smaller screens the image remains behind the entire hero, with a vertical shade, stacked actions, and a compact logo/detail row on phones. Standard page, body and control type tokens remain unchanged. Decorative media is hidden in forced-colors and print modes.
+
+Browser checks at 320, 390, 768, 1024, 1440 and 1920px confirmed that the image fills both dimensions of the hero, the full copy fits inside it, and the page and heading do not overflow horizontally. Application and attendance links retain their destinations. Visual evidence is saved in `docs/screenshots/startup-fullwidth-hero-v95.jpg`.
