@@ -5,7 +5,7 @@ import VentureLogoSlider from './VentureLogoSlider.astro';
 import SummitShowcase from './SummitShowcase.astro';
 import PastKeynoteSpeakers from './PastKeynoteSpeakers.astro';
 import VisualAbout from './VisualAbout.astro';
-import HomeNewsletter from './HomeNewsletter.astro';
+import AboutNewsletter from './AboutNewsletter.astro';
 import HomeWhyAttend from './HomeWhyAttend.astro';
 import type { Summit } from '../data/site';
 import { summitLinks } from '../data/navigation';
@@ -57,7 +57,14 @@ const faqs = [
     </div>
   </section>
 
-  <HomeNewsletter />
+  <section class="home-signup" id="newsletter" aria-labelledby="home-newsletter-heading">
+    <span class="signup-anchor" id="updates" aria-hidden="true"></span>
+    <span class="signup-anchor" id="take-part" aria-hidden="true"></span>
+    <div class="signup-grid">
+      <div class="signup-intro"><h2 id="home-newsletter-heading">Join Over <span>300K</span><br />Investors and Innovators.</h2><p>Stay up to date with our events, news, deals and more.</p></div>
+      <AboutNewsletter />
+    </div>
+  </section>
 </div>
 
 <script>
@@ -65,6 +72,17 @@ const faqs = [
 </script>
 
 <style>
+  .home-signup { position: relative; padding-block: 72px; background: linear-gradient(135deg,#fff 50%,#f2f4f8); color: #111312; color-scheme: light; }
+  .signup-anchor { position: absolute; top: 0; }
+  .signup-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; max-width: 1600px; padding-inline: var(--page-gutter,40px); margin-inline: auto; }
+  .signup-intro h2 { max-width: 20ch; margin: 0 0 24px; font-size: var(--type-section); line-height: 1.14; }
+  .signup-intro h2 span { color: var(--brand-red); }
+  .signup-intro p { max-width: 40ch; color: #50575b; margin: 0; }
+  @media (max-width: 1100px) { .signup-grid { gap: 40px; } }
+  @media (max-width: 900px) { .home-signup { padding-block: 56px; } .signup-grid { grid-template-columns: minmax(0,1fr); gap: 32px; } }
+  @media (max-width: 700px) { .home-signup { padding-block: 48px; } .signup-grid { padding-inline: 20px; } }
+  @media (max-width: 380px) { .signup-grid { padding-inline: 16px; } }
+
   .brand-landing { --brand-muted: #c5c9cb; --brand-line: #3c4247; --brand-charcoal: #1c2024; --brand-graphite: #282d33; --brand-light-gradient: linear-gradient(135deg, #fff 0%, #f5f8ff 32%, #e7efff 68%, #e9f7ff 100%); background: #111312; }
   .brand-container { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
   .brand-section { padding-block: var(--home-section-space, clamp(68px, 7.3vw, 112px)); }

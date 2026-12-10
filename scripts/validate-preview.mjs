@@ -57,8 +57,8 @@ try {
     if (formCount) {
       // Contact and Partners omit inline preview notices at the user's request;
       // their submission responses still describe validation-only behaviour.
-      // The About newsletter uses its own concise, equally explicit disclosure.
-      const disclosure = path === '/about-us/'
+      // The shared newsletter form has its own preview disclosure.
+      const disclosure = ['/', '/homepage-preview/', '/about-us/'].includes(path)
         ? /Preview signup: entries are checked but not saved or subscribed\./
         : /This preview validates test entries without saving or sending them\./;
       if (path === '/contact-us/' || path === '/partners/') {
