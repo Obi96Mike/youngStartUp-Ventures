@@ -4,32 +4,23 @@ import HomeNewsletter from './HomeNewsletter.astro';
 import Testimonials from './Testimonials.astro';
 import WestStartupSectors from './WestStartupSectors.astro';
 import feed from '../data/testimonials.json';
+import StartupPresentation from './StartupPresentation.astro';
 import WestStartupPricing from './WestStartupPricing.astro';
-import { type Summit } from '../data/site';
+import { brand, type Summit } from '../data/site';
 interface Props { event: Summit }
 const { event } = Astro.props;
 const participants = ['Dave Gwozdz','Cora Leibig','Daniel Ellis','Samantha Scott','Igal Ladabaum','Daniel J. Schultz','Mo Hamzian'];
 const stories = { ...feed, records: feed.records.filter(person => participants.includes(person.displayName)).map(person => ({ ...person, featuredPriority: participants.indexOf(person.displayName) })) };
-const benefits = [
-  { title: 'Brand Exposure', photo: 'nyvs26-0339-720.webp', text: 'Selected founders pitch to venture capitalists, angels, corporate investors, industry executives and the press.' },
-  { title: 'Immersive Learning', photo: 'vsw26-programme.webp', text: 'Hear how investors and technology executives approach growth. Panels and workshops give founders a chance to dig into the decisions that come with scaling a company.' },
-  { title: 'Smart Money', photo: 'attendee-conversation.webp', text: 'Meet investors who bring industry experience, introductions and hands-on support alongside capital.' },
-  { title: 'Exclusive Networking', photo: 'networking-floor.webp', text: 'Use the summit matchmaking app to introduce yourself before the event. Meet investors, compare notes with peers and follow up on potential leads in person.' },
-];
 ---
 <section class="startup-hero" data-hero-media aria-labelledby="startup-title">
   <img class="hero-image" src="/images/startups-banner-desktop-B1huye5A.webp" alt="" fetchpriority="high" />
   <video id="west-startup-video" aria-hidden="true" muted loop playsinline preload="none" data-hero-video data-desktop="/media/ysv-hero-desktop.mp4" data-mobile="/media/ysv-hero-mobile.mp4"></video>
-  <div class="container hero-content"><h1 id="startup-title">Venture Summit West for Startups</h1><p>Get Noticed. Get Funded. Grow Faster.</p><div class="button-group"><a class="button" href="#startup-pricing">Attend as a Startup</a><a class="button button-secondary" href="#apply-to-present">Apply to Present</a></div></div>
+  <div class="container hero-content"><h1 id="startup-title">Present</h1><p>Get Noticed. Get Funded. Grow Faster</p><div class="button-group"><a class="button" href="#startup-pricing">Attend as a Startup</a><a class="button button-secondary" href={brand.portal}>Apply Now</a></div></div>
   <button class="playback" hidden data-hero-toggle aria-controls="west-startup-video"><span data-video-pause aria-hidden="true">Ⅱ</span><span data-video-play aria-hidden="true" hidden>▷</span> <span data-video-label>Pause video</span></button>
 </section>
 <EventNav event={event} />
 <WestStartupSectors />
-<section class="section benefits" aria-labelledby="benefits-title"><div class="container">
-  <h2 id="benefits-title">What You Get From the Venture Summit</h2>
-  <div class="benefit-grid">{benefits.map(benefit => <article><img src={'/images/conference-gallery/' + benefit.photo} alt="" loading="lazy" /><div><h3>{benefit.title}</h3><p>{benefit.text}</p></div></article>)}</div>
-  <a class="button" href="#apply-to-present">Apply to Present</a>
-</div></section>
+<StartupPresentation />
 <WestStartupPricing />
 <Testimonials feed={stories} placement="startups" limit={7} carousel continuousMotion visibleCards={4} id="founder-stories" title="In Their Own Words" intro="" />
 <HomeNewsletter id="startup-newsletter" fixedAudience="Startup" />
@@ -47,13 +38,4 @@ video { opacity:0; }
 .hero-content .button-secondary { color:white; border-color:white; background:#15181ccc; }
 .hero-content p { font-size:var(--type-lead); margin:20px 0 25px; }
 .playback { position:absolute; right:24px; bottom:18px; background:#111312; color:white; border:1px solid #babfc4; border-radius:4px; padding:8px 12px; min-height:44px; cursor:pointer; font:inherit; }
-.benefits { background:#fff; color:#19232c; }
-.benefit-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-bottom:32px; }
-.benefit-grid article { display:grid; grid-template-columns:35% 1fr; overflow:hidden; border:1px solid #cfdae1; border-radius:8px; }
-.benefit-grid img { width:100%; height:100%; min-height:180px; object-fit:cover; }
-.benefit-grid article div { align-self:center; padding:24px; }
-.benefit-grid h3 { margin:0 0 8px; color:#19232c; font-size:var(--type-card-title); }
-.benefit-grid p { margin:0; color:#354552; }
-@media(max-width:850px){ .benefit-grid { grid-template-columns:1fr; } }
-@media(max-width:480px){ .benefit-grid article { grid-template-columns:1fr; } .benefit-grid img { min-height:0; height:170px; } }
 </style>

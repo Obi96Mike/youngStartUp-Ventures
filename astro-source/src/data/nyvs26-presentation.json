@@ -1,0 +1,64 @@
+{
+  "packages": [
+    {
+      "title": "Seed Stage",
+      "subtitle": "Raised up to $500k and are seeking up to $2M",
+      "features": [
+        "One founder attendee pass",
+        "Featured Top Innovator Presentation Slot",
+        "Access to the full conference program",
+        "2-page Company Profile in the Event Guide for additional $195 (Savings of $200)",
+        "Access to the 1-on-1 Matchmaking Platform",
+        "Networking with angels, seed investors, and early-stage VCs",
+        "Additional discounted company passes"
+      ],
+      "price": "$497"
+    },
+    {
+      "title": "Venture Stage",
+      "subtitle": "Previously raised up to $3M",
+      "features": [
+        "Three full access passes",
+        "Featured Top Innovator Presentation Slot",
+        "6-minute live presentation",
+        "2-page Company Profile in the Event Guide",
+        "Early access to the 1-on-1 Matchmaking Platform",
+        "Network with venture capital firms, corporate investors, and strategic partners",
+        "Additional discounted company passes"
+      ],
+      "price": "$1,785"
+    },
+    {
+      "title": "Growth Stage",
+      "subtitle": "Previously raised $3M+",
+      "features": [
+        "Three full access passes",
+        "Featured Top Innovator Presentation Slot",
+        "6-minute live presentation",
+        "2-page Company Profile in the Event Guide",
+        "Early access to the 1-on-1 Matchmaking Platform",
+        "Network with venture capital firms, corporate investors, and strategic partners",
+        "Additional discounted company passes"
+      ],
+      "price": "$1,985"
+    }
+  ],
+  "steps": [
+    {
+      "title": "1. Apply",
+      "text": "Submit your company for consideration as a Top Innovator."
+    },
+    {
+      "title": "2. Review",
+      "text": "Our team evaluates applications based on stage, traction, market opportunity, and investor fit."
+    },
+    {
+      "title": "3. Selection",
+      "text": "Selected companies are notified and receive details to confirm their presentation package."
+    },
+    {
+      "title": "4. Connect",
+      "text": "Present, network, and connect with investors through 1-on-1 meetings and sessions throughout the Summit."
+    }
+  ]
+}

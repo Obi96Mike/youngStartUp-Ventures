@@ -1,0 +1,45 @@
+---
+import presentation from '../data/nyvs26-presentation.json';
+import { brand } from '../data/site';
+---
+<section class="section opportunities" aria-labelledby="apply-to-present">
+  <div class="container">
+    <h2 id="apply-to-present">Startup Presentation Opportunities</h2>
+    <a class="button" href={brand.portal} aria-label="Apply Now for Venture Summit West">Apply Now</a>
+    <details class="previous-packages">
+      <summary>New York Venture Summit 2026 Presentation Packages</summary>
+      <p>No cost to apply</p>
+      <div class="packages">
+        {presentation.packages.map(card => <article>
+          <h3>{card.title}</h3><p>{card.subtitle}</p>
+          <ul>{card.features.map(feature => <li>{feature}</li>)}</ul>
+          <p class="price">If selected: <strong>{card.price}</strong> Presentation Package</p>
+        </article>)}
+      </div>
+    </details>
+    <h2 class="process-title">How It Works</h2>
+    <ol class="steps" role="list">{presentation.steps.map(step => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+  </div>
+</section>
+<style>
+.opportunities { color:#19232c; background:#fff; }
+.opportunities h2 { color:inherit; margin:0; scroll-margin-top:8rem; }
+.opportunities p { color:#354552; }
+.opportunities h2 + .button { margin-top:16px; }
+.previous-packages { margin-top:26px; border-block:1px solid #ced9e1; }
+.previous-packages summary { cursor:pointer; padding-block:16px; font-weight:650; }
+.packages,.steps { display:grid; gap:16px; }
+.packages { grid-template-columns:repeat(3,minmax(0,1fr)); padding:4px 0 20px; }
+.packages article { background:#eff5f9; padding:20px; border-radius:10px; }
+.opportunities h3 { font-size:var(--type-subhead); color:inherit; margin:0 0 8px; }
+.packages ul { padding-left:1.2em; }
+.packages li { margin:.45em 0; }
+.price { border-top:1px solid #c8d7e1; padding-top:12px; }
+.opportunities .process-title { margin:40px 0 18px; }
+.steps { grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; margin:0; padding:0; }
+.steps li { border-top:3px solid var(--brand-red); padding:18px 0 0; }
+.steps p { margin:0; }
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.packages{grid-template-columns:1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>

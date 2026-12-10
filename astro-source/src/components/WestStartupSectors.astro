@@ -8,7 +8,7 @@ const svgUrl = (source: string) => 'data:image/svg+xml;charset=utf-8,' + encodeU
   <div class="tracks-inner">
     <img class="badge" src={svgUrl(badge)} width="228" height="180" loading="lazy" alt="Venture Summit Top Innovator 2026 badge" />
     <h2 id="innovator-call">Call for Top Innovators</h2>
-    <p class="intro">Venture Summit West will select more than 100 startups to present their companies to venture capitalists, corporate investors and strategic partners.</p>
+    <p class="intro">A select group of more than 100 Top Innovators from the following sectors will be chosen to showcase their breakthrough investment opportunities to an exclusive audience of Venture Capitalists, Corporate Investors, Private Investors, Investment Bankers, and Strategic Partners.</p>
     <h3>Featured Sectors</h3>
     <p class="guide">Explore the sectors featured at New York Venture Summit 2026, or <a href="/startups/#featured-sectors">view the Venture Summit West 2027 tracks</a>.</p>
     <div class="tracks-grid">
@@ -18,7 +18,6 @@ const svgUrl = (source: string) => 'data:image/svg+xml;charset=utf-8,' + encodeU
         <ul role="list">{sector.topics.map(topic => <li>{topic}</li>)}</ul>
       </article>)}
     </div>
-    <a class="button" href="#apply-to-present">Apply to Present</a>
   </div>
 </section>
 <style>
@@ -38,7 +37,6 @@ const svgUrl = (source: string) => 'data:image/svg+xml;charset=utf-8,' + encodeU
 .track ul { padding:0; margin:0; list-style:none; }
 .track li { margin:0 0 .8em; color:#edf4fa; font-size:clamp(.84rem,.84vw,.96rem); line-height:1.4; overflow-wrap:break-word; }
 .track li:last-child { margin-bottom:0; }
-.tracks-inner>.button { margin-top:28px; }
 @media(max-width:1199px){.tracks-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:720px){.tracks-inner{width:92%}.tracks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.track h4{min-height:2.6em}}
 @media(max-width:340px){.tracks-grid{grid-template-columns:1fr}}
