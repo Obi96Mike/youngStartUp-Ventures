@@ -78,7 +78,7 @@ export const westStartupPricingPath = '/events/vsw27/startups/#startup-pricing';
 export const westStartupApplicationPath = '/events/vsw27/startups/#apply-to-present';
 export function getTicketAction(now = new Date()) {
   const event = getFeaturedSummit(now);
-  return { href: event?.id === 'vsw27' ? westStartupPricingPath : event ? `/events/${event.id}/registration/` : '/summits/#updates', label: event ? 'Attend as a Startup' : 'Get Summit Updates' };
+  return { href: event?.id === 'vsw27' ? westStartupPricingPath : event ? `/events/${event.id}/registration/` : '/#newsletter', label: event ? 'Attend as a Startup' : 'Get Summit Updates' };
 }
 export function getApplicationAction(now = new Date()) {
   const event = getFeaturedSummit(now);

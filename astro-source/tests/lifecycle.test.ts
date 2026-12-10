@@ -30,7 +30,7 @@ test('ticket and presentation paths keep the current event context', () => {
 });
 test('marketing actions retire when the featured summit ends', () => {
   const now = new Date('2027-05-20T07:00:00Z');
-  assert.equal(getTicketAction(now).href, '/summits/#updates');
+  assert.equal(getTicketAction(now).href, '/#newsletter');
   assert.equal(getApplicationAction(now).href, '/startups/apply/');
   assert.doesNotMatch(getApplicationAction(now).label, /^Apply to Present$/);
 });

@@ -7,7 +7,8 @@ const featuredSummit = getFeaturedSummit();
 const eventLinks = featuredSummit ? summitLinks(featuredSummit) : undefined;
 const tickets = getTicketAction();
 const application = getApplicationAction();
-const showInvitation = Astro.url.pathname !== '/events/vsw27/startups/';
+const isStartupPage = Astro.url.pathname === '/events/vsw27/startups/';
+const showInvitation = !isStartupPage && Astro.url.pathname !== '/summits/';
 ---
 <footer class="site-footer" id="site-footer">
   {showInvitation && <div class="footer-invitation"><div class="container invitation-inner">
@@ -29,7 +30,7 @@ const showInvitation = Astro.url.pathname !== '/events/vsw27/startups/';
     </nav>
     <nav aria-labelledby="footer-pitch"><h2 id="footer-pitch">Pitch</h2>
       <a href="/startups/">Explore Startup Opportunities</a>
-      {!showInvitation && <a href={application.href}>{application.label}</a>}
+      {isStartupPage && <a href={application.href}>{application.label}</a>}
       {eventLinks && <a href={eventLinks.startups + '#sectors'}>Find Your Presentation Track</a>}
       <a href="/resources/company-introduction/">Prepare Your Company Introduction</a><a href="/alumni/">Explore Startup Alumni</a><a href="/resources/">Browse Founder Resources</a>
     </nav>

@@ -23,7 +23,6 @@ const editions = getPastSummitEditions();
         </a>
         {showcase && <div class="archive-startups">
           <h4>Featured Startups</h4><ul>{showcase.companies.map(company => <li>{company}</li>)}</ul>
-          <a class="text-link" href={showcase.href} aria-label={`View presenting companies at ${event.name}`}>View Presenting Companies</a>
         </div>}
       </li>; })}
     </ul>
@@ -49,7 +48,6 @@ const editions = getPastSummitEditions();
   .archive-startups { padding: 16px 2px; }
   .archive-startups h4 { font-size: var(--type-control); margin: 0 0 6px; }
   .archive-startups ul { padding: 0; margin: 0 0 10px; list-style: none; color: var(--muted); }
-  .archive-startups .text-link { color: var(--brand-red-on-dark); }
   .archive-grid li:focus { outline: none; }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .archive-card:hover > img { transform: scale(1.035); }

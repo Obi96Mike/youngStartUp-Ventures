@@ -5,7 +5,7 @@ import SummitWordmark from './SummitWordmark.astro';
 import SummitAnnouncement from './SummitAnnouncement.astro';
 const path = Astro.url.pathname;
 const featuredSummit = getFeaturedSummit();
-const ticketHref = featuredSummit ? `/events/${featuredSummit.id}/registration/` : '/summits/#updates';
+const ticketHref = featuredSummit ? `/events/${featuredSummit.id}/registration/` : '/#newsletter';
 const ticketLabel = featuredSummit ? 'Get Tickets' : 'Get Summit Updates';
 const eventLinks = featuredSummit ? summitLinks(featuredSummit) : undefined;
 const summitHref = eventLinks?.overview;
