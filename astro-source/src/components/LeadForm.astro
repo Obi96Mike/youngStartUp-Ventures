@@ -17,16 +17,16 @@ const subscription = kind === 'updates' || kind === 'newsletter';
 const isLocal = process.env.YSV_FORM_MODE !== 'webhook';
 const id = `lead-${crypto.randomUUID()}`;
 const titles: Record<StandardLeadKind, string> = {
-  contact: 'Talk to the Team', sponsor: 'Discuss Sponsorship Opportunities', investor: 'Explore Investor Participation', updates: 'Get the Updates You Want', newsletter: 'Stay Connected to the Venture Summit Community',
+  contact: 'Talk to the Team', sponsor: 'Discuss Partnership Opportunities', investor: 'Explore Investor Participation', updates: 'Get the Updates You Want', newsletter: 'Stay Connected to the Venture Summit Community',
 };
 const buttons: Record<StandardLeadKind, string> = {
-  contact: 'Send enquiry', sponsor: 'Send sponsorship enquiry', investor: 'Send investor enquiry', updates: 'Request updates', newsletter: 'Request newsletter signup',
+  contact: 'Send enquiry', sponsor: 'Send partnership enquiry', investor: 'Send investor enquiry', updates: 'Request updates', newsletter: 'Request newsletter signup',
 };
 const submitLabel = compactContact ? 'Send Message' : buttons[kind];
 const eventOptions = [{ value: 'general', label: 'General enquiry / future summits' }, { value: 'vsw27', label: 'Venture Summit West 2027' }, ...(kind === 'updates' ? [] : [{ value: 'nyvs26', label: 'New York Venture Summit 2026 — past edition' }])];
 const eventValue = eventOptions.some(item => item.value === defaultEvent) ? defaultEvent : 'general';
 const contactIntents = [
-  { value: 'general', label: 'General enquiry' }, { value: 'startup-attendance', label: 'Startup attendance' }, { value: 'presentation', label: 'Applying to present' }, { value: 'investor-participation', label: 'Investor participation' }, { value: 'sponsorship', label: 'Partners and sponsors' }, { value: 'venture-nurturing', label: 'Venture Nurturing' }, { value: 'media', label: 'Media' }, { value: 'accessibility', label: 'Accessibility support' },
+  { value: 'general', label: 'General enquiry' }, { value: 'startup-attendance', label: 'Startup attendance' }, { value: 'presentation', label: 'Applying to present' }, { value: 'investor-participation', label: 'Investor participation' }, { value: 'sponsorship', label: 'Partners' }, { value: 'venture-nurturing', label: 'Venture Nurturing' }, { value: 'media', label: 'Media' }, { value: 'accessibility', label: 'Accessibility support' },
 ];
 const updateIntents = [{ value: 'general', label: 'General summit announcements' }, { value: 'ticket', label: 'Ticket availability' }, { value: 'application', label: 'Presentation applications' }, { value: 'nurturing', label: 'Venture Nurturing availability' }];
 const requestedIntent = kind === 'updates' && defaultIntent === 'venture-nurturing' ? 'nurturing' : defaultIntent;

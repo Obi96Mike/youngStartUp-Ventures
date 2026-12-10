@@ -27,13 +27,13 @@ const photo = conferenceGallery.find(item => item.id === 'window-conversation')!
 </BaseLayout>
 
 <style>
-  /* Keep the Contact introduction aligned with the Resources hero. */
+  /* Keep the established hero spacing, with light-blue surfaces around the form. */
   .contact-shell { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--page-gutter, 36px); }
-  .contact-hero { padding-block: 56px 60px; color: #f3f1ec; background: radial-gradient(ellipse at 18% 100%, rgb(215 0 38 / .15), transparent 62%), #101113; text-align: center; }
-  .contact-hero h1 { margin: 0 0 20px; font-size: var(--type-page); line-height: 1.1; }
-  .contact-hero p { max-width: 42ch; margin: 0 auto; color: #d2d3d6; font-size: var(--type-lead); line-height: 1.5; text-wrap: balance; }
-  .contact-main { color-scheme: dark; color: #f7f7f8; background: radial-gradient(ellipse at 90% 100%, rgb(215 0 38 / .1), transparent 58%), #0b0c0e; padding: 24px var(--page-gutter, 36px) 72px; }
-  .contact-layout { position: relative; isolation: isolate; max-width: 1280px; margin-inline: auto; border: 1px solid rgb(181 48 65 / .55); border-radius: 4px; overflow: hidden; background: #090a0c; }
+  .contact-hero { padding-block: 56px 60px; color: #17232f; color-scheme: light; background: #eef6fb; text-align: center; }
+  .contact-hero h1 { margin: 0 0 20px; color: inherit; font-size: var(--type-page); line-height: 1.1; }
+  .contact-hero p { max-width: 42ch; margin: 0 auto; color: #48596a; font-size: var(--type-lead); line-height: 1.5; text-wrap: balance; }
+  .contact-main { color-scheme: light; color: #17232f; background: #eef6fb; padding: 24px var(--page-gutter, 36px) 72px; }
+  .contact-layout { position: relative; isolation: isolate; max-width: 1280px; margin-inline: auto; border: 1px solid rgb(181 48 65 / .55); border-radius: 4px; overflow: hidden; background: #090a0c; color-scheme: dark; }
   .contact-photo { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
   .contact-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .contact-photo::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 88% 100%, rgb(215 0 38 / .2), transparent 60%), linear-gradient(90deg, rgb(5 6 8 / .5), rgb(5 6 8 / .8) 35%, rgb(5 6 8 / .88) 50%, rgb(5 6 8 / .8) 65%, rgb(5 6 8 / .5)), linear-gradient(180deg, transparent 40%, rgb(5 6 8 / .35)); }

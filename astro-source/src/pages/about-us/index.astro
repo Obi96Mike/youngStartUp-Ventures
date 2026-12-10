@@ -11,6 +11,12 @@ import { organisationImpactEvidence } from '../../data/organisation-impact';
 import { conferenceGalleryPhotos } from '../../data/conference-gallery';
 import assets from '../../data/verified-assets.json';
 
+const aboutHeroPhoto = {
+  src: '/images/about/nyvs26-networking-hero.webp',
+  alt: 'Venture Summit attendees talking in a networking group.',
+  width: 1024,
+  height: 683,
+};
 const event = getFeaturedSummit();
 const links = event ? summitLinks(event) : undefined;
 const ticketHref = links?.tickets ?? '/summits/';
@@ -22,14 +28,14 @@ const pillars = [
 const participation = [
   { id: 'attend', title: 'Attend. Meet Your Venture Community.', text: 'Put yourself in the room with founders, investors and potential partners. Discover new ideas, hear investor perspectives and start your next conversation.', image: assets.photos.networking, action: 'Get Your Ticket', href: ticketHref, dark: true },
   { id: 'pitch', title: 'Pitch. Put Your Startup in Focus.', text: 'Share what you are building with the people backing what comes next. Apply to be considered for a Top Innovator presentation at a Venture Summit.', image: assets.photos.presenting, action: 'Apply to Pitch', href: getApplicationAction().href, dark: false },
-  { id: 'sponsor', title: 'Sponsor. Be Part of the Connections.', text: 'Bring your organisation into the conversation. Connect with founders and investors through a partnership built around your expertise and the venture community.', image: assets.photos.conversation, action: 'Become a Sponsor', href: links?.partners ?? '/partners/', dark: true },
+  { id: 'sponsor', title: 'Partner. Be Part of the Connections.', text: 'Bring your organisation into the conversation. Connect with founders and investors through a partnership built around your expertise and the venture community.', image: assets.photos.conversation, action: 'Become a Partner', href: links?.partners ?? '/partners/', dark: true },
 ];
 ---
 
-<BaseLayout title="About youngStartup Ventures" description="youngStartup Ventures hosts events that connect innovative, early-stage companies with active investors. Learn who we are, our story and the people behind the company." image={assets.photos.hero.src} hideBreadcrumbs wideHomepage>
+<BaseLayout title="About youngStartup Ventures" description="youngStartup Ventures hosts events that connect innovative, early-stage companies with active investors. Learn who we are, our story and the people behind the company." image={aboutHeroPhoto.src} hideBreadcrumbs wideHomepage>
   <div class="about-page">
     <section class="about-hero" aria-labelledby="about-title">
-      <figure class="about-hero-photo"><img src={assets.photos.hero.src} alt={assets.photos.hero.alt} width={assets.photos.hero.width} height={assets.photos.hero.height} fetchpriority="high" decoding="async" /></figure>
+      <figure class="about-hero-photo"><img src={aboutHeroPhoto.src} alt={aboutHeroPhoto.alt} width={aboutHeroPhoto.width} height={aboutHeroPhoto.height} fetchpriority="high" decoding="async" /></figure>
       <div class="about-container about-hero-content">
         <div class="about-hero-copy">
           <h1 id="about-title">We are <span>youngStartup Ventures.</span></h1>
@@ -77,7 +83,7 @@ const participation = [
       </div>
     </section>
 
-    <section class="about-participation" id="take-part" aria-label="Attend, pitch or sponsor a Venture Summit">
+    <section class="about-participation" id="take-part" aria-label="Attend, pitch or partner with a Venture Summit">
       {participation.map((item,index) => <article class:list={['about-participation-band', { 'about-participation-dark': item.dark, 'about-participation-reverse': index % 2 === 1 }]} aria-labelledby={`about-${item.id}-title`}>
         <div class="about-container about-participation-grid">
           <div class="about-participation-copy">
@@ -118,8 +124,8 @@ const participation = [
   .about-hero-copy > p { max-width: 44ch; font-size: var(--type-body); line-height: 1.65; margin: 0; }
   .about-hero-copy > .about-hero-lead { color: #fff; font-size: var(--type-lead); line-height: 1.55; margin-bottom: 24px; }
   .about-hero-photo { position: absolute; z-index: 0; inset: 0; margin: 0; overflow: hidden; background: #232627; }
-  .about-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 50%; border-radius: 0; }
-  .about-hero-photo::after { position: absolute; inset: 0; content: ''; background: linear-gradient(90deg, rgb(7 10 10 / .9) 0%, rgb(7 10 10 / .78) 37%, rgb(7 10 10 / .5) 68%, rgb(7 10 10 / .24) 100%), linear-gradient(0deg, rgb(7 10 10 / .28), transparent 60%); pointer-events: none; }
+  .about-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 56% 20%; border-radius: 0; }
+  .about-hero-photo::after { position: absolute; inset: 0; content: ''; background: linear-gradient(90deg, rgb(7 10 10 / .92) 0%, rgb(7 10 10 / .83) 30%, rgb(7 10 10 / .65) 44%, rgb(7 10 10 / .2) 69%, rgb(7 10 10 / .08) 100%), linear-gradient(0deg, rgb(7 10 10 / .28), transparent 60%); pointer-events: none; }
   .about-centered-intro { max-width: 980px; margin: 0 auto 40px; text-align: center; }
   .about-centered-intro h2 { margin-bottom: 28px; }
   .about-centered-intro p { max-width: 64ch; margin: 0 auto; font-size: var(--type-lead); line-height: 1.65; }
@@ -158,8 +164,8 @@ const participation = [
   .about-newsletter-copy h2 span { color: var(--brand-red); }
   .about-newsletter-copy p { max-width: 40ch; margin: 0; }
   @media (max-width: 1100px) { .about-participation-grid { gap: 32px; } .about-purpose-card { padding: 24px; } .about-newsletter-grid { gap: 40px; } }
-  @media (max-width: 900px) { .about-section { padding-block: 56px; } .about-hero { min-height: 620px; padding-block: 64px; } .about-hero-photo::after { background: linear-gradient(90deg, rgb(7 10 10 / .88), rgb(7 10 10 / .7) 55%, rgb(7 10 10 / .45)); } .about-section-heading { align-items: start; flex-direction: column; gap: 18px; } .about-section-heading p { max-width: 55ch; } .about-purpose-card { min-height: 280px; } .about-purpose-card p { font-size: var(--type-control); } .about-participation-band { padding-block: 48px; } .about-participation-copy h2 { font-size: var(--type-title); } .about-newsletter-grid { grid-template-columns: 1fr; gap: 32px; } }
-  @media (max-width: 700px) { .about-container { padding-inline: 20px; } .about-section { padding-block: 48px; } .about-hero { min-height: 600px; padding-block: 56px; } .about-hero h1 { margin-bottom: 24px; } .about-hero-copy > .about-hero-lead { margin-bottom: 20px; } .about-hero-photo img { object-position: 60% 50%; } .about-hero-photo::after { background: linear-gradient(90deg, rgb(7 10 10 / .86), rgb(7 10 10 / .66)); } .about-centered-intro { margin-bottom: 28px; text-align: left; } .about-centered-intro h2 { margin-bottom: 20px; } .about-centered-intro p { font-size: var(--type-body); } .about-impact-heading { margin-block: 40px 28px; gap: 20px; } .about-impact-heading .about-years { font-size: 5rem; } .about-impact-heading h3 { font-size: var(--type-subhead); } .about-purpose-grid { grid-template-columns: 1fr; gap: 10px; } .about-purpose-card { flex-direction: row; justify-content: start; align-items: start; min-height: 0; padding: 24px; gap: 24px; } .about-purpose-icon { flex: 0 0 44px; width: 44px; height: 44px; } .about-purpose-card p { font-size: var(--type-body); } .about-gallery-carousel { padding-inline: 20px; } .about-participation-band { padding-block: 40px; } .about-participation-grid { grid-template-columns: 1fr; gap: 28px; } .about-participation-grid figure,.about-participation-reverse figure { grid-column: 1; grid-row: 1; } .about-participation-copy,.about-participation-reverse .about-participation-copy { grid-column: 1; grid-row: 2; } .about-participation-copy h2 { font-size: var(--type-section); max-width: 19ch; } .about-participation-copy p { margin-bottom: 24px; } }
+  @media (max-width: 900px) { .about-section { padding-block: 56px; } .about-hero { align-items: end; min-height: 720px; padding-block: 280px 56px; } .about-hero-photo img { object-position: 58% 20%; } .about-hero-photo::after { background: linear-gradient(180deg, rgb(7 10 10 / .12) 0%, rgb(7 10 10 / .16) 24%, rgb(7 10 10 / .76) 43%, rgb(7 10 10 / .92) 65%, rgb(7 10 10 / .96) 100%); } .about-section-heading { align-items: start; flex-direction: column; gap: 18px; } .about-section-heading p { max-width: 55ch; } .about-purpose-card { min-height: 280px; } .about-purpose-card p { font-size: var(--type-control); } .about-participation-band { padding-block: 48px; } .about-participation-copy h2 { font-size: var(--type-title); } .about-newsletter-grid { grid-template-columns: 1fr; gap: 32px; } }
+  @media (max-width: 700px) { .about-container { padding-inline: 20px; } .about-section { padding-block: 48px; } .about-hero { min-height: 720px; padding-block: 280px 48px; } .about-hero h1 { margin-bottom: 24px; } .about-hero-copy > .about-hero-lead { margin-bottom: 20px; } .about-centered-intro { margin-bottom: 28px; text-align: left; } .about-centered-intro h2 { margin-bottom: 20px; } .about-centered-intro p { font-size: var(--type-body); } .about-impact-heading { margin-block: 40px 28px; gap: 20px; } .about-impact-heading .about-years { font-size: 5rem; } .about-impact-heading h3 { font-size: var(--type-subhead); } .about-purpose-grid { grid-template-columns: 1fr; gap: 10px; } .about-purpose-card { flex-direction: row; justify-content: start; align-items: start; min-height: 0; padding: 24px; gap: 24px; } .about-purpose-icon { flex: 0 0 44px; width: 44px; height: 44px; } .about-purpose-card p { font-size: var(--type-body); } .about-gallery-carousel { padding-inline: 20px; } .about-participation-band { padding-block: 40px; } .about-participation-grid { grid-template-columns: 1fr; gap: 28px; } .about-participation-grid figure,.about-participation-reverse figure { grid-column: 1; grid-row: 1; } .about-participation-copy,.about-participation-reverse .about-participation-copy { grid-column: 1; grid-row: 2; } .about-participation-copy h2 { font-size: var(--type-section); max-width: 19ch; } .about-participation-copy p { margin-bottom: 24px; } }
   @media (max-width: 380px) { .about-container { padding-inline: 16px; } .about-impact-heading { gap: 14px; } .about-impact-heading .about-years { font-size: 4.5rem; } .about-impact-heading h3 { font-size: var(--type-body); } .about-purpose-card { padding: 20px; gap: 16px; } .about-purpose-icon { flex-basis: 36px; width: 36px; height: 36px; } }
   @media (forced-colors: active) { .about-hero { background: Canvas; color: CanvasText; } .about-hero-photo { display: none; } .about-hero-copy { text-shadow: none; } .about-hero-copy > p, .about-hero-copy > .about-hero-lead { color: CanvasText; } .about-purpose-card { border-color: CanvasText; } .about-page .button { color: ButtonText; background: ButtonFace; border-color: ButtonText; } }
 </style>

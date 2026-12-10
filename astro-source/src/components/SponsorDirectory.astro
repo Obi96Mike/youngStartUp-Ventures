@@ -39,9 +39,9 @@ const filters = [
 ];
 ---
 
-<section class="sponsors-directory" data-sponsor-directory data-active-filter="all" aria-label="2026 sponsors">
+<section class="sponsors-directory" data-sponsor-directory data-active-filter="all" aria-label="2026 partners">
   <div class="sponsors-directory-inner">
-    <div class="sponsor-filters" data-sponsor-filters role="group" aria-label="Filter sponsors by summit" hidden>
+    <div class="sponsor-filters" data-sponsor-filters role="group" aria-label="Filter partners by summit" hidden>
       {filters.map(filter => <button type="button" data-sponsor-filter={filter.id} aria-pressed={filter.id === 'all' ? 'true' : 'false'} aria-controls="sponsor-directory-logos">{filter.label}</button>)}
     </div>
     <p class="sr-only" data-sponsor-status role="status" aria-live="polite" aria-atomic="true"></p>
@@ -86,7 +86,7 @@ const filters = [
       }
       for (const filter of buttons) filter.setAttribute('aria-pressed', String(filter === button));
       directory.dataset.activeFilter = selected;
-      liveStatus.textContent = `Showing ${total} sponsors for ${button.textContent?.trim()}.`;
+      liveStatus.textContent = `Showing ${total} partners for ${button.textContent?.trim()}.`;
     };
 
     for (const button of buttons) button.addEventListener('click', () => selectSummit(button));

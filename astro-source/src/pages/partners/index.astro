@@ -9,11 +9,11 @@ const applicationAction = getApplicationAction();
 const partnershipPhoto = conferenceGalleryPhotos.find(photo => photo.id === 'nyvs26-0167')!;
 ---
 
-<BaseLayout title="2026 Sponsors | youngStartup Ventures" description="Meet the sponsors of New York Venture Summit 2026 and Venture Summit West 2026, and explore sponsorship opportunities for an upcoming Venture Summit." hideBreadcrumbs wideHomepage>
+<BaseLayout title="2026 Partners | youngStartup Ventures" description="Meet the partners of New York Venture Summit 2026 and Venture Summit West 2026, and explore partnership opportunities for an upcoming Venture Summit." hideBreadcrumbs wideHomepage>
   <section class="sponsors-hero" aria-labelledby="sponsors-title">
     <div class="sponsors-shell">
-      <h1 id="sponsors-title">Thank You <span>2026</span> Sponsors</h1>
-      <p>Thanks to the generous support of our sponsors, youngStartup Ventures hosts must-attend Venture Summits that bring together founders and investors from local, regional and national networks.</p>
+      <h1 id="sponsors-title">Thank You <span>2026</span> Partners</h1>
+      <p>Thanks to the generous support of our partners, youngStartup Ventures hosts must-attend Venture Summits that bring together founders and investors from local, regional and national networks.</p>
     </div>
   </section>
 
@@ -22,12 +22,12 @@ const partnershipPhoto = conferenceGalleryPhotos.find(photo => photo.id === 'nyv
   <section class="become-sponsor" id="partnership-enquiry" aria-labelledby="become-sponsor-title">
     <div class="sponsors-shell become-sponsor-layout">
       <div class="become-sponsor-intro">
-        <h2 id="become-sponsor-title">Become a Sponsor</h2>
-        <p>Connect your business with founders and investors at an upcoming Venture Summit. Tell us who you want to reach, and we’ll help you explore the sponsorship opportunities.</p>
+        <h2 id="become-sponsor-title">Become a Partner</h2>
+        <p>Connect your business with founders and investors at an upcoming Venture Summit. Tell us who you want to reach, and we’ll help you explore the partnership opportunities.</p>
         {featuredSummit && <div class="next-sponsor-event">
           <h3>{featuredSummit.name}</h3>
           <p>{featuredSummit.dates}<br />{featuredSummit.venue} · {featuredSummit.city}</p>
-          <a href={`/events/${featuredSummit.id}/partners/`}>Explore sponsorship at {featuredSummit.shortName}</a>
+          <a href={`/events/${featuredSummit.id}/partners/`}>Explore partnership opportunities at {featuredSummit.shortName}</a>
         </div>}
         <img class="partnership-photo" src={partnershipPhoto.src} srcset={partnershipPhoto.srcSet} sizes="(max-width: 1000px) calc(100vw - 48px), (max-width: 1440px) 44vw, 580px" alt={partnershipPhoto.alt} width={partnershipPhoto.width} height={partnershipPhoto.height} loading="lazy" decoding="async" />
       </div>

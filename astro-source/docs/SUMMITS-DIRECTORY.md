@@ -6,6 +6,10 @@ Updated 2026-12-10.
 
 `/summits/` now contains the upcoming summit, the complete past-event grid and the existing update form. Its upcoming section uses a white background; the archive uses the homepage charcoal, white typography and Get Tickets red for interactions.
 
+The upcoming VSW27 card uses the user's authentic `VentureSummitWestDay1-351.webp` photograph across the entire card, copied unchanged to `public/images/venture-summit-west-networking.webp` (2048 × 1365; 204,368 bytes). Its source is a previous Venture Summit West; no event year is inferred from the filename. The official existing `vsw27-hero-logo.webp` is the visible event heading, with the event name supplied as its accessible alternative. Dates, venue, the event introduction, Get Tickets and Explore the Summit are layered over a dark gradient. The previous portrait city panel and Next Up label are removed from the upcoming card. The past-event city cards are unchanged.
+
+The photograph fills the card with `object-fit: cover`; a horizontal gradient supports the desktop copy while keeping the networking scene visible on the right. Below 700px, the card uses a bottom gradient and space above the copy for the photograph. At 420px and below, the two actions stack. Desktop browser review confirmed matching card/photo dimensions of 1240 × 640px, loaded logo and photograph, readable text and no document overflow.
+
 The previous-edition grid follows the original [YSV summit directory](https://youngstartup.com/summits): portrait city photographs with city and date text at the bottom. It uses five columns from 1200 px, three below 1200 px, two below 801 px, and one below 521 px. The latest cleanup places the cards directly after the heading, with no filters, count, reset control or secondary navigation. City names use the standard 28px card-title step on every screen; dates use the shared 18px control token. Long labels wrap naturally without truncation.
 
 ## Content provenance

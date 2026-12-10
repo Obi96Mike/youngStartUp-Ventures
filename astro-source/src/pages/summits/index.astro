@@ -16,15 +16,16 @@ const upcoming = summits.filter(event => isUpcoming(event)).sort((a, b) => a.sta
       <div class="section-head"><h2 id="upcoming-title">Upcoming Summits</h2></div>
       {upcoming.length ? upcoming.map(event => {
         const location = archiveLocation(event.navigationLocation ?? event.city);
-        const photo = archivePhoto(location);
+        const photo = event.id === 'vsw27'
+          ? { src: '/images/venture-summit-west-networking.webp', width: 2048, height: 1365, position: '50% 30%', alt: 'Attendees networking at a previous Venture Summit West' }
+          : { ...archivePhoto(location), alt: `${location}, home to ${event.shortName}` };
         return <article class="directory-event" aria-labelledby={`upcoming-${event.id}`}>
-          <a class="directory-photo" href={`/events/${event.id}/`} aria-label={`Explore ${event.name}`}>
-            <img src={photo.src} alt="" width={photo.width} height={photo.height} loading="lazy" decoding="async" style={`object-position: ${photo.position}`} />
-            <div class="directory-photo-copy"><span>{location}</span><time datetime={event.startDate}>{event.dates}</time></div>
-          </a>
+          <img class="directory-photo" src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" style={`--photo-position: ${photo.position}`} />
           <div class="directory-event-copy">
-            <p class="directory-status">Next Up</p>
-            <h3 id={`upcoming-${event.id}`}>{event.name}</h3>
+            <h3 id={`upcoming-${event.id}`} class:list={{ 'directory-event-logo': !!event.heroLogo }}>
+              {event.heroLogo ? <img src={event.heroLogo.src} alt={event.name} width={event.heroLogo.width} height={event.heroLogo.height} loading="lazy" decoding="async" /> : event.name}
+            </h3>
+            <p class="directory-date"><time datetime={event.startDate}>{event.dates}</time></p>
             <p class="directory-venue">{event.venue}<br />{event.navigationLocation ?? event.city}</p>
             <p class="directory-intro">{event.intro}</p>
             <div class="button-group"><a class="button" href={`/events/${event.id}/registration/`}>Get Tickets</a><a class="text-link" href={`/events/${event.id}/`}>Explore the Summit</a></div>
@@ -39,31 +40,34 @@ const upcoming = summits.filter(event => isUpcoming(event)).sort((a, b) => a.sta
 
 <style>
   .directory-upcoming { --text: #171a1d; --muted: #51585c; --soft: #383f43; --surface: #fff; --surface-2: #edeff0; --line: #c4c9cc; --accent: var(--brand-red); background: #f7f7f5; color: var(--text); }
-  .directory-event { display: grid; grid-template-columns: minmax(260px, .7fr) minmax(0, 1.3fr); gap: 64px; align-items: center; }
-  .directory-event + .directory-event { margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--line); }
-  .directory-photo { position: relative; isolation: isolate; display: grid; align-items: end; aspect-ratio: 4 / 5; max-height: 540px; overflow: hidden; border-radius: 3px; background: #242a2e; color: #fff; text-decoration: none; }
-  .directory-photo img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .directory-photo-copy { position: relative; isolation: isolate; padding: 28px; text-align: center; }
-  .directory-photo-copy::before { content: ''; position: absolute; inset: -50px 0 0; z-index: -1; background: linear-gradient(180deg, transparent, rgb(7 9 12 / .78) 50px, rgb(7 9 12 / .95)); }
-  .directory-photo-copy span { display: block; font-size: var(--type-card-title); font-weight: 700; line-height: 1.2; }
-  .directory-photo-copy time { display: block; margin-top: 8px; font-size: var(--type-control); line-height: 1.45; }
-  .directory-photo:hover span { text-decoration: underline; text-underline-offset: 6px; }
-  .directory-event-copy { max-width: 740px; padding-block: 24px; }
-  .directory-status { margin-bottom: 16px; color: var(--brand-red); font-size: var(--type-control); font-weight: 600; }
-  .directory-event-copy h3 { margin-bottom: 24px; color: #171a1d; font-size: var(--type-section); line-height: 1.1; }
-  .directory-venue { color: #373e43; font-size: var(--type-lead); line-height: 1.5; }
-  .directory-intro { max-width: 660px; margin-bottom: 32px; color: #50575c; font-size: var(--type-body); }
-  .directory-event-copy .text-link { color: #171a1d; font-size: var(--type-control); }
-  .directory-event-copy .text-link:hover { color: var(--brand-red); }
-  .directory-upcoming :is(a, button):focus-visible { outline-color: var(--brand-red); }
-  @media (max-width: 1000px) {
-    .directory-event { grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr); gap: 36px; }
-  }
+  .directory-event { --text: #fff; --soft: #f1f3f5; --muted: #e1e6eb; position: relative; isolation: isolate; display: flex; align-items: center; min-height: 640px; overflow: hidden; background: #0a121b; color: #fff; }
+  .directory-event + .directory-event { margin-top: 40px; }
+  .directory-photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--photo-position, center); }
+  .directory-event::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(5 12 20 / .94) 0%, rgb(5 12 20 / .85) 31%, rgb(5 12 20 / .42) 58%, rgb(5 12 20 / .08) 100%), linear-gradient(0deg, rgb(5 12 20 / .4), transparent 60%); }
+  .directory-event-copy { width: 100%; max-width: 720px; padding: clamp(36px, 4.3vw, 72px); }
+  .directory-event-copy h3 { margin: 0 0 38px; color: #fff; font-size: clamp(2rem, 3.6vw, 3.5rem); line-height: 1.08; }
+  .directory-event-copy .directory-event-logo { width: min(100%, 390px); }
+  .directory-event-logo img { width: 100%; height: auto; }
+  .directory-date { margin: 0 0 10px; color: #fff; font-size: clamp(1.6rem, 2.15vw, 2rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+  .directory-venue { margin: 0 0 22px; color: #fff; font-size: var(--type-lead); line-height: 1.5; }
+  .directory-intro { max-width: 560px; margin: 0 0 30px; color: #edf1f5; font-size: var(--type-body); line-height: 1.6; }
+  .directory-event-copy .button-group { gap: 20px 26px; }
+  .directory-event-copy .text-link { display: inline-flex; align-items: center; min-height: 52px; color: #fff; font-size: var(--type-control); }
+  .directory-event-copy .text-link:hover { text-decoration-thickness: 2px; }
+  .directory-upcoming :is(a, button):focus-visible { outline-color: #f3d393; }
   @media (max-width: 700px) {
-    .directory-event { grid-template-columns: 1fr; gap: 28px; }
-    .directory-photo { width: 100%; max-height: none; }
-    .directory-event-copy { padding: 0; }
-    .directory-event-copy h3 { font-size: var(--type-section); }
-    .directory-photo-copy { padding: 24px; }
+    .directory-event { min-height: 700px; align-items: end; }
+    .directory-photo { object-position: 62% center; }
+    .directory-event::before { background: linear-gradient(0deg, rgb(5 12 20 / .97) 0%, rgb(5 12 20 / .89) 38%, rgb(5 12 20 / .57) 67%, rgb(5 12 20 / .08) 100%); }
+    .directory-event-copy { padding: 190px 28px 32px; }
+    .directory-event-copy h3 { margin-bottom: 28px; }
+    .directory-event-copy .directory-event-logo { width: min(100%, 310px); }
+    .directory-venue { font-size: 1.25rem; }
+    .directory-intro { font-size: 1.0625rem; }
+  }
+  @media (max-width: 420px) {
+    .directory-event-copy { padding-inline: 22px; }
+    .directory-event-copy .button-group { align-items: stretch; flex-direction: column; gap: 10px; }
+    .directory-event-copy .text-link { justify-content: center; }
   }
 </style>
