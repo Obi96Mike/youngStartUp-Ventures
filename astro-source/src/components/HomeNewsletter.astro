@@ -1,0 +1,123 @@
+---
+const id = 'home-newsletter';
+const audiences = ['Startup', 'Investor', 'Student', 'Corporate', 'Consultancy'];
+---
+
+<section class="home-newsletter" id="newsletter" aria-labelledby={`${id}-heading`}>
+  <span class="newsletter-anchor" id="updates" aria-hidden="true"></span>
+  <span class="newsletter-anchor" id="take-part" aria-hidden="true"></span>
+  <div class="newsletter-container">
+    <div class="newsletter-intro">
+      <h2 id={`${id}-heading`}>Join Over <span>300K</span><br />Investors and Innovators</h2>
+      <p>Sign up now to stay up to date with all our events, news, deals and more!</p>
+    </div>
+
+    <form class="newsletter-form" method="post" data-newsletter-design aria-labelledby={`${id}-heading`} aria-describedby={`${id}-preview`}>
+      <fieldset class="newsletter-fieldset">
+        <legend class="newsletter-sr-only">Sign up for the youngStartup Ventures newsletter</legend>
+        <div class="newsletter-fields">
+          <div class="newsletter-field">
+            <label for={`${id}-firstname`}>First name <span>(optional)</span></label>
+            <input id={`${id}-firstname`} name="firstname" type="text" autocomplete="given-name" maxlength="60" placeholder="First name" aria-describedby={`${id}-firstname-error`} />
+            <span id={`${id}-firstname-error`} class="newsletter-field-error" data-field-error="firstname"></span>
+          </div>
+          <div class="newsletter-field">
+            <label for={`${id}-lastname`}>Last name <span>(optional)</span></label>
+            <input id={`${id}-lastname`} name="lastname" type="text" autocomplete="family-name" maxlength="60" placeholder="Last name" aria-describedby={`${id}-lastname-error`} />
+            <span id={`${id}-lastname-error`} class="newsletter-field-error" data-field-error="lastname"></span>
+          </div>
+          <div class="newsletter-field">
+            <label for={`${id}-audience`}>Tell us who you are <span>(optional)</span></label>
+            <div class="newsletter-select-wrap">
+              <select id={`${id}-audience`} name="audience" aria-describedby={`${id}-audience-error`}>
+                <option value="">Select your role</option>
+                {audiences.map(audience => <option value={audience.toLowerCase()}>{audience}</option>)}
+              </select>
+            </div>
+            <span id={`${id}-audience-error`} class="newsletter-field-error" data-field-error="audience"></span>
+          </div>
+          <div class="newsletter-field newsletter-email">
+            <label for={`${id}-email`}>Corporate email address <span>(required)</span></label>
+            <input id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="you@company.com" aria-describedby={`${id}-email-error`} />
+            <span id={`${id}-email-error`} class="newsletter-field-error" data-field-error="email"></span>
+          </div>
+        </div>
+        <div class="newsletter-bottom">
+          <div class="newsletter-notices">
+            <div class="newsletter-consent">
+              <input id={`${id}-subscriptionPermission`} name="subscriptionPermission" type="checkbox" value="true" required aria-describedby={`${id}-subscriptionPermission-error`} />
+              <label for={`${id}-subscriptionPermission`}>I agree to receive youngStartup Ventures event news, deals and updates by email.</label>
+              <span id={`${id}-subscriptionPermission-error`} class="newsletter-field-error" data-field-error="subscriptionPermission"></span>
+            </div>
+            <p class="newsletter-legal">You can unsubscribe from our newsletter at any time using the link in our emails. Read our <a href="/privacy/">Privacy Policy</a>.</p>
+            <p class="newsletter-recaptcha"><span>reCAPTCHA <span class="newsletter-recaptcha-preview">(design preview)</span></span><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy<span class="newsletter-sr-only"> (opens in a new tab)</span></a><a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service<span class="newsletter-sr-only"> (opens in a new tab)</span></a></p>
+            <p id={`${id}-preview`} class="newsletter-preview">Design preview only. Subscriptions and reCAPTCHA are not active.</p>
+          </div>
+          <button class="button newsletter-submit" type="submit" disabled>Subscribe</button>
+        </div>
+      </fieldset>
+      <div class="newsletter-status" data-form-status role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
+      <noscript><p class="newsletter-preview">Enable JavaScript to try this design preview. No signup details are sent.</p></noscript>
+    </form>
+  </div>
+</section>
+
+<script>
+  import '../scripts/newsletter-design';
+</script>
+
+<style>
+  .home-newsletter { position: relative; color-scheme: dark; color: #fff; background: radial-gradient(ellipse at 100% 100%, rgb(215 0 38 / .13), transparent 65%), #101113; padding-block: var(--home-section-space, 112px); border-top: 1px solid #303136; border-bottom: 1px solid #303136; }
+  .newsletter-container { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
+  .newsletter-intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: var(--home-column-gap, 80px); align-items: end; }
+  .newsletter-intro h2 { max-width: 24ch; margin: 0; font-size: var(--type-section); font-weight: 600; line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
+  .newsletter-intro h2 span { color: var(--brand-red); white-space: nowrap; }
+  .newsletter-intro > p { max-width: 35ch; margin: 0 0 4px; font-size: var(--type-lead); line-height: 1.5; color: #e1e2e5; }
+  .newsletter-form { margin-top: var(--home-heading-gap, 48px); }
+  .newsletter-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .newsletter-fieldset:disabled { opacity: .65; }
+  .newsletter-fields { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, .9fr) minmax(0, 1.1fr) minmax(0, 1.3fr); gap: 20px; align-items: start; }
+  .newsletter-field { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .newsletter-field label { font-size: var(--type-label); font-weight: 500; line-height: 1.5; color: #fff; }
+  .newsletter-field label > span { font-size: var(--type-meta); color: #b9bdc4; font-weight: 400; white-space: nowrap; }
+  .newsletter-field input, .newsletter-field select { width: 100%; min-height: 58px; padding: 15px 16px; border: 1px solid #85888e; border-radius: 3px; background: #fff; color: #111312; color-scheme: light; font: inherit; font-size: var(--type-control); line-height: 1.4; }
+  .newsletter-field input::placeholder { color: #626770; opacity: 1; }
+  .newsletter-select-wrap { position: relative; }
+  .newsletter-select-wrap::after { content: ''; position: absolute; top: 24px; right: 18px; width: 8px; height: 8px; border-right: 2px solid #30343a; border-bottom: 2px solid #30343a; transform: rotate(45deg); pointer-events: none; }
+  .newsletter-field select { appearance: none; padding-right: 44px; cursor: pointer; }
+  .newsletter-field input:focus-visible, .newsletter-field select:focus-visible, .newsletter-consent input:focus-visible, .newsletter-submit:focus-visible, .newsletter-again:focus-visible, .newsletter-legal a:focus-visible { outline: 3px solid #ff718a; outline-offset: 4px; }
+  .newsletter-field [aria-invalid='true'] { border: 2px solid #ff718a; }
+  .newsletter-field-error { color: #ff9aab; font-size: var(--type-label); line-height: 1.5; }
+  .newsletter-field-error:empty { display: none; }
+  .newsletter-bottom { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 40px; align-items: start; margin-top: 28px; }
+  .newsletter-notices { max-width: 960px; }
+  .newsletter-consent { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: start; gap: 6px 12px; }
+  .newsletter-consent input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--brand-red); }
+  .newsletter-consent label { font-size: var(--type-label); line-height: 1.6; color: #e1e2e5; cursor: pointer; }
+  .newsletter-consent .newsletter-field-error { grid-column: 2; }
+  .newsletter-legal { margin: 12px 0 0; color: #c0c3ca; font-size: var(--type-label); line-height: 1.6; }
+  .newsletter-legal a { color: #fff; text-underline-offset: 4px; }
+  .newsletter-recaptcha { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin: 12px 0 0; color: #c0c3ca; font-size: var(--type-meta); line-height: 1.6; }
+  .newsletter-recaptcha a { color: inherit; text-underline-offset: 3px; }
+  .newsletter-recaptcha a:focus-visible { outline: 3px solid #ff718a; outline-offset: 4px; }
+  .newsletter-recaptcha-preview { color: #b9bdc4; }
+  .newsletter-preview { margin: 12px 0 0; color: #b9bdc4; font-size: var(--type-meta); line-height: 1.6; }
+  .newsletter-submit { width: 100%; min-height: 58px; padding: 15px 24px; border: 1px solid var(--brand-red); border-radius: 3px; background: var(--brand-red); color: #fff; font-size: var(--type-control); font-weight: 600; }
+  .newsletter-submit:hover { background: var(--brand-red-hover); border-color: var(--brand-red-hover); }
+  .newsletter-submit:disabled { cursor: not-allowed; opacity: .65; }
+  .newsletter-status:not(:empty), .newsletter-errors { max-width: 960px; margin-top: 24px; padding: 20px; border: 1px solid #777c86; border-radius: 3px; background: #24262b; color: #fff; font-size: var(--type-label); line-height: 1.6; overflow-wrap: anywhere; }
+  .newsletter-errors { margin: 0 0 24px; border-color: #ff9aab; }
+  .newsletter-status:focus, .newsletter-errors:focus { outline: 3px solid #ff718a; outline-offset: 4px; }
+  .newsletter-status :global(p:last-child), .newsletter-errors :global(p:last-child), .newsletter-errors :global(ul:last-child) { margin-bottom: 0; }
+  .newsletter-errors :global(a) { color: #ffb5c2; text-underline-offset: 3px; }
+  .newsletter-again { min-height: 48px; margin-top: 16px; padding: 10px 20px; border: 1px solid #b9bdc4; border-radius: 3px; background: transparent; color: #fff; font-size: var(--type-control); font-weight: 600; }
+  .newsletter-again:hover { background: #24262b; }
+  .newsletter-anchor { position: absolute; top: 0; scroll-margin-top: var(--site-header-offset); }
+  .newsletter-honeypot, .newsletter-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  [hidden] { display: none !important; }
+  @media (max-width: 1100px) { .newsletter-intro { gap: 40px; } .newsletter-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+  @media (max-width: 800px) { .newsletter-intro { grid-template-columns: minmax(0, 1fr); gap: 24px; } .newsletter-intro h2 { max-width: 24ch; } .newsletter-intro > p { max-width: 45ch; } .newsletter-bottom { grid-template-columns: minmax(0, 1fr); gap: 24px; } .newsletter-submit { max-width: 240px; } }
+  @media (max-width: 600px) { .home-newsletter { padding-block: 64px; } .newsletter-form { margin-top: 32px; } .newsletter-fields { grid-template-columns: minmax(0, 1fr); gap: 20px; } .newsletter-intro h2 { text-wrap: initial; } .newsletter-intro > p { font-size: var(--type-body); } .newsletter-bottom { margin-top: 24px; } .newsletter-submit, .newsletter-again { max-width: none; width: 100%; } }
+  @media (prefers-contrast: more) { .home-newsletter { background-image: none; } .newsletter-preview, .newsletter-legal, .newsletter-field label > span { color: #e1e2e5; } }
+  @media (forced-colors: active) { .home-newsletter { background: Canvas; color: CanvasText; } .newsletter-intro h2 span { color: CanvasText; } .newsletter-select-wrap::after { border-color: CanvasText; } .newsletter-submit { border-color: ButtonText; } }
+</style>

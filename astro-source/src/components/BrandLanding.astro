@@ -6,6 +6,7 @@ import VentureLogoSlider from './VentureLogoSlider.astro';
 import SummitShowcase from './SummitShowcase.astro';
 import PastKeynoteSpeakers from './PastKeynoteSpeakers.astro';
 import VisualAbout from './VisualAbout.astro';
+import HomeNewsletter from './HomeNewsletter.astro';
 import type { Summit } from '../data/site';
 import { summitLinks } from '../data/navigation';
 
@@ -74,25 +75,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="brand-section brand-closing" id="take-part" aria-labelledby="home-closing-heading">
-    <span class="anchor-alias" id="updates" aria-hidden="true"></span>
-    <div class="brand-container closing-layout">
-      <div class="closing-copy" data-home-enter>
-        <h2 id="home-closing-heading">Your Next Connection Starts Here</h2>
-        <p>Join the founders, investors and partners turning new ideas into growing businesses.</p>
-        <div class="brand-actions"><a class="button" href={links?.tickets ?? '/summits/'}>{event ? 'Get Tickets' : 'Explore Venture Summits'}</a><a class="button button-secondary" href={links?.apply ?? '/startups/apply/'}>Apply to Present</a></div>
-        <a class="text-link closing-partner-link" href={links?.partners ?? '/partners/'}>Become a Partner</a>
-      </div>
-      <div class="closing-event">
-        <h3>{event?.name ?? 'Find Your Next Venture Summit'}</h3>
-        {event ? <>
-          <p class="closing-event-date">{event.dates}</p>
-          <p class="closing-event-place">{event.venue}<br />{event.navigationLocation ?? event.city}</p>
-          <div class="closing-event-links"><a class="text-link" href={links?.overview}>Explore the Summit</a><a class="text-link" href={links?.venue}>Venue and Travel</a></div>
-        </> : <><p>Find the edition that fits your plans and the people you want to meet.</p><a class="text-link" href="/summits/">View Venture Summits</a></>}
-      </div>
-    </div>
-  </section>
+  <HomeNewsletter />
 </div>
 
 <script>
@@ -145,29 +128,17 @@ const faqs = [
   .brand-faq .faq-answer .text-link { margin-top: 12px; color: #111312; }
   .brand-faq .text-link:hover { color: var(--brand-red); }
 
-  .brand-closing { position: relative; color: #fff; background: radial-gradient(ellipse at 100% 100%, rgb(215 0 38 / .18), transparent 65%), #111214; border-top: 1px solid #343438; }
-  .closing-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); gap: var(--home-column-gap, clamp(40px, 7vw, 100px)); align-items: center; }
-  .closing-copy > p { max-width: 560px; }
-  .closing-partner-link { margin-top: 16px; }
-  .closing-event { border-left: 2px solid var(--brand-red); padding: 12px 0 12px 36px; }
-  .closing-event h3 { max-width: 24ch; color: #fff; }
-  .closing-event .closing-event-date { color: #fff; font-size: var(--type-subhead); font-weight: 600; margin: 18px 0 10px; }
-  .closing-event .closing-event-place { margin: 0; }
-  .closing-event-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 18px; }
-  .anchor-alias { position: absolute; top: 0; scroll-margin-top: var(--site-header-offset); }
-
   @media (max-width: 1050px) {
-    .brand-section-head, .benefits-layout, .faq-layout, .closing-layout { gap: 40px; }
+    .brand-section-head, .benefits-layout, .faq-layout { gap: 40px; }
     .benefits-photo img { aspect-ratio: .78; }
   }
   @media (max-width: 800px) {
-    .brand-section-head, .benefits-layout, .faq-layout, .closing-layout { grid-template-columns: minmax(0, 1fr); gap: var(--home-content-gap, 30px); }
+    .brand-section-head, .benefits-layout, .faq-layout { grid-template-columns: minmax(0, 1fr); gap: var(--home-content-gap, 30px); }
     .brand-section-head { margin-bottom: var(--home-heading-gap, 34px); }
     .brand-section-head p { max-width: 680px; }
     .benefits-photo img { aspect-ratio: 1.5; max-height: 30rem; }
     .benefits-actions { margin-top: 20px; }
     .faq-links { flex-direction: row; flex-wrap: wrap; gap: 4px 22px; margin-top: 12px; }
-    .closing-event { padding-left: 24px; }
   }
   @media (max-width: 520px) {
     .brand-section .brand-actions { flex-direction: column; align-items: stretch; gap: 12px; }
@@ -175,6 +146,6 @@ const faqs = [
     .benefits-photo img { aspect-ratio: 1.25; }
     .benefits-actions { gap: 12px 20px; }
   }
-  @media (prefers-contrast: more) { .brand-landing { --brand-light-gradient: #edf4ff; } .why-attend-section, .brand-closing { background-image: none; } }
-  @media (forced-colors: active) { .brand-landing { --brand-light-gradient: Canvas; } .why-attend-section, .brand-closing { background: Canvas; color: CanvasText; } .closing-event { border-color: CanvasText; } }
+  @media (prefers-contrast: more) { .brand-landing { --brand-light-gradient: #edf4ff; } .why-attend-section { background-image: none; } }
+  @media (forced-colors: active) { .brand-landing { --brand-light-gradient: Canvas; } .why-attend-section { background: Canvas; color: CanvasText; } }
 </style>
