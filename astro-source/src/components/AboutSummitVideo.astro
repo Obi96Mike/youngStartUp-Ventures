@@ -27,6 +27,7 @@ const id = `summit-video-${crypto.randomUUID()}`;
   </div>
   <div class="summit-video-controls" data-summit-video-controls hidden>
     <button type="button" class="summit-video-close" data-summit-video-close>Close video</button>
+    <a href={`https://www.youtube.com/watch?v=${videoId}`} target="_self">Open on YouTube</a>
   </div>
   <p class="summit-video-status" data-summit-video-status role="status" aria-live="polite" hidden></p>
   <p class="summit-video-error" data-summit-video-error role="alert" hidden>The video could not load. Use the video button to try again.</p>
@@ -51,6 +52,7 @@ const id = `summit-video-${crypto.randomUUID()}`;
   .summit-video-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; padding: 12px 20px; border-top: 1px solid #3c4247; }
   .summit-video-close { min-height: 44px; padding: 10px 16px; color: #fff; background: #24282e; border: 1px solid #737a80; border-radius: 3px; font-size: var(--type-control); font-weight: 600; }
   .summit-video-close:hover { background: var(--brand-red); border-color: var(--brand-red); }
+  .summit-video-controls a { color: #fff; font-size: var(--type-label); text-underline-offset: .2em; }
   .summit-video-controls :focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   .summit-video-status, .summit-video-error { margin: 0; padding: 12px 20px; color: #e3e7eb; font-size: var(--type-label); line-height: 1.5; }
   [hidden] { display: none !important; }

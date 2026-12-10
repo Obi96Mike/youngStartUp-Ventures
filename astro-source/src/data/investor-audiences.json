@@ -2,21 +2,37 @@
   {
     "title": "Venture Capitalists",
     "photoId": "window-conversation",
-    "description": "Meet founders working in your sectors, hear their investment cases and compare perspectives with potential co-investors."
+    "benefits": [
+      "Meet founders building in your investment sectors.",
+      "Hear startup investment cases directly from their teams.",
+      "Compare opportunities with potential co-investors."
+    ]
   },
   {
     "title": "Angel Investors",
     "photoId": "attendee-conversation",
-    "description": "Get to know early-stage founders, explore emerging technologies and meet other angels who share your interests."
+    "benefits": [
+      "Get to know early-stage founders.",
+      "Explore emerging technologies and business models.",
+      "Connect with angels who share your investment interests."
+    ]
   },
   {
     "title": "Corporate Venture Capital",
     "photoId": "nyvs26-0112",
-    "description": "Find companies working on your strategic priorities and talk directly with founders about pilots, commercial partnerships and acquisitions."
+    "benefits": [
+      "Find companies working on your strategic priorities.",
+      "Discuss pilots and commercial partnerships with founders.",
+      "Explore potential acquisition opportunities."
+    ]
   },
   {
     "title": "Growth Equity & Private Equity",
     "photoId": "nyvs26-0176",
-    "description": "Meet founders of growing companies. Discuss the markets they serve, their next stage of expansion and where your capital and experience could help."
+    "benefits": [
+      "Meet founders of emerging growth companies.",
+      "Discuss new markets and expansion plans.",
+      "Explore where your capital and operating experience could help."
+    ]
   }
 ]

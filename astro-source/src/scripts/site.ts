@@ -1,3 +1,10 @@
+// Keep links inserted by interactive components in the same browsing context.
+document.addEventListener('click', event => {
+  if (!(event.target instanceof Element)) return;
+  const link = event.target.closest<HTMLAnchorElement | HTMLAreaElement>('a[href], area[href]');
+  if (link?.target && link.target !== '_self') link.target = '_self';
+}, { capture: true });
+
 const siteHeader = document.querySelector<HTMLElement>('.site-header');
 const eventNavigation = document.querySelector<HTMLElement>('.event-nav');
 const navigationBars = [siteHeader, eventNavigation].filter((bar): bar is HTMLElement => Boolean(bar));

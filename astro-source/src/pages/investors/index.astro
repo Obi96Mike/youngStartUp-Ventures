@@ -32,8 +32,10 @@ const { href: ticketHref } = getTicketAction();
   <section class="editorial video-section" aria-labelledby="video-title">
     <div class="editorial-shell">
       <div class="video-intro">
-        <h2 id="video-title">Informative Content &amp; Top-Tier Speakers</h2>
-        <p>Hear investors discuss the technologies, markets and founders they’re watching. Watch highlights from Venture Summit West 2026.</p>
+        <h2 id="video-title">Informative content &amp; Top-Tier Speakers</h2>
+        <p>As always, we bring together many Investors and thought leaders from across the globe to speak on topics relevant to our current climate curated to help you maximize your potential.</p>
+        <p>Our featured Speakers have over a millennia of combined years of experience, and are set to inform you on hot topics in the startup and tech worlds.</p>
+        <p>Check out our <a href="/events/vsw27/speakers/">Featured Speakers</a> below and we can’t wait to see you there!</p>
       </div>
       <AboutSummitVideo videoId="RnGcaDW2o7w" title="Venture Summit West 2026 highlights" poster="/images/about/venture-summit-west-2026-thumbnail.jpg" loadOnly />
     </div>
@@ -43,11 +45,11 @@ const { href: ticketHref } = getTicketAction();
     <div class="editorial-shell">
       <h2 id="audience-title">Who Is It For?</h2>
       <div class="audience-grid">
-        {audienceProfiles.map(({ title, description, photo }) => (
+        {audienceProfiles.map(({ title, benefits, photo }) => (
           <article>
-            <img src={photo.src} srcset={photo.srcSet} sizes="(max-width: 700px) 100vw, 46vw" width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
+            <img src={photo.src} srcset={photo.srcSet} sizes="(max-width: 640px) 100vw, (max-width: 1099px) 48vw, 24vw" width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
             <h3>{title}</h3>
-            <p>{description}</p>
+            <ul>{benefits.map(benefit => <li>{benefit}</li>)}</ul>
           </article>
         ))}
       </div>
@@ -110,11 +112,8 @@ const { href: ticketHref } = getTicketAction();
   }
   .video-section { background: #e4f1fa; color: #17191d; }
   .video-intro {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    align-items: end;
-    gap: 2rem;
-    margin-bottom: clamp(1.5rem, 3vw, 3rem);
+    margin: 0 auto clamp(1.75rem, 3vw, 3rem);
+    text-align: center;
   }
   .editorial h2, .invitation-copy h2 {
     margin: 0;
@@ -122,27 +121,73 @@ const { href: ticketHref } = getTicketAction();
     letter-spacing: -.04em;
     line-height: 1.08;
   }
-  .video-intro h2 { max-width: 18ch; }
-  .video-intro p, .audience-grid p {
-    margin: 0;
+  .video-intro h2 { max-width: 30ch; margin-inline: auto; text-wrap: balance; }
+  .video-intro p {
+    margin: 1rem auto 0;
+    max-width: 64ch;
     font-size: var(--type-body);
     line-height: 1.55;
-    max-width: 52ch;
     color: #37414b;
   }
+  .video-intro a { color: #9f0927; text-underline-offset: .17em; }
   .audience-section { color: #181a1d; background: #fff; }
+  .audience-section h2 { text-align: center; }
   .audience-grid {
     margin-top: clamp(2rem, 3.75vw, 4rem);
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(2rem, 4vw, 4rem) clamp(1.25rem, 3vw, 3rem);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 1.25rem;
   }
-  .audience-grid img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .audience-grid article {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #cdd3d9;
+    border-radius: .625rem;
+  }
+  .audience-grid img { width: 100%; aspect-ratio: 1.17; object-fit: cover; }
   .audience-grid h3 {
-    margin: 1.25rem 0 .6rem;
-    font-size: var(--type-title);
+    display: grid;
+    align-content: center;
+    margin: 0;
+    padding: 1rem 1.2rem;
+    color: white;
+    background: #202328;
+    border-top: .22rem solid var(--brand-red);
+    font-size: clamp(1.3rem, 1.7vw, 1.85rem);
     line-height: 1.16;
-    letter-spacing: -.035em;
+    letter-spacing: -.025em;
+  }
+  .audience-grid ul { list-style: none; margin: 0; padding: .4rem 1.2rem; }
+  .audience-grid li {
+    position: relative;
+    padding: .9rem 0 .9rem 1.65rem;
+    color: #252a30;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .audience-grid li + li { border-top: 1px solid #e2e5e8; }
+  .audience-grid li::before {
+    content: '';
+    position: absolute;
+    left: .22rem;
+    top: 1.12rem;
+    width: .43rem;
+    height: .8rem;
+    border: solid var(--brand-red);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  @media (max-width: 1099px) {
+    .audience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .audience-grid img { aspect-ratio: 1.65; }
+  }
+  @media (max-width: 640px) {
+    .audience-grid { grid-template-columns: 1fr; }
   }
   .speaking-invitation { grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); }
   .founder-link {
@@ -154,10 +199,9 @@ const { href: ticketHref } = getTicketAction();
     text-underline-offset: .25em;
   }
   @media (max-width: 700px) {
-    .investor-hero, .speaking-invitation, .video-intro, .audience-grid { grid-template-columns: 1fr; }
+    .investor-hero, .speaking-invitation { grid-template-columns: 1fr; }
     .investor-hero-copy, .invitation-copy { padding: 2.5rem var(--page-gutter, 1.25rem); }
     .investor-hero-copy h1 { max-width: 14ch; }
     .investor-hero > img, .speaking-invitation > img { height: auto; aspect-ratio: 2 / 1; }
-    .video-intro { gap: 1rem; }
   }
 </style>
