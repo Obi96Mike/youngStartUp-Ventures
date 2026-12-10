@@ -20,10 +20,12 @@ const outcomes = [
 const benefits = [
   {
     title: 'A Platform for Your Startup',
+    icon: 'presentation',
     text: 'Apply to be a Top Innovator. Selected, pre-vetted companies present their technology, innovation and products to venture capitalists, corporate investors and potential strategic partners.',
   },
   {
     title: 'Matchmaking & One-on-One Meetings',
+    icon: 'meetings',
     text: event?.id === 'vsw27'
       ? 'Gold and Platinum tickets include the Matchmaking & Scheduling app. Upload your profile, explore suggested matches and request in-person or virtual meetings with relevant investors, potential strategic partners and fellow founders.'
       : 'Explore your summit’s matchmaking options to share your profile, discover relevant connections and request meetings. Access depends on your chosen event and pass.',
@@ -31,10 +33,12 @@ const benefits = [
   },
   {
     title: 'Connections Beyond the Pitch',
+    icon: 'connections',
     text: 'Meet active investors, founders, corporate teams and strategic partners in the networking area. Start conversations that can continue long after the summit.',
   },
   {
     title: 'Investor Insights You Can Use',
+    icon: 'insights',
     text: 'Hear from VCs, corporate VCs and angel investors on emerging technologies, market trends and the challenges facing startup CEOs. Bring fresh perspectives back to your business.',
   },
 ];
@@ -59,12 +63,21 @@ const benefits = [
         <img src={photograph.src} srcset={photograph.srcSet} sizes="(max-width: 800px) calc(100vw - 40px), (max-width: 1440px) 44vw, 620px" alt={photograph.alt} width={photograph.width} height={photograph.height} loading="lazy" decoding="async" />
       </figure>
       <div class="startup-value-copy">
-        <dl class="startup-value-list">
-          {benefits.map(benefit => <div class="startup-value-item">
-            <dt>{benefit.title}</dt>
-            <dd><p>{benefit.text}</p>{benefit.note && <p class="startup-value-note">{benefit.note}</p>}</dd>
-          </div>)}
-        </dl>
+        <div class="startup-value-list">
+          {benefits.map(benefit => <details class="startup-value-item">
+            <summary>
+              <svg class="startup-value-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                {benefit.icon === 'presentation' && <><rect x="3" y="3" width="18" height="12" rx="1" /><path d="M12 15v6m-4-1 4-5 4 5M7 11l3-3 3 2 4-4" /></>}
+                {benefit.icon === 'meetings' && <><circle cx="7" cy="7" r="3" /><circle cx="17" cy="7" r="3" /><path d="M2 19v-2a5 5 0 0 1 8-4m12 6v-2a5 5 0 0 0-8-4m-5 6h6m-2-2 2 2-2 2" /></>}
+                {benefit.icon === 'connections' && <><circle cx="12" cy="5" r="3" /><circle cx="5" cy="18" r="3" /><circle cx="19" cy="18" r="3" /><path d="m10.5 7.5-4 8m7-8 4 8M8 18h8" /></>}
+                {benefit.icon === 'insights' && <><path d="M9 18h6m-5 3h4m-5-6c-1.9-1-3-2.8-3-5a6 6 0 1 1 12 0c0 2.2-1.1 4-3 5v3H9zM12 1v1M3 8H1m22 0h-2M4 3l1.5 1.5M20 3l-1.5 1.5" /></>}
+              </svg>
+              <h3>{benefit.title}</h3>
+              <span class="startup-value-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="startup-value-description"><p>{benefit.text}</p>{benefit.note && <p class="startup-value-note">{benefit.note}</p>}</div>
+          </details>)}
+        </div>
         <div class="startup-value-actions">
           <a class="button" href={ticketHref}>{event ? 'Explore Startup Passes' : ticketLabel}<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
           <a class="text-link" href={applicationHref}>{applicationLabel}</a>
@@ -90,16 +103,24 @@ const benefits = [
   [data-startup-benefit-motion='ready'] .startup-outcome-word { will-change: transform; }
   .startup-value { --focus: var(--brand-red); color-scheme: light; color: #111312; background: linear-gradient(145deg, #fff 25%, #f0f5ff 100%); padding-block: 80px; }
   .startup-value h2 { margin: 0 0 40px; max-width: 100%; font-size: var(--type-section); line-height: 1.15; text-wrap: balance; }
-  .startup-value-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: stretch; gap: clamp(32px, 4.5vw, 64px); }
+  .startup-value-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: start; gap: clamp(32px, 4.5vw, 64px); }
   .startup-value-photo { min-width: 0; margin: 0; overflow: hidden; border-radius: 6px; background: #dbe3ea; }
-  .startup-value-photo img { display: block; width: 100%; height: 100%; max-height: 770px; object-fit: cover; object-position: 46% center; }
+  .startup-value-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1.2; max-height: 520px; object-fit: cover; object-position: 46% center; }
   .startup-value-copy { min-width: 0; }
-  .startup-value-list { margin: 0; }
-  .startup-value-item { padding-block: 20px; border-bottom: 1px solid #cdd5e2; }
-  .startup-value-item:first-child { padding-top: 0; }
-  .startup-value-item:last-child { padding-bottom: 0; border: 0; }
-  .startup-value-item dt { margin: 0 0 8px; font-size: var(--type-subhead); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; }
-  .startup-value-item dd { margin: 0; }
+  .startup-value-list { margin: 0; border-top: 1px solid #cdd5e2; }
+  .startup-value-item { border-bottom: 1px solid #cdd5e2; }
+  .startup-value-item summary { display: grid; grid-template-columns: 36px minmax(0, 1fr) 20px; align-items: center; gap: 16px; min-height: 96px; padding-block: 22px; list-style: none; cursor: pointer; }
+  .startup-value-item summary::-webkit-details-marker { display: none; }
+  .startup-value-item summary::marker { content: ''; }
+  .startup-value-item summary h3 { margin: 0; font-size: var(--type-subhead); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; text-wrap: initial; }
+  .startup-value-item summary:hover h3, .startup-value-item summary:focus-visible h3, .startup-value-item[open] summary h3 { color: var(--brand-red); }
+  .startup-value-item summary:focus-visible { outline-offset: 4px; }
+  .startup-value-icon { width: 36px; height: 36px; color: var(--brand-red); }
+  .startup-value-toggle { position: relative; width: 20px; height: 20px; color: var(--brand-red); }
+  .startup-value-toggle::before, .startup-value-toggle::after { content: ''; position: absolute; top: 9px; left: 2px; width: 16px; height: 2px; background: currentColor; }
+  .startup-value-toggle::after { transform: rotate(90deg); }
+  .startup-value-item[open] .startup-value-toggle::after { display: none; }
+  .startup-value-description { padding: 0 36px 24px 52px; }
   .startup-value-item p { margin: 0; color: #50555a; font-size: var(--type-body); line-height: 1.55; }
   .startup-value-item .startup-value-note { margin-top: 8px; font-size: var(--type-label); }
   .startup-value-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 24px; margin-top: 28px; }
@@ -118,14 +139,17 @@ const benefits = [
     .startup-outcome-heading { font-size: 44px; column-gap: .3em; min-height: 2.25em; }
     .startup-outcome-mask { min-height: 2.25em; }
     .startup-value-actions { align-items: flex-start; }
+    .startup-value-item summary { grid-template-columns: 32px minmax(0, 1fr) 20px; gap: 14px; min-height: 88px; padding-block: 20px; }
+    .startup-value-icon { width: 32px; height: 32px; }
+    .startup-value-description { padding: 0 0 24px; }
   }
   @media (prefers-reduced-motion: reduce), (forced-colors: active) {
     .startup-outcome-word { transform: none !important; will-change: auto !important; }
   }
   @media (forced-colors: active) {
     .startup-outcomes, .startup-value { background: Canvas; color: CanvasText; }
-    .startup-outcome-word, .startup-value-item p { color: CanvasText; }
-    .startup-outcome-row, .startup-value-item { border-color: CanvasText; }
+    .startup-outcome-word, .startup-value-item p, .startup-value-icon, .startup-value-toggle, .startup-value-item[open] summary h3, .startup-value-item summary:hover h3 { color: CanvasText; }
+    .startup-outcome-row, .startup-value-item, .startup-value-list { border-color: CanvasText; }
   }
   @media print {
     .startup-outcomes, .startup-value { padding-block: 24px; background: #fff; color: #111; }
@@ -133,5 +157,8 @@ const benefits = [
     .startup-outcome-word { transform: none !important; }
     .startup-value-layout { display: block; }
     .startup-value-photo { display: none; }
+    .startup-value-item::details-content { content-visibility: visible; }
+    .startup-value-description { display: block !important; }
+    .startup-value-toggle { display: none; }
   }
 </style>
