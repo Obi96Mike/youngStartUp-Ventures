@@ -18,7 +18,7 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
 {featuredSummit && !isCurrentRegistration && <SummitAnnouncement event={featuredSummit} />}
 <header class:list={['site-header', { 'west-overview-header': isCurrentEventOverview, 'site-header-event': Boolean(viewedEvent) && !isCurrentEventOverview }]}>
   <div class="header-inner">
-    <a href="/" class="wordmark" aria-label="youngStartup Ventures home"><img src="/images/ysv-wordmark.webp" alt="youngStartup Ventures" width="190" height="51" /></a>
+    <a href="/" class="wordmark" aria-label="youngStartup Ventures home"><img src={isCurrentEventOverview ? '/images/ysv-wordmark-on-white.webp' : '/images/ysv-wordmark.webp'} alt="youngStartup Ventures" width="190" height="51" /></a>
     <nav class="desktop-nav" aria-label="Main navigation">
       <ul>
         <li class="summit-menu-item"><details class="summit-menu" data-header-menu>
@@ -54,7 +54,8 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
   <noscript><nav class="no-script-navigation" aria-label="Site navigation">{navigation.map(item => <a href={item.href}>{item.label}</a>)}</nav></noscript>
 </header>
 <style>
-  @media screen { .site-header.west-overview-header { position: sticky; top: 0; z-index: 50; } }
+  @media screen { .site-header.west-overview-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom-color: #cfdae1; } }
+  .west-overview-header > .header-inner { --text: #1c2024; --soft: #354552; --muted: #465461; --line: #cfdae1; --surface: #fff; --accent: var(--brand-red); --focus: var(--brand-red); color: var(--text); color-scheme: light; }
   .desktop-nav > ul { align-items: center; flex-wrap: nowrap; }
   .desktop-nav > ul > li, .header-inner > .wordmark, .header-actions { flex-shrink: 0; }
   .desktop-nav > ul > li > a, .summit-menu summary {
