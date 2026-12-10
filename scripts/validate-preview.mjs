@@ -53,14 +53,15 @@ try {
       assert.doesNotMatch(html,/<form\b[^>]*data-lead-form/i);
       assert.match(html,/no account is created/);
     }
+    if (['/', '/homepage-preview/', '/about-us/'].includes(path)) {
+      assert.match(html, /data-newsletter-design/, path + ': original homepage signup missing');
+      assert.match(html, /name="audience"/, path + ': signup role selector missing');
+    }
     const formCount=(html.match(/<form\b[^>]*data-lead-form/gi) || []).length;
     if (formCount) {
       // Contact and Partners omit inline preview notices at the user's request;
       // their submission responses still describe validation-only behaviour.
-      // The shared newsletter form has its own preview disclosure.
-      const disclosure = ['/', '/homepage-preview/', '/about-us/'].includes(path)
-        ? /Preview signup: entries are checked but not saved or subscribed\./
-        : /This preview validates test entries without saving or sending them\./;
+      const disclosure = /This preview validates test entries without saving or sending them\./;
       if (path === '/contact-us/' || path === '/partners/') {
         assert.ok(!disclosure.test(html),`${path}: removed inline preview notice returned`);
         if (path === '/partners/') {

@@ -113,6 +113,7 @@ function initialiseTestimonialCarousels(): void {
     const announcement = section.querySelector<HTMLElement>('[data-carousel-announcement]');
     if (!list || slides.length < 2 || !announcement) return;
 
+    const carouselLabel = section.dataset.carouselLabel ?? 'Testimonials';
     const continuousMotion = section.dataset.carouselAutoplay === 'continuous';
     const motionToggle = section.querySelector<HTMLButtonElement>('[data-carousel-motion-toggle]');
     const motionLabel = motionToggle?.querySelector<HTMLElement>('[data-carousel-motion-label]');
@@ -243,12 +244,12 @@ function initialiseTestimonialCarousels(): void {
       requestedLeft = target;
       list.scrollTo({ left: target, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
       const destination = getCarouselState({ ...current, scrollLeft: target });
-      announcement.textContent = `Testimonials ${visibleRange(destination.visible, slides.length)}.`;
+      announcement.textContent = `${carouselLabel} ${visibleRange(destination.visible, slides.length)}.`;
       scheduleUpdate();
     };
     const interact = () => { holdAfterInteraction(); interruptScroll(); };
     const syncDialogPause = () => {
-      block('dialog', Boolean(document.querySelector('dialog[data-testimonial-story][open]')));
+      block('dialog', Boolean(document.querySelector('dialog[open]')));
       // Opening or closing a top-layer dialog can change hover/focus without
       // pointer movement. Reconcile both before the next animation frame.
       syncHoverPause();
@@ -316,7 +317,7 @@ function initialiseTestimonialCarousels(): void {
         block('manual', false);
       }
       syncMotion();
-      announcement.textContent = stopped ? 'Automatic testimonial movement paused.' : 'Automatic testimonial movement resumed.';
+      announcement.textContent = stopped ? 'Automatic movement paused.' : 'Automatic movement resumed.';
     }, { signal });
     section.addEventListener('keydown', event => {
       // Escape belongs to an open dialog, not to the row behind it. Treating
@@ -327,7 +328,7 @@ function initialiseTestimonialCarousels(): void {
         stopped = true;
         interruptScroll();
         syncMotion();
-        announcement.textContent = 'Automatic testimonial movement paused.';
+        announcement.textContent = 'Automatic movement paused.';
         return;
       }
       if (event.target !== list) return;
@@ -335,7 +336,7 @@ function initialiseTestimonialCarousels(): void {
         event.preventDefault();
         stopped = false;
         syncMotion();
-        announcement.textContent = 'Automatic testimonial movement will resume when focus leaves this area.';
+        announcement.textContent = 'Automatic movement will resume when focus leaves this area.';
       } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
         event.preventDefault();
         navigate(event.key === 'ArrowRight' ? 1 : -1);
@@ -357,7 +358,7 @@ function initialiseTestimonialCarousels(): void {
     viewportObserver?.observe(list);
     if (!viewportObserver) window.addEventListener('scroll', () => block('offscreen', !inViewport()), { passive: true, signal });
     const dialogObserver = typeof MutationObserver === 'undefined' ? undefined : new MutationObserver(records => {
-      if (records.some(record => record.target instanceof Element && record.target.matches('dialog[data-testimonial-story]'))) syncDialogPause();
+      if (records.some(record => record.target instanceof Element && record.target.matches('dialog'))) syncDialogPause();
     });
     if (document.body) dialogObserver?.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
     document.addEventListener('visibilitychange', syncDocumentVisibility, { signal });

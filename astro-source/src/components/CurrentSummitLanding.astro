@@ -3,10 +3,10 @@ import AboutSummitVideo from './AboutSummitVideo.astro';
 import EventNav from './EventNav.astro';
 import LeadForm from './LeadForm.astro';
 import FAQ from './FAQ.astro';
-import PersonCards from './PersonCards.astro';
-import VentureLogoSlider from './VentureLogoSlider.astro';
-import OrganisationImpactStats from './OrganisationImpactStats.astro';
-import { organisationImpactEvidence } from '../data/organisation-impact';
+import PersonCard from './PersonCard.astro';
+import { getEventContent } from '../data/event-content';
+import { getConfirmedParticipants } from '../lib/event-content';
+import { toEventPersonProfile } from '../lib/person-profiles';
 import { recentWestInvestorProfiles } from '../data/investor-profiles';
 import { registrationCategories } from '../data/registration-pricing';
 import Testimonials from './Testimonials.astro';
@@ -25,9 +25,12 @@ const benefits = [
 const features = [
   { id: 'agenda', title: 'The Programme', text: 'Make room for startup presentations, investor panels, and workshops across two days in Silicon Valley.', href: links.agenda, action: 'Explore the programme', photo: '/images/conference-gallery/nyvs26-0537-720.webp' },
   { id: 'partners', title: 'Summit Partners', text: 'Connect your team with the founders and investors who can benefit from your expertise.', href: links.partners, action: 'Explore partnerships', photo: '/images/conference-gallery/nyvs26-0167-720.webp' },
-  { id: 'venue', title: 'Venue & Travel', text: 'Plan your visit to the Computer History Museum in Mountain View, from directions to arrival information.', href: links.venue, action: 'Plan your visit', photo: '/images/summit-locations/san-francisco-bay.png' },
 ];
-const featuredInvestors = recentWestInvestorProfiles.filter(person => person.image && person.companyLogo).slice(0,4);
+const eventContent = getEventContent(event);
+const confirmed = eventContent ? getConfirmedParticipants(eventContent, event) : [];
+const featuredInvestors = (confirmed.length
+  ? confirmed.map(person => toEventPersonProfile(person, event))
+  : recentWestInvestorProfiles.filter(person => person.image && person.companyLogo)).slice(0, 8);
 const questions = [
   { question: 'When and where is Venture Summit West?', answer: event.dates + ' at the ' + event.venue + ', ' + event.address + '.' },
   { question: 'Can I attend without applying to present?', answer: 'Yes. Choose an attendee pass to join the summit. The Top Innovator application is for startups that want to be considered for a presentation slot.' },
@@ -45,12 +48,33 @@ const audiences = [
   <section class="west-stage" aria-labelledby="west-title">
     <img src="/images/venture-summit-west-networking.webp" width="2048" height="1365" alt="" fetchpriority="high" />
     <div class="shell stage-copy">
-      <p class="stage-date">{event.dates}</p><h1 id="west-title">Venture Summit<br />West {event.year}</h1>
+      <p class="stage-date">{event.dates}</p><h1 id="west-title">{event.heroLogo ? <><span class="sr-only">{event.name}</span><img class="stage-wordmark" src={event.heroLogo.src} width={event.heroLogo.width} height={event.heroLogo.height} alt="" decoding="async" /></> : event.name}</h1>
       <p>{event.venue} · {event.city}</p>
       <div class="actions"><a class="button" href={links.tickets}>Get Tickets</a><a class="stage-link" href="#explore-summit">What to Expect ↓</a></div>
     </div>
   </section>
   <EventNav event={event} />
+  <section class="venue-band band" id="venue" aria-labelledby="venue-title"><div class="shell venue-layout">
+    <figure class="venue-figure"><div class="venue-art"><img src="/images/computer-history-museum-entrance.webp" width="960" height="960" alt="Front entrance of the Computer History Museum in Mountain View" loading="lazy" /></div>
+      <figcaption>Photo by <a href="https://commons.wikimedia.org/wiki/File:Computer_History_Museum,_Mountain_View_-_front_entrance_view.jpg">Carlclaunch</a> · Cropped · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+    <div><p class="venue-label">Venue</p><h2 id="venue-title">{event.venue}</h2><address>{event.address}</address>
+      <p>Spend {event.dates} in Mountain View with the founders and investors building the next generation of technology. Join the presentations, panels, and conversations at the Computer History Museum.</p>
+      <a class="text-link" href={links.venue}>Explore Venue &amp; Travel →</a></div>
+  </div></section>
+  <section class="recap band" id="programme" aria-labelledby="recap-title"><div class="shell">
+    <div class="center-intro"><h2 id="recap-title">Accelerate Your Capital Raise.</h2></div>
+    <figure><AboutSummitVideo videoId="RnGcaDW2o7w" title="Venture Summit West 2026 highlights" poster="/images/about/venture-summit-west-2026-thumbnail.jpg" /><figcaption>Venture Summit West 2026 Highlights</figcaption></figure>
+  </div></section>
+  <section class="band speakers" id="community-investors" aria-labelledby="investor-title" data-testimonial-carousel data-carousel-autoplay="continuous" data-carousel-label="Investor profiles"><div class="shell">
+    <h2 id="investor-title">Investors at {event.shortName}</h2>
+    <div class="investor-intro"><p>{confirmed.length ? 'Meet the participants confirmed for ' + event.name + '.' : 'Meet members of the venture community from recent summits. The 2027 lineup will appear here as investors are confirmed.'}</p>
+      <a class="button" aria-label="See more investors and speakers" href={links.people}>See More →</a></div>
+    <ul id="investor-track" role="list" tabindex="0" aria-label="Featured investor profiles" data-carousel-list>
+      {featuredInvestors.map(person => <li data-carousel-slide><PersonCard person={person} featured id={'west-overview-' + person.id} /></li>)}
+    </ul>
+    <button class="motion-control" data-carousel-motion-toggle aria-controls="investor-track" hidden><span data-carousel-motion-label>Pause movement</span></button>
+    <p class="sr-only" data-carousel-announcement role="status" aria-live="polite"></p>
+  </div></section>
   <section class="band expect" id="explore-summit" aria-labelledby="expect-heading"><div class="shell">
     <div class="center-intro"><h2 id="expect-heading">What to Expect at Venture Summit West</h2>
       <p>Hear founders pitch, learn how investors assess emerging markets, and meet the people behind the companies. Open a card to explore the experience.</p></div>
@@ -58,10 +82,6 @@ const audiences = [
       <summary><img src={'/images/conference-gallery/' + benefit.photo + '-720.webp'} alt="" loading="lazy" /><span>{benefit.title}</span><i aria-hidden="true">↗</i></summary>
       <div class="benefit-answer"><p>{benefit.text}</p></div>
     </details>)}</div>
-  </div></section>
-  <section class="recap band" id="programme" aria-labelledby="recap-title"><div class="shell">
-    <div class="center-intro"><h2 id="recap-title">Accelerate Your Capital Raise.</h2></div>
-    <figure><AboutSummitVideo videoId="RnGcaDW2o7w" title="Venture Summit West 2026 highlights" poster="/images/about/venture-summit-west-2026-thumbnail.jpg" /><figcaption>Venture Summit West 2026 Highlights</figcaption></figure>
   </div></section>
   <section class="startup-feature" id="startup-presentations"><div class="shell">
     <a href={links.startups} class="startup-story"><div><h2>For Startups</h2>
@@ -73,15 +93,6 @@ const audiences = [
   <section class="band directory"><div class="shell"><h2>Plan Your Summit</h2><div class="card-grid">{features.map(card => <a class="summit-card" id={card.id} href={card.href}>
     <img src={card.photo} alt="" loading="lazy" /><div class="card-copy"><h3>{card.title}</h3><p>{card.text}</p><span>{card.action} <b aria-hidden="true">→</b></span></div>
   </a>)}</div></div></section>
-  <section class="band speakers" id="community-investors"><div class="shell">
-    <h2>Investors From Recent Summits</h2><p>Meet members of the Venture Summit investment community. Select a portrait to read their profile.</p>
-    <PersonCards people={featuredInvestors} featured id="west-overview-investors" />
-    <div class="actions"><a class="text-link" href="/investors/">Explore investor participation</a><a class="text-link" href={links.people}>View all featured investors</a></div>
-  </div></section>
-  <VentureLogoSlider id="west-trusted-venture-firms" />
-  <section class="band impact"><div class="shell"><h2><em>{organisationImpactEvidence.historyLabel}</em> Years Connecting Founders and Investors</h2>
-    <p>Across the youngStartup Ventures community</p><OrganisationImpactStats />
-  </div></section>
   <section class="band" id="audiences" aria-labelledby="audience-heading">
     <div class="shell"><h2 id="audience-heading">Who Should Attend?</h2>
       <div class="audience-grid">{audiences.map(audience => <article>
@@ -94,7 +105,7 @@ const audiences = [
     <p class="pricing-intro">Save $400 on a Silver pass. Choose the audience that fits you to see all ticket options.</p>
     <div class="offer-grid">{registrationCategories.map(category => <a class="offer" href={links.tickets + '#tickets-' + category.id}>
       <h3>{category.label === 'General' ? 'General Attendees' : category.label}</h3><p>Silver · Two-Day Pass</p>
-      <div class="offer-price"><strong>${category.passes[0].price}</strong> <s>${category.passes[0].fullPrice}</s></div>
+      <p class="starting-price">Starting from</p><div class="offer-price"><strong>${category.passes[0].price}</strong> <s>${category.passes[0].fullPrice}</s></div>
       <p>{category.description}</p><span>View {category.id === 'general' ? 'general' : category.id === 'startups' ? 'startup' : 'investor'} passes →</span>
     </a>)}</div><p class="fees">Prices in USD per attendee. Additional fees apply.</p>
   </div></section>
@@ -108,6 +119,7 @@ const audiences = [
 </div>
 
 <script>
+  import '../scripts/testimonial-carousel';
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   gsap.registerPlugin(ScrollTrigger);
@@ -130,8 +142,8 @@ const audiences = [
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 22px; }
   .west-overview .text-link { color: #9f0825; font-weight: 600; }
   .directory { background: #eef4f9; }
-  .card-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(16px, 2vw, 28px); }
-  .summit-card { grid-column: span 2; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: #fff; border: 1px solid #d4dfe4; color: var(--text); text-decoration: none; box-shadow: 0 5px 16px rgb(29 55 74 / 5%); }
+  .card-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(16px, 2vw, 28px); }
+  .summit-card { grid-column: auto; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: #fff; border: 1px solid #d4dfe4; color: var(--text); text-decoration: none; box-shadow: 0 5px 16px rgb(29 55 74 / 5%); }
 
   .summit-card img { width: 100%; height: auto; aspect-ratio: 2.35; object-fit: cover; object-position: 50% 40%; }
   .card-copy { padding: clamp(18px, 2vw, 30px); display: flex; flex: 1; flex-direction: column; }
@@ -143,7 +155,7 @@ const audiences = [
   .split-layout { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(28px, 6vw, 90px); }
   .split-layout > * { min-width: 0; }
   .split-layout h2 { margin-bottom: 20px; }
-  .recap { background: #fff; }
+  .recap { background: #fff2cf; }
   .audience-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px 6vw; }
   .audience-grid article { border-top: 2px solid #e7c5bd; padding-top: 22px; }
   .audience-grid p { max-width: 57ch; }
@@ -166,9 +178,10 @@ const audiences = [
   .west-stage { position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(465px, 44vw, 690px); color: white; background: #16191b; }
   .west-stage > img, .west-stage::before { position: absolute; inset: 0; width: 100%; height: 100%; }
   .west-stage > img { object-fit: cover; object-position: center 37%; z-index: -2; }
-  .west-stage::before { content: ''; background: linear-gradient(90deg, rgb(9 12 16 / 86%), rgb(9 12 16 / 54%) 55%, rgb(9 12 16 / 17%)), linear-gradient(0deg, #0c1117aa, transparent 70%); z-index: -1; }
+  .west-stage::before { content: ''; background: linear-gradient(90deg, #1c2024 0%, rgb(28 32 36 / 92%) 30%, rgb(28 32 36 / 55%) 65%, rgb(28 32 36 / 25%)), linear-gradient(0deg, #14191dbb, transparent 70%); z-index: -1; }
   .stage-copy { padding-block: clamp(44px,6vw,88px); }
   .west-stage h1 { font-size: clamp(3.4rem,7vw,7.4rem); line-height: .98; letter-spacing: -.06em; margin: 0 0 22px; }
+  .stage-wordmark { display: block; width: min(100%,clamp(270px,36vw,530px)); height: auto; margin-block: 24px; }
   .west-stage p, .stage-link { color: white; }
   .stage-date { font-weight: 650; border-left: 4px solid #ff4561; padding-left: .75rem; }
   .stage-link { font-weight: 650; }
@@ -191,7 +204,7 @@ const audiences = [
   .benefit[open] .benefit-answer { padding: 0 24px 16px; }
   .benefit-answer p { color: white; font-size: clamp(.92rem,1.3vw,1.08rem); line-height: 1.48; }
   .benefit:focus-within { outline: 3px solid var(--brand-red); outline-offset: 3px; }
-  .recap { background: #fff; }
+  .recap { background: #fff2cf; }
   .recap figure { max-width: 880px; margin-inline: auto; text-align: center; }
   .startup-feature { background: #ae0828; color: white; }
   .startup-story { display: grid; grid-template-columns: 1fr 1fr; color: white; text-decoration: none; align-items: stretch; }
@@ -199,11 +212,30 @@ const audiences = [
   .startup-story img { width: 100%; height: 100%; max-height: 410px; object-fit: cover; }
   .startup-story p { color: white; max-width: 48ch; }
   .startup-story span { font-weight: 650; text-decoration: underline; }
-  .speakers { background: #fffcf7; }
-  .speakers h2, .impact h2, .pricing h2 { margin-bottom: 16px; }
-  .speakers :global(.person-cards-list) { margin-top: 28px; }
-  .impact { background: #f1f5fb; }
-  .impact em { color: var(--brand-red); font-style: normal; }
+  .venue-band, .directory, .expect { background: linear-gradient(125deg,#f6f9ff,#e6f0ff 65%,#e8f7ff); }
+  .venue-layout { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: clamp(30px,6vw,96px); }
+  .venue-figure { margin: 0; text-align: center; }
+  .venue-art { isolation: isolate; position: relative; padding: 4% 6% 2% 12%; }
+  .venue-art img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+  .venue-art::before, .venue-art::after { content: ''; position: absolute; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 28% 20%,#fffcf2,#f3dc9a 72%,#dac88e); }
+  .venue-art::before { left: 0; top: 0; width: 32%; z-index: -1; }
+  .venue-art::after { right: 6%; bottom: 4%; width: 12%; }
+  .venue-figure figcaption { font-size: .75rem; margin-top: 10px; color: #465461; }
+  .venue-label { font-weight: 650; text-transform: uppercase; letter-spacing: .13em; font-size: .85rem; }
+  .venue-layout h2 { max-width: 14ch; margin-bottom: 12px; }
+  .venue-layout address { color: #364652; font-style: normal; margin-bottom: 22px; }
+  .venue-layout p { max-width: 54ch; }
+  .speakers { background: #1c2024; color: #fff; }
+  .speakers h2, .pricing h2 { margin-bottom: 16px; }
+  .investor-intro { display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; }
+  .investor-intro p { max-width: 68ch; color: #d9e1ea; margin: 0; }
+  #investor-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 60px)/4); gap: 20px; overflow-x: auto; list-style: none; margin: 24px 0 8px; padding: 6px; scroll-behavior: auto; scrollbar-width: thin; }
+  #investor-track > li { padding: 0; margin: 0; min-width: 0; transform: translateX(var(--testimonial-drift-offset,0px)); }
+  .motion-control { color: #fff; border: 1px solid #89929a; border-radius: 24px; min-height: 44px; padding: 8px 16px; }
+  .pricing .starting-price { margin-bottom: 6px; font-size: var(--type-label); }
+  .west-overview #audiences, .questions { background-color: #fff4d9; }
+  @media (max-width: 900px) { #investor-track { grid-auto-columns: calc((100% - 34px)/2.25); } }
+  @media (max-width: 700px) { .venue-layout { grid-template-columns: 1fr; } .venue-figure { width: min(100%,370px); margin-inline: auto; } #investor-track { grid-auto-columns: min(76%,300px); } }
   .pricing { background: #181b20; color: #fff; }
   .pricing p { color: #e3e4e7; }
   .offer-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; margin-top: 28px; }
@@ -220,7 +252,7 @@ const audiences = [
   .questions { background: #fff; border-top: 1px solid var(--line); }
   .questions .shell { max-width: 1060px; }
   .questions :global(.faq-list) { margin-bottom: 24px; }
-  @media (max-width: 900px) { .benefits { grid-template-columns: repeat(2,minmax(0,1fr)); } .card-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } .summit-card { grid-column: auto; } }
+  @media (max-width: 900px) { .benefits { grid-template-columns: repeat(2,minmax(0,1fr)); } .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .summit-card { grid-column: auto; } }
   @media (max-width: 720px) { .split-layout, .offer-grid, .startup-story, .card-grid { grid-template-columns: 1fr; } .startup-story img { max-height: 280px; } .startup-story > div { padding-right: 0; } .startup-feature { padding-bottom: 24px; } .west-stage { min-height: 450px; } }
   @media (max-width: 540px) { .audience-grid { grid-template-columns: 1fr; } .benefit summary { padding: 16px; } .benefit[open] summary span { font-size: 1rem; } .benefit[open] .benefit-answer { padding-inline: 16px;  } .benefit summary i { right: 10px; top: 10px; width: 25px; height: 25px; } }
   @media (max-width: 410px) { .benefits { grid-template-columns: 1fr; } .benefit, .benefit summary { min-height: 180px; } }
