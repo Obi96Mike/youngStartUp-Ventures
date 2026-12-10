@@ -8,12 +8,12 @@ import { summits, isUpcoming } from '../../data/site';
 const upcoming = summits.filter(event => isUpcoming(event)).sort((a, b) => a.startDate.localeCompare(b.startDate));
 ---
 <BaseLayout title="Venture Summits" description="Find your next Venture Summit and explore the complete archive of youngStartup events. Connect with investors, discover startup passes and revisit previous editions." wideHomepage>
-  <PageHero title="Find your next Venture Summit." intro="Meet investors, share your vision and make your next connection. Explore upcoming summits and the events that brought our community together.">
-    <div class="button-group"><a class="button" href="#upcoming">Upcoming summits</a></div>
+  <PageHero title="Find Your Next Venture Summit" intro="Meet investors, share your vision and make your next connection. Explore upcoming summits and the events that brought our community together.">
+    <div class="button-group"><a class="button" href="#upcoming">Upcoming Summits</a></div>
   </PageHero>
   <section id="upcoming" class="section directory-upcoming" aria-labelledby="upcoming-title">
     <div class="container">
-      <div class="section-head"><h2 id="upcoming-title">Upcoming summits.</h2></div>
+      <div class="section-head"><h2 id="upcoming-title">Upcoming Summits</h2></div>
       {upcoming.length ? upcoming.map(event => {
         const location = archiveLocation(event.navigationLocation ?? event.city);
         const photo = archivePhoto(location);
@@ -23,18 +23,18 @@ const upcoming = summits.filter(event => isUpcoming(event)).sort((a, b) => a.sta
             <div class="directory-photo-copy"><span>{location}</span><time datetime={event.startDate}>{event.dates}</time></div>
           </a>
           <div class="directory-event-copy">
-            <p class="directory-status">Next up</p>
+            <p class="directory-status">Next Up</p>
             <h3 id={`upcoming-${event.id}`}>{event.name}</h3>
             <p class="directory-venue">{event.venue}<br />{event.navigationLocation ?? event.city}</p>
             <p class="directory-intro">{event.intro}</p>
             <div class="button-group"><a class="button" href={`/events/${event.id}/registration/`}>Get Tickets</a><a class="text-link" href={`/events/${event.id}/`}>Explore the Summit</a></div>
           </div>
         </article>;
-      }) : <div class="empty-state"><h3>Be first to hear about the next summit.</h3><p>Get updates when a new edition is announced. In the meantime, explore previous editions below.</p><a class="button" href="#updates">Get Summit Updates</a></div>}
+      }) : <div class="empty-state"><h3>Be First to Hear About the Next Summit</h3><p>Get updates when a new edition is announced. In the meantime, explore previous editions below.</p><a class="button" href="#updates">Get Summit Updates</a></div>}
     </div>
   </section>
   <LegacyArchive />
-  <section id="updates" class="section section-surface"><div class="container newsletter-section"><div><h2>Stay close to what’s next.</h2><p>Choose the summit and updates that matter to your startup.</p><a class="text-link" href="/resources/">Prepare for your summit</a></div><LeadForm kind="updates" heading="Get summit updates" defaultEvent="general" defaultIntent="general" /></div></section>
+  <section id="updates" class="section section-surface"><div class="container newsletter-section"><div><h2>Stay Close to What’s Next</h2><p>Choose the summit and updates that matter to your startup.</p><a class="text-link" href="/resources/">Prepare for Your Summit</a></div><LeadForm kind="updates" heading="Get Summit Updates" defaultEvent="general" defaultIntent="general" /></div></section>
 </BaseLayout>
 
 <style>

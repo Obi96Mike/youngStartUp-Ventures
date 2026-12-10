@@ -19,9 +19,11 @@ The previous-edition grid follows the original [YSV summit directory](https://yo
 
 ## Routing
 
-The separate past page is removed from content routes, breadcrumbs and sitemap. The old `/summits/past/` URL returns a permanent redirect to `/summits/`. The redirect deliberately has no fragment, allowing browsers to retain an incoming `#summit-ID` bookmark. Fragmentless old links land on the unified directory. Menu and footer expose only All Venture Summits; the homepage links to View all summits at `/summits/`. Separate Past summits links/buttons and that wording in authored interface copy have been removed. The archive heading is Previous editions. Edition links continue to use `/summits/#summit-ID`.
+The separate past page is removed from content routes, breadcrumbs and sitemap. The old `/summits/past/` URL returns a permanent redirect to `/summits/`. The redirect deliberately has no fragment, allowing browsers to retain an incoming `#summit-ID` bookmark. Fragmentless old links land on the unified directory. Menu and footer expose only All Venture Summits; the homepage links to View all summits at `/summits/`. Separate Past summits links/buttons and that wording in authored interface copy have been removed. The archive heading is Past Events. Edition links continue to use `/summits/#summit-ID`.
 
 The older `#past-summits`, `#past` and `#earlier-editions` anchors remain available on the unified page for existing bookmarks. Every edition is always present and visible, so no filtering script is necessary.
+
+The subsequent wording refinement uses the exact headings **Find Your Next Venture Summit**, **Upcoming Summits** and **Past Events**. Other page-local headings and discovery actions use title case, without trailing periods. Body paragraphs retain sentence case.
 
 ## Verification
 
