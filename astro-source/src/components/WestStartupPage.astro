@@ -7,6 +7,7 @@ import feed from '../data/testimonials.json';
 import StartupPresentation from './StartupPresentation.astro';
 import { availablePackages } from '../data/presentation-pricing';
 import StartupPricingFilter from './StartupPricingFilter.astro';
+import RegistrationPassDialog from './RegistrationPassDialog.astro';
 import WestStartupPricing from './WestStartupPricing.astro';
 import type { Summit } from '../data/site';
 interface Props { event: Summit }
@@ -28,9 +29,10 @@ const stories = { ...feed, records: feed.records.filter(person => participants.i
 </section>
 <EventNav event={event} />
 <WestStartupSectors />
-<div id="startup-pricing" class="startup-pricing" data-west-startup-pricing>
+<div id="startup-pricing" class="startup-pricing" data-west-startup-pricing data-pass-picker>
   <div class="container pricing-selector"><StartupPricingFilter attendanceHash="#startup-pricing" /></div>
   <div id="startup-attend-content"><WestStartupPricing /></div>
+  <RegistrationPassDialog event={event} />
   <div id="startup-present-content"><StartupPresentation /></div>
 </div>
 <Testimonials feed={stories} placement="startups" limit={7} carousel continuousMotion visibleCards={4} id="founder-stories" title="In Their Own Words" intro="" />

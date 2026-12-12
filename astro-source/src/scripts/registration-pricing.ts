@@ -7,8 +7,6 @@ onPage((signal) => {
     const tabs = [...root.querySelectorAll<HTMLAnchorElement>('[data-category-tab]')];
     const panels = [...root.querySelectorAll<HTMLElement>('[data-category-panel]')];
     const tablist = root.querySelector<HTMLElement>('[data-registration-tabs]');
-    const dialog = root.querySelector<HTMLDialogElement>('[data-registration-dialog]');
-    let opener: HTMLElement | null = null;
 
     const startupPricing = setupStartupPricing(root);
 
@@ -82,31 +80,5 @@ onPage((signal) => {
       window.addEventListener('hashchange', fromHash, { signal });
       root.dataset.registrationReady = 'true';
     }
-
-    if (!dialog || typeof dialog.showModal !== 'function') return;
-    root.querySelectorAll<HTMLAnchorElement>('[data-registration-select]').forEach(link => {
-      link.addEventListener('click', event => {
-        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-        const card = root.querySelector<HTMLElement>(`[data-registration-card="${link.dataset.registrationAudience}-${link.dataset.registrationSelect}"]`);
-        if (!card) return;
-        event.preventDefault();
-        const setText = (selector: string, value: string) => { const element = dialog.querySelector(selector); if (element) element.textContent = value; };
-        setText('[data-dialog-category]', `${card.dataset.passCategory ?? ''} · Venture Summit West`);
-        setText('[data-dialog-title]', card.querySelector('[data-pass-title]')?.textContent?.trim() ?? 'Your summit pass');
-        setText('[data-dialog-price]', card.dataset.passPrice ?? '');
-        setText('[data-dialog-quantity]', card.dataset.passQuantity ?? '');
-        const continuation = dialog.querySelector<HTMLAnchorElement>('[data-dialog-continue]');
-        if (continuation) continuation.href = link.href;
-        opener = link;
-        dialog.showModal();
-      });
-    });
-    dialog.querySelectorAll<HTMLButtonElement>('[data-registration-close]').forEach(button => button.addEventListener('click', () => dialog.close()));
-    dialog.addEventListener('click', event => {
-      if (event.target !== dialog) return;
-      const rect = dialog.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-    });
-    dialog.addEventListener('close', () => { opener?.focus({ preventScroll: true }); });
   });
 });

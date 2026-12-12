@@ -7,7 +7,7 @@ const money = (amount: number) => '$' + amount.toLocaleString('en-US');
 const previousTierId = { silver: null, gold: 'silver', platinum: 'gold' }[pass.id];
 const previousTier = category.passes.find(tier => tier.id === previousTierId);
 ---
-<article class:list={['registration-card', `registration-card-${pass.id}`, { 'registration-card-featured': pass.featured }]} data-registration-card={`${category.id}-${pass.id}`} data-pass-price={money(pass.price)} data-pass-quantity={pass.quantityLabel} data-pass-category={category.label}>
+<article class:list={['registration-card', `registration-card-${pass.id}`, { 'registration-card-featured': pass.featured }]} data-registration-card={`${category.id}-${pass.id}`} data-pass-price={money(pass.price)} data-unit-price={pass.price} data-attendees={pass.attendees} data-pass-category={category.label}>
   <div class="registration-card-topline"><h4 data-pass-title><span class={`registration-tier-name registration-tier-${pass.id}`}>{pass.name}</span></h4></div>
   {pass.featured && <strong class="registration-popular-ribbon">Most Popular</strong>}
   <p class="registration-card-quantity">{pass.quantityLabel}</p>
