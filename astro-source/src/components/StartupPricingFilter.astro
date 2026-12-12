@@ -1,0 +1,43 @@
+---
+import { registrationCategories } from '../data/registration-pricing';
+import { availablePackages } from '../data/presentation-pricing';
+
+interface Props { attendanceHash: string }
+const { attendanceHash } = Astro.props;
+const passes = registrationCategories.find(category => category.id === 'startups')!.passes;
+const startingPrice = (prices: number[]) => '$' + Math.min(...prices).toLocaleString('en-US');
+const options = [
+  { value: 'attend', hash: attendanceHash, title: 'Attend as a Startup', price: 'From ' + startingPrice(passes.map(pass => pass.price)) + ' + fees', description: 'Join workshops, watch startup pitches and meet investors.' },
+  { value: 'present', hash: '#apply-to-present', title: 'Present as a Startup', price: availablePackages.length ? 'From ' + startingPrice(availablePackages.map(pkg => pkg.price)) + ' if selected' : 'Slots filled', description: availablePackages.length ? 'Apply at no cost to pitch as a Top Innovator.' : 'All presentation slots are filled.' },
+];
+---
+<fieldset class="pricing-picker" data-pricing-picker hidden>
+  <legend>How Would You Like to Participate?</legend>
+  <div class="pricing-options">
+    {options.map(option => <label class="pricing-option">
+      <input type="radio" name="startup-participation" value={option.value} data-choice-hash={option.hash} aria-controls={`startup-${option.value}-content`} checked={option.value === 'attend'} />
+      <span class="option-copy">
+        <span class="option-title">{option.title}</span>
+        <span class="option-price">{option.price}</span>
+        <span class="option-description">{option.description}</span>
+      </span>
+    </label>)}
+  </div>
+</fieldset>
+<style>
+  .pricing-picker { min-width:0; margin:1.25rem 0 0; padding:0; border:0; color:#19232c; color-scheme:light; }
+  .pricing-picker[hidden] { display:none; }
+  legend { padding:0; margin-bottom:1rem; font-weight:650; font-size:var(--type-card-title); line-height:1.25; }
+  .pricing-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  .pricing-option { display:grid; grid-template-columns:1.25rem 1fr; gap:.875rem; align-items:start; margin:0; padding:clamp(1rem,2vw,1.5rem); border:2px solid #c4cdd4; border-radius:8px; background:white; cursor:pointer; }
+  .pricing-option:has(:checked) { border-color:var(--brand-red); background:#f1f6fa; }
+  .pricing-option:has(:focus-visible) { outline:3px solid #18588a; outline-offset:3px; }
+  .pricing-option input { appearance:auto; width:1.25rem; height:1.25rem; margin:.2rem 0 0; padding:0; accent-color:var(--brand-red); cursor:pointer; }
+  .option-copy { min-width:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:.375rem .75rem; }
+  .option-title { font-weight:700; font-size:1.125rem; line-height:1.4; }
+  .option-price { background:#e8edf1; color:#354552; border-radius:4px; font-size:.875rem; font-weight:600; line-height:1.5; padding:.1rem .5rem; }
+  .pricing-option:has(:checked) .option-price { background:#e2ebf2; color:#1b3549; }
+  .option-description { flex-basis:100%; font-size:1rem; line-height:1.45; color:#41515e; }
+  @media(max-width:700px) { .pricing-options { grid-template-columns:1fr; gap:.65rem; } }
+  @media(forced-colors:active) { .pricing-option:has(:checked) { border-color:Highlight; } }
+</style>

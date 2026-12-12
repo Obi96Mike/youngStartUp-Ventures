@@ -5,8 +5,8 @@ import { registrationCategories, registrationSchedule } from '../data/registrati
 const startup = registrationCategories.find(c=>c.id==='startups')!;
 
 ---
-<section class="section startup-prices" aria-labelledby="startup-pricing"><div class="container">
-  <h2 id="startup-pricing">Attend as a Startup</h2>
+<section class="section startup-prices" aria-labelledby="startup-attendance-title"><div class="container">
+  <h2 id="startup-attendance-title">Attend as a Startup</h2>
   <p>Super Early Bird prices apply through March 25, 2027. Additional fees apply.</p>
   <div class="pass-grid">{startup.passes.map(pass => <StartupPassCard pass={pass} checkoutUrl={startup.checkoutUrl} />)}</div>
   <AttendanceSteps />
@@ -16,7 +16,7 @@ const startup = registrationCategories.find(c=>c.id==='startups')!;
 <style>
 .startup-prices { --text:#19232c; --muted:#425462; --focus:#b60023; color-scheme:light; background:#edf4fb; color:var(--text); }
 .startup-prices [id] { scroll-margin-top:8rem; }
-.startup-prices #startup-pricing { font-size:var(--type-title); margin:0 0 10px; }
+.startup-prices #startup-attendance-title { font-size:var(--type-title); margin:0 0 10px; }
 .pass-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-items:start; }
 .startup-prices summary { min-height:44px; cursor:pointer; padding-block:10px; font-weight:600; }
 .dates { margin-top:16px; }

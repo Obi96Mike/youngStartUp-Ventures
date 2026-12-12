@@ -1,3 +1,5 @@
+import { setupStartupPricing } from './startup-pricing-filter';
+
 /** Progressive enhancement: category anchors and checkout links work without JS. */
 document.querySelectorAll<HTMLElement>('[data-registration]').forEach(root => {
   const tabs = [...root.querySelectorAll<HTMLAnchorElement>('[data-category-tab]')];
@@ -6,26 +8,12 @@ document.querySelectorAll<HTMLElement>('[data-registration]').forEach(root => {
   const dialog = root.querySelector<HTMLDialogElement>('[data-registration-dialog]');
   let opener: HTMLElement | null = null;
 
-  const choices = [...root.querySelectorAll<HTMLAnchorElement>('[data-startup-choice]')];
-  const attend = root.querySelector<HTMLElement>('#startup-attend-content');
-  const present = root.querySelector<HTMLElement>('#startup-present-content');
-  const passOnly = root.querySelectorAll<HTMLElement>('[data-pass-only]');
-
-  const showStartupPricing = (showPresentation: boolean) => {
-    if (!attend || !present) return;
-    attend.hidden = showPresentation;
-    present.hidden = !showPresentation;
-    passOnly.forEach(element => { element.hidden = showPresentation; });
-    choices.forEach(link => {
-      const active = (link.dataset.startupChoice === 'present') === showPresentation;
-      link.setAttribute('aria-pressed', String(active));
-    });
-  };
+  const startupPricing = setupStartupPricing(root);
 
   const selectCategory = (id: string, focus = false) => {
     const chosen = tabs.find(tab => tab.dataset.categoryTab === id);
     if (!chosen) return;
-    showStartupPricing(false);
+    startupPricing?.select(false);
     tabs.forEach(tab => {
       const active = tab === chosen;
       tab.setAttribute('aria-selected', String(active));
@@ -76,24 +64,11 @@ document.querySelectorAll<HTMLElement>('[data-registration]').forEach(root => {
       panel.setAttribute('aria-labelledby', `category-${panel.dataset.categoryPanel}`);
       panel.tabIndex = 0;
     });
-    choices.forEach(link => {
-      link.setAttribute('role', 'button');
-      link.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        showStartupPricing(link.dataset.startupChoice === 'present');
-        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-      });
-      link.addEventListener('keydown', event => {
-        if (event.key === ' ') { event.preventDefault(); link.click(); }
-      });
-    });
-
     const fromHash = () => {
-      const choice = choices.find(link => link.hash === location.hash);
+      const choice = startupPricing?.fromHash();
       if (choice) {
         selectCategory('startups');
-        showStartupPricing(choice.dataset.startupChoice === 'present');
+        startupPricing?.select(choice.value === 'present');
         return;
       }
       if (!location.hash) { selectCategory('startups'); return; }

@@ -3,6 +3,7 @@ import { westStartupApplicationPath, type Summit } from '../data/site';
 import StartupPresentation from './StartupPresentation.astro';
 import AttendanceSteps from './AttendanceSteps.astro';
 import { availablePackages } from '../data/presentation-pricing';
+import StartupPricingFilter from './StartupPricingFilter.astro';
 import StartupPassCard from './StartupPassCard.astro';
 import EventNav from './EventNav.astro';
 import RegistrationTestimonials from './RegistrationTestimonials.astro';
@@ -79,20 +80,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
       </nav>
 
       {registrationCategories.map(category => <section id={`tickets-${category.id}`} class="registration-category" data-category-panel={category.id} aria-labelledby={`category-heading-${category.id}`}>
-        {category.id === 'startups' && <div class="startup-choices">
-          <article>
-            <h3>Attend as a Startup</h3>
-            <strong class="choice-price">From {money(Math.min(...category.passes.map(pass => pass.price)))} + fees</strong>
-            <p>Choose a pass to attend workshops, watch startup pitches and meet investors.</p>
-            <a class="registration-text-link" href="#startup-attendance-passes" data-startup-choice="attend" aria-controls="startup-attend-content">View Startup Passes</a>
-          </article>
-          <article class="pitch-choice">
-            <h3>Present as a Startup</h3>
-            {availablePackages.length > 0 && <strong class="choice-price">From {money(Math.min(...availablePackages.map(card => card.price)))} if selected</strong>}
-            <p>{availablePackages.length ? 'Apply at no cost for a Top Innovator presentation slot. Selected founders pitch on stage.' : 'All presentation slots are filled.'}</p>
-            <a class="registration-text-link" href="#apply-to-present" data-startup-choice="present" aria-controls="startup-present-content">View Presentation Packages</a>
-          </article>
-        </div>}
+        {category.id === 'startups' && <StartupPricingFilter attendanceHash="#startup-attendance-passes" />}
         <div id={category.id === 'startups' ? 'startup-attend-content' : undefined}>
         <div class="registration-category-heading" id={category.id === 'startups' ? 'startup-attendance-passes' : undefined}><h3 id={`category-heading-${category.id}`}>{categoryTitle[category.id]}</h3>{category.id !== 'startups' && <p>{category.description}</p>}</div>
         <div class="registration-cards">
@@ -221,22 +209,8 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   .registration-category-tabs a { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; padding: 10px 24px; font-weight: 600; font-size: var(--type-control); text-decoration: none; border-radius: 3px; line-height: 1.4; }
   .registration-category-tabs a:hover { background: #f2f4f7; }
   .registration-category-tabs a[aria-selected="true"] { background: var(--brand-red); color: #fff; }
-  .startup-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:24px; }
-  .startup-choices article { display:flex; flex-direction:column; align-items:flex-start; padding:clamp(18px,2.5vw,32px); border:1px solid #c8d5df; border-radius:8px; background:#edf4fb; color:#17222c; }
-  .startup-choices .pitch-choice { background:#171a1f; color:#fff; border-color:#171a1f; }
-  .startup-choices h3 { margin:0; color:inherit; font-size:var(--type-card-title); }
-  .startup-choices .choice-price { display:inline-block; margin-top:10px; padding:4px 10px; border-radius:4px; color:white; background:#a7082a; font-weight:650; }
-  .pitch-choice .choice-price { color:#19232c; background:#e1eff8; }
-  .startup-choices article { position:relative; }
-  .startup-choices a::after { content:''; position:absolute; inset:0; border-radius:8px; }
-  .startup-choices article:has([aria-pressed="true"]) { outline:2px solid var(--brand-red); outline-offset:-2px; }
-  .startup-choices article:focus-within { outline:3px solid var(--brand-red); outline-offset:3px; }
   .registration-page [hidden] { display:none !important; }
-  .startup-choices p { margin:8px 0 12px; color:inherit; line-height:1.5; }
-  .startup-choices a { margin-top:auto; color:inherit; text-decoration:underline; }
-  .startup-choices .pitch-choice a:hover { color:#c7e7ff; }
   #startup-attendance-passes { scroll-margin-top:8rem; }
-  @media(max-width:640px){ .startup-choices { grid-template-columns:1fr; } }
   .registration-category-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 28px; margin: 28px 0 24px; }
   .registration-category-heading h3 { margin: 0; font-size: var(--type-card-title); }
   .registration-category-heading p { margin: 0; font-size: var(--type-body); color: var(--muted); }
