@@ -127,15 +127,20 @@ const audiences = [
 </div>
 
 <script>
+  import { onPage } from '../scripts/page-lifecycle';
   import '../scripts/testimonial-carousel';
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   gsap.registerPlugin(ScrollTrigger);
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    for (const group of document.querySelectorAll('.west-overview .benefits, .west-overview .card-grid, .west-overview .offer-grid')) {
-      gsap.from(group.children, { y: 22, duration: .5, stagger: .07, ease: 'power2.out', clearProps: 'transform',
-        scrollTrigger: { trigger: group, start: 'top 92%', once: true } });
-    }
+  onPage((signal) => {
+    const media = gsap.matchMedia();
+    signal.addEventListener('abort', () => media.revert(), { once: true });
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      for (const group of document.querySelectorAll('.west-overview .benefits, .west-overview .card-grid, .west-overview .offer-grid')) {
+        gsap.from(group.children, { y: 22, duration: .5, stagger: .07, ease: 'power2.out', clearProps: 'transform',
+          scrollTrigger: { trigger: group, start: 'top 92%', once: true } });
+      }
+    });
   });
 </script>
 

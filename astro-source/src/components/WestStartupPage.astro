@@ -15,7 +15,7 @@ const participants = ['Dave Gwozdz','Cora Leibig','Daniel Ellis','Samantha Scott
 const stories = { ...feed, records: feed.records.filter(person => participants.includes(person.displayName)).map(person => ({ ...person, featuredPriority: participants.indexOf(person.displayName) })) };
 ---
 <section class="startup-hero" data-hero-media aria-labelledby="startup-title">
-  <img class="hero-image" src="/images/startups-banner-desktop-B1huye5A.webp" alt="" fetchpriority="high" />
+  <img class="hero-image" src="/images/vsw26-founder-presentation.avif" alt="" fetchpriority="high" />
   <video id="west-startup-video" aria-hidden="true" muted loop playsinline preload="none" data-hero-video data-desktop="/media/ysv-hero-desktop.mp4" data-mobile="/media/ysv-hero-mobile.mp4"></video>
   <div class="container hero-content">
     <h1 id="startup-title">Get Noticed. Get Funded. Grow Faster</h1>
@@ -36,18 +36,21 @@ const stories = { ...feed, records: feed.records.filter(person => participants.i
 <Testimonials feed={stories} placement="startups" limit={7} carousel continuousMotion visibleCards={4} id="founder-stories" title="In Their Own Words" intro="" />
 <HomeNewsletter id="startup-newsletter" fixedAudience="Startup" />
 <script>
+  import { onPage } from '../scripts/page-lifecycle';
   import '../scripts/hero-video';
   import { setupStartupPricing } from '../scripts/startup-pricing-filter';
-  document.querySelectorAll<HTMLElement>('[data-west-startup-pricing]').forEach(root => {
-    const picker = setupStartupPricing(root);
-    if (!picker) return;
-    const followHash = () => {
-      const choice = picker.fromHash();
-      picker.select(choice?.value === 'present');
-      if (choice) root.scrollIntoView({ block: 'start' });
-    };
-    if (picker.fromHash()) followHash();
-    window.addEventListener('hashchange', followHash);
+  onPage((signal) => {
+    document.querySelectorAll<HTMLElement>('[data-west-startup-pricing]').forEach(root => {
+      const picker = setupStartupPricing(root);
+      if (!picker) return;
+      const followHash = () => {
+        const choice = picker.fromHash();
+        picker.select(choice?.value === 'present');
+        if (choice) root.scrollIntoView({ block: 'start' });
+      };
+      if (picker.fromHash()) followHash();
+      window.addEventListener('hashchange', followHash, { signal });
+    });
   });
 </script>
 <style>

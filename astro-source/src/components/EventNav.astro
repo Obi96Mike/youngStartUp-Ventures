@@ -7,6 +7,7 @@ const links = summitNavigation(event);
 const applicationPage = Astro.url.pathname === `/events/${event.id}/apply/`;
 const currentLabel = applicationPage ? 'Apply to Present' : Astro.url.pathname === '/events/vsw27/what-to-expect/' ? 'What to Expect' : links.find(item => Astro.url.pathname === item.href)?.label ?? 'Overview';
 ---
+{event.id === 'vsw27' && <span class="event-nav-sentinel" aria-hidden="true"></span>}
 <nav class:list={['event-nav', { 'event-nav-west': event.id === 'vsw27' }]} aria-label={`${event.name} navigation`}>
   <div class="container">
     <ul class="event-nav-desktop">{links.map(item => <li><a href={item.href} aria-current={Astro.url.pathname === item.href ? 'page' : applicationPage && item.label === 'For Startups' ? 'location' : undefined}>{item.label}</a></li>)}</ul>
@@ -16,3 +17,10 @@ const currentLabel = applicationPage ? 'Apply to Present' : Astro.url.pathname =
     </details>
   </div>
 </nav>
+
+<style>
+  .event-nav-sentinel { display: block; height: 1px; margin-top: -1px; pointer-events: none; }
+  @media (min-width: 1101px) {
+    .event-nav-west[data-stuck] .event-nav-desktop a { padding-block: 21px; }
+  }
+</style>

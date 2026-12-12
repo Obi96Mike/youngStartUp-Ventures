@@ -1,0 +1,13 @@
+<meta name="astro-view-transitions-enabled" content="true" />
+<meta name="astro-view-transitions-fallback" content="swap" />
+<script>
+  import { navigate } from 'astro:transitions/client';
+
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('.event-nav-west a[href]') : null;
+    if (!link || link.origin !== location.origin || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+    event.preventDefault();
+    void navigate(link.href, { sourceElement: link });
+  });
+</script>

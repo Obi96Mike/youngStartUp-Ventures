@@ -1,3 +1,4 @@
+import { onPage } from './page-lifecycle.ts';
 import { isLinkedInEmbedUrl, isYouTubeVideoId } from '../lib/testimonials.ts';
 
 /** A validated ID is the only visitor-independent input to the embed URL. */
@@ -353,4 +354,6 @@ export function initialiseTestimonialMedia(root: Document): () => void {
   };
 }
 
-if (typeof document !== 'undefined') initialiseTestimonialMedia(document);
+if (typeof document !== 'undefined') {
+  onPage(signal => signal.addEventListener('abort', initialiseTestimonialMedia(document), { once: true }));
+}

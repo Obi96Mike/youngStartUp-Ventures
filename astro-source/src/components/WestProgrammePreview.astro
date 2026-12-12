@@ -18,10 +18,12 @@ const dayLabel = (day:string) => new Intl.DateTimeFormat('en-US',{weekday:'short
 const options = (values:string[]) => [...new Set(values)].sort();
 const time = (s:string) => formatSessionTime(s.slice(11,16));
 ---
-<section class="programme-hero"><div class="container hero-inner"><div><p>{event.shortName}</p><h1>Summit Programme</h1>
+<section class="programme-hero summit-photo-hero">
+  <img class="summit-photo-backdrop" src="/images/conference-gallery/nyvs26-0231-1800.webp" alt="A speaker at the New York Venture Summit lectern" fetchpriority="high" />
+  <div class="container hero-inner"><div><p>{event.shortName}</p><h1>Summit Programme</h1>
   <p>Explore the New York Venture Summit 2026 agenda for a look at two days of founder presentations, investor panels and networking.</p>
   <a class="button" href="#schedule">Browse the Programme</a></div>
-  <img src="/images/conference-gallery/panel-discussion.webp" alt="Investors on stage at a youngStartup Ventures panel" width="960" height="600" fetchpriority="high" />
+
 </div></section>
 <EventNav event={event} />
 <section class="schedule" id="schedule" aria-labelledby="schedule-title">
@@ -62,10 +64,10 @@ const time = (s:string) => formatSessionTime(s.slice(11,16));
   import '../scripts/programme-filters';
 </script>
 <style>
-.programme-hero { color:#fff; background:#151718; }
-.hero-inner { display:grid; grid-template-columns:1.12fr 1fr; align-items:stretch; gap:clamp(32px,6vw,80px); }
+
+.hero-inner { width:100%; }
 .hero-inner>div { align-self:center; padding-block:clamp(40px,5vw,76px); }
-.hero-inner img { height:100%; max-height:450px; min-height:300px; width:100%; object-fit:cover; }
+
 .hero-inner h1 { color:#fff; font-size:var(--type-page); line-height:1.02; margin:8px 0 18px; }
 .hero-inner p { margin:0; max-width:54ch; color:#e2e6e9; }
 .hero-inner .button { margin-top:24px; }
@@ -114,5 +116,5 @@ const time = (s:string) => formatSessionTime(s.slice(11,16));
 .schedule [hidden] { display:none!important; }
 .browser-layout:has(.filters[hidden]) { display:block; }
 @media(max-width:860px){.browser-layout{grid-template-columns:1fr}.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}.filters h3,.filters label {margin:0}.filters h3{grid-column:1/-1}.filters button{justify-self:start}}
-@media(max-width:640px){.hero-inner{display:flex;flex-direction:column;gap:0}.hero-inner img{min-height:0;height:170px}.filters{grid-template-columns:1fr}.programme-card{padding:18px}}
+@media(max-width:640px){.filters{grid-template-columns:1fr}.programme-card{padding:18px}}
 </style>
