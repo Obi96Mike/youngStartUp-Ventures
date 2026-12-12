@@ -1,5 +1,5 @@
 ---
-import { getPastSummitEditions, getArchiveStartupShowcase } from '../data/summit-archive';
+import { getPastSummitEditions } from '../data/summit-archive';
 
 const editions = getPastSummitEditions();
 ---
@@ -11,20 +11,17 @@ const editions = getPastSummitEditions();
       <h2 id="archive-title">Past Events</h2>
     </div>
     <ul class="archive-grid" role="list">
-      {editions.map(event => {
-        const showcase = getArchiveStartupShowcase(event.id);
-        return <li id={`summit-${event.id}`} tabindex="-1" data-archive-item>
-        <a class="archive-card" href={event.href} aria-label={`${event.name} · ${event.dates}`}>
-          <img src={event.photo.src} alt="" width={event.photo.width} height={event.photo.height} loading="lazy" decoding="async" style={`object-position: ${event.photo.position}`} />
-          <div class="archive-card-copy">
-            <h3>{event.location === 'Online-Only' ? 'Online' : event.location}</h3>
-            <p>{event.startDate ? <time datetime={event.startDate}>{event.dates}</time> : event.dates}</p>
-          </div>
-        </a>
-        {showcase && <div class="archive-startups">
-          <h4>Featured Startups</h4><ul>{showcase.companies.map(company => <li>{company}</li>)}</ul>
-        </div>}
-      </li>; })}
+      {editions.map(event => (
+        <li id={`summit-${event.id}`} tabindex="-1" data-archive-item>
+          <a class="archive-card" href={event.href} aria-label={`${event.name} · ${event.dates}`}>
+            <img src={event.photo.src} alt="" width={event.photo.width} height={event.photo.height} loading="lazy" decoding="async" style={`object-position: ${event.photo.position}`} />
+            <div class="archive-card-copy">
+              <h3>{event.location === 'Online-Only' ? 'Online' : event.location}</h3>
+              <p>{event.startDate ? <time datetime={event.startDate}>{event.dates}</time> : event.dates}</p>
+            </div>
+          </a>
+        </li>
+      ))}
     </ul>
   </div>
 </section>
@@ -41,13 +38,10 @@ const editions = getPastSummitEditions();
   .archive-card-copy::before { content: ''; position: absolute; z-index: -1; inset: -40px 0 0; background: linear-gradient(180deg, rgb(7 9 12 / 0), rgb(7 9 12 / .78) 40px, rgb(7 9 12 / .95) 100%); }
   /* Keep the existing 28px card-title step on every screen, including phones. */
   .archive-card h3 { margin: 0 0 8px; color: #fff; font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -.025em; }
-  .archive-card p { margin: 0; color: #f5f5f5; font-size: var(--type-control); font-weight: 500; line-height: 1.45; }
+  .archive-card p { margin: 0; color: #f5f5f5; font-size: 14px; opacity: .8; font-weight: 500; line-height: 1.45; }
   .archive-card:hover { border-color: var(--brand-red); }
   .archive-card:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
   .archive-card:focus-visible, .archive-grid li:target .archive-card { outline: 3px solid var(--brand-red-on-dark); outline-offset: 5px; }
-  .archive-startups { padding: 16px 2px; }
-  .archive-startups h4 { font-size: var(--type-control); margin: 0 0 6px; }
-  .archive-startups ul { padding: 0; margin: 0 0 10px; list-style: none; color: var(--muted); }
   .archive-grid li:focus { outline: none; }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .archive-card:hover > img { transform: scale(1.035); }
