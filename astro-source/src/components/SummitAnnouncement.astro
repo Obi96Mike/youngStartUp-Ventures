@@ -11,11 +11,6 @@ const hasOffer = event.id === 'vsw27';
   <div class="announcement-inner">
     {hasOffer && <button type="button" aria-label="Previous announcement" data-step="-1" hidden></button>}
     <a class="announcement-message" href={`/events/${event.id}/registration/`}>
-      {hasOffer && <span class="announcement-copy">
-        <strong>Save $400 With Early Bird Pricing</strong>
-        <span class="announcement-separator"> · </span>
-        <span>Valid Until March 25, 2027</span>
-      </span>}
       <span class="announcement-copy">
         <strong>{event.name}</strong>
         <span class="announcement-separator"> · </span>
@@ -25,6 +20,11 @@ const hasOffer = event.id === 'vsw27';
         <span class="announcement-separator"> · </span>
         <span class="announcement-tickets">Tickets available now</span>
       </span>
+      {hasOffer && <span class="announcement-copy">
+        <strong>Save $400 With Early Bird Pricing</strong>
+        <span class="announcement-separator"> · </span>
+        <span>Valid Until March 25, 2027</span>
+      </span>}
     </a>
     {hasOffer && <button type="button" aria-label="Next announcement" data-step="1" hidden></button>}
   </div>
