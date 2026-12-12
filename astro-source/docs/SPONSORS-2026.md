@@ -37,7 +37,8 @@ Neither official roster has a Silver category. Internal filenames, data
 properties and API identifiers retain their existing sponsor terminology;
 visible page copy and accessibility announcements use “partners.”
 
-All 21 official PNGs are in `public/images/sponsors-2026/`. Each manifest
+All 21 official PNGs are in `src/assets/sponsors-2026/`. The directory serves lossless
+WebP copies with the same filenames and dimensions from `public/images/sponsors-2026/`. Each manifest
 record contains the source image URL, partner website, natural dimensions,
 original SHA256 and visible artwork bounds. The source bytes are unchanged.
 `SponsorLogo.astro` masks blank margins with a three-pixel safety inset and

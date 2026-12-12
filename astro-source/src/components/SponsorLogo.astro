@@ -2,7 +2,7 @@
 interface Sponsor {
   name: string;
   website: string;
-  logo: { webpSrc: string; width: number; height: number; inkBounds: number[] };
+  logo: { src: string; width: number; height: number; inkBounds: number[] };
 }
 interface Props { sponsor: Sponsor; prominent?: boolean; }
 const { sponsor, prominent = false } = Astro.props;
@@ -20,7 +20,7 @@ const imageStyle = `width:${logo.width / width * 100}%;left:${-left / width * 10
 
 <a class:list={['sponsor-link', { 'sponsor-link-prominent': prominent }]} href={sponsor.website} aria-label={`Visit ${sponsor.name}`}>
   <span class="sponsor-logo-frame" style={frameStyle}>
-    <img src={logo.webpSrc} alt={sponsor.name} width={logo.width} height={logo.height} style={imageStyle} loading={prominent ? 'eager' : 'lazy'} decoding="async" />
+    <img src={logo.src} alt={sponsor.name} width={logo.width} height={logo.height} style={imageStyle} loading={prominent ? 'eager' : 'lazy'} decoding="async" />
   </span>
 </a>
 

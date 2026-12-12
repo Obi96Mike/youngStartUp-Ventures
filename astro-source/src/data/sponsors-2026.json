@@ -19,7 +19,7 @@
               "website": "https://www.eisneramper.com/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6a3bba247d29c.png",
               "logo": {
-                "src": "/images/sponsors-2026/nyvs26-eisneramper.png",
+                "src": "/images/sponsors-2026/nyvs26-eisneramper.webp",
                 "width": 250,
                 "height": 100,
                 "inkBounds": [
@@ -28,8 +28,7 @@
                   227,
                   32
                 ],
-                "sha256": "aeaba452eda7987549e88f01e43119b87d69c3209d771d0d05d073d8afdc3646",
-                "webpSrc": "/images/sponsors-2026/nyvs26-eisneramper.webp"
+                "sha256": "aeaba452eda7987549e88f01e43119b87d69c3209d771d0d05d073d8afdc3646"
               }
             },
             {
@@ -38,7 +37,7 @@
               "website": "https://www.morganlewis.com/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6a7d8246b4e7f.png",
               "logo": {
-                "src": "/images/sponsors-2026/nyvs26-morgan-lewis.png",
+                "src": "/images/sponsors-2026/nyvs26-morgan-lewis.webp",
                 "width": 250,
                 "height": 100,
                 "inkBounds": [
@@ -47,8 +46,7 @@
                   241,
                   87
                 ],
-                "sha256": "f6b12c2982a97cfd01007843703cf4c89bcccfefa8b9219b696fc16b2c308449",
-                "webpSrc": "/images/sponsors-2026/nyvs26-morgan-lewis.webp"
+                "sha256": "f6b12c2982a97cfd01007843703cf4c89bcccfefa8b9219b696fc16b2c308449"
               }
             },
             {
@@ -57,7 +55,7 @@
               "website": "https://www.neucoacademy.com/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6ab3be4ce4093.png",
               "logo": {
-                "src": "/images/sponsors-2026/nyvs26-neuco-academy.png",
+                "src": "/images/sponsors-2026/nyvs26-neuco-academy.webp",
                 "width": 139,
                 "height": 127,
                 "inkBounds": [
@@ -66,8 +64,7 @@
                   111,
                   110
                 ],
-                "sha256": "9a4f0a2825878e694d2ba8b1ed6435a98eaf753cba81176e1c34a816040f319f",
-                "webpSrc": "/images/sponsors-2026/nyvs26-neuco-academy.webp"
+                "sha256": "9a4f0a2825878e694d2ba8b1ed6435a98eaf753cba81176e1c34a816040f319f"
               }
             },
             {
@@ -76,7 +73,7 @@
               "website": "https://www.kkwc.com/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6ac754e4da6db.png",
               "logo": {
-                "src": "/images/sponsors-2026/nyvs26-kleinberg-kaplan.png",
+                "src": "/images/sponsors-2026/nyvs26-kleinberg-kaplan.webp",
                 "width": 250,
                 "height": 100,
                 "inkBounds": [
@@ -85,8 +82,7 @@
                   225,
                   65
                 ],
-                "sha256": "c381bbbb5acc03c3848e5196ae7d8aaa4861fd975b874d43cda514e287815704",
-                "webpSrc": "/images/sponsors-2026/nyvs26-kleinberg-kaplan.webp"
+                "sha256": "c381bbbb5acc03c3848e5196ae7d8aaa4861fd975b874d43cda514e287815704"
               }
             }
           ]
@@ -101,7 +97,7 @@
               "website": "https://hr-solutions.insperity.com/capital-markets/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6a7d8483b67da.png",
               "logo": {
-                "src": "/images/sponsors-2026/nyvs26-insperity.png",
+                "src": "/images/sponsors-2026/nyvs26-insperity.webp",
                 "width": 250,
                 "height": 100,
                 "inkBounds": [
@@ -110,8 +106,7 @@
                   205,
                   56
                 ],
-                "sha256": "2854617d8f05c00edbea623650b108588b577336301c2ede04b4b0d08afc2008",
-                "webpSrc": "/images/sponsors-2026/nyvs26-insperity.webp"
+                "sha256": "2854617d8f05c00edbea623650b108588b577336301c2ede04b4b0d08afc2008"
               }
             }
           ]
@@ -126,7 +121,7 @@
               "website": "https://brownrudnick.com/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6a9944f448a1f.png",
               "logo": {
-                "src": "/images/sponsors-2026/nyvs26-brown-rudnick.png",
+                "src": "/images/sponsors-2026/nyvs26-brown-rudnick.webp",
                 "width": 319,
                 "height": 107,
                 "inkBounds": [
@@ -135,8 +130,7 @@
                   261,
                   34
                 ],
-                "sha256": "7681e7bc598cd57898e2fdbd86468e4b830c94ddd44e146c775d449a8db1269c",
-                "webpSrc": "/images/sponsors-2026/nyvs26-brown-rudnick.webp"
+                "sha256": "7681e7bc598cd57898e2fdbd86468e4b830c94ddd44e146c775d449a8db1269c"
               }
             }
           ]
@@ -151,7 +145,7 @@
               "website": "https://www.vacaregroup.com/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6a3bb612d5bbe.png",
               "logo": {
-                "src": "/images/sponsors-2026/nyvs26-vacare-group.png",
+                "src": "/images/sponsors-2026/nyvs26-vacare-group.webp",
                 "width": 250,
                 "height": 100,
                 "inkBounds": [
@@ -160,8 +154,7 @@
                   195,
                   62
                 ],
-                "sha256": "8fc99796dc6e6468f07f8d81cdd8da87b9fdf329fac51ab72795327f6dab8be7",
-                "webpSrc": "/images/sponsors-2026/nyvs26-vacare-group.webp"
+                "sha256": "8fc99796dc6e6468f07f8d81cdd8da87b9fdf329fac51ab72795327f6dab8be7"
               }
             },
             {
@@ -170,7 +163,7 @@
               "website": "https://www.magnetudeconsulting.com/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6ade1d7d7e118.png",
               "logo": {
-                "src": "/images/sponsors-2026/nyvs26-magnetude-consulting.png",
+                "src": "/images/sponsors-2026/nyvs26-magnetude-consulting.webp",
                 "width": 299,
                 "height": 218,
                 "inkBounds": [
@@ -179,8 +172,7 @@
                   200,
                   190
                 ],
-                "sha256": "74436e8790e60666d2b26b8669e3cdc5fb5a839ed9bb1b2eb0a83f45eae6fd49",
-                "webpSrc": "/images/sponsors-2026/nyvs26-magnetude-consulting.webp"
+                "sha256": "74436e8790e60666d2b26b8669e3cdc5fb5a839ed9bb1b2eb0a83f45eae6fd49"
               }
             },
             {
@@ -189,7 +181,7 @@
               "website": "https://nakama.solutions/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6ade1ac8a2438.png",
               "logo": {
-                "src": "/images/sponsors-2026/nyvs26-nakama-venture-solutions.png",
+                "src": "/images/sponsors-2026/nyvs26-nakama-venture-solutions.webp",
                 "width": 230,
                 "height": 100,
                 "inkBounds": [
@@ -198,8 +190,7 @@
                   116,
                   95
                 ],
-                "sha256": "99f92b64aee39f5159aca2ab41d0843cca27ff47b68df7df0138f5cf235dfd66",
-                "webpSrc": "/images/sponsors-2026/nyvs26-nakama-venture-solutions.webp"
+                "sha256": "99f92b64aee39f5159aca2ab41d0843cca27ff47b68df7df0138f5cf235dfd66"
               }
             },
             {
@@ -208,7 +199,7 @@
               "website": "https://www.mofo.com/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6ae31e8d914f1.png",
               "logo": {
-                "src": "/images/sponsors-2026/nyvs26-morrison-foerster.png",
+                "src": "/images/sponsors-2026/nyvs26-morrison-foerster.webp",
                 "width": 250,
                 "height": 100,
                 "inkBounds": [
@@ -217,8 +208,7 @@
                   190,
                   49
                 ],
-                "sha256": "2ccfa676940a3bedf967ca713a6ca10df4dc291ae212301a46d6bdba2f92f4a5",
-                "webpSrc": "/images/sponsors-2026/nyvs26-morrison-foerster.webp"
+                "sha256": "2ccfa676940a3bedf967ca713a6ca10df4dc291ae212301a46d6bdba2f92f4a5"
               }
             }
           ]
@@ -243,7 +233,7 @@
               "website": "https://www.eisneramper.com/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_69651728a1636.png",
               "logo": {
-                "src": "/images/sponsors-2026/vsw26-eisneramper.png",
+                "src": "/images/sponsors-2026/vsw26-eisneramper.webp",
                 "width": 250,
                 "height": 101,
                 "inkBounds": [
@@ -252,8 +242,7 @@
                   223,
                   32
                 ],
-                "sha256": "1bd79c39deeed935d2751659a7e0a38e50057e9c4f0c56a03d99346e5f8a76d5",
-                "webpSrc": "/images/sponsors-2026/vsw26-eisneramper.webp"
+                "sha256": "1bd79c39deeed935d2751659a7e0a38e50057e9c4f0c56a03d99346e5f8a76d5"
               }
             },
             {
@@ -262,7 +251,7 @@
               "website": "https://www.sewkis.com/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_698dc59610a83.png",
               "logo": {
-                "src": "/images/sponsors-2026/vsw26-seward-kissel.png",
+                "src": "/images/sponsors-2026/vsw26-seward-kissel.webp",
                 "width": 231,
                 "height": 100,
                 "inkBounds": [
@@ -271,8 +260,7 @@
                   176,
                   47
                 ],
-                "sha256": "f058ec3220be42eb3dc784d988ebb4c6081063b253cdc4a10d79c935e380f441",
-                "webpSrc": "/images/sponsors-2026/vsw26-seward-kissel.webp"
+                "sha256": "f058ec3220be42eb3dc784d988ebb4c6081063b253cdc4a10d79c935e380f441"
               }
             },
             {
@@ -281,7 +269,7 @@
               "website": "https://nexusinnovationscapital.com/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6a0c40603b2d6.png",
               "logo": {
-                "src": "/images/sponsors-2026/vsw26-nexus-ventures.png",
+                "src": "/images/sponsors-2026/vsw26-nexus-ventures.webp",
                 "width": 1200,
                 "height": 400,
                 "inkBounds": [
@@ -290,8 +278,7 @@
                   696,
                   224
                 ],
-                "sha256": "06d9c1a7e37cf543e76e439f98c93dc5fc32d27c65113a0d1e79c2287555c522",
-                "webpSrc": "/images/sponsors-2026/vsw26-nexus-ventures.webp"
+                "sha256": "06d9c1a7e37cf543e76e439f98c93dc5fc32d27c65113a0d1e79c2287555c522"
               }
             }
           ]
@@ -306,7 +293,7 @@
               "website": "https://www.reedsmith.com/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_698dc5ac4351d.png",
               "logo": {
-                "src": "/images/sponsors-2026/vsw26-reed-smith.png",
+                "src": "/images/sponsors-2026/vsw26-reed-smith.webp",
                 "width": 250,
                 "height": 100,
                 "inkBounds": [
@@ -315,8 +302,7 @@
                   211,
                   38
                 ],
-                "sha256": "9ef6b60998e12a61bc6ce1da65e7472cc8d4add775c6659b05fc230dc6d7db64",
-                "webpSrc": "/images/sponsors-2026/vsw26-reed-smith.webp"
+                "sha256": "9ef6b60998e12a61bc6ce1da65e7472cc8d4add775c6659b05fc230dc6d7db64"
               }
             }
           ]
@@ -331,7 +317,7 @@
               "website": "https://singerlewak.com/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_697b2f2384726.png",
               "logo": {
-                "src": "/images/sponsors-2026/vsw26-singerlewak.png",
+                "src": "/images/sponsors-2026/vsw26-singerlewak.webp",
                 "width": 250,
                 "height": 100,
                 "inkBounds": [
@@ -340,8 +326,7 @@
                   222,
                   62
                 ],
-                "sha256": "6a05ffdd69134c6d824c9e9f8ec0772b55f766c524ee813790dd93555b27db08",
-                "webpSrc": "/images/sponsors-2026/vsw26-singerlewak.webp"
+                "sha256": "6a05ffdd69134c6d824c9e9f8ec0772b55f766c524ee813790dd93555b27db08"
               }
             }
           ]
@@ -356,7 +341,7 @@
               "website": "https://www.sherwoodpartners.com/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6971ed232b7e2.png",
               "logo": {
-                "src": "/images/sponsors-2026/vsw26-sherwood-partners.png",
+                "src": "/images/sponsors-2026/vsw26-sherwood-partners.webp",
                 "width": 250,
                 "height": 100,
                 "inkBounds": [
@@ -365,8 +350,7 @@
                   221,
                   58
                 ],
-                "sha256": "e36d457ae45a410d2aa69b23ad98f127746e0e6ac54b863e969ee1c145c700b5",
-                "webpSrc": "/images/sponsors-2026/vsw26-sherwood-partners.webp"
+                "sha256": "e36d457ae45a410d2aa69b23ad98f127746e0e6ac54b863e969ee1c145c700b5"
               }
             },
             {
@@ -375,7 +359,7 @@
               "website": "https://www.carta.com/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_69ad4a52c526c.png",
               "logo": {
-                "src": "/images/sponsors-2026/vsw26-carta.png",
+                "src": "/images/sponsors-2026/vsw26-carta.webp",
                 "width": 250,
                 "height": 100,
                 "inkBounds": [
@@ -384,8 +368,7 @@
                   168,
                   84
                 ],
-                "sha256": "30b12936c73f983e76d273a171fb96e7b8a1079846cc1c6ee0212dd56d503dba",
-                "webpSrc": "/images/sponsors-2026/vsw26-carta.webp"
+                "sha256": "30b12936c73f983e76d273a171fb96e7b8a1079846cc1c6ee0212dd56d503dba"
               }
             },
             {
@@ -394,7 +377,7 @@
               "website": "https://www.investhk.gov.hk/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_69b6bc78e22af.png",
               "logo": {
-                "src": "/images/sponsors-2026/vsw26-invest-hong-kong.png",
+                "src": "/images/sponsors-2026/vsw26-invest-hong-kong.webp",
                 "width": 250,
                 "height": 100,
                 "inkBounds": [
@@ -403,8 +386,7 @@
                   216,
                   53
                 ],
-                "sha256": "19e152494a28a9936b85926bf5adf05f2965096897dcd1a651d4dbdc82a05b3f",
-                "webpSrc": "/images/sponsors-2026/vsw26-invest-hong-kong.webp"
+                "sha256": "19e152494a28a9936b85926bf5adf05f2965096897dcd1a651d4dbdc82a05b3f"
               }
             },
             {
@@ -413,7 +395,7 @@
               "website": "https://www.mynextraise.com/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6a2533cc97c25.png",
               "logo": {
-                "src": "/images/sponsors-2026/vsw26-my-next-raise.png",
+                "src": "/images/sponsors-2026/vsw26-my-next-raise.webp",
                 "width": 250,
                 "height": 100,
                 "inkBounds": [
@@ -422,8 +404,7 @@
                   167,
                   55
                 ],
-                "sha256": "0822db500e861463d6761ad40f7a313072d0dc6e64c3b0ef9c6253ad3f7ef1f0",
-                "webpSrc": "/images/sponsors-2026/vsw26-my-next-raise.webp"
+                "sha256": "0822db500e861463d6761ad40f7a313072d0dc6e64c3b0ef9c6253ad3f7ef1f0"
               }
             },
             {
@@ -432,7 +413,7 @@
               "website": "https://www.harmonizedhemispheres.com/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_6a218c3bb86d5.png",
               "logo": {
-                "src": "/images/sponsors-2026/vsw26-harmonized-hemispheres.png",
+                "src": "/images/sponsors-2026/vsw26-harmonized-hemispheres.webp",
                 "width": 213,
                 "height": 101,
                 "inkBounds": [
@@ -441,8 +422,7 @@
                   143,
                   78
                 ],
-                "sha256": "38291c77c59de9e1586150492c8f49b42c40ce392f2af321ff93594f70c75aa3",
-                "webpSrc": "/images/sponsors-2026/vsw26-harmonized-hemispheres.webp"
+                "sha256": "38291c77c59de9e1586150492c8f49b42c40ce392f2af321ff93594f70c75aa3"
               }
             },
             {
@@ -451,7 +431,7 @@
               "website": "https://www.cartika.com/",
               "sourceImageUrl": "https://youngstartup.io/storage/uploads/models/Sponsors/logo_url_69651ab89d6d5.png",
               "logo": {
-                "src": "/images/sponsors-2026/vsw26-cartika.png",
+                "src": "/images/sponsors-2026/vsw26-cartika.webp",
                 "width": 250,
                 "height": 100,
                 "inkBounds": [
@@ -460,8 +440,7 @@
                   210,
                   68
                 ],
-                "sha256": "d28b226fb392b1fe0f177bace478d5253af567f6123bf0d7ed2f88367a6a80c5",
-                "webpSrc": "/images/sponsors-2026/vsw26-cartika.webp"
+                "sha256": "d28b226fb392b1fe0f177bace478d5253af567f6123bf0d7ed2f88367a6a80c5"
               }
             }
           ]
