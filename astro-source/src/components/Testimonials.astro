@@ -72,14 +72,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
     </div>}
 
     <div class="testimonials-content">
-    {canCarousel && <p id={`${id}-instructions`} class="sr-only">Testimonials move slowly and automatically unless your device requests reduced motion. {continuousMotion ? 'Use Pause movement to stop, or focus a card with the keyboard to read it.' : 'Hover over a card or use keyboard focus to pause.'} Swipe or scroll horizontally to browse. With the cards focused, use the Left and Right Arrow keys, Home or End. Press Escape to stop movement, or Enter to resume after leaving the cards.</p>}
-    {canCarousel && continuousMotion && <div class="testimonials-motion-controls">
-      <button type="button" class="testimonials-motion-control" data-carousel-motion-toggle aria-controls={`${id}-list`} hidden>
-        <span data-carousel-pause-icon aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M5 3v10M11 3v10" fill="none" stroke="currentColor" stroke-width="2" /></svg></span>
-        <span data-carousel-play-icon aria-hidden="true" hidden><svg viewBox="0 0 16 16" width="16" height="16"><path d="m5 3 8 5-8 5Z" fill="currentColor" /></svg></span>
-        <span data-carousel-motion-label>Pause movement</span>
-      </button>
-    </div>}
+    {canCarousel && <p id={`${id}-instructions`} class="sr-only">Testimonials move slowly and automatically unless your device requests reduced motion. {continuousMotion ? 'Focus the cards with the keyboard to pause.' : 'Hover over a card or use keyboard focus to pause.'} Swipe or scroll horizontally to browse. With the cards focused, use the Left and Right Arrow keys, Home or End. Press Escape to stop movement, or Enter to resume after leaving the cards.</p>}
     <ul
       id={`${id}-list`}
       class:list={['testimonials-list', { 'testimonials-directory-list': directory, 'testimonials-horizontal': canCarousel }]}
@@ -136,10 +129,6 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
   .testimonials-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 28px; }
   .testimonials-actions .testimonials-all-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0; }
   .testimonials-content { min-width: 0; }
-  .testimonials-motion-controls { display: flex; justify-content: flex-end; }
-  .testimonials-motion-control { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 8px 14px; margin: 0 0 6px; border: 1px solid #aab8cb; border-radius: 6px; background: transparent; color: var(--text); font: inherit; font-size: var(--type-label); font-weight: 500; line-height: 1.4; cursor: pointer; }
-  .testimonials-motion-control:hover { background: #fff; border-color: var(--brand-red); }
-  .testimonials-motion-control[hidden], .testimonials-motion-control [hidden] { display: none; }
   .testimonials-heading-accent { display: inline; color: var(--brand-red); }
   .testimonials-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 10px 0 26px; margin: 0; list-style: none; align-items: stretch; }
   .testimonials-list > li { display: flex; min-width: 0; padding: 0; margin: 0; scroll-snap-align: start; }
@@ -190,6 +179,5 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
     .testimonials-section { color: CanvasText; background: Canvas; border-color: CanvasText; }
     .testimonials-heading-accent { color: CanvasText; }
     .testimonials-all-link, .testimonials-all-link:hover { color: LinkText; }
-    .testimonials-motion-control { color: ButtonText; background: ButtonFace; border-color: ButtonText; }
   }
 </style>

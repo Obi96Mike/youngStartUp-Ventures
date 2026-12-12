@@ -115,10 +115,6 @@ function initialiseTestimonialCarousels(): void {
 
     const carouselLabel = section.dataset.carouselLabel ?? 'Testimonials';
     const continuousMotion = section.dataset.carouselAutoplay === 'continuous';
-    const motionToggle = section.querySelector<HTMLButtonElement>('[data-carousel-motion-toggle]');
-    const motionLabel = motionToggle?.querySelector<HTMLElement>('[data-carousel-motion-label]');
-    const pauseIcon = motionToggle?.querySelector<HTMLElement>('[data-carousel-pause-icon]');
-    const playIcon = motionToggle?.querySelector<HTMLElement>('[data-carousel-play-icon]');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const listeners = new AbortController();
     const { signal } = listeners;
@@ -190,12 +186,6 @@ function initialiseTestimonialCarousels(): void {
       const moving = canMove();
       section.dataset.carouselMoving = String(moving);
       section.dataset.carouselPaused = String(stopped);
-      if (motionToggle) {
-        motionToggle.hidden = reducedMotion.matches || list.scrollWidth - list.clientWidth <= SCROLL_TOLERANCE;
-        if (motionLabel) motionLabel.textContent = stopped ? 'Resume movement' : 'Pause movement';
-        pauseIcon?.toggleAttribute('hidden', stopped);
-        playIcon?.toggleAttribute('hidden', !stopped);
-      }
       if (reducedMotion.matches) list.removeAttribute('aria-keyshortcuts');
       else list.setAttribute('aria-keyshortcuts', stopped ? 'Enter' : 'Escape');
       if (moving && animationFrame === undefined) {
@@ -307,18 +297,6 @@ function initialiseTestimonialCarousels(): void {
     list.addEventListener('wheel', event => {
       if (!continuousMotion || isHorizontalCarouselWheel(event)) interact();
     }, { passive: true, signal });
-    motionToggle?.addEventListener('click', () => {
-      stopped = !stopped;
-      interruptScroll();
-      if (!stopped) {
-        if (manualTimer !== undefined) window.clearTimeout(manualTimer);
-        manualTimer = undefined;
-        restUntil = 0;
-        block('manual', false);
-      }
-      syncMotion();
-      announcement.textContent = stopped ? 'Automatic movement paused.' : 'Automatic movement resumed.';
-    }, { signal });
     section.addEventListener('keydown', event => {
       // Escape belongs to an open dialog, not to the row behind it. Treating
       // that key as a carousel pause leaves auto motion stopped after closing.
