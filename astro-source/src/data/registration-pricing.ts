@@ -114,7 +114,6 @@ export const registrationCategories: readonly RegistrationCategory[] = [
     checkoutUrl: 'https://www.youngstartup.com/events/vsw27/registration/startups',
     passes: passesWithPrices([397, 497, 1297], [797, 897, 1697]).map(pass => ({
       ...pass,
-      name: pass.id === 'platinum' ? 'Platinum Package' : pass.name,
       quantityLabel: pass.attendees === 3 ? 'Includes 3 Tickets' : pass.quantityLabel,
       description: startupDescriptions[pass.id],
     })),
