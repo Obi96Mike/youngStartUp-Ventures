@@ -11,7 +11,8 @@ const highlights = {
 };
 ---
 <article class:list={['registration-card', { 'registration-card-featured': pass.featured }]} data-registration-card={`${category.id}-${pass.id}`} data-pass-price={money(pass.price)} data-pass-quantity={pass.quantityLabel} data-pass-category={category.label}>
-  <div class="registration-card-topline"><h4 data-pass-title><span class={`registration-tier-name registration-tier-${pass.id}`}>{pass.name}</span></h4>{pass.featured && <strong>Most popular</strong>}</div>
+  <div class="registration-card-topline"><h4 data-pass-title><span class={`registration-tier-name registration-tier-${pass.id}`}>{pass.name}</span></h4></div>
+  {pass.featured && <strong class="registration-popular-ribbon">Most Popular</strong>}
   <p class="registration-card-quantity">{pass.quantityLabel}</p>
   <p class="registration-card-description">{pass.description}</p>
   <div class="registration-price"><strong>{money(pass.price)}</strong><del><span class="sr-only">Full price </span>{money(pass.fullPrice)}</del></div>
@@ -28,10 +29,32 @@ const highlights = {
 
 <style>
   .registration-card { display: flex; flex-direction: column; min-width: 0; padding: 28px; background: #fff; border: 1px solid #cfd4dc; border-radius: 8px; box-shadow: 0 8px 24px rgb(15 30 50/.035); }
-  .registration-card-featured { --text: #fff; --muted: #cdd1d6; --line: #45494f; --focus: #fff; color: #fff; background: #151718; border: 2px solid var(--brand-red); padding: 27px; box-shadow: none; }
+  .registration-card-featured { position: relative; --text: #fff; --muted: #cdd1d6; --line: #45494f; --focus: #fff; color: #fff; background: #151718; border: 2px solid var(--brand-red); padding: 27px; box-shadow: none; }
   .registration-card-topline { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 42px; font-size: var(--type-label); color: var(--muted); margin-bottom: 8px; }
-  .registration-card-topline strong { color: var(--brand-red); font-weight: 600; }
-  .registration-card-featured .registration-card-topline strong { color: #fff; background: var(--brand-red); padding: 2px 8px; border-radius: 3px; }
+  .registration-popular-ribbon {
+    position: absolute;
+    top: -2px;
+    right: 20px;
+    transform: translateY(-50%);
+    padding: .22em .8em;
+    background: var(--brand-red);
+    color: #fff;
+    font-size: .8125rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+  }
+  .registration-popular-ribbon::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: .5em;
+    height: 50%;
+    background: #8a0b23;
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+  }
   .registration-card h4 { font-size: var(--type-title); margin: 0; line-height: 1.15; }
   .registration-card-quantity { font-size: var(--type-label); line-height: 1.5; color: var(--muted); margin: 0 0 18px; }
   .registration-tier-silver { color: #687079; }
