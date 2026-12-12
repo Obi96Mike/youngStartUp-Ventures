@@ -44,7 +44,12 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
           <p><strong>{event.dates}</strong></p>
           <p>{event.venue}<br /><span>{event.navigationLocation ?? event.city}</span></p>
         </div>
-        <a href={`/events/${event.id}/venue/`}>Plan your visit</a>
+        <a href={`/events/${event.id}/venue/`}>
+          Plan your visit
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 8h10m-4-4 4 4-4 4" />
+          </svg>
+        </a>
       </div>
     </div>
   </section>
@@ -143,7 +148,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   .registration-page { --text: #111312; --muted: #4d5456; --soft: #252a2c; --line: #d5d9df; --surface: #f4f6f8; --surface-2: #eaf0f6; --accent: var(--brand-red); --focus: var(--brand-red); color: var(--text); color-scheme: light; background: #fff; }
   .registration-shell { width: 100%; max-width: 1720px; margin-inline: auto; padding-inline: var(--page-gutter, 36px); }
   .registration-hero { padding-block: 64px 56px; background: #000; color: #fff; --text: #fff; --muted: #d8dce0; color-scheme: dark; }
-  .registration-hero-grid { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(300px,.8fr); gap: 64px; align-items: center; }
+  .registration-hero-grid { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(324px,.8fr); gap: 64px; align-items: center; }
   .registration-intro h1 { font-size: var(--type-page); line-height: 1.08; max-width: 18ch; margin-bottom: 24px; }
   .registration-intro > p { font-size: var(--type-lead); max-width: 50ch; margin: 0; line-height: 1.55; color: var(--muted); }
   .registration-hero-action { margin-top: 24px; }
@@ -153,7 +158,22 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   .registration-event-facts { padding-top: 24px; border-top: 1px solid #b9c8d3; }
   .registration-event-facts p { margin: 0 0 14px; font-size: var(--type-body); line-height: 1.5; }
   .registration-event-facts p:last-child { margin-bottom: 0; color: #354552; }
-  .registration-event > a { display: inline-block; font-size: var(--type-label); margin-top: 20px; color: #17222c; min-height: 30px; }
+  .registration-event > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    margin-top: 20px;
+    padding: 8px 13px;
+    border: 1px solid #8795a3;
+    border-radius: 6px;
+    color: inherit;
+    font-size: var(--type-label);
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  .registration-event > a:is(:hover, :focus-visible) { color: white; background: #17222c; border-color: #17222c; }
+  @media (hover: none) { .registration-event > a { min-height: 44px; } }
   .registration-page :global(.event-nav .container) { max-width: 1720px; }
   .registration-tickets { padding-block: 72px 64px; background: #f3f3f3; border-bottom: 1px solid #dedede; }
   .compare-benefits-link { display: inline-flex; margin-bottom: 16px; }
@@ -265,11 +285,11 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   .registration-questions details p { margin: 0; color: var(--muted); font-size: var(--type-body); line-height: 1.65; }
   .registration-questions a { color: var(--text); font-weight: 500; }
   @media (max-width: 1200px) { .registration-hero-grid { gap: 36px; } .registration-cards { gap: 16px; } .registration-table th, .registration-table td { padding-inline: 18px; } }
-  @media (max-width: 1000px) { .registration-hero-grid { grid-template-columns: minmax(0,1fr) 280px; gap: 32px; } .registration-event { padding: 24px; } .registration-title-break { display: none; } .registration-faq-grid { gap: 40px; } .registration-present, .registration-partner { padding: 32px; } }
-  @media (max-width: 850px) { .registration-cards { grid-template-columns: 1fr; gap: 20px; } .registration-hero-grid { grid-template-columns: 1fr; } .registration-event { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; align-items: center; } .registration-event > img { margin: 0; width: 240px; } .registration-event-facts { border-top: 0; border-left: 1px solid #48494b; padding: 0 0 0 28px; grid-row: 1/3; grid-column: 2; } .registration-event > a { margin-top: 12px; } .registration-intro h1 { max-width: 22ch; } .registration-section-heading { align-items: start; flex-direction: column; gap: 16px; } .registration-faq-grid { grid-template-columns: 1fr; } .registration-table-hint { display: block; } }
+  @media (max-width: 1000px) { .registration-hero-grid { grid-template-columns: minmax(0,1fr) 310px; gap: 32px; } .registration-event { padding: 24px; } .registration-title-break { display: none; } .registration-faq-grid { gap: 40px; } .registration-present, .registration-partner { padding: 32px; } }
+  @media (max-width: 850px) { .registration-cards { grid-template-columns: 1fr; gap: 20px; } .registration-hero-grid { grid-template-columns: 1fr; } .registration-intro h1 { max-width: 22ch; } .registration-section-heading { align-items: start; flex-direction: column; gap: 16px; } .registration-faq-grid { grid-template-columns: 1fr; } .registration-table-hint { display: block; } }
   @media (max-width: 700px) { .registration-hero { padding-block: 40px; } .registration-intro h1 { max-width: 18ch; } .registration-intro > p { font-size: var(--type-lead); } .registration-tickets { padding-block: 48px; } .registration-schedule { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-bottom: 28px; } .registration-schedule li { padding: 14px; } .registration-savings { gap: 8px; } .registration-savings p { font-size: var(--type-subhead); } .registration-category-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; gap: 3px; } .registration-category-tabs a { font-size: var(--type-label); min-height: 54px; padding: 9px 8px; text-align: center; } .registration-category-heading { margin-block: 24px 20px; gap: 8px; } .registration-category-heading h3 { width: 100%; } .registration-comparison { padding-block: 48px; } .registration-table { min-width: 680px; font-size: var(--type-label); } .registration-table th:first-child { width: 31%; } .registration-table th, .registration-table td { padding: 16px; } .registration-table thead th { font-size: var(--type-control); } .table-header-detail { font-size: var(--type-control); } .registration-next-steps { padding-bottom: 48px; } .registration-next-grid { grid-template-columns: 1fr; } .registration-faq { padding-block: 48px 64px; } }
-  @media (max-width: 480px) { .registration-shell { padding-inline: 20px; } .registration-event { padding: 24px; grid-template-columns: 1fr; gap: 20px; } .registration-event > img { width: 220px; } .registration-event-facts { grid-row: auto; grid-column: auto; border-left: 0; border-top: 1px solid #b9c8d3; padding: 20px 0 0; } .registration-event > a { margin: 0; } .registration-present, .registration-partner { padding: 28px; } }
-  @media (max-width: 700px) { .registration-hero { padding-block: 32px; } .registration-hero-grid { gap: 24px; } .registration-intro > p { font-size: var(--type-body); } .registration-event { grid-template-columns: minmax(72px,.7fr) minmax(0,1.3fr); padding: 20px; gap: 12px 16px; } .registration-event > img { width: 100%; max-width: 160px; margin: 0; } .registration-event-facts { grid-column: 2; grid-row: 1/3; padding: 0; border: 0; } .registration-event-facts p { font-size: var(--type-label); margin-bottom: 8px; } .registration-event > a { margin: 0; font-size: var(--type-meta); min-height: 30px; } .registration-schedule { margin-bottom: 0; } }
+  @media (max-width: 480px) { .registration-shell { padding-inline: 20px; } .registration-present, .registration-partner { padding: 28px; } }
+  @media (max-width: 700px) { .registration-hero { padding-block: 32px; } .registration-hero-grid { gap: 24px; } .registration-intro > p { font-size: var(--type-body); } .registration-event { padding: 20px; } .registration-event > img { width: min(220px, 80%); margin-bottom: 20px; } .registration-event-facts { padding-top: 18px; } .registration-event-facts p { margin-bottom: 10px; } .registration-schedule { margin-bottom: 0; } }
   @media (prefers-reduced-motion: reduce) { .registration-page * { scroll-behavior: auto; } }
   @media (forced-colors: active) { .registration-category-tabs a[aria-selected="true"] { outline: 2px solid Highlight; } .registration-included svg, .registration-tier-name, .registration-table .registration-tier-name { color: CanvasText; } }
 </style>
