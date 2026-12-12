@@ -5,7 +5,7 @@ interface Props { event: Summit; }
 const { event } = Astro.props;
 const location = `${event.venue}, ${event.navigationLocation ?? event.city}`;
 const items = [
-  { text: `Join ${event.name}`, emphasis: true },
+  { text: event.name, emphasis: true },
   { text: event.dates },
   { text: location },
   { text: 'Tickets available now', tickets: true },
