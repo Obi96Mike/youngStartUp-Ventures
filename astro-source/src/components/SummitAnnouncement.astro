@@ -4,57 +4,96 @@ import type { Summit } from '../data/site';
 interface Props { event: Summit; }
 const { event } = Astro.props;
 const location = `${event.venue}, ${event.navigationLocation ?? event.city}`;
-const items = [
-  { text: event.name, emphasis: true },
-  { text: event.dates },
-  { text: location },
-  { text: 'Tickets available now', tickets: true },
-];
-if (event.id === 'vsw27') {
-  items.push(
-    { text: 'Save $400 With Early Bird Pricing', emphasis: true },
-    { text: 'Valid Until March 25, 2027' },
-  );
-}
-const message = items.map(item => item.text).join(' · ');
+const hasOffer = event.id === 'vsw27';
 ---
 
-<nav class="summit-announcement" aria-label="Upcoming summit announcement" data-summit-announcement data-motion="static">
+<nav class="summit-announcement" aria-label="Upcoming summit announcement" data-summit-announcement>
   <div class="announcement-inner">
+    {hasOffer && <button type="button" aria-label="Previous announcement" data-step="-1" hidden></button>}
     <a class="announcement-message" href={`/events/${event.id}/registration/`}>
-      <span class="sr-only">{message}</span>
-      <span class="announcement-track" aria-hidden="true">
-        {[0, 1].map(() => <span class="announcement-group">
-          {[0, 1, 2, 3].map(() => <span class="announcement-copy">
-            {items.map((item, index) => <>
-              {index > 0 && <span class="announcement-separator">·</span>}
-              {item.emphasis ? <strong>{item.text}</strong> : <span class:list={{ 'announcement-tickets': item.tickets }}>{item.text}</span>}
-            </>)}
-          </span>)}
-        </span>)}
+      {hasOffer && <span class="announcement-copy">
+        <strong>Save $400 With Early Bird Pricing</strong>
+        <span class="announcement-separator"> · </span>
+        <span>Valid Until March 25, 2027</span>
+      </span>}
+      <span class="announcement-copy">
+        <strong>{event.name}</strong>
+        <span class="announcement-separator"> · </span>
+        <span>{event.dates}</span>
+        <span class="announcement-separator"> · </span>
+        <span>{location}</span>
+        <span class="announcement-separator"> · </span>
+        <span class="announcement-tickets">Tickets available now</span>
       </span>
     </a>
+    {hasOffer && <button type="button" aria-label="Next announcement" data-step="1" hidden></button>}
   </div>
 </nav>
 
 <script>
   import { onPage } from '../scripts/page-lifecycle';
-  onPage((signal) => {
-    const announcement = document.querySelector<HTMLElement>('[data-summit-announcement]');
 
-    if (announcement) {
-      const desktop = window.matchMedia('(min-width: 768px)');
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  onPage(signal => {
+    const banner = document.querySelector<HTMLElement>('[data-summit-announcement]');
+    if (!banner) return;
+    const slides = banner.querySelectorAll<HTMLElement>('.announcement-copy');
+    if (slides.length < 2) return;
 
-      const update = () => {
-        const canAnimate = desktop.matches && !reducedMotion.matches;
-        announcement.dataset.motion = canAnimate ? 'running' : 'static';
-      };
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let timer: number | undefined;
 
-      desktop.addEventListener('change', update, { signal });
-      reducedMotion.addEventListener('change', update, { signal });
-      update();
+    function showSlide(step: number) {
+      current = (current + step + slides.length) % slides.length;
+      slides.forEach((slide, index) => {
+        slide.setAttribute('aria-hidden', String(index !== current));
+      });
     }
+
+    const stop = () => window.clearInterval(timer);
+    const syncRotation = () => {
+      stop();
+      if (document.hidden || reducedMotion.matches || banner.matches(':focus-within, :hover')) return;
+      timer = window.setInterval(() => showSlide(1), 7000);
+    };
+
+    banner.querySelectorAll<HTMLButtonElement>('button[data-step]').forEach(button => {
+      button.hidden = false;
+      button.addEventListener('click', () => showSlide(Number(button.dataset.step)));
+    });
+    banner.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      showSlide(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+
+    let start: Touch | undefined;
+    banner.addEventListener('touchstart', event => {
+      start = event.touches.length === 1 ? event.touches[0] : undefined;
+      stop();
+    }, { passive: true });
+    banner.addEventListener('touchend', event => {
+      if (start) {
+        const end = event.changedTouches[0];
+        const dx = end.clientX - start.clientX;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(end.clientY - start.clientY)) {
+          event.preventDefault();
+          showSlide(dx < 0 ? 1 : -1);
+        }
+      }
+      start = undefined;
+      syncRotation();
+    }, { passive: false });
+    banner.addEventListener('touchcancel', syncRotation);
+    banner.addEventListener('mouseenter', stop);
+    banner.addEventListener('mouseleave', syncRotation);
+    banner.addEventListener('focusin', stop);
+    banner.addEventListener('focusout', () => queueMicrotask(syncRotation));
+    reducedMotion.addEventListener('change', syncRotation, { signal });
+    document.addEventListener('visibilitychange', syncRotation, { signal });
+    signal.addEventListener('abort', stop, { once: true });
+    showSlide(0);
+    syncRotation();
   });
 </script>
 
@@ -65,78 +104,69 @@ const message = items.map(item => item.text).join(' · ');
     color: var(--text);
   }
   .announcement-inner {
-    display: block;
+    display: flex;
+    align-items: center;
+    max-width: 1280px;
     min-height: 56px;
-    padding: 4px 0;
+    margin-inline: auto;
+    padding: 4px clamp(0px, 2vw, 28px);
   }
   .announcement-message {
-    display: flex;
+    flex: 1;
+    display: grid;
     align-items: center;
     min-width: 0;
     min-height: 44px;
     overflow: hidden;
     color: inherit;
     text-decoration: none;
+    touch-action: pan-y pinch-zoom;
   }
-  .announcement-message:focus-visible { outline-offset: -3px; }
-  .announcement-track, .announcement-group { display: block; width: 100%; }
   .announcement-copy {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 4px 12px;
-    padding-block: 8px;
+    padding-block: 6px;
     font-size: 16px;
-    line-height: 1.5;
+    line-height: 1.45;
     text-align: center;
+    text-wrap: balance;
     overflow-wrap: anywhere;
   }
+  /* Reserve the taller slide's space so the header stays still as the text changes. */
+  .announcement-copy[aria-hidden] { grid-area: 1 / 1; }
+  .announcement-copy[aria-hidden="true"] { visibility: hidden; }
   .announcement-copy strong { font-weight: 600; }
-  .announcement-separator { color: #d5aaa9; }
+  .announcement-separator { color: #d5aaa9; margin-inline: .45em; }
   .announcement-tickets { color: #ffc1bc; text-decoration: underline; text-underline-offset: 4px; }
-  .announcement-group + .announcement-group, .announcement-copy + .announcement-copy { display: none; }
-  /* Static is the default: all information stays readable if scripts fail,
-     on phones, with reduced motion, and while the announcement link has focus. */
-  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-    [data-motion="running"]:not(:has(.announcement-message:focus)) .announcement-track {
-      display: flex;
-      flex: 0 0 auto;
-      width: max-content;
-      animation: summit-announcement-scroll 120s linear infinite;
-    }
-    [data-motion="running"]:not(:has(.announcement-message:focus)) .announcement-group {
-      display: flex;
-      flex: 0 0 auto;
-      align-items: center;
-      justify-content: space-around;
-      width: auto;
-      min-width: 100vw;
-      gap: 64px;
-      padding-right: 64px;
-    }
-    [data-motion="running"]:not(:has(.announcement-message:focus)) .announcement-copy {
-      display: inline-flex;
-      flex: 0 0 auto;
-      flex-wrap: nowrap;
-      justify-content: flex-start;
-      gap: 16px;
-      text-align: left;
-      white-space: nowrap;
-    }
-    [data-motion="running"]:hover:not(:has(.announcement-message:focus)) .announcement-track { animation-play-state: paused; }
+  .announcement-inner button {
+    flex: 0 0 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
   }
-  @keyframes summit-announcement-scroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+  .announcement-inner button::before {
+    content: '';
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
   }
-  @media (max-width: 767px) {
-    .announcement-inner { padding: 4px 16px; }
-    .announcement-copy { display: block; text-wrap: balance; }
-    .announcement-separator { margin-inline: .4em; }
+  .announcement-inner button[data-step="-1"]::before { transform: rotate(-135deg); }
+  .announcement-inner button:hover { color: #ffc1bc; }
+  .announcement-inner :focus-visible { outline-offset: -3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .announcement-copy[aria-hidden="false"] { animation: reveal-announcement .32s ease-out; }
+    @keyframes reveal-announcement {
+      from { transform: translateY(8px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .announcement-track { animation: none !important; transform: none !important; }
+  @media (max-width: 700px) {
+    .announcement-inner { padding-inline: 0; }
+    .announcement-separator { margin-inline: .12em; }
   }
   @media print { .summit-announcement { display: none; } }
 </style>
