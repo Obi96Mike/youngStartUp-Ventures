@@ -12,10 +12,9 @@ const summitHref = eventLinks?.overview;
 const applicationAction = getApplicationAction();
 const viewedEvent = getSummit(path.match(/^\/events\/([^/]+)(?:\/|$)/)?.[1]);
 const isCurrentEventOverview = Boolean(featuredSummit && path === `/events/${featuredSummit.id}/`);
-const isCurrentRegistration = Boolean(featuredSummit && path === `/events/${featuredSummit.id}/registration/`);
 const navState = (href: string) => path === href ? 'page' : (href === '/summits/' && viewedEvent) || path.startsWith(href) ? 'location' : undefined;
 ---
-{featuredSummit && !isCurrentRegistration && <SummitAnnouncement event={featuredSummit} />}
+{featuredSummit && <SummitAnnouncement event={featuredSummit} />}
 <header class:list={['site-header', { 'site-header-event': Boolean(viewedEvent) && !isCurrentEventOverview }]}>
   <div class="header-inner">
     <a href="/" class="wordmark" aria-label="youngStartup Ventures home"><img src="/images/ysv-wordmark.webp" alt="youngStartup Ventures" width="190" height="51" /></a>

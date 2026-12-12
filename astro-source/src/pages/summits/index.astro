@@ -16,7 +16,7 @@ const upcoming = summits.filter(event => isUpcoming(event)).sort((a, b) => a.sta
       {upcoming.length ? upcoming.map(event => {
         const location = archiveLocation(event.navigationLocation ?? event.city);
         const photo = event.id === 'vsw27'
-          ? { src: '/images/venture-summit-west-networking.webp', width: 2048, height: 1365, position: '50% 30%', alt: 'Attendees networking at a previous Venture Summit West' }
+          ? { src: '/images/venture-summit-west-networking.avif', width: 2048, height: 1365, position: '50% 30%', alt: 'Attendees networking at a previous Venture Summit West' }
           : { ...archivePhoto(location), alt: `${location}, home to ${event.shortName}` };
         return <article class="directory-event" aria-labelledby={`upcoming-${event.id}`}>
           <img class="directory-photo" src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" style={`--photo-position: ${photo.position}`} />

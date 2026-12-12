@@ -4,7 +4,10 @@ import type { Summit } from '../data/site';
 interface Props { event: Summit; }
 const { event } = Astro.props;
 const location = `${event.venue}, ${event.navigationLocation ?? event.city}`;
-const message = `Join ${event.name} · ${event.dates} · ${location} · Tickets available now`;
+const earlyBird = event.id === 'vsw27';
+const offer = 'Save $400 With Early Bird Pricing';
+const deadline = 'Valid Until March 25, 2027';
+const message = earlyBird ? `${offer} · ${deadline}` : `Join ${event.name} · ${event.dates} · ${location} · Tickets available now`;
 ---
 
 <nav class="summit-announcement" aria-label="Upcoming summit announcement" data-summit-announcement data-motion="static">
@@ -14,6 +17,11 @@ const message = `Join ${event.name} · ${event.dates} · ${location} · Tickets 
       <span class="announcement-track" aria-hidden="true">
         {[0, 1].map(() => <span class="announcement-group">
           {[0, 1, 2, 3].map(() => <span class="announcement-copy">
+            {earlyBird ? <>
+              <strong>{offer}</strong>
+              <span class="announcement-separator">·</span>
+              <span>{deadline}</span>
+            </> : <>
             <strong>Join {event.name}</strong>
             <span class="announcement-separator">·</span>
             <span>{event.dates}</span>
@@ -21,6 +29,7 @@ const message = `Join ${event.name} · ${event.dates} · ${location} · Tickets 
             <span>{location}</span>
             <span class="announcement-separator">·</span>
             <span class="announcement-tickets">Tickets available now</span>
+            </>}
           </span>)}
         </span>)}
       </span>

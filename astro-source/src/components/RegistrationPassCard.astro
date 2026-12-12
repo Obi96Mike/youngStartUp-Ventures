@@ -6,8 +6,6 @@ const startup = category.id === 'startups';
 const money = (amount: number) => '$' + amount.toLocaleString('en-US');
 const previousTierId = { silver: null, gold: 'silver', platinum: 'gold' }[pass.id];
 const previousTier = category.passes.find(tier => tier.id === previousTierId);
-const inherited = pass.benefits.filter(benefit => previousTier?.benefits.includes(benefit));
-const additions = pass.benefits.filter(benefit => !inherited.includes(benefit));
 ---
 <article class:list={['registration-card', `registration-card-${pass.id}`, { 'registration-card-featured': pass.featured }]} data-registration-card={`${category.id}-${pass.id}`} data-pass-price={money(pass.price)} data-pass-quantity={pass.quantityLabel} data-pass-category={category.label}>
   <div class="registration-card-topline"><h4 data-pass-title><span class={`registration-tier-name registration-tier-${pass.id}`}>{pass.name}</span></h4></div>
@@ -18,27 +16,23 @@ const additions = pass.benefits.filter(benefit => !inherited.includes(benefit));
   <p class="registration-price-unit">{pass.unit} <span>+ fees</span></p>
   <a class="button registration-card-cta" aria-label={startup ? `Book Now — ${pass.name}` : undefined} href={category.checkoutUrl} data-registration-select={pass.id} data-registration-audience={category.id}>{startup ? 'Book Now' : `Choose ${pass.id === 'platinum' ? 'Platinum' : pass.name}`}</a>
   <div class="registration-card-benefits">
-    <p class="registration-inclusion-title">{previousTier ? `Everything in ${previousTier.name}, plus` : 'Included Benefits'}</p>
+    <p class="registration-inclusion-title">Included Benefits</p>
     <ul data-pass-highlights>
-      {additions.map(benefit => <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9" /></svg><span>{benefit}</span></li>)}
+      {pass.benefits.map(benefit => (
+        <li class:list={{ 'inherited-benefit': previousTier?.benefits.includes(benefit) }}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9" /></svg>
+          <span>{benefit}</span>
+        </li>
+      ))}
     </ul>
-    {inherited.length > 0 && <details class="inherited-benefits">
-      <summary>
-        <span class="when-closed">View More</span><span class="when-open">View Less</span>
-        <span class="sr-only"> benefits included with {previousTier?.name}</span>
-      </summary>
-      <ul aria-label={`Benefits included with ${previousTier?.name}`}>
-        {inherited.map(benefit => <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9" /></svg><span>{benefit}</span></li>)}
-      </ul>
-    </details>}
   </div>
 </article>
 
 <style>
   .registration-card { display: flex; flex-direction: column; min-width: 0; padding: 28px; background: #fff; border: 1px solid #cfd4dc; border-radius: 8px; box-shadow: 0 8px 24px rgb(15 30 50/.035); }
-  .registration-card-silver { background: linear-gradient(145deg, #fff 15%, #f7f8fa 58%, #dfe2e6 100%); }
-  .registration-card-platinum { background: linear-gradient(145deg, #fff 15%, #f1f5f8 58%, #d5e2eb 100%); }
-  .registration-card-featured { position: relative; --text: #fff; --muted: #cdd1d6; --line: #45494f; --focus: #fff; color: #fff; background: linear-gradient(135deg, #151718 8%, #28151d 56%, #52192e 100%); border: 2px solid var(--brand-red); padding: 27px; box-shadow: none; }
+  .registration-card-silver { background: linear-gradient(145deg, #fff 16%, #fafafb 55%, #e9ebef 100%); }
+  .registration-card-platinum { background: linear-gradient(145deg, #fff 15%, #f5f9fc 55%, #e2edf4 100%); }
+  .registration-card-featured { position: relative; --text: #261d12; --muted: #584b38; --line: #dacdb2; --focus: #8a102c; color: var(--text); background: linear-gradient(145deg, #fffdf7 12%, #fff5dd 56%, #f3dfa9 100%); border: 2px solid var(--brand-red); padding: 27px; box-shadow: none; }
   .registration-card-topline { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 42px; font-size: var(--type-label); color: var(--muted); margin-bottom: 8px; }
   .registration-popular-ribbon {
     position: absolute;
@@ -67,13 +61,13 @@ const additions = pass.benefits.filter(benefit => !inherited.includes(benefit));
   .registration-card h4 { font-size: var(--type-title); margin: 0; line-height: 1.15; }
   .registration-card-quantity { font-size: var(--type-label); line-height: 1.5; color: var(--muted); margin: 0 0 18px; }
   .registration-tier-silver { color: #687079; }
-  .registration-tier-gold { color: #ffda82; }
+  .registration-tier-gold { color: #805610; }
   .registration-tier-platinum { color: #4e6372; }
   .registration-card-description { font-size: var(--type-body); line-height: 1.5; color: var(--muted); min-height: 4.5em; margin: 0 0 20px; }
   .registration-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
   .registration-price > strong { font-size: var(--type-section); letter-spacing: -.045em; line-height: 1.1; font-weight: 650; }
   .registration-price > del { color: #626970; font-size: var(--type-subhead); font-weight: 400; text-decoration-thickness: 1px; }
-  .registration-card-featured .registration-price > del { color: #bdc3ca; }
+  .registration-card-featured .registration-price > del { color: #665942; }
   .registration-price-unit { font-size: var(--type-label); color: var(--muted); margin: 8px 0 24px; }
   .registration-price-unit span { margin-left: 8px; }
   .registration-card-cta { width: 100%; margin: 0 0 28px; }
@@ -88,9 +82,7 @@ const additions = pass.benefits.filter(benefit => !inherited.includes(benefit));
   .registration-card-benefits ul { list-style: none; margin: 0; padding: 0; }
   .registration-card-benefits li { display: flex; align-items: start; gap: 12px; font-size: var(--type-body); line-height: 1.5; margin: 0; padding: 10px 0; }
   .registration-card-benefits li + li { border-top: 1px solid var(--benefit-divider); }
-  .registration-card-featured .registration-card-benefits { --benefit-divider: rgb(255 255 255 / .18); }
   .registration-card-benefits svg { width: 20px; height: 20px; color: var(--brand-red); fill: none; stroke: currentColor; stroke-width: 1.8; flex: 0 0 20px; margin-top: 5px; }
-  .registration-card-featured .registration-card-benefits svg { color: #fff; }
   @media (max-width: 1200px) {
     .registration-card { padding: 24px; }
     .registration-card-featured { padding: 23px; }
@@ -116,12 +108,6 @@ const additions = pass.benefits.filter(benefit => !inherited.includes(benefit));
     .registration-price > strong { font-size: 3rem; }
     .registration-price > del { font-size: var(--type-control); }
   }
-  .registration-card-benefits summary { display: flex; align-items: center; gap: .65em; min-height: 44px; font-weight: 650; cursor: pointer; list-style: none; }
-  .registration-card-benefits summary::-webkit-details-marker { display: none; }
-  .registration-card-benefits summary::before { content: ''; width: .48em; height: .48em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
-  .inherited-benefits[open] summary::before { transform: rotate(45deg); }
-  .inherited-benefits { margin-top: 8px; }
-  .inherited-benefits .when-open, .inherited-benefits[open] .when-closed { display: none; }
-  .inherited-benefits[open] .when-open { display: inline; }
+  .registration-card-benefits .inherited-benefit { opacity: .9; }
   @media (forced-colors: active) { .registration-card-featured { outline: 2px solid Highlight; } .registration-tier-name { color: CanvasText; } }
 </style>
