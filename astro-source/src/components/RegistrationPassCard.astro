@@ -1,0 +1,83 @@
+---
+import { registrationTiers, type RegistrationPass, type RegistrationCategory } from '../data/registration-pricing';
+interface Props { pass: RegistrationPass; category: RegistrationCategory; }
+const { pass, category } = Astro.props;
+const startup = category.id === 'startups';
+const money = (amount: number) => '$' + amount.toLocaleString('en-US');
+const highlights = {
+  silver: registrationTiers[0].benefits,
+  gold: registrationTiers[1].benefits.slice(5),
+  platinum: registrationTiers[2].benefits.slice(10),
+};
+---
+<article class:list={['registration-card', { 'registration-card-featured': pass.featured }]} data-registration-card={`${category.id}-${pass.id}`} data-pass-price={money(pass.price)} data-pass-quantity={pass.quantityLabel} data-pass-category={category.label}>
+  <div class="registration-card-topline"><h4 data-pass-title><span class={`registration-tier-name registration-tier-${pass.id}`}>{pass.name}</span></h4>{pass.featured && <strong>Most popular</strong>}</div>
+  <p class="registration-card-quantity">{pass.quantityLabel}</p>
+  <p class="registration-card-description">{pass.description}</p>
+  <div class="registration-price"><strong>{money(pass.price)}</strong><del><span class="sr-only">Full price </span>{money(pass.fullPrice)}</del></div>
+  <p class="registration-price-unit">{pass.unit} <span>+ fees</span></p>
+  <a class="button registration-card-cta" aria-label={startup ? `Book Now — ${pass.name}` : undefined} href={category.checkoutUrl} data-registration-select={pass.id} data-registration-audience={category.id}>{startup ? 'Book Now' : `Choose ${pass.id === 'platinum' ? 'Platinum' : pass.name}`}</a>
+  {startup ? <details class="registration-card-benefits">
+    <summary>Show Benefits</summary>
+    <ul>{pass.benefits.map(benefit => <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9" /></svg><span>{benefit}</span></li>)}</ul>
+  </details> : <div class="registration-card-benefits">
+    <p class="registration-inclusion-title">{pass.id === 'silver' ? 'Your summit essentials' : pass.id === 'gold' ? 'Everything in Silver, plus' : 'Everything in Gold, plus'}</p>
+    <ul data-pass-highlights>{highlights[pass.id].map(benefit => <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9" /></svg><span>{benefit}</span></li>)}</ul>
+  </div>}
+</article>
+
+<style>
+  .registration-card { display: flex; flex-direction: column; min-width: 0; padding: 28px; background: #fff; border: 1px solid #cfd4dc; border-radius: 8px; box-shadow: 0 8px 24px rgb(15 30 50/.035); }
+  .registration-card-featured { --text: #fff; --muted: #cdd1d6; --line: #45494f; --focus: #fff; color: #fff; background: #151718; border: 2px solid var(--brand-red); padding: 27px; box-shadow: none; }
+  .registration-card-topline { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 42px; font-size: var(--type-label); color: var(--muted); margin-bottom: 8px; }
+  .registration-card-topline strong { color: var(--brand-red); font-weight: 600; }
+  .registration-card-featured .registration-card-topline strong { color: #fff; background: var(--brand-red); padding: 2px 8px; border-radius: 3px; }
+  .registration-card h4 { font-size: var(--type-title); margin: 0; line-height: 1.15; }
+  .registration-card-quantity { font-size: var(--type-label); line-height: 1.5; color: var(--muted); margin: 0 0 18px; }
+  .registration-tier-silver { color: #687079; }
+  .registration-tier-gold { color: #d6b66b; }
+  .registration-tier-platinum { color: #4e6372; }
+  .registration-card-description { font-size: var(--type-body); line-height: 1.5; color: var(--muted); min-height: 4.5em; margin: 0 0 20px; }
+  .registration-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+  .registration-price > strong { font-size: var(--type-section); letter-spacing: -.045em; line-height: 1.1; font-weight: 650; }
+  .registration-price > del { color: #626970; font-size: var(--type-subhead); font-weight: 400; text-decoration-thickness: 1px; }
+  .registration-card-featured .registration-price > del { color: #bdc3ca; }
+  .registration-price-unit { font-size: var(--type-label); color: var(--muted); margin: 8px 0 24px; }
+  .registration-price-unit span { margin-left: 8px; }
+  .registration-card-cta { width: 100%; margin: 0 0 28px; }
+  .registration-card-benefits { border-top: 1px solid var(--line); padding-top: 24px; }
+  .registration-inclusion-title { font-size: var(--type-label); font-weight: 650; margin: 0 0 18px; }
+  .registration-card-benefits ul { list-style: none; margin: 0; padding: 0; }
+  .registration-card-benefits li { display: flex; align-items: start; gap: 12px; font-size: var(--type-body); line-height: 1.5; margin: 0 0 16px; padding: 0; }
+  .registration-card-benefits li:last-child { margin-bottom: 0; }
+  .registration-card-benefits svg { width: 20px; height: 20px; color: var(--brand-red); fill: none; stroke: currentColor; stroke-width: 1.8; flex: 0 0 20px; margin-top: 5px; }
+  .registration-card-featured .registration-card-benefits svg { color: #fff; }
+  @media (max-width: 1200px) {
+    .registration-card { padding: 24px; }
+    .registration-card-featured { padding: 23px; }
+    .registration-card h4 { font-size: var(--type-card-title); }
+    .registration-card-description { min-height: 6em; }
+  }
+  @media (max-width: 850px) {
+    .registration-card, .registration-card-featured { padding: 28px; }
+    .registration-card-description { min-height: 0; max-width: 55ch; }
+    .registration-card h4 { font-size: var(--type-title); }
+    .registration-card-topline { margin-bottom: 8px; }
+    .registration-card-benefits ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 24px; }
+    .registration-card-benefits li { margin: 0; }
+  }
+  @media (max-width: 480px) {
+    .registration-card, .registration-card-featured { padding: 24px; }
+    .registration-card-topline { font-size: var(--type-label); gap: 6px; }
+    .registration-card-benefits ul { grid-template-columns: 1fr; }
+    .registration-card h4 { font-size: var(--type-title); }
+    .registration-price > strong { font-size: 3rem; }
+    .registration-price > del { font-size: var(--type-control); }
+  }
+  .registration-card-benefits summary { display: flex; align-items: center; gap: .65em; min-height: 44px; font-weight: 650; cursor: pointer; list-style: none; }
+  .registration-card-benefits summary::-webkit-details-marker { display: none; }
+  .registration-card-benefits summary::before { content: ''; width: .48em; height: .48em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+  .registration-card-benefits[open] summary::before { transform: rotate(45deg); }
+  .registration-card-benefits[open] ul { margin-top: 12px; }
+  @media (forced-colors: active) { .registration-card-featured { outline: 2px solid Highlight; } .registration-tier-name { color: CanvasText; } }
+</style>
