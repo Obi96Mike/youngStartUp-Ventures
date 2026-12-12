@@ -218,9 +218,13 @@ const rows = vcLogoRows;
     animation-play-state: running;
   }
 
-  .vc-logo-section:hover .vc-logo-track,
-  .vc-logo-section:focus-within .vc-logo-track {
+  .vc-logo-row:hover .vc-logo-track,
+  .vc-logo-viewport:focus-visible .vc-logo-track {
     animation-play-state: paused;
+  }
+
+  @media (hover: none) {
+    .vc-logo-viewport:focus .vc-logo-track { animation-play-state: paused; }
   }
 
   @keyframes vc-logo-drift {

@@ -24,7 +24,7 @@ document.querySelectorAll<HTMLElement>('[data-venture-logo-slider]').forEach(sec
     }
 
     if (animated) {
-      instructions.textContent = 'The logos move automatically. Hover or focus this area to pause them. Press Escape to stop movement and browse horizontally.';
+      instructions.textContent = 'The logos move automatically. Hover over a row to pause it. Focus this area with the keyboard to pause all rows. Press Escape to stop movement and browse horizontally.';
       viewport.setAttribute('aria-keyshortcuts', 'Escape');
     } else {
       instructions.textContent = staticInstructions + (!reducedMotion.matches && stopped
