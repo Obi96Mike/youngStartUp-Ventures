@@ -2,13 +2,12 @@
 interface Sponsor {
   name: string;
   website: string;
-  logo: { src: string; width: number; height: number; inkBounds: number[] };
+  logo: { webpSrc: string; width: number; height: number; inkBounds: number[] };
 }
 interface Props { sponsor: Sponsor; prominent?: boolean; }
 const { sponsor, prominent = false } = Astro.props;
 const { logo } = sponsor;
-// Mask the original canvas's blank margins with a safety inset. Keep all
-// official PNG bytes and proportions unchanged.
+// The lossless WebP uses the original canvas and ink bounds.
 const [inkX, inkY, inkWidth, inkHeight] = logo.inkBounds;
 const left = Math.max(0, inkX - 3);
 const top = Math.max(0, inkY - 3);
@@ -21,7 +20,7 @@ const imageStyle = `width:${logo.width / width * 100}%;left:${-left / width * 10
 
 <a class:list={['sponsor-link', { 'sponsor-link-prominent': prominent }]} href={sponsor.website} aria-label={`Visit ${sponsor.name}`}>
   <span class="sponsor-logo-frame" style={frameStyle}>
-    <img src={logo.src} alt={sponsor.name} width={logo.width} height={logo.height} style={imageStyle} loading="lazy" decoding="async" />
+    <img src={logo.webpSrc} alt={sponsor.name} width={logo.width} height={logo.height} style={imageStyle} loading={prominent ? 'eager' : 'lazy'} decoding="async" />
   </span>
 </a>
 

@@ -11,7 +11,7 @@ const money = (amount: number) => '$' + amount.toLocaleString('en-US');
     <h4 data-pass-title>{pass.name}</h4>
     <div class="pass-price"><strong>{money(pass.price)}</strong> <del aria-label={'Full price ' + money(pass.fullPrice)}>{money(pass.fullPrice)}</del></div>
     {pass.attendees === 3 && <p class="quantity">{pass.quantityLabel}</p>}
-    <a class="button" href={checkoutUrl} aria-label={'book now — ' + pass.name} data-registration-select={pass.id} data-registration-audience="startups">book now</a>
+    <a class="button" href={checkoutUrl} aria-label={'Book Now — ' + pass.name} data-registration-select={pass.id} data-registration-audience="startups">Book Now</a>
     <p>{pass.description}</p>
     <details><summary>Show Benefits</summary><ul>{pass.benefits.map(benefit => <li>{benefit}</li>)}</ul></details>
   </div>
@@ -31,7 +31,10 @@ const money = (amount: number) => '$' + amount.toLocaleString('en-US');
 .pass-body .quantity { margin:4px 0; font-weight:650; }
 .pass-body .button { margin-top:12px; text-transform:none; }
 .pass-body details { border-top:1px solid #d3dce4; }
-.pass-body summary { min-height:44px; padding-block:12px; cursor:pointer; font-weight:650; }
+.pass-body summary { display:flex; align-items:center; gap:.65em; list-style:none; min-height:44px; padding-block:12px; cursor:pointer; font-weight:650; }
+.pass-body summary::-webkit-details-marker { display:none; }
+.pass-body summary::before { content:''; flex:none; width:.48em; height:.48em; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(-45deg); }
+.pass-body details[open] > summary::before { transform:rotate(45deg); }
 .pass-body ul { padding-left:1.25em; margin:0; }
 .pass-body li + li { margin-top:.35em; }
 </style>
