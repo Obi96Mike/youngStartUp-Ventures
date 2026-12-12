@@ -1,14 +1,13 @@
 ---
-import { registrationTiers, type RegistrationPass, type RegistrationCategory } from '../data/registration-pricing';
+import type { RegistrationPass, RegistrationCategory } from '../data/registration-pricing';
 interface Props { pass: RegistrationPass; category: RegistrationCategory; }
 const { pass, category } = Astro.props;
 const startup = category.id === 'startups';
 const money = (amount: number) => '$' + amount.toLocaleString('en-US');
-const highlights = {
-  silver: registrationTiers[0].benefits,
-  gold: registrationTiers[1].benefits.slice(5),
-  platinum: registrationTiers[2].benefits.slice(10),
-};
+const previousTierId = { silver: null, gold: 'silver', platinum: 'gold' }[pass.id];
+const previousTier = category.passes.find(tier => tier.id === previousTierId);
+const inherited = pass.benefits.filter(benefit => previousTier?.benefits.includes(benefit));
+const additions = pass.benefits.filter(benefit => !inherited.includes(benefit));
 ---
 <article class:list={['registration-card', `registration-card-${pass.id}`, { 'registration-card-featured': pass.featured }]} data-registration-card={`${category.id}-${pass.id}`} data-pass-price={money(pass.price)} data-pass-quantity={pass.quantityLabel} data-pass-category={category.label}>
   <div class="registration-card-topline"><h4 data-pass-title><span class={`registration-tier-name registration-tier-${pass.id}`}>{pass.name}</span></h4></div>
@@ -18,13 +17,21 @@ const highlights = {
   <div class="registration-price"><strong>{money(pass.price)}</strong><del><span class="sr-only">Full price </span>{money(pass.fullPrice)}</del></div>
   <p class="registration-price-unit">{pass.unit} <span>+ fees</span></p>
   <a class="button registration-card-cta" aria-label={startup ? `Book Now — ${pass.name}` : undefined} href={category.checkoutUrl} data-registration-select={pass.id} data-registration-audience={category.id}>{startup ? 'Book Now' : `Choose ${pass.id === 'platinum' ? 'Platinum' : pass.name}`}</a>
-  {startup ? <details class="registration-card-benefits">
-    <summary>Show Benefits</summary>
-    <ul>{pass.benefits.map(benefit => <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9" /></svg><span>{benefit}</span></li>)}</ul>
-  </details> : <div class="registration-card-benefits">
-    <p class="registration-inclusion-title">{pass.id === 'silver' ? 'Your summit essentials' : pass.id === 'gold' ? 'Everything in Silver, plus' : 'Everything in Gold, plus'}</p>
-    <ul data-pass-highlights>{highlights[pass.id].map(benefit => <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9" /></svg><span>{benefit}</span></li>)}</ul>
-  </div>}
+  <div class="registration-card-benefits">
+    <p class="registration-inclusion-title">{previousTier ? `Everything in ${previousTier.name}, plus` : 'Included Benefits'}</p>
+    <ul data-pass-highlights>
+      {additions.map(benefit => <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9" /></svg><span>{benefit}</span></li>)}
+    </ul>
+    {inherited.length > 0 && <details class="inherited-benefits">
+      <summary>
+        <span class="when-closed">View More</span><span class="when-open">View Less</span>
+        <span class="sr-only"> benefits included with {previousTier?.name}</span>
+      </summary>
+      <ul aria-label={`Benefits included with ${previousTier?.name}`}>
+        {inherited.map(benefit => <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9" /></svg><span>{benefit}</span></li>)}
+      </ul>
+    </details>}
+  </div>
 </article>
 
 <style>
@@ -76,11 +83,12 @@ const highlights = {
     box-shadow: inset 0 0 0 2px rgb(255 255 255 / .35);
     text-decoration: none;
   }
-  .registration-card-benefits { border-top: 1px solid var(--line); padding-top: 24px; }
+  .registration-card-benefits { --benefit-divider: rgb(25 35 44 / .14); border-top: 1px solid var(--line); padding-top: 24px; }
   .registration-inclusion-title { font-size: var(--type-label); font-weight: 650; margin: 0 0 18px; }
   .registration-card-benefits ul { list-style: none; margin: 0; padding: 0; }
-  .registration-card-benefits li { display: flex; align-items: start; gap: 12px; font-size: var(--type-body); line-height: 1.5; margin: 0 0 16px; padding: 0; }
-  .registration-card-benefits li:last-child { margin-bottom: 0; }
+  .registration-card-benefits li { display: flex; align-items: start; gap: 12px; font-size: var(--type-body); line-height: 1.5; margin: 0; padding: 10px 0; }
+  .registration-card-benefits li + li { border-top: 1px solid var(--benefit-divider); }
+  .registration-card-featured .registration-card-benefits { --benefit-divider: rgb(255 255 255 / .18); }
   .registration-card-benefits svg { width: 20px; height: 20px; color: var(--brand-red); fill: none; stroke: currentColor; stroke-width: 1.8; flex: 0 0 20px; margin-top: 5px; }
   .registration-card-featured .registration-card-benefits svg { color: #fff; }
   @media (max-width: 1200px) {
@@ -94,8 +102,11 @@ const highlights = {
     .registration-card-description { min-height: 0; max-width: 55ch; }
     .registration-card h4 { font-size: var(--type-title); }
     .registration-card-topline { margin-bottom: 8px; }
-    .registration-card-benefits ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 24px; }
-    .registration-card-benefits li { margin: 0; }
+    .registration-card-benefits ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 24px; }
+
+  }
+  @media (min-width: 481px) and (max-width: 850px) {
+    .registration-card-benefits li:nth-child(2) { border-top: 0; }
   }
   @media (max-width: 480px) {
     .registration-card, .registration-card-featured { padding: 24px; }
@@ -108,7 +119,9 @@ const highlights = {
   .registration-card-benefits summary { display: flex; align-items: center; gap: .65em; min-height: 44px; font-weight: 650; cursor: pointer; list-style: none; }
   .registration-card-benefits summary::-webkit-details-marker { display: none; }
   .registration-card-benefits summary::before { content: ''; width: .48em; height: .48em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
-  .registration-card-benefits[open] summary::before { transform: rotate(45deg); }
-  .registration-card-benefits[open] ul { margin-top: 12px; }
+  .inherited-benefits[open] summary::before { transform: rotate(45deg); }
+  .inherited-benefits { margin-top: 8px; }
+  .inherited-benefits .when-open, .inherited-benefits[open] .when-closed { display: none; }
+  .inherited-benefits[open] .when-open { display: inline; }
   @media (forced-colors: active) { .registration-card-featured { outline: 2px solid Highlight; } .registration-tier-name { color: CanvasText; } }
 </style>

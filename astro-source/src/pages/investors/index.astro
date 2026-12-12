@@ -31,7 +31,7 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
         {links && <a class="button button-secondary" href={links.agenda}>Agenda</a>}
       </div>
     </div>
-    <img src={heroPhoto.src} srcset={heroPhoto.srcSet} sizes="(max-width: 700px) 100vw, 52vw" width={heroPhoto.width} height={heroPhoto.height} alt={heroPhoto.alt} fetchpriority="high" />
+    <img src={heroPhoto.src} srcset={heroPhoto.srcSet} sizes="100vw" width={heroPhoto.width} height={heroPhoto.height} alt={heroPhoto.alt} fetchpriority="high" />
   </section>
 
   <section class="editorial video-section" aria-labelledby="video-title">
@@ -73,11 +73,32 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
 </BaseLayout>
 
 <style>
-  .investor-hero, .speaking-invitation {
+  .speaking-invitation {
     display: grid;
     grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
     background: #141517;
     color: #fff;
+  }
+  .investor-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: 640px;
+    color: #fff;
+    background: #101113;
+  }
+  .investor-hero > img, .investor-hero::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .investor-hero > img { z-index: -2; object-fit: cover; object-position: 62% 47%; }
+  .investor-hero::before {
+    content: '';
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(7 10 10 / .94), rgb(7 10 10 / .82) 33%, rgb(7 10 10 / .24) 70%, rgb(7 10 10 / .08));
   }
   .investor-hero-copy, .invitation-copy {
     align-self: center;
@@ -99,7 +120,7 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
     font-size: var(--type-lead);
     line-height: 1.5;
   }
-  .investor-hero > img, .speaking-invitation > img {
+  .speaking-invitation > img {
     display: block;
     width: 100%;
     height: 100%;
@@ -189,9 +210,12 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
   }
   .speaking-invitation { grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); }
   @media (max-width: 700px) {
-    .investor-hero, .speaking-invitation { grid-template-columns: 1fr; }
+    .speaking-invitation { grid-template-columns: 1fr; }
+    .investor-hero { align-items: end; min-height: 640px; }
+    .investor-hero-copy { align-self: end; }
+    .investor-hero::before { background: linear-gradient(0deg, #090b0c 0%, rgb(9 11 12 / .88) 37%, rgb(9 11 12 / .42) 66%, transparent 90%); }
     .investor-hero-copy, .invitation-copy { padding: 2.5rem var(--page-gutter, 1.25rem); }
     .investor-hero-copy h1 { max-width: 14ch; }
-    .investor-hero > img, .speaking-invitation > img { height: auto; aspect-ratio: 2 / 1; }
+    .speaking-invitation > img { height: auto; aspect-ratio: 2 / 1; }
   }
 </style>
