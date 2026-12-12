@@ -1,6 +1,6 @@
 {
   "source": "YSV Astro rebuild 1.0.0",
-  "exportedAt": "2026-12-12T12:26:00.773Z",
+  "exportedAt": "2026-12-12T12:32:29.895Z",
   "publicRoutes": 43,
   "pageEntries": 53,
   "assetEntries": 309,
@@ -28,6 +28,6 @@
     "Request recorded": 1,
     "Reference: ": 1
   },
-  "pagesBytes": 2930705,
-  "assetsBytes": 33421769
+  "pagesBytes": 2931005,
+  "assetsBytes": 33423373
 }

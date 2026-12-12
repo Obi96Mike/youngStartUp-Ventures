@@ -44,17 +44,17 @@ const testimonials = testimonialIds.map(id => {
   .registration-testimonials-heading h2 { margin: 0; max-width: 24ch; font-size: var(--type-section); line-height: 1.14; }
   .registration-testimonials-heading > a { display: inline-flex; align-items: center; min-height: 44px; flex-shrink: 0; font-size: var(--type-control); font-weight: 600; text-underline-offset: 6px; }
   .registration-testimonials-heading > a:hover { color: var(--brand-red); }
-  .registration-testimonials-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: 1fr; gap: 24px; }
-  .registration-quote-card { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 280px; padding: 32px 32px 32px 164px; margin: 0; background: #1c1e20; color: #fff; border: 1px solid #373b3f; border-left: 3px solid var(--brand-red); border-radius: 8px; }
-  .registration-quote-card blockquote { margin: 0 0 24px; }
+  .registration-testimonials-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+  .registration-quote-card { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 204px; padding: 32px 32px 32px 164px; margin: 0; background: #1c1e20; color: #fff; border: 1px solid #373b3f; border-left: 3px solid var(--brand-red); border-radius: 8px; }
+  .registration-quote-card blockquote { margin: 0 0 20px; }
   .registration-quote-card blockquote p { margin: 0; color: #fff; font-size: var(--type-body); line-height: 1.55; font-weight: 500; }
-  .registration-quote-person { margin-top: auto; color: #fff; }
+  .registration-quote-person { color: #fff; }
   .registration-quote-person img { position: absolute; top: 32px; left: 32px; width: 104px; height: 104px; max-width: none; object-fit: cover; object-position: center; border-radius: 50%; border: 1px solid #62666b; }
   .registration-quote-attribution { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .registration-quote-attribution strong { font-size: var(--type-control); font-weight: 600; line-height: 1.45; }
   .registration-quote-attribution > span { color: #c9ced2; font-size: var(--type-label); line-height: 1.5; }
   @media (max-width: 1100px) { .registration-quote-card { padding: 28px 28px 28px 132px; } .registration-quote-person img { width: 80px; height: 80px; top: 28px; left: 28px; } }
   @media (max-width: 900px) { .registration-testimonials-heading { align-items: start; flex-direction: column; gap: 16px; } .registration-quote-card { padding: 28px; } .registration-quote-person { display: flex; align-items: center; gap: 16px; } .registration-quote-person img { position: static; width: 64px; height: 64px; flex: 0 0 64px; } }
-  @media (max-width: 700px) { .registration-testimonials { padding-block: 48px; } .registration-testimonials-grid { grid-template-columns: 1fr; gap: 20px; } .registration-testimonials-heading { margin-bottom: 24px; } .registration-quote-card { padding: 28px 24px; min-height: 280px; } }
+  @media (max-width: 700px) { .registration-testimonials { padding-block: 48px; } .registration-testimonials-grid { grid-template-columns: 1fr; gap: 20px; } .registration-testimonials-heading { margin-bottom: 24px; } .registration-quote-card { padding: 28px 24px; min-height: 0; } }
   @media (forced-colors: active) { .registration-quote-card { background: Canvas; color: CanvasText; border-color: CanvasText; } .registration-quote-card blockquote p,.registration-quote-person,.registration-quote-attribution > span { color: CanvasText; } }
 </style>

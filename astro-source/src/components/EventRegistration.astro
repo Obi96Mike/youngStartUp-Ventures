@@ -27,7 +27,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
       <div class="registration-intro">
         <h1 id="registration-title">Get Your<br />Summit Pass.</h1>
         <p>Two days of ideas, introductions and opportunity. Choose your Venture Summit West pass and join us in Silicon Valley.</p>
-        <a class="button registration-hero-action" href="#ticket-options">Choose your pass</a>
+        <a class="button registration-hero-action" href="#ticket-options">Choose Your Pass</a>
       </div>
       <div class="registration-event">
         <svg class="logo-filter" width="0" height="0" aria-hidden="true" focusable="false"><defs>
@@ -229,7 +229,20 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   .registration-unlisted { color: #667079; }
   .registration-table tfoot { border-top: 1px solid var(--line); background: #f1f1f1; }
   .registration-table tfoot th, .registration-table tfoot td { border: 0; }
-  .registration-table tfoot .button { width: 100%; font-size: var(--type-label); min-height: 48px; padding: 12px 10px; }
+  .registration-table tfoot .button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 10px;
+    font-size: var(--type-label);
+    color: #19222b;
+    border-color: var(--tier-edge);
+    background: linear-gradient(145deg, var(--tier-light), var(--tier-base));
+  }
+  .registration-table [data-registration-select="silver"] { --tier-light: #f0f1f3; --tier-base: #c0c4cb; --tier-edge: #818891; }
+  .registration-table [data-registration-select="gold"] { --tier-light: #ffe4a0; --tier-base: #dcaf50; --tier-edge: #947022; }
+  .registration-table [data-registration-select="platinum"] { --tier-light: #e7f2f7; --tier-base: #b1c8d7; --tier-edge: #718c9d; }
+  .registration-table tfoot .button:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .registration-table tfoot .button:focus-visible { outline: 3px solid #19222b; outline-offset: 2px; }
   .registration-table-hint { display: none; font-size: var(--type-label); color: var(--muted); margin-bottom: 16px; }
   .registration-next-steps { padding-block: 80px; background: #f3f3f3; }
   .registration-next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }

@@ -10,7 +10,7 @@ const highlights = {
   platinum: registrationTiers[2].benefits.slice(10),
 };
 ---
-<article class:list={['registration-card', { 'registration-card-featured': pass.featured }]} data-registration-card={`${category.id}-${pass.id}`} data-pass-price={money(pass.price)} data-pass-quantity={pass.quantityLabel} data-pass-category={category.label}>
+<article class:list={['registration-card', `registration-card-${pass.id}`, { 'registration-card-featured': pass.featured }]} data-registration-card={`${category.id}-${pass.id}`} data-pass-price={money(pass.price)} data-pass-quantity={pass.quantityLabel} data-pass-category={category.label}>
   <div class="registration-card-topline"><h4 data-pass-title><span class={`registration-tier-name registration-tier-${pass.id}`}>{pass.name}</span></h4></div>
   {pass.featured && <strong class="registration-popular-ribbon">Most Popular</strong>}
   <p class="registration-card-quantity">{pass.quantityLabel}</p>
@@ -29,7 +29,9 @@ const highlights = {
 
 <style>
   .registration-card { display: flex; flex-direction: column; min-width: 0; padding: 28px; background: #fff; border: 1px solid #cfd4dc; border-radius: 8px; box-shadow: 0 8px 24px rgb(15 30 50/.035); }
-  .registration-card-featured { position: relative; --text: #fff; --muted: #cdd1d6; --line: #45494f; --focus: #fff; color: #fff; background: #151718; border: 2px solid var(--brand-red); padding: 27px; box-shadow: none; }
+  .registration-card-silver { background: linear-gradient(145deg, #fff 15%, #f7f8fa 58%, #dfe2e6 100%); }
+  .registration-card-platinum { background: linear-gradient(145deg, #fff 15%, #f1f5f8 58%, #d5e2eb 100%); }
+  .registration-card-featured { position: relative; --text: #fff; --muted: #cdd1d6; --line: #45494f; --focus: #fff; color: #fff; background: linear-gradient(135deg, #151718 8%, #28151d 56%, #52192e 100%); border: 2px solid var(--brand-red); padding: 27px; box-shadow: none; }
   .registration-card-topline { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 42px; font-size: var(--type-label); color: var(--muted); margin-bottom: 8px; }
   .registration-popular-ribbon {
     position: absolute;
@@ -58,7 +60,7 @@ const highlights = {
   .registration-card h4 { font-size: var(--type-title); margin: 0; line-height: 1.15; }
   .registration-card-quantity { font-size: var(--type-label); line-height: 1.5; color: var(--muted); margin: 0 0 18px; }
   .registration-tier-silver { color: #687079; }
-  .registration-tier-gold { color: #d6b66b; }
+  .registration-tier-gold { color: #ffda82; }
   .registration-tier-platinum { color: #4e6372; }
   .registration-card-description { font-size: var(--type-body); line-height: 1.5; color: var(--muted); min-height: 4.5em; margin: 0 0 20px; }
   .registration-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
