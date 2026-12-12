@@ -1,6 +1,5 @@
 ---
 import { CONTACT_INDUSTRIES, type LeadKind } from '../lib/leads';
-import RecaptchaPreview from './RecaptchaPreview.astro';
 
 type StandardLeadKind = Exclude<LeadKind, 'speaker'>;
 interface Props {
@@ -150,7 +149,6 @@ const messageLabel = kind === 'sponsor' ? 'Who do you want to reach, and what ar
       {compactContact
         ? <p class="lead-privacy">Please read our <a href="/privacy/">privacy notice</a>.</p>
         : <p class="lead-privacy">Your details are used to handle this request and the email preferences you choose. Read the <a href="/privacy/">privacy notice</a>. Submitting an enquiry does not purchase a pass or reserve a presentation place.</p>}
-      {compactContact && <div class="contact-recaptcha"><RecaptchaPreview /></div>}
       <button class="button lead-submit" type="submit" data-submit-label={submitLabel}>{submitLabel}{!compactContact && <>{' '}<span aria-hidden="true">↗</span></>}</button>
       <noscript><p class="lead-privacy">Your receipt will open on a separate page after submission.</p></noscript>
     </fieldset>
@@ -221,7 +219,6 @@ const messageLabel = kind === 'sponsor' ? 'Who do you want to reach, and what ar
   .lead-panel-contact .lead-check label { color: #f7f7f8; font-size: 1.125rem; line-height: 1.6; }
   .lead-panel-contact .lead-check input { width: 24px; height: 24px; accent-color: var(--brand-red); color-scheme: light; }
   .lead-panel-contact .lead-check input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-  .lead-panel-contact .contact-recaptcha { display: flex; justify-content: center; margin: 24px 0; }
   .lead-panel-contact .lead-privacy { margin: 22px 0; color: #d4d5d8; font-size: 1rem; line-height: 1.5; text-align: center; }
   .lead-panel-contact a { color: #fff; }
   .lead-panel-contact a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }

@@ -60,10 +60,6 @@ const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
               <span id={`${id}-subscriptionPermission-error`} class="newsletter-field-error" data-field-error="subscriptionPermission"></span>
             </div>
             <p class="newsletter-legal">{eventUpdates ? <>You may unsubscribe at any time. For information on privacy practices and how we protect your privacy, review our <a href="/privacy/">Privacy Policy</a>. By clicking Sign Up, you consent to allow youngStartup Ventures to store and process the personal information submitted above to provide you the content requested.</> : <>You can unsubscribe from our newsletter at any time using the link in our emails. Read our <a href="/privacy/">Privacy Policy</a>.</>}</p>
-            <div class="newsletter-recaptcha" role="img" aria-label="reCAPTCHA badge mockup" data-design-only>
-              <span class="newsletter-recaptcha-copy" aria-hidden="true">protected by <strong>reCAPTCHA</strong></span>
-              <span class="newsletter-recaptcha-logo" aria-hidden="true"><img src="/images/recaptcha-logo.png" alt="" width="48" height="48" loading="lazy" decoding="async" /></span>
-            </div>
           </div>
           <button class="button newsletter-submit" type="submit" disabled>{eventUpdates ? 'Sign Up' : 'Subscribe'}</button>
         </div>
@@ -110,11 +106,6 @@ const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
   .newsletter-consent .newsletter-field-error { grid-column: 2; }
   .newsletter-legal { margin: 12px 0 0; color: #c0c3ca; font-size: var(--type-label); line-height: 1.6; }
   .newsletter-legal a { color: #fff; text-underline-offset: 4px; }
-  .newsletter-recaptcha { display: grid; grid-template-columns: minmax(0, 1fr) 70px; width: 256px; max-width: 100%; height: 60px; margin-top: 18px; overflow: hidden; border-radius: 3px; box-shadow: 0 1px 5px rgb(0 0 0 / .35); color-scheme: light; }
-  .newsletter-recaptcha-copy { display: flex; align-items: center; justify-content: center; gap: 3px; padding: 0 12px; background: linear-gradient(135deg, #4b93ef, #326dce); color: #fff; font: 13px/1.4 Arial, sans-serif; white-space: nowrap; }
-  .newsletter-recaptcha-copy strong { font-weight: 700; }
-  .newsletter-recaptcha-logo { display: grid; place-items: center; border: 1px solid #d5d5d5; border-left: 0; background: #fafafa; }
-  .newsletter-recaptcha-logo img { display: block; width: 48px; height: 48px; }
   .newsletter-submit { width: 100%; min-height: 58px; padding: 15px 24px; border: 1px solid var(--brand-red); border-radius: 3px; background: var(--brand-red); color: #fff; font-size: var(--type-control); font-weight: 600; }
   .newsletter-submit:hover { background: var(--brand-red-hover); border-color: var(--brand-red-hover); }
   .newsletter-submit:disabled { cursor: not-allowed; opacity: .65; }
