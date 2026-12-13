@@ -1,24 +1,52 @@
 ---
 import type { RegistrationPass, RegistrationCategory } from '../data/registration-pricing';
-interface Props { pass: RegistrationPass; category: RegistrationCategory; }
-const { pass, category } = Astro.props;
-const startup = category.id === 'startups';
+import type { availablePackages } from '../data/presentation-pricing';
+import { brand } from '../data/site';
+
+type Props =
+  | { pass: RegistrationPass; category: RegistrationCategory; presentation?: never }
+  | { presentation: (typeof availablePackages)[number]; pass?: never; category?: never };
+
+const { pass, category, presentation } = Astro.props;
+const startup = category?.id === 'startups';
 const money = (amount: number) => '$' + amount.toLocaleString('en-US');
-const previousTierId = { silver: null, gold: 'silver', platinum: 'gold' }[pass.id];
-const previousTier = category.passes.find(tier => tier.id === previousTierId);
+const previousTierId = pass && { silver: null, gold: 'silver', platinum: 'gold' }[pass.id];
+const previousTier = category?.passes.find(tier => tier.id === previousTierId);
+const benefits = presentation ? presentation.features : pass.benefits;
 ---
-<article class:list={['registration-card', `registration-card-${pass.id}`, { 'registration-card-featured': pass.featured }]} data-registration-card={`${category.id}-${pass.id}`} data-pass-price={money(pass.price)} data-unit-price={pass.price} data-attendees={pass.attendees} data-pass-category={category.label}>
-  <div class="registration-card-topline"><h4 data-pass-title><span class={`registration-tier-name registration-tier-${pass.id}`}>{pass.name}</span></h4></div>
-  {pass.featured && <strong class="registration-popular-ribbon">Most Popular</strong>}
-  <p class="registration-card-quantity">{pass.quantityLabel}</p>
-  <p class="registration-card-description">{pass.description}</p>
-  <div class="registration-price"><strong>{money(pass.price)}</strong><del><span class="sr-only">Full price </span>{money(pass.fullPrice)}</del></div>
-  <p class="registration-price-unit">{pass.unit} <span>+ fees</span></p>
-  <a class="button registration-card-cta" aria-label={startup ? `Book Now — ${pass.name}` : undefined} href={category.checkoutUrl} data-registration-select={pass.id} data-registration-audience={category.id}>{startup ? 'Book Now' : `Choose ${pass.id === 'platinum' ? 'Platinum' : pass.name}`}</a>
+<article
+  class:list={['registration-card', pass && `registration-card-${pass.id}`, { 'registration-card-featured': pass?.featured, 'presentation-card': presentation }]}
+  data-registration-card={pass && `${category.id}-${pass.id}`}
+  data-pass-price={pass && money(pass.price)}
+  data-unit-price={pass?.price}
+  data-attendees={pass?.attendees}
+  data-pass-category={category?.label}
+  data-presentation-stage={presentation?.title}
+>
+  {presentation ? (
+    <>
+      <div class="registration-card-topline"><h3>{presentation.title}</h3></div>
+      <p class="registration-card-quantity">Presentation Package</p>
+      <p class="registration-card-description">{presentation.subtitle}</p>
+      <div class="registration-price"><strong>{money(presentation.price)}</strong></div>
+      <p class="registration-price-unit">If selected</p>
+      <a class="button registration-card-cta" href={brand.signup} aria-label={`Apply Now — ${presentation.title}`}>Apply Now</a>
+    </>
+  ) : (
+    <>
+      <div class="registration-card-topline"><h4 data-pass-title><span class={`registration-tier-name registration-tier-${pass.id}`}>{pass.name}</span></h4></div>
+      {pass.featured && <strong class="registration-popular-ribbon">Most Popular</strong>}
+      <p class="registration-card-quantity">{pass.quantityLabel}</p>
+      <p class="registration-card-description">{pass.description}</p>
+      <div class="registration-price"><strong>{money(pass.price)}</strong><del><span class="sr-only">Full price </span>{money(pass.fullPrice)}</del></div>
+      <p class="registration-price-unit">{pass.unit} <span>+ fees</span></p>
+      <a class="button registration-card-cta" aria-label={startup ? `Book Now — ${pass.name}` : undefined} href={category.checkoutUrl} data-registration-select={pass.id} data-registration-audience={category.id}>{startup ? 'Book Now' : `Choose ${pass.id === 'platinum' ? 'Platinum' : pass.name}`}</a>
+    </>
+  )}
   <div class="registration-card-benefits">
     <p class="registration-inclusion-title">Included Benefits</p>
     <ul data-pass-highlights>
-      {pass.benefits.map(benefit => (
+      {benefits.map(benefit => (
         <li class:list={{ 'inherited-benefit': previousTier?.benefits.includes(benefit) }}>
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9" /></svg>
           <span>{benefit}</span>
@@ -33,6 +61,19 @@ const previousTier = category.passes.find(tier => tier.id === previousTierId);
   .registration-card-silver { background: linear-gradient(145deg, #fff 15%, #f7f8fa 58%, #dfe2e6 100%); }
   .registration-card-platinum { background: linear-gradient(145deg, #fff 15%, #f1f5f8 58%, #d5e2eb 100%); }
   .registration-card-featured { position: relative; --text: #fff; --muted: #cdd1d6; --line: #45494f; --focus: #fff; color: #fff; background: linear-gradient(135deg, #151718 8%, #28151d 56%, #52192e 100%); border: 2px solid var(--brand-red); padding: 27px; box-shadow: none; }
+  .presentation-card {
+    --stage-opacity: .83;
+    --text: #fff;
+    --muted: #d7d9dc;
+    --line: rgb(255 255 255 / .2);
+    --focus: #fff;
+    color: #fff;
+    background: rgb(0 0 0 / var(--stage-opacity));
+    border-color: transparent;
+  }
+  .presentation-card[data-presentation-stage="Venture Stage"] { --stage-opacity: .91; }
+  .presentation-card[data-presentation-stage="Growth Stage"] { --stage-opacity: .98; }
+  .presentation-card h3 { margin: 0; color: #fff; text-transform: uppercase; font-size: clamp(1.2rem, 2.3vw, var(--type-title)); line-height: 1.15; }
   .registration-card-topline { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 42px; font-size: var(--type-label); color: var(--muted); margin-bottom: 8px; }
   .registration-popular-ribbon {
     position: absolute;
@@ -82,9 +123,9 @@ const previousTier = category.passes.find(tier => tier.id === previousTierId);
   .registration-card-benefits ul { list-style: none; margin: 0; padding: 0; }
   .registration-card-benefits li { display: flex; align-items: start; gap: 12px; font-size: var(--type-body); line-height: 1.5; margin: 0; padding: 10px 0; }
   .registration-card-benefits li + li { border-top: 1px solid var(--benefit-divider); }
-  .registration-card-featured .registration-card-benefits { --benefit-divider: rgb(255 255 255 / .18); }
+  :is(.registration-card-featured, .presentation-card) .registration-card-benefits { --benefit-divider: rgb(255 255 255 / .18); }
   .registration-card-benefits svg { width: 20px; height: 20px; color: var(--brand-red); fill: none; stroke: currentColor; stroke-width: 1.8; flex: 0 0 20px; margin-top: 5px; }
-  .registration-card-featured .registration-card-benefits svg { color: #fff; }
+  :is(.registration-card-featured, .presentation-card) .registration-card-benefits svg { color: #fff; }
   @media (max-width: 1200px) {
     .registration-card { padding: 24px; }
     .registration-card-featured { padding: 23px; }
@@ -94,6 +135,7 @@ const previousTier = category.passes.find(tier => tier.id === previousTierId);
   @media (max-width: 850px) {
     .registration-card, .registration-card-featured { padding: 28px; }
     .registration-card-description { min-height: 0; max-width: 55ch; }
+    .presentation-card h3 { font-size: clamp(1.55rem, 7.3vw, var(--type-title)); }
     .registration-card h4 { font-size: var(--type-title); }
     .registration-card-topline { margin-bottom: 8px; }
     .registration-card-benefits ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 24px; }
