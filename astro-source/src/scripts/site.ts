@@ -42,16 +42,54 @@ onPage((signal) => {
       signal.addEventListener('abort', () => observer.disconnect(), { once: true });
       updateMenuOffset();
     }
-    toggle.addEventListener('click', () => { menu.showModal(); toggle.setAttribute('aria-expanded', 'true'); document.documentElement.classList.add('dialog-open'); });
-    menu.querySelector('.menu-close')?.addEventListener('click', () => menu.close());
+    const desktop = matchMedia('(min-width: 1201px) and (hover: hover)');
+    let hoverTimer: number | undefined;
+    const cancelHover = () => {
+      window.clearTimeout(hoverTimer);
+      hoverTimer = undefined;
+    };
+    const openMenu = () => {
+      cancelHover();
+      if (menu.open || document.querySelector('dialog[open]')) return;
+      const summit = siteHeader?.querySelector<HTMLDetailsElement>('[data-header-menu]');
+      if (summit) summit.open = false;
+      menu.style.setProperty('--trigger-bottom', (toggle.getBoundingClientRect().bottom + 8) + 'px');
+      menu.showModal();
+      menu.scrollTop = 0;
+      toggle.setAttribute('aria-expanded', 'true');
+      document.documentElement.classList.add('dialog-open');
+    };
+    // Wait for intentional movement. Closing the dialog above a stationary
+    // pointer should not trigger another open.
+    toggle.addEventListener('pointermove', event => {
+      if (!desktop.matches || event.pointerType !== 'mouse' || event.buttons || hoverTimer !== undefined) return;
+      hoverTimer = window.setTimeout(openMenu, 300);
+    }, { signal });
+    toggle.addEventListener('pointerleave', cancelHover, { signal });
+    toggle.addEventListener('pointerdown', cancelHover, { signal });
+    toggle.addEventListener('click', openMenu, { signal });
+    menu.querySelector('.menu-close')?.addEventListener('click', () => menu.close(), { signal });
     menu.addEventListener('close', () => {
       toggle.setAttribute('aria-expanded', 'false');
       document.documentElement.classList.remove('dialog-open');
-      const returnTarget = toggle.getClientRects().length ? toggle : siteHeader?.querySelector<HTMLAnchorElement>('a.wordmark');
-      returnTarget?.focus();
-    });
-    window.matchMedia('(min-width: 1201px)').addEventListener('change', event => { if (event.matches && menu.open) menu.close(); }, { signal });
-    menu.addEventListener('click', event => { if (event.target === menu) { const r = menu.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) menu.close(); } });
+      menu.querySelector('details')?.removeAttribute('open');
+      toggle.focus({ preventScroll: true });
+    }, { signal });
+    const dismiss = () => {
+      cancelHover();
+      if (menu.open) menu.close();
+    };
+    window.addEventListener('pagehide', dismiss, { signal });
+    desktop.addEventListener('change', dismiss, { signal });
+    signal.addEventListener('abort', () => {
+      dismiss();
+      document.documentElement.classList.remove('dialog-open');
+    }, { once: true });
+    menu.addEventListener('click', event => {
+      if (event.target !== menu) return;
+      const r = menu.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) menu.close();
+    }, { signal });
   }
 
   document.querySelectorAll<HTMLDetailsElement>('[data-summit-menu]').forEach(disclosure => {
@@ -74,12 +112,30 @@ onPage((signal) => {
 
   // Native disclosures work without JavaScript; enhancement adds familiar dismissal.
   document.querySelectorAll<HTMLDetailsElement>('[data-header-menu]').forEach(disclosure => {
-    disclosure.addEventListener('keydown', event => {
-      if (event.key !== 'Escape' || !disclosure.open) return;
+    let timer: number | undefined;
+    const cancel = () => window.clearTimeout(timer);
+    signal.addEventListener('abort', cancel, { once: true });
+    disclosure.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse' || event.buttons) return;
+      cancel();
+      if (!disclosure.open) timer = window.setTimeout(() => { disclosure.open = true; }, 130);
+    }, { signal });
+    disclosure.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse') return;
+      cancel();
+      timer = window.setTimeout(() => {
+        if (!disclosure.querySelector('a:focus, summary:focus-visible')) disclosure.open = false;
+      }, 200);
+    }, { signal });
+    disclosure.addEventListener('pointerdown', cancel, { signal });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      cancel();
+      if (!disclosure.open) return;
       event.preventDefault();
       disclosure.open = false;
-      disclosure.querySelector('summary')?.focus();
-    });
+      if (disclosure.contains(document.activeElement)) disclosure.querySelector('summary')?.focus();
+    }, { signal });
     document.addEventListener('click', event => {
       if (disclosure.open && event.target instanceof Node && !disclosure.contains(event.target)) disclosure.open = false;
     }, { signal });

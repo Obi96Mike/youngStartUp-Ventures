@@ -6,64 +6,75 @@ interface Props {
   title: string;
   poster: string;
   playLabel?: string;
+  portrait?: boolean;
 }
 
-const { videoId, title, poster, playLabel } = Astro.props;
+const { videoId, title, poster, playLabel = 'Play', portrait = false } = Astro.props;
 if (!isYouTubeVideoId(videoId)) throw new Error('AboutSummitVideo requires a valid YouTube video ID.');
-const id = `summit-video-${crypto.randomUUID()}`;
+const watch = 'https://www.youtube.com/watch?v=' + videoId;
+const embed = 'https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1&playsinline=1&rel=0&cc_load_policy=1';
 ---
 
-<div class="about-summit-video" data-about-summit-video>
+<div class:list={['about-summit-video', { portrait }]} data-about-summit-video>
   <div class="summit-video-stage">
-    <div class="summit-video-poster">
-      <img src={poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />
-      <noscript><p class="summit-video-notice">Enable JavaScript to play this video here.</p></noscript>
-      <button class="summit-video-trigger" type="button" data-summit-video-play aria-label={`${playLabel ?? 'Play'} ${title}`} aria-haspopup="dialog" aria-controls={id} hidden>
-        <span class="summit-video-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" /></svg></span>
-        <span>{playLabel ?? 'Play video'}</span>
+    <div class="summit-video-poster" data-video-cover>
+      <img class:list={{ 'recap-photo': poster.endsWith('2026-thumbnail.jpg') }} src={poster} alt="" loading="lazy" decoding="async" />
+      {!portrait && <span class="video-caption">{title.replace(/ highlights$/, " Highlights")}</span>}
+      <noscript><a class="video-fallback" href={watch}>Open on YouTube</a></noscript>
+      <button class="summit-video-trigger" type="button" data-summit-video-play aria-label={playLabel + ' ' + title} hidden>
+        <span><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M5 3 21 12 5 21Z" fill="currentColor"/></svg>{playLabel}</span>
       </button>
     </div>
-  </div>
-  <dialog class="summit-video-dialog" id={id} aria-label={title}>
-    <div class="summit-video-controls">
-      <button type="button" class="summit-video-close" data-summit-video-close aria-label="Close video">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
-      </button>
-      <a href={`https://www.youtube.com/watch?v=${videoId}`}>Open on YouTube</a>
+    <div class="inline-video" data-inline-video hidden>
+      <div class="summit-video-controls">
+        <a href={watch}>Open on YouTube</a>
+        <button type="button" data-summit-video-close aria-label="Close video">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div class="summit-video-player" data-summit-video-player></div>
     </div>
-    <div class="summit-video-player" data-summit-video-player></div>
     <template>
-      <iframe title={title} src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0&cc_load_policy=1`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <iframe title={title} src={embed} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </template>
-  </dialog>
+  </div>
 </div>
 
 <script src="../scripts/about-summit-video.ts"></script>
 
 <style>
-  .about-summit-video { position: relative; width: 100%; min-width: 0; overflow: hidden; color: #fff; background: #111312; border-radius: 8px; }
-  .summit-video-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #111312; }
-  .summit-video-poster { position: absolute; inset: 0; }
+  .about-summit-video { position: relative; width: 100%; min-width: 0; overflow: hidden; color: #fff; background: #090a0b; border-radius: 18px; container-type: inline-size; }
+  .summit-video-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+  .portrait { position: absolute; inset: 0; border-radius: 0; }
+  .portrait .summit-video-stage { aspect-ratio: auto; height: 100%; }
+  .summit-video-poster, .inline-video { position: absolute; inset: 0; }
   .summit-video-poster img { width: 100%; height: 100%; object-fit: cover; }
-  .summit-video-poster::after { position: absolute; inset: 0; content: ''; pointer-events: none; background: linear-gradient(0deg, rgb(0 0 0/.32), rgb(0 0 0/.04) 65%); }
-  .summit-video-notice { position: absolute; z-index: 1; inset: auto 0 0; margin: 0; padding: 1rem; text-align: center; color: white; background: #17191d; }
-  .summit-video-trigger { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; width: 100%; height: 100%; padding: 20px; color: #fff; background: transparent; border: 0; text-decoration: none; font-size: var(--type-control); font-weight: 600; cursor: pointer; }
-  .summit-video-trigger > span:last-child { padding: 4px 12px; background: rgb(17 19 18/.78); border-radius: 3px; }
-  .summit-video-icon { display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; background: var(--brand-red); border: 1px solid rgb(255 255 255/.3); transition: background .15s; }
-  .summit-video-icon svg { width: 28px; height: 28px; margin-left: -3px; fill: currentColor; }
-  .summit-video-trigger:hover .summit-video-icon { background: var(--brand-red-hover); }
+  .summit-video-poster .recap-photo { transform: scale(1.16); }
+  .summit-video-poster::after { position: absolute; inset: 0; content: ''; background: linear-gradient(0deg, #000e, #0002 55%, #0001); }
+  .video-caption { position: absolute; z-index: 1; bottom: 8%; left: 5%; width: 90%; color: white; font-size: clamp(23px, 4.6cqw, 52px); font-weight: 700; letter-spacing: -.045em; line-height: 1.04; text-align: center; text-wrap: balance; }
+  .summit-video-trigger { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; width: 100%; height: 100%; padding: 0; color: #fff; background: transparent; border: 0; }
+  .summit-video-trigger span, .video-fallback { display: inline-flex; align-items: center; gap: 8px; padding: 16px 26px; background: var(--brand-red); border-radius: 8px; font-weight: 700; font-size: 16px; line-height: 1.25; text-transform: uppercase; box-shadow: inset 0 1px 0 #ffffff40, 0 3px 16px #0004; }
+  .video-fallback { position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; color: white; }
+  .summit-video-trigger:is(:hover,:focus-visible) span { background: #ea002a; }
   .summit-video-trigger:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
-  .summit-video-dialog { position: fixed; inset: 0; margin: auto; padding: 0; width: min(960px, calc(100vw - 24px), calc((100dvh - 88px) * 1.7778)); max-width: none; height: fit-content; border: 1px solid #515558; background: #000; color: #fff; }
-  .summit-video-dialog::backdrop { background: rgb(0 0 0 / 85%); }
-  .summit-video-player { width: 100%; aspect-ratio: 16 / 9; }
+  .inline-video { display: grid; grid-template-rows: auto minmax(0, 1fr); }
   .summit-video-player :global(iframe) { display: block; width: 100%; height: 100%; border: 0; }
-  .summit-video-controls { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; padding: 4px 8px 4px 16px; }
-  .summit-video-close { display: grid; place-items: center; width: 44px; height: 44px; color: #fff; background: transparent; border: 0; cursor: pointer; }
-  .summit-video-close:hover { background: var(--brand-red); }
+  .summit-video-controls { display: flex; align-items: center; justify-content: space-between; padding-inline: 16px 4px; }
+  .summit-video-controls button { display: grid; place-items: center; width: 44px; height: 44px; color: #fff; background: transparent; border: 0; }
+  .summit-video-controls button:hover { background: var(--brand-red); }
   .summit-video-controls a { color: #fff; font-size: var(--type-label); text-underline-offset: .2em; }
   .summit-video-controls :focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
   [hidden] { display: none !important; }
-  @media (max-width: 600px) { .summit-video-icon { width: 64px; height: 64px; } .summit-video-trigger { gap: 10px; } .summit-video-controls { padding-inline: 16px; } }
-  @media (prefers-reduced-motion: reduce) { .summit-video-icon { transition: none; } }
-  @media (forced-colors: active) { .summit-video-trigger, .summit-video-icon, .summit-video-close { color: ButtonText; background: ButtonFace; border: 1px solid ButtonText; } .summit-video-trigger > span:last-child { color: ButtonText; background: ButtonFace; } }
+  @container (max-width: 540px) {
+    .summit-video-stage { aspect-ratio: 5 / 6; }
+    .summit-video-poster .recap-photo { transform: scale(1.55); object-position: 46% center; }
+    .video-caption { font-size: clamp(22px, 8cqw, 34px); }
+    .summit-video-trigger span { padding: 14px 20px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .summit-video-trigger span { transition: background-color .2s, transform .25s ease-out; }
+    .summit-video-trigger:is(:hover,:focus-visible) span { transform: scale(1.06); }
+    .inline-video, .summit-video-poster { animation: video-enter .24s ease-out; }
+  }
+  @keyframes video-enter { from { opacity: 0; } }
 </style>

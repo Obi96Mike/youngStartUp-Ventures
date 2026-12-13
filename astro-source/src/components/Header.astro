@@ -39,15 +39,18 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
     </div>
   </div>
   <dialog id="mobile-navigation" class="mobile-menu" aria-label="Navigation menu">
-    <div class="mobile-menu-top"><a href="/" class="wordmark" aria-label="youngStartup Ventures home"><img src="/images/ysv-wordmark.webp" alt="youngStartup Ventures" width="190" height="51" /></a><button type="button" class="menu-close" aria-label="Close navigation menu">Close</button></div>
-    {featuredSummit && <a class="mobile-summit" href={summitHref}>
-      <span class="header-summit-identity"><SummitWordmark event={featuredSummit} /><span class="header-summit-year" aria-hidden="true">{featuredSummit.year}</span></span>
-      <span>{featuredSummit.dates}</span>
-      <span>{featuredSummit.venue}<br />{featuredSummit.city}</span>
-      <span class="mobile-summit-action">Explore Summit</span>
-    </a>}
-    {eventLinks && <nav class="mobile-event-links" aria-label="Current summit shortcuts"><a href={eventLinks.people}>Investors &amp; speakers</a><a href={eventLinks.agenda}>Programme</a><a href={eventLinks.startups}>For startups</a><a href={eventLinks.venue}>Venue &amp; travel</a></nav>}
-    <nav aria-label="Mobile navigation"><ul>{navigation.map(item => <li><a href={item.href} aria-current={navState(item.href)}>{item.label}</a></li>)}</ul></nav>
+    <div class="mobile-menu-top"><a href="/" class="wordmark" aria-label="youngStartup Ventures home"><img src="/images/ysv-wordmark.webp" alt="youngStartup Ventures" width="190" height="51" /></a><button type="button" class="menu-close" aria-label="Close navigation menu" autofocus><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4L20 20M4 20L20 4"/></svg></button></div>
+    <nav class="menu-pages" aria-label="Site navigation"><ul>{navigation.map(item => <li><a href={item.href} aria-current={navState(item.href)}>{item.label}</a></li>)}</ul></nav>
+    {featuredSummit && <details class="menu-event">
+      <summary>{featuredSummit.name}<span class="nav-chevron" aria-hidden="true"></span></summary>
+      <a class="mobile-summit" href={summitHref}>
+        <span class="header-summit-identity"><SummitWordmark event={featuredSummit} /><span class="header-summit-year" aria-hidden="true">{featuredSummit.year}</span></span>
+        <span>{featuredSummit.dates}</span>
+        <span>{featuredSummit.venue}<br />{featuredSummit.city}</span>
+        <span class="mobile-summit-action">Explore Summit</span>
+      </a>
+      {eventLinks && <nav class="mobile-event-links" aria-label="Current summit shortcuts"><a href={eventLinks.people}>Investors &amp; speakers</a><a href={eventLinks.agenda}>Programme</a><a href={eventLinks.startups}>For startups</a><a href={eventLinks.venue}>Venue &amp; travel</a></nav>}
+    </details>}
     <div class="mobile-menu-bottom"><a class="button" href={ticketHref}>{ticketLabel}</a><a class="button button-secondary" href={applicationAction.href}>{applicationAction.label}</a></div>
   </dialog>
   <noscript><nav class="no-script-navigation" aria-label="Site navigation">{navigation.map(item => <a href={item.href}>{item.label}</a>)}</nav></noscript>
@@ -95,9 +98,46 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
   .mobile-menu .menu-close, .mobile-menu-bottom .button, .mobile-menu-bottom .text-link { font-size: var(--type-control); }
   .no-script-navigation { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 12px var(--page-gutter, 20px); border-top: 1px solid var(--line); }
   .no-script-navigation a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--type-control); }
+  .menu-toggle { display: grid; align-content: center; border-radius: 50%; }
+  .menu-toggle span { margin: 3px 0; }
+  .menu-toggle:hover, .menu-close:hover { background: var(--brand-red); }
+  .summit-menu-panel::before { content: ''; position: absolute; inset: -18px 0 auto; height: 18px; }
+  .mobile-menu { inset: 0; margin: 0; padding: 0 var(--page-gutter, 36px) 28px; width: 100%; max-width: none; background: #0b0c0e; border: 0; }
+  .mobile-menu[open] { display: flex; flex-direction: column; }
+  .mobile-menu-top { flex: none; background: inherit; margin: 0; padding-block: 16px; }
+  .menu-close { display: grid; place-items: center; width: 44px; padding: 0; border-radius: 50%; }
+  .mobile-menu .menu-pages { margin-block: auto; text-align: center; }
+  .mobile-menu .menu-pages li { border: 0; }
+  .mobile-menu .menu-pages a { display: inline-flex; align-items: center; min-height: clamp(46px, 8vh, 74px); font-size: clamp(28px, 4.6vh, 44px); line-height: 1.15; padding: 6px; letter-spacing: -.035em; }
+  .menu-pages a:is([aria-current],:hover,:focus-visible) { color: #ff4766; }
+  .menu-event { display: none; }
+  .mobile-menu-bottom { display: flex; justify-content: center; margin-top: 24px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-menu[open], .summit-menu[open] .summit-menu-panel { animation: menu-enter .32s cubic-bezier(.2,.7,.2,1) both; }
+    .mobile-menu[open] .menu-pages li { animation: links-enter .36s ease-out var(--delay, 0ms) both; }
+    .menu-pages li:nth-child(2) { --delay: 30ms; }
+    .menu-pages li:nth-child(3) { --delay: 60ms; }
+    .menu-pages li:nth-child(4) { --delay: 90ms; }
+    .menu-pages li:nth-child(5) { --delay: 120ms; }
+    .menu-pages li:nth-child(n+6) { --delay: 150ms; }
+    .menu-pages a, .menu-close, .menu-toggle { transition: color .18s, transform .18s, background-color .18s; }
+    .menu-pages a:hover { transform: translateX(5px); }
+    .menu-close:hover { transform: rotate(90deg); }
+  }
+  @keyframes menu-enter { from { opacity: 0; transform: translateY(-20px); } }
+  @keyframes links-enter { from { opacity: 0; transform: translateY(12px); } }
   @media(max-width: 1200px) {
     .desktop-nav { display: none; }
-    .menu-toggle { display: block; }
+    .mobile-menu { --panel-top: min(var(--trigger-bottom, 72px), 24dvh); inset: var(--panel-top) 12px auto auto; width: min(320px, 100% - 24px); height: auto; max-height: calc(100dvh - var(--panel-top) - 12px); border: 1px solid var(--line); border-radius: 16px; padding: 0 20px 20px; }
+    .mobile-menu-top { padding-block: 8px; }
+    .mobile-menu-top .wordmark img { width: 138px; }
+    .mobile-menu .menu-pages { text-align: left; }
+    .mobile-menu .menu-pages a, .menu-event summary { width: 100%; padding: 8px 0; font-size: 18px; min-height: 44px; letter-spacing: normal; }
+    .menu-event { display: block; border-top: 1px solid var(--line); margin-top: 8px; }
+    .menu-event summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .menu-event summary::-webkit-details-marker { display: none; }
+    .menu-event[open] .nav-chevron { transform: rotate(225deg); }
+    .mobile-menu-bottom { display: grid; gap: 10px; margin-top: 12px; }
   }
   @media(min-width: 1201px) { .no-script-navigation { display: none; } }
   @media(min-width: 1201px) and (max-width: 1250px) {

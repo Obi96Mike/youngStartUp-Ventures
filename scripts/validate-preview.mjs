@@ -53,6 +53,15 @@ try {
     assert.equal(response.status,200,`${path}: expected direct successful response`);
     assert.match(response.headers.get('content-type') || '',/text\/html/);
     const html=await response.text();
+    if (html.includes('class="site-header')) {
+      assert.match(html, /<button\b[^>]*aria-controls="mobile-navigation"[^>]*aria-expanded="false"/, path + ': missing closed menu trigger');
+      assert.match(html, /<dialog\b[^>]*id="mobile-navigation"[\s\S]*?class="menu-close"[\s\S]*?class="menu-pages"/, path + ': missing navigation panel');
+    }
+    if (html.includes('data-about-summit-video')) {
+      assert.match(html, /data-summit-video-play[\s\S]*?data-inline-video hidden[\s\S]*?data-summit-video-close/, path + ': missing inline video controls');
+      assert.match(html, /<template\b[^>]*>\s*<iframe[^>]*youtube-nocookie\.com\/embed\/[^>]*playsinline=1/, path + ': missing on-demand player');
+      assert.doesNotMatch(html.replace(/<template\b[^>]*>[\s\S]*?<\/template>/g, ''), /<iframe[^>]*youtube-nocookie\.com/, path + ': player loaded before activation');
+    }
     assert.doesNotMatch(html, /data-consent-banner|ysv-cookie-inset/, path + ': unexpected cookie banner');
     assert.match(html, /<footer\b[^>]*>[\s\S]*?href="\/cookies\/"[\s\S]*?data-cookie-settings[\s\S]*?<\/footer>/, path + ': missing footer cookie controls');
     assert.match(html, /<dialog\b(?=[^>]*data-consent-dialog)(?![^>]*\sopen\b)[^>]*>/, path + ': expected a closed cookie settings dialog');

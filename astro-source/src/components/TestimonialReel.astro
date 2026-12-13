@@ -1,4 +1,5 @@
 ---
+import AboutSummitVideo from './AboutSummitVideo.astro';
 import { testimonialPresentation } from '../lib/testimonial-presentation';
 import type { Testimonial, TestimonialCollection } from '../lib/testimonials';
 interface Props { record: Testimonial; source: TestimonialCollection; dialogId?: string; gradient?: boolean; }
@@ -6,15 +7,19 @@ const { record, source, dialogId, gradient = false } = Astro.props;
 const story = testimonialPresentation(record, source);
 const portrait = record.media.portrait;
 const isCompanyProfile = record.displayName === record.organisationAsPublished && !story.sample;
-const externalStory = Boolean(dialogId);
+const externalStory = Boolean(dialogId) && !story.youtube;
 ---
 <article
   class:list={['story-reel', { 'story-reel--video': story.hasVideo, 'story-reel--linked': externalStory, 'story-reel--gradient': gradient }]}
 >
   {gradient && <span class="story-reel-glow" data-testimonial-gradient aria-hidden="true"></span>}
   {story.hasVideo ? <div class="story-reel-panel story-reel-media">
-    {story.poster && <img class="story-reel-image" src={story.poster} alt="" loading="lazy" decoding="async" width="720" height="1280" />}
-    <span class="story-reel-shade" aria-hidden="true"></span>
+    {story.youtube ? (
+      <AboutSummitVideo portrait videoId={story.youtube.videoId} poster={story.youtube.poster} title={record.displayName + ' — Venture Summit video'} />
+    ) : <>
+      {story.poster && <img class="story-reel-image" src={story.poster} alt="" loading="lazy" decoding="async" width="720" height="1280" />}
+      <span class="story-reel-shade" aria-hidden="true"></span>
+    </>}
     {story.sample && <span class="story-sample-label">Video template</span>}
   </div> : <div class="story-reel-panel story-reel-copy">
     {record.text.kind === 'excerpt'
@@ -63,7 +68,8 @@ const externalStory = Boolean(dialogId);
   .story-reel-media { flex-basis: 320px; background: #202328; }
   .story-reel-image { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: 50% 40%; transition: transform .5s cubic-bezier(.2,.65,.3,1); }
   .story-reel-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(3 7 12 / 10%), transparent 40%, rgb(14 7 13 / 50%) 100%); }
-  .story-sample-label { position: absolute; z-index: 2; top: 16px; left: 16px; font-size: var(--type-meta); line-height: 1.4; color: #fff; padding: 6px 8px; background: rgb(6 10 16 / 80%); border: 1px solid rgb(255 255 255 / 30%); border-radius: 4px; }
+  .story-reel-media:has([data-inline-video]:not([hidden])) .story-sample-label { display: none; }
+  .story-sample-label { pointer-events: none; position: absolute; z-index: 2; top: 16px; left: 16px; font-size: var(--type-meta); line-height: 1.4; color: #fff; padding: 6px 8px; background: rgb(6 10 16 / 80%); border: 1px solid rgb(255 255 255 / 30%); border-radius: 4px; }
   .story-reel-attribution { display: flex; align-items: center; gap: 14px; min-height: 96px; margin: 0 28px 24px; padding-top: 20px; border-top: 1px solid #505660; }
   .story-profile-picture { display: grid; place-items: center; width: 64px; height: 64px; flex: 0 0 64px; border-radius: 50%; overflow: hidden; color: #fff; border: 2px solid var(--brand-red); background: #2b2e34; font-size: var(--type-body); font-weight: 600; }
   .story-profile-picture img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }

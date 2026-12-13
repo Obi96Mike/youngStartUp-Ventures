@@ -70,48 +70,75 @@ const filters = [
     const liveStatus = status;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const cards = Array.from(directory.querySelectorAll<HTMLElement>('[data-sponsor-entry]'));
-    const targets = Array.from(directory.querySelectorAll<HTMLElement>('[data-tier-heading], [data-sponsor-entry]'));
-    const running = new Map<Element, Animation>();
-    // Observe the stationary grid cells so a turning logo cannot retrigger itself.
-    const observer: IntersectionObserver | null = 'IntersectionObserver' in window && 'animate' in Element.prototype
-      ? new IntersectionObserver(entries => {
-          for (const { target, isIntersecting } of entries) {
-            if (!isIntersecting || reduced.matches || target.closest('[hidden]')) continue;
-            observer?.unobserve(target);
-            const link = target.querySelector('a');
-            const box = target.getBoundingClientRect();
-            const angle = box.left + box.width / 2 < innerWidth / 2 ? -90 : 90;
-            const frames = link
-              ? [{ transform: `perspective(2000px) rotateY(${angle}deg)` }, { transform: 'perspective(2000px) rotateY(0deg)' }]
-              : [{ transform: 'scale(.85)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }];
-            const effect = (link ?? target).animate(frames, {
-              duration: 800, delay: 160, easing: 'ease', fill: 'backwards',
-            });
-            running.set(target, effect);
-            effect.onfinish = () => running.delete(target);
-          }
-        }, { threshold: .1 })
-      : null;
+    const visible = new Set<Element>();
+    const flips = new Map<Element, Animation>();
+    let timer: number | undefined;
+    let index = 0;
 
     function stopMotion() {
+      window.clearTimeout(timer);
+      timer = undefined;
+      index = 0;
+      for (const flip of flips.values()) flip.cancel();
+      flips.clear();
+    }
+
+    function turnNext() {
+      const row = cards.filter(card => visible.has(card) && !card.hidden);
+      if (!row.length || reduced.matches || document.hidden) {
+        stopMotion();
+        return;
+      }
+      const card = row[index % row.length];
+      const face = card.querySelector('svg');
+      if (face && !card.matches(':hover, :focus-within')) {
+        // Swap faces edge-on so the shared logo is never shown backwards.
+        const flip = face.animate([
+          { transform: 'perspective(900px) rotateY(0deg)' },
+          { transform: 'perspective(900px) rotateY(-90deg)', offset: .18 },
+          { transform: 'perspective(900px) rotateY(90deg)', offset: .181 },
+          { transform: 'perspective(900px) rotateY(16deg)', offset: .43 },
+          { transform: 'perspective(900px) rotateY(-10deg)', offset: .6 },
+          { transform: 'perspective(900px) rotateY(3deg)', offset: .8 },
+          { transform: 'perspective(900px) rotateY(0deg)' },
+        ], { duration: 860 });
+        flips.set(card, flip);
+        flip.onfinish = () => flips.delete(card);
+      }
+      index = (index + 1) % row.length;
+      timer = window.setTimeout(turnNext, index ? 200 : 1600);
+    }
+
+    function syncMotion() {
+      if (!visible.size || reduced.matches || document.hidden) stopMotion();
+      else if (timer === undefined) timer = window.setTimeout(turnNext, 400);
+    }
+
+    const observer = 'IntersectionObserver' in window && 'animate' in Element.prototype
+      ? new IntersectionObserver(entries => {
+          for (const { target, intersectionRatio } of entries) {
+            if (intersectionRatio >= .35) visible.add(target);
+            else visible.delete(target);
+          }
+          syncMotion();
+        }, { threshold: .35 })
+      : null;
+    function observeCards() {
       observer?.disconnect();
-      for (const effect of running.values()) effect.cancel();
-      running.clear();
+      visible.clear();
+      for (const card of cards) if (!card.hidden) observer?.observe(card);
     }
-    function reveal(entries: HTMLElement[]) {
-      if (!reduced.matches) {
-        for (const entry of entries) if (!entry.closest('[hidden]')) observer?.observe(entry);
-      }
+    for (const card of cards) {
+      const holdStill = () => flips.get(card)?.finish();
+      card.addEventListener('pointerenter', holdStill, { signal });
+      card.addEventListener('focusin', holdStill, { signal });
     }
-    signal.addEventListener('abort', stopMotion, { once: true });
-    reduced.addEventListener('change', stopMotion, { signal });
-    directory.addEventListener('focusin', event => {
-      const card = event.target instanceof Element && event.target.closest('[data-sponsor-entry]');
-      if (card) {
-        observer?.unobserve(card);
-        running.get(card)?.finish();
-      }
-    }, { signal });
+    signal.addEventListener('abort', () => {
+      observer?.disconnect();
+      stopMotion();
+    }, { once: true });
+    reduced.addEventListener('change', syncMotion, { signal });
+    document.addEventListener('visibilitychange', syncMotion, { signal });
 
     const selectSummit = (button: HTMLButtonElement) => {
       const selected = button.dataset.sponsorFilter || 'all';
@@ -136,7 +163,7 @@ const filters = [
       }
       for (const filter of buttons) filter.setAttribute('aria-pressed', String(filter === button));
       directory.dataset.activeFilter = selected;
-      reveal(cards);
+      observeCards();
       liveStatus.textContent = `Showing ${total} partners for ${button.textContent?.trim()}.`;
     };
 
@@ -144,7 +171,7 @@ const filters = [
     // All logos are server-rendered. Reveal working controls only after their
     // handlers are attached, so the directory remains useful without JavaScript.
     controls.hidden = false;
-    reveal(targets);
+    observeCards();
   });
 </script>
 

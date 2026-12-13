@@ -90,6 +90,70 @@ const benefitGroups = pass && previousTier ? [
     if (!groups.length) return;
     const media = gsap.matchMedia();
     signal.addEventListener('abort', () => media.revert(), { once: true });
+    media.add('(max-width: 850px) and (prefers-reduced-motion: no-preference)', () => {
+      const stacks = document.querySelectorAll<HTMLElement>('[data-registration] :is(.registration-cards, .packages)');
+      if (!stacks.length) return;
+      const nav = document.querySelector<HTMLElement>('.event-nav');
+      const frames = new Map<HTMLElement, () => void>();
+      let pending = 0;
+      const render = () => {
+        pending = 0;
+        frames.forEach(draw => draw());
+      };
+      const schedule = () => { if (!pending) pending = requestAnimationFrame(render); };
+
+      // Measure the untransformed grid. A long ticket pins only after its
+      // final benefit has cleared the bottom of the viewport.
+      const measure = () => {
+        frames.clear();
+        const top = (nav?.offsetHeight ?? 0) + 16;
+        for (const group of stacks) {
+          if (!group.offsetHeight) continue;
+          const cards = Array.from(group.querySelectorAll<HTMLElement>('.registration-card'));
+          const gap = parseFloat(getComputedStyle(group).rowGap);
+          let offset = 0;
+          const layers = cards.slice(0, -1).map(card => {
+            const height = card.offsetHeight;
+            const pin = Math.min(top, innerHeight - height - 40);
+            const bottom = pin + height;
+            const start = offset - pin + gap;
+            offset += height + gap;
+            card.style.setProperty('--ticket-pin', pin + 'px');
+            card.style.setProperty('--ticket-origin', (height - (bottom - top) / 2) + 'px');
+            return { card, start, distance: Math.max(1, bottom - top) };
+          });
+          frames.set(group, () => {
+            const y = -group.getBoundingClientRect().top;
+            for (const { card, start, distance } of layers) {
+              const progress = Math.max(0, Math.min(1, (y - start) / distance));
+              card.style.setProperty('--ticket-progress', progress.toFixed(4));
+            }
+          });
+        }
+        render();
+      };
+      const observer = new ResizeObserver(measure);
+      if (nav) observer.observe(nav);
+      for (const group of stacks) {
+        group.setAttribute('data-ticket-stack', '');
+        group.querySelectorAll('.registration-card').forEach(card => observer.observe(card));
+      }
+      window.addEventListener('resize', measure);
+      window.addEventListener('scroll', schedule, { passive: true });
+      measure();
+      return () => {
+        observer.disconnect();
+        window.removeEventListener('scroll', schedule);
+        window.removeEventListener('resize', measure);
+        cancelAnimationFrame(pending);
+        for (const group of stacks) {
+          group.removeAttribute('data-ticket-stack');
+          group.querySelectorAll<HTMLElement>('.registration-card').forEach(card => {
+            for (const name of ['--ticket-pin', '--ticket-origin', '--ticket-progress']) card.style.removeProperty(name);
+          });
+        }
+      };
+    });
     media.add('(prefers-reduced-motion: no-preference)', context => {
       // Mount each animation when its panel first becomes visible.
       const observer = new ResizeObserver(entries => {
@@ -347,5 +411,16 @@ const benefitGroups = pass && previousTier ? [
   .registration-card-benefits .upgrade li svg { background: var(--brand-red); color: white; border-radius: 50%; stroke-width: 2.2; }
   .registration-card-featured .upgrade li svg { background: #ffda82; color: #28151d; }
   .registration-card-featured .upgrade .registration-inclusion-title { color: #ffda82; }
+  @media screen and (max-width: 850px) and (prefers-reduced-motion: no-preference) {
+    /* Keep native document scrolling. Keyboard focus restores the flat list. */
+    :global([data-ticket-stack]:not(:has(:focus-visible))) > .registration-card:not(:last-child) {
+      position: sticky;
+      top: var(--ticket-pin, auto);
+      transform-origin: 50% var(--ticket-origin, 50%);
+      transform: perspective(1050px) rotateX(calc(19deg * var(--ticket-progress, 0))) scale(calc(1 - .15 * var(--ticket-progress, 0)));
+      opacity: clamp(0, 5 - 5 * var(--ticket-progress, 0), 1);
+    }
+    :global([data-ticket-stack]) > .presentation-card { background: linear-gradient(rgb(0 0 0 / var(--stage-opacity)), rgb(0 0 0 / var(--stage-opacity))), var(--ticket-surface); }
+  }
   @media (forced-colors: active) { .registration-card-featured { outline: 2px solid Highlight; } .registration-tier-name { color: CanvasText; } }
 </style>

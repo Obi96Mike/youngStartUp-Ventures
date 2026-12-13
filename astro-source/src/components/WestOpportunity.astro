@@ -88,7 +88,7 @@ const photo = {
       <section class="ink band trailer">
         <div class="container">
           <h2>{page.trailer}</h2>
-          <AboutSummitVideo playLabel={page.trailer} title={event.shortName} videoId="9o0uXtzun58" poster="/images/conference-gallery/vsw26-1-245.webp" />
+          <AboutSummitVideo playLabel="Play Trailer" title={event.shortName} videoId="9o0uXtzun58" poster="/images/conference-gallery/vsw26-1-245.webp" />
         </div>
       </section>
       <section class="blue band" id="application" tabindex="-1">
@@ -130,7 +130,6 @@ const photo = {
   .award,.application strong { font-weight:650; color:#ae0021; }
   .trailer .container { max-width:1100px; }
   .trailer h2 { text-align:center; margin-bottom:32px; }
-  .trailer :global(.summit-video-trigger > span:last-child) { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
   .application { grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr); align-items:start; }
   .application strong { overflow-wrap:anywhere; }
   .invitation { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:36px; }

@@ -255,6 +255,9 @@ function initialiseTestimonialCarousels(): void {
     const syncFocusPause = () => block('focus', list.matches(':focus-visible')
       || Boolean(list.querySelector(':focus-visible')));
 
+    list.addEventListener('video:change', () => {
+      block('video', Boolean(list.querySelector('[data-inline-video]:not([hidden])')));
+    }, { signal });
     list.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'touch') syncHoverPause();
     }, { passive: true, signal });

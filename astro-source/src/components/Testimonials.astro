@@ -94,7 +94,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
       })}
     </ul>
 
-    {records.filter(canOpenTestimonial).map(record => {
+    {records.filter(record => canOpenTestimonial(record) && record.media.external?.kind !== 'youtube').map(record => {
       const source = feed.sourceCollections.find(item => item.id === record.sourcePageEventId)!;
       return <TestimonialStoryDialog record={record} source={source} dialogId={`${id}-story-${record.id}`} />;
     })}
