@@ -53,6 +53,9 @@ try {
     assert.equal(response.status,200,`${path}: expected direct successful response`);
     assert.match(response.headers.get('content-type') || '',/text\/html/);
     const html=await response.text();
+    assert.doesNotMatch(html, /data-consent-banner|ysv-cookie-inset/, path + ': unexpected cookie banner');
+    assert.match(html, /<footer\b[^>]*>[\s\S]*?href="\/cookies\/"[\s\S]*?data-cookie-settings[\s\S]*?<\/footer>/, path + ': missing footer cookie controls');
+    assert.match(html, /<dialog\b(?=[^>]*data-consent-dialog)(?![^>]*\sopen\b)[^>]*>/, path + ': expected a closed cookie settings dialog');
     assert.equal((html.match(/<h1(?:\s|>)/gi) || []).length,1,`${path}: expected one H1`);
     assert.match(html,/<title>[^<]+<\/title>/i,`${path}: missing title`);
     assert.match(html,/<meta[^>]+name="robots"[^>]+noindex/i,`${path}: missing preview robots meta`);
