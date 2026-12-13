@@ -53,6 +53,9 @@ try {
     assert.equal(response.status,200,`${path}: expected direct successful response`);
     assert.match(response.headers.get('content-type') || '',/text\/html/);
     const html=await response.text();
+    if (html.includes('astro-view-transitions-enabled')) {
+      assert.doesNotMatch(html, /<style\b/i, path + ': inline CSS can be blocked when switching summit pages');
+    }
     if (html.includes('class="site-header')) {
       assert.match(html, /<button\b[^>]*aria-controls="mobile-navigation"[^>]*aria-expanded="false"/, path + ': missing closed menu trigger');
       assert.match(html, /<dialog\b[^>]*id="mobile-navigation"[\s\S]*?class="menu-close"[\s\S]*?class="menu-pages"/, path + ': missing navigation panel');
