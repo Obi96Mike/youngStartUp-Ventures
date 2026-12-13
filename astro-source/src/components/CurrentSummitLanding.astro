@@ -18,6 +18,19 @@ import { summitLinks } from '../data/navigation';
 interface Props { event: Summit; }
 const { event } = Astro.props;
 const links = summitLinks(event);
+// VSW26.zip, All/VentureSummitWestDay{day}-{photo}.jpg
+const westPhotos = [
+  ['1-289', 'A speaker taking questions beside a seated audience', '65%'],
+  ['2-169', 'Two speakers at the Venture Summit West lectern', '50%'],
+  ['1-333', 'Attendees talking at the outdoor reception', '50%'],
+  ['1-245', 'A full auditorium watching a main-stage panel', '50%'],
+  ['1-146', 'A small group discussing a pitch at a roundtable', '50%'],
+  ['2-224', 'Three panelists in conversation on stage', '45%'],
+  ['1-355', 'Three attendees taking a break on the lawn', '50%'],
+  ['1-201', 'An attendee asking a question from the floor', '45%'],
+  ['1-223', 'Panelists sharing their views at Venture Summit West', '52%'],
+  ['2-136', 'A conversation at an exhibitor table', '45%'],
+];
 const benefits = [
   { title: 'Brand Exposure', text: 'Put your company in front of the venture community. Selected Top Innovators present their technology to investors and potential partners.', photo: 'nyvs26-0339' },
   { title: 'Investor Insights', text: 'Hear venture capitalists and angels discuss the markets they follow. Bring those perspectives back to your next investor conversation.', photo: 'nyvs26-0483' },
@@ -91,6 +104,22 @@ const audiences = [
       <div class="benefit-answer"><p>{benefit.text}</p></div>
     </details>)}</div>
   </div></section>
+  <section class="band west-photos" id="summit-photos" aria-labelledby="west-photos-title"
+    data-testimonial-carousel data-carousel-autoplay="continuous" data-carousel-label="Summit photos">
+    <div class="shell photo-heading">
+      <h2 id="west-photos-title">Venture Summit West 2026 in Photos</h2>
+      <a class="button" href={links.tickets}>Get Tickets</a>
+    </div>
+    <p class="sr-only" id="photo-help">Use the arrow keys to browse. Press Escape to pause and Enter to resume.</p>
+    <ul role="list" tabindex="0" aria-labelledby="west-photos-title" aria-describedby="photo-help" data-carousel-list>
+      {westPhotos.map(([photo, alt, focus]) => (
+        <li data-carousel-slide>
+          <img src={`/images/conference-gallery/vsw26-${photo}.webp`} alt={alt} width="960" height="640" style={{ objectPosition: focus + ' center' }} loading="lazy" decoding="async" />
+        </li>
+      ))}
+    </ul>
+    <p class="sr-only" data-carousel-announcement role="status" aria-live="polite"></p>
+  </section>
   <section class="startup-feature" id="startup-presentations"><div class="shell">
     <a href={links.startups} class="startup-story"><div><h2>For Startups</h2>
       <p>Attend as a startup to meet investors and potential partners, or apply to present your company in the Top Innovator showcase.</p>
@@ -222,6 +251,30 @@ const audiences = [
   .recap-label { margin: 0 0 12px; font-size: .9rem; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-red-on-dark); }
   .recap-intro { max-width: 64ch; margin-inline: auto; font-size: clamp(1.05rem,1.4vw,1.23rem); line-height: 1.6; }
   .recap-player { max-width: 880px; margin-inline: auto; text-align: center; }
+  .west-photos { background: #1c2024; color: #fff; --focus: #fff; }
+  .photo-heading {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    flex-wrap: wrap; margin-bottom: clamp(24px,3vw,42px);
+  }
+  .photo-heading h2 { max-width: 20ch; margin: 0; text-wrap: balance; }
+  .west-photos ul {
+    --photo-gap: clamp(12px,1.6vw,24px);
+    display: grid; grid-auto-flow: column; grid-auto-columns: min(76%, 430px);
+    gap: var(--photo-gap); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin: 0; padding: 0; list-style: none;
+  }
+  .west-photos ul:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+  .west-photos li {
+    margin: 0; padding: 0; min-width: 0; border-radius: 14px; overflow: hidden;
+    transform: translateX(var(--testimonial-drift-offset, 0px));
+  }
+  .west-photos img { display: block; width: 100%; height: auto; aspect-ratio: 1.15; object-fit: cover; }
+  @media (min-width: 720px) {
+    .west-photos ul { grid-auto-columns: calc((100% - 2 * var(--photo-gap)) / 3); }
+  }
+  @media (min-width: 1050px) {
+    .west-photos ul { grid-auto-columns: min(500px, calc((100% - 3 * var(--photo-gap)) / 4)); }
+  }
   .startup-feature { background: #ae0828; color: white; }
   .startup-story { display: grid; grid-template-columns: 1fr 1fr; color: white; text-decoration: none; align-items: stretch; }
   .startup-story > div { align-self: center; padding: clamp(30px,5vw,75px) clamp(28px,5vw,70px) clamp(30px,5vw,75px) 0; }
