@@ -145,16 +145,22 @@ const benefits = presentation ? presentation.features : pass.benefits;
   }
   /* Keep the SVG box on whole pixels and center the stroke inside the edge. */
   .ticket-step path { transform: translate(calc(var(--ticket-edge) / -2), calc(var(--ticket-edge) / 2)); }
+  /* Keep the vertical tab below the stepped corner and clear of the copy. */
+  .registration-card-featured .registration-card-description {
+    padding-right: calc(46px - var(--ticket-inset));
+  }
   .registration-badge {
     position: absolute;
-    top: 64px;
+    top: 72px;
     right: calc(-1 * var(--ticket-edge));
-    padding: 0 12px 0 15px;
-    border-radius: 16px 0 0 16px;
+    writing-mode: vertical-rl;
+    padding-block: 0;
+    padding-inline: 14px;
+    border-radius: 12px 0 0 12px;
     background: var(--brand-red);
     color: #fff;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 15px;
+    font-weight: 800;
     line-height: 32px;
     white-space: nowrap;
     pointer-events: none;
