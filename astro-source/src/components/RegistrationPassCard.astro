@@ -18,6 +18,10 @@ const otherDescriptions = pass ? [...new Set(registrationCategories
   .filter(item => item.id === pass.id && item.description !== pass.description)
   .map(item => item.description))] : [];
 const benefits = presentation ? presentation.features : pass.benefits;
+const benefitGroups = pass && previousTier ? [
+  { title: 'What ' + pass.name + ' Adds', kind: 'upgrade', items: benefits.filter(item => !previousTier.benefits.includes(item)) },
+  { title: 'Everything in ' + previousTier.name, kind: 'inherited', items: benefits.filter(item => previousTier.benefits.includes(item)) },
+] : [{ title: 'Included Benefits', kind: 'standard', items: benefits }];
 ---
 <article
   class:list={['registration-card', pass && `registration-card-${pass.id}`, { 'registration-card-featured': pass?.featured, 'presentation-card': presentation }]}
@@ -59,15 +63,19 @@ const benefits = presentation ? presentation.features : pass.benefits;
     <svg class="ticket-pattern" viewBox="0 0 160 160" aria-hidden="true">
       <path d="M0 0h80v80L54 54 28 80 0 52l26-26Zm80 0h80v80l-26-26-26 26-28-28 26-26ZM0 80h80v80l-26-26-26 26-28-28 26-26Zm80 0h80v80l-26-26-26 26-28-28 26-26Z" />
     </svg>
-    <p class="registration-inclusion-title">Included Benefits</p>
-    <ul data-pass-highlights>
-      {benefits.map(benefit => (
-        <li class:list={{ 'inherited-benefit': previousTier?.benefits.includes(benefit) }}>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9" /></svg>
-          <span>{benefit}</span>
-        </li>
-      ))}
-    </ul>
+    {benefitGroups.map(group => (
+      <div class:list={['benefit-group', group.kind]}>
+        <p class="registration-inclusion-title">{group.title}</p>
+        <ul data-pass-highlights aria-label={group.title}>
+          {group.items.map(benefit => (
+            <li class:list={{ 'inherited-benefit': group.kind === 'inherited' }}>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9" /></svg>
+              <span>{benefit}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
   </div>
 </article>
 
@@ -332,6 +340,12 @@ const benefits = presentation ? presentation.features : pass.benefits;
     .registration-price > strong { font-size: 3rem; }
     .registration-price > del { font-size: var(--type-control); }
   }
+  .benefit-group.inherited { border-top: 1px solid var(--benefit-divider); margin-top: 12px; padding-top: 20px; }
+  .benefit-group.inherited .registration-inclusion-title { margin-bottom: 8px; }
   .registration-card-benefits .inherited-benefit > span { opacity: .7; }
+  .benefit-group.upgrade li { font-weight: 600; }
+  .registration-card-benefits .upgrade li svg { background: var(--brand-red); color: white; border-radius: 50%; stroke-width: 2.2; }
+  .registration-card-featured .upgrade li svg { background: #ffda82; color: #28151d; }
+  .registration-card-featured .upgrade .registration-inclusion-title { color: #ffda82; }
   @media (forced-colors: active) { .registration-card-featured { outline: 2px solid Highlight; } .registration-tier-name { color: CanvasText; } }
 </style>
