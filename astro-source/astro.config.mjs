@@ -1,10 +1,11 @@
 import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
+import vercel from '@astrojs/vercel';
 
 export default defineConfig({
   site: 'https://youngstartup.com',
   output: 'server',
-  adapter: node({ mode: 'standalone' }),
+  adapter: process.env.VERCEL === '1' ? vercel() : node({ mode: 'standalone' }),
   trailingSlash: 'always',
   markdown: { syntaxHighlight: false },
   devToolbar: { enabled: false },
