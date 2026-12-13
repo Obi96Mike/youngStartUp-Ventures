@@ -3,6 +3,7 @@ import SectionHero from '../../components/SectionHero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PartnershipEnquiry from '../../components/PartnershipEnquiry.astro';
 import SponsorDirectory from '../../components/SponsorDirectory.astro';
+import partnerLogos from '../../assets/partner-logos.webp';
 import { conferenceGalleryPhotos } from '../../data/conference-gallery';
 import { getFeaturedSummit, getApplicationAction } from '../../data/site';
 const featuredSummit = getFeaturedSummit();
@@ -12,6 +13,7 @@ const partnershipPhoto = conferenceGalleryPhotos.find(photo => photo.id === 'nyv
 ---
 
 <BaseLayout title="2026 Partners | youngStartup Ventures" description="Meet the partners of New York Venture Summit 2026 and Venture Summit West 2026, and explore partnership opportunities for an upcoming Venture Summit." hideBreadcrumbs wideHomepage>
+  <link slot="head" rel="preload" as="image" href={partnerLogos.src} type="image/webp" fetchpriority="high" />
   <SectionHero titleId="sponsors-title" title="Thank You 2026 Partners" image={heroPhoto}
     intro="Thanks to the generous support of our partners, youngStartup Ventures hosts must-attend Venture Summits that bring together founders and investors from local, regional and national networks."
     target="partners-directory" scrollLabel="Browse 2026 partners">
