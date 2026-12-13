@@ -44,7 +44,7 @@ const benefits = presentation ? presentation.features : pass.benefits;
         <path fill="none" stroke="var(--ticket-outline)" d={stepCurve} />
       </svg>
       <div class="registration-card-topline"><h4 data-pass-title><span class={`registration-tier-name registration-tier-${pass.id}`}>{pass.name}</span></h4></div>
-      {pass.featured && <span class="registration-ribbon"><strong>Recommended</strong></span>}
+      {pass.featured && <strong class="registration-badge">Recommended</strong>}
       <p class="registration-card-quantity">{pass.quantityLabel}</p>
       <p class="registration-card-description">
         <span>{pass.description}</span>
@@ -145,27 +145,19 @@ const benefits = presentation ? presentation.features : pass.benefits;
   }
   /* Keep the SVG box on whole pixels and center the stroke inside the edge. */
   .ticket-step path { transform: translate(calc(var(--ticket-edge) / -2), calc(var(--ticket-edge) / 2)); }
-  .registration-ribbon {
+  .registration-badge {
     position: absolute;
-    inset: calc(-1 * var(--ticket-edge)) calc(-1 * var(--ticket-edge)) auto auto;
-    width: 152px;
-    height: 152px;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .registration-ribbon strong {
-    position: absolute;
-    top: 48px;
-    right: -50px;
-    width: 224px;
-    transform: rotate(45deg);
-    font-size: 14px;
-    line-height: 28px;
-    font-weight: 700;
-    text-align: center;
-    white-space: nowrap;
-    color: #fff;
+    top: 64px;
+    right: calc(-1 * var(--ticket-edge));
+    padding: 0 12px 0 15px;
+    border-radius: 16px 0 0 16px;
     background: var(--brand-red);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 32px;
+    white-space: nowrap;
+    pointer-events: none;
   }
   .registration-card h4 { font-size: var(--type-title); margin: 0; line-height: 1.15; }
   .registration-card-quantity { font-size: var(--type-label); line-height: 1.5; color: var(--muted); margin: 0 0 18px; }
