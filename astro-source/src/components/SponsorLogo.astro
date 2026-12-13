@@ -19,21 +19,28 @@ const top = Math.max(0, inkY - 3);
 const width = Math.min(logo.width, inkX + inkWidth + 3) - left;
 const height = Math.min(logo.height, inkY + inkHeight + 3) - top;
 const scale = Math.min((prominent ? 236 : 214) / width, (prominent ? 106 : 88) / height);
-const frameStyle = `width:${width * scale}px;aspect-ratio:${width}/${height};`;
-const imageStyle = `width:${source.width / width * 100}%;left:${-(frame?.left ?? left) / width * 100}%;top:${-(frame?.top ?? top) / height * 100}%;`;
+// A native SVG viewport crops the shared WebP even when inline styles are blocked.
+const viewBox = [frame?.left ?? left, frame?.top ?? top, width, height].join(' ');
 ---
 
 <a class:list={['sponsor-link', { 'sponsor-link-prominent': prominent }]} href={sponsor.website} aria-label={`Visit ${sponsor.name}`}>
-  <span class="sponsor-logo-frame" style={frameStyle}>
-    <img src={source.src} alt={sponsor.name} width={source.width} height={source.height} style={imageStyle} loading="eager" decoding="async" />
-  </span>
+  <svg class="sponsor-logo-frame" viewBox={viewBox} width={width * scale} height={height * scale} aria-hidden="true" focusable="false">
+    <image href={source.src} width={source.width} height={source.height} />
+  </svg>
 </a>
 
 <style>
   .sponsor-link { display: flex; align-items: center; justify-content: center; min-height: 132px; padding: 18px 12px; background: #fff; text-decoration: none; }
   .sponsor-link-prominent { min-height: 156px; padding-block: 24px; }
   .sponsor-link { isolation: isolate; }
-  .sponsor-logo-frame { mix-blend-mode: multiply; }
+  .sponsor-logo-frame {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    overflow: hidden;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
   @media (prefers-reduced-motion: no-preference) {
     .sponsor-link { transition: background-color .3s ease, outline-color .3s ease; }
   }
@@ -41,8 +48,6 @@ const imageStyle = `width:${source.width / width * 100}%;left:${-(frame?.left ??
     .sponsor-link:hover { background-color: var(--partner-hover); outline: 1px solid #dddfe3; outline-offset: -1px; }
   }
   .sponsor-link:focus-visible { background-color: var(--partner-hover); outline: 3px solid #b90022; outline-offset: 3px; }
-  .sponsor-logo-frame { display: block; position: relative; max-width: 100%; flex-shrink: 1; overflow: hidden; }
-  .sponsor-logo-frame img { position: absolute; display: block; max-width: none; height: auto; }
   @media (max-width: 700px) {
     .sponsor-link { min-height: 112px; padding: 16px 6px; }
     .sponsor-link-prominent { min-height: 132px; }
