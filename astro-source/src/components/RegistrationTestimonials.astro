@@ -1,6 +1,11 @@
 ---
 import testimonialData from '../data/testimonials.json';
 
+interface Props {
+  volunteerQuotes?: { text: string; attribution: string; portrait: string }[];
+}
+const { volunteerQuotes } = Astro.props;
+
 // User-selected registration placement of existing YSV-published testimonials.
 // Keep the shared wording, attribution and portrait in one source of truth.
 const testimonialIds = [
@@ -9,32 +14,45 @@ const testimonialIds = [
   'ysv-t-sonali-vijayavargiya-01',
   'ysv-t-samantha-scott-01',
 ];
-const testimonials = testimonialIds.map(id => {
+const testimonials = volunteerQuotes?.map(quote => {
+  const split = quote.attribution.indexOf(', ');
+  return {
+    id: quote.portrait.split('/').pop()?.split('.')[0],
+    name: quote.attribution.slice(0, split + 1),
+    credit: quote.attribution.slice(split + 2),
+    text: quote.text,
+    portrait: { src: quote.portrait, width: 104, height: 104 },
+    sourceUrl: 'https://www.youngstartup.com/events/vsw27/volunteer',
+  };
+}) ?? testimonialIds.map(id => {
   const record = testimonialData.records.find(item => item.id === id);
   const source = testimonialData.sourceCollections.find(item => item.id === record?.sourcePageEventId);
   if (!record || record.status !== 'published' || record.text.kind !== 'excerpt' || !record.media.portrait || !source) {
     throw new Error(`Registration testimonial ${id} needs a published quotation, portrait and source.`);
   }
-  return { record, portrait: record.media.portrait, sourceUrl: source.url };
+  return {
+    id: record.id, name: record.displayName, credit: record.organisationAsPublished,
+    text: record.text.body, portrait: record.media.portrait, sourceUrl: source.url,
+  };
 });
 ---
 
-<section class="registration-testimonials" id="registration-testimonials" aria-labelledby="registration-testimonials-title">
+<section class="registration-testimonials" id="registration-testimonials" aria-labelledby={volunteerQuotes ? undefined : "registration-testimonials-title"}>
   <div class="registration-testimonials-shell">
-    <div class="registration-testimonials-heading">
+    {!volunteerQuotes && <div class="registration-testimonials-heading">
       <h2 id="registration-testimonials-title">Conversations Worth Flying In For</h2>
       <a href="/testimonials/">Explore all testimonials</a>
-    </div>
+    </div>}
     <div class="quote-carousel">
       <button type="button" class="quote-caret previous" aria-label="Previous testimonial" aria-controls="registration-quotes" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
       </button>
       <div class="registration-testimonials-grid" id="registration-quotes" tabindex="0" role="group" aria-label="Attendee testimonials" aria-roledescription="carousel">
-        {testimonials.map(({ record, portrait, sourceUrl }) => <figure class="registration-quote-card" data-registration-testimonial={record.id}>
-          <blockquote cite={sourceUrl}><p>“{record.text.body}”</p></blockquote>
+        {testimonials.map(({ id, name, credit, text, portrait, sourceUrl }) => <figure class="registration-quote-card" data-registration-testimonial={id}>
+          <blockquote cite={sourceUrl}><p>“{text}”</p></blockquote>
           <figcaption class="registration-quote-person">
             <img src={portrait.src} alt="" width={portrait.width} height={portrait.height} loading="lazy" decoding="async" />
-            <span class="registration-quote-attribution"><strong>{record.displayName}</strong><span>{record.organisationAsPublished}</span></span>
+            <span class="registration-quote-attribution"><strong>{name}</strong><span>{credit}</span></span>
           </figcaption>
         </figure>)}
       </div>

@@ -1,27 +1,35 @@
 ---
+import { conferenceGalleryPhotos } from '../data/conference-gallery';
 import { featuredResource } from '../data/resource-hub';
 const { image: featureImage } = featuredResource;
+const backdrop = conferenceGalleryPhotos.find(photo => photo.id === 'nyvs26-0357');
 ---
 
 <section class="resource-hub-hero" aria-labelledby="resources-title">
+  {backdrop && <img class="resource-backdrop" src={backdrop.src} srcset={backdrop.srcSet} sizes="100vw" width={backdrop.width} height={backdrop.height} alt="" fetchpriority="high" />}
   <div class="resource-hub-shell">
     <h1 id="resources-title">Resources</h1>
     <p>Stories, insights and standout innovators from our Venture Summits.</p>
   </div>
+  <a class="resource-scroll" href="#featured-article" aria-label="Featured article">
+    <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+      <path d="M16 4v24m-10-10 10 10 10-10" />
+    </svg>
+  </a>
 </section>
 
-<section class="resource-feature-section" aria-label="Featured article">
+<section class="resource-feature-section" id="featured-article" aria-label="Featured article">
   <div class="resource-hub-shell">
     <article class="resource-feature">
       <a class="resource-feature-link" href={featuredResource.href} aria-labelledby="resource-feature-title">
         <figure class="resource-feature-image">
-          <img src={featureImage.src} srcset={featureImage.srcSet} sizes="(max-width: 900px) calc(100vw - 40px), (max-width: 1440px) 50vw, 680px" alt={featureImage.alt} width={featureImage.width} height={featureImage.height} fetchpriority="high" decoding="async" />
+          <img src={featureImage.src} srcset={featureImage.srcSet} alt={featureImage.alt} width={featureImage.width} height={featureImage.height} fetchpriority="high" decoding="async" />
         </figure>
         <div class="resource-feature-copy">
+          <span class="resource-feature-publisher">{featuredResource.publisher}</span>
           <h2 id="resource-feature-title">{featuredResource.title}</h2>
           <p>{featuredResource.description}</p>
-          <span class="resource-feature-publisher">{featuredResource.publisher}</span>
-          <span class="button resource-feature-action">Read Article</span>
+          <span class="button resource-feature-action">Read Article<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg></span>
         </div>
       </a>
     </article>
@@ -30,19 +38,65 @@ const { image: featureImage } = featuredResource;
 
 <style>
   .resource-hub-shell { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--page-gutter, 36px); }
-  .resource-hub-hero { padding-block: 56px 60px; color: #f3f1ec; background: radial-gradient(ellipse at 18% 100%, rgb(215 0 38 / .15), transparent 62%), #101113; text-align: center; }
+  .resource-hub-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: clamp(380px, 36vw, 620px);
+    margin: clamp(12px, 1.8vw, 28px) clamp(10px, 2vw, 32px) 0;
+    padding-block: 72px 88px;
+    border-radius: 22px;
+    color: #f3f1ec;
+    background: #101113;
+    text-align: center;
+  }
+  .resource-backdrop, .resource-hub-hero::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+  }
+  .resource-backdrop { object-fit: cover; object-position: center 41%; z-index:-2; }
+  .resource-hub-hero::before {
+    content: '';
+    z-index: -1;
+    background: radial-gradient(ellipse at 18% 100%, rgb(215 0 38 / .15), transparent 62%),
+      radial-gradient(ellipse at center, rgb(16 17 19 / .91), rgb(16 17 19 / .5) 90%);
+  }
+  .resource-hub-hero svg, .resource-feature-action svg {
+    fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .resource-scroll {
+    display: grid; place-items: center; position: absolute; left: 50%; bottom: 0;
+    transform: translate(-50%, 50%); width: 92px; height: 92px; border-radius: 50%;
+    background: #101113; color: inherit; border: 7px solid #fff;
+  }
+  .resource-scroll::before {
+    content: ''; position: absolute; inset: 7px; border-radius: 50%;
+    border: 1px dashed currentColor; opacity: .45;
+  }
+  .resource-scroll:focus-visible { outline: 3px solid var(--brand-red); outline-offset: 2px; }
   .resource-hub-hero h1 { margin: 0 0 20px; font-size: var(--type-page); line-height: 1.1; }
   .resource-hub-hero p { max-width: 42ch; margin: 0 auto; color: #d2d3d6; font-size: var(--type-lead); line-height: 1.5; text-wrap: balance; }
-  .resource-feature-section { --focus: var(--brand-red); color-scheme: light; color: #111312; padding-block: 64px; border-bottom: 1px solid #dce1e9; background: linear-gradient(125deg, #fff 20%, #f1f5fd 100%); }
+  .resource-feature-section { --focus: var(--brand-red); color-scheme: light; color: #111312; padding-block: 128px 76px; border-bottom: 1px solid #dce1e9; background: linear-gradient(125deg, #fff 20%, #f1f5fd 100%); margin-top: -24px; }
   .resource-feature { margin: 0; }
-  .resource-feature-link { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: 48px; text-decoration: none; }
-  .resource-feature-image { margin: 0; overflow: hidden; border-radius: 4px; background: #1b1d21; }
+  .resource-feature-link { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 4vw, 64px); text-decoration: none; }
+  .resource-feature-image { margin: 0; overflow: hidden; border-radius: 14px; background: #1b1d21; }
   .resource-feature-image img { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: contain; object-position: center; }
   .resource-feature-copy { min-width: 0; }
   .resource-feature-copy h2 { margin: 0 0 24px; font-size: var(--type-title); font-weight: 600; line-height: 1.2; letter-spacing: -.03em; text-wrap: initial; }
   .resource-feature-copy > p { margin: 0 0 20px; color: #50555a; font-size: var(--type-body); line-height: 1.6; }
-  .resource-feature-publisher { display: block; margin-bottom: 28px; font-size: var(--type-label); font-weight: 500; color: #62666d; }
-  .resource-feature-action { width: fit-content; }
+  .resource-feature-publisher { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: var(--type-label); font-weight: 500; color: #62666d; }
+  .resource-feature-publisher::before { content: ''; width: 30px; height: 2px; background: var(--brand-red); }
+  .resource-feature-action { width: fit-content; gap: 14px; border-radius: 999px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .resource-feature-action svg, .resource-scroll svg, .resource-feature-image { transition: transform .25s ease; }
+    .resource-scroll:is(:hover,:focus-visible) svg { transform: translateY(4px); }
+    .resource-feature-link:is(:hover,:focus-visible) .resource-feature-action svg { transform: translate(2px,-2px); }
+    .resource-feature-link:is(:hover,:focus-visible) .resource-feature-image { transform: translateY(-4px); }
+  }
   .resource-feature-link:hover h2, .resource-feature-link:focus-visible h2 { color: var(--brand-red); }
   .resource-feature-link:hover .button { background: var(--brand-red-hover); border-color: var(--brand-red-hover); }
   @media (max-width: 1100px) {
@@ -53,9 +107,11 @@ const { image: featureImage } = featuredResource;
     .resource-feature-copy h2 { max-width: 26ch; }
   }
   @media (max-width: 700px) {
-    .resource-hub-hero { padding-block: 44px; }
+    .resource-hub-hero { min-height: 360px; padding-block: 64px 78px; border-radius: 16px; }
+    .resource-scroll { width: 72px; height: 72px; border-width: 5px; }
+    .resource-scroll svg { width: 25px; }
     .resource-hub-hero h1 { margin-bottom: 16px; }
-    .resource-feature-section { padding-block: 40px; }
+    .resource-feature-section { padding-block: 94px 44px; }
     .resource-feature-link { gap: 28px; }
     .resource-feature-copy h2 { max-width: none; margin-bottom: 20px; }
     .resource-feature-publisher { margin-bottom: 24px; }
@@ -69,6 +125,7 @@ const { image: featureImage } = featuredResource;
   }
   @media print {
     .resource-hub-hero, .resource-feature-section { padding-block: 24px; background: #fff; color: #111; }
+    .resource-backdrop, .resource-scroll, .resource-hub-hero::before { display:none; }
     .resource-feature-link { display: block; }
     .resource-feature-image { max-width: 55%; margin-bottom: 24px; }
   }

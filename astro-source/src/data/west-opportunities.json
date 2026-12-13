@@ -197,19 +197,23 @@
     "quotes": [
       {
         "text": "Lots of deal flow. All in one place, all at one time. Lots of great opportunities to network",
-        "attribution": "Daniel Ellis, Investor, InRoad Ventures"
+        "attribution": "Daniel Ellis, Investor, InRoad Ventures",
+        "portrait": "/images/testimonials/daniel-ellis.webp"
       },
       {
         "text": "This is a phenomenal opportunity to network with investors",
-        "attribution": "Ruben Dua, CEO & Founder, Dubb"
+        "attribution": "Ruben Dua, CEO & Founder, Dubb",
+        "portrait": "/images/testimonials/ruben-dua.jpg"
       },
       {
         "text": "The event is fabulous. I’m amazed by the large crowd and great enthusiasm in the room",
-        "attribution": "Jeanne Sullivan, Partner, Starvest Partners"
+        "attribution": "Jeanne Sullivan, Partner, Starvest Partners",
+        "portrait": "/images/testimonials/jeanne-sullivan.png"
       },
       {
         "text": "Participation in the event was a great way for me to connect with strategic partners and investors at a national level",
-        "attribution": "Cora Leibig, CEO, Chromatic 3D Materials"
+        "attribution": "Cora Leibig, CEO, Chromatic 3D Materials",
+        "portrait": "/images/testimonials/cora-leibig.png"
       }
     ],
     "application": "Apply to Volunteer",
