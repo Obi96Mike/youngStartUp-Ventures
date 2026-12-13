@@ -5,7 +5,7 @@ interface Props { event: Summit; }
 const { event } = Astro.props;
 ---
 
-<dialog class="registration-dialog" data-registration-dialog aria-labelledby="registration-dialog-title" aria-describedby="registration-dialog-note">
+<dialog class="registration-dialog" data-registration-dialog aria-labelledby="registration-dialog-title" aria-describedby="registration-breakdown">
   <button class="registration-dialog-close" type="button" data-registration-close aria-label="Close dialog" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18" /></svg></button>
   <p class="registration-dialog-category" data-dialog-category>Startups</p>
   <h2 id="registration-dialog-title" data-dialog-title>Your Summit Pass</h2>
@@ -22,7 +22,6 @@ const { event } = Astro.props;
     </div>
   </div>
   <dl class="registration-dialog-event"><div><dt>Event</dt><dd>{event.name}</dd></div><div><dt>When</dt><dd>{event.dates}</dd></div><div><dt>Where</dt><dd>{event.venue}<br />{event.navigationLocation ?? event.city}</dd></div></dl>
-  <p id="registration-dialog-note">Select the same pass and quantity at checkout.</p>
   <div class="registration-checkout">
     <form class="promo-form" data-promo-form>
       <div class="promo-controls">
@@ -122,7 +121,6 @@ const { event } = Astro.props;
 
       const stepper = dialog.querySelector<HTMLElement>('.registration-dialog-quantity')!;
       const fees = dialog.querySelector<HTMLElement>('[data-dialog-fees]')!;
-      const note = dialog.querySelector<HTMLElement>('#registration-dialog-note')!;
       const continuation = dialog.querySelector<HTMLAnchorElement>('[data-dialog-continue]')!;
       root.querySelectorAll<HTMLAnchorElement>('[data-registration-select], [data-presentation-select]').forEach(link => {
         link.addEventListener('click', event => {
@@ -132,8 +130,7 @@ const { event } = Astro.props;
           if (!card) return;
           event.preventDefault();
           const setText = (selector: string, value: string) => { const element = dialog.querySelector(selector); if (element) element.textContent = value; };
-          stepper.hidden = fees.hidden = note.hidden = !!presentation;
-          dialog.setAttribute('aria-describedby', presentation ? 'registration-breakdown' : 'registration-dialog-note');
+          stepper.hidden = fees.hidden = !!presentation;
           continuation.href = link.href;
           continuation.textContent = presentation ? 'Continue to Application' : 'Continue to Registration';
           unitPrice = Number(card.dataset.unitPrice);
@@ -190,7 +187,6 @@ const { event } = Astro.props;
   .registration-dialog-event > div { display: grid; grid-template-columns: 66px 1fr; gap: 16px; margin-block: 4px; font-size: var(--type-label); line-height: 1.5; }
   .registration-dialog-event dt { color: #4d5456; }
   .registration-dialog-event dd { margin: 0; }
-  #registration-dialog-note { font-size: var(--type-label); line-height: 1.6; color: #4d5456; margin: 0 0 12px; }
   .registration-checkout {
     display: flex;
     flex-wrap: wrap;
