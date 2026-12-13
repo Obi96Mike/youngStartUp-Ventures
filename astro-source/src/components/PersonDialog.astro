@@ -52,6 +52,12 @@ const { person, id, featured = false } = Astro.props;
   .person-company-initials { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 46px; height: 46px; border: 1px solid #687166; border-radius: 3px; font-size: var(--type-label); font-weight: 600; letter-spacing: .03em; color: var(--soft); }
   .person-dialog-featured { width: min(860px, calc(100% - 40px)); border-color: #555a63; border-radius: 16px; background: #22262c; --surface: #22262c; --surface-2: #30343b; --text: #fff; --soft: #e2e4e7; --muted: #bdc2c9; --line: #484e57; }
   .person-dialog-featured::backdrop { background: #07090bc9; backdrop-filter: blur(10px); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.featured-investors-section) .person-dialog-featured[open]::backdrop {
+      animation: investor-backdrop-in .24s ease-out;
+    }
+    @keyframes investor-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+  }
   .person-dialog-featured .person-dialog-header { padding: 20px 28px; }
   .person-dialog-featured .person-dialog-portrait { width: 200px; aspect-ratio: 1; object-fit: cover; object-position: center 30%; border-radius: 10px; }
   .person-dialog-featured .person-dialog-photo { flex-basis: 200px; }

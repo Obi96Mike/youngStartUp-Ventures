@@ -1,3 +1,21 @@
+import { gsap } from 'gsap';
+
+function openInvestorProfile(dialog: HTMLDialogElement, card: HTMLElement) {
+  if (!dialog.closest('.featured-investors-section') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Hint at the selected card's position without moving the panel across the screen.
+  const source = card.getBoundingClientRect();
+  const offset = (center: number, viewport: number) => gsap.utils.clamp(-24, 24, (center - viewport / 2) * .06);
+  const content = dialog.querySelectorAll('.person-dialog-photo, .person-dialog-identity > div, .profile-content');
+  return gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform,opacity' } })
+    .from(dialog, {
+      x: offset(source.left + source.width / 2, innerWidth),
+      y: offset(source.top + source.height / 2, innerHeight),
+      scale: .95, opacity: 0, duration: .32,
+    })
+    .from(content, { y: 12, opacity: 0, duration: .28, stagger: .045 }, .06);
+}
+
 const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
 
 function initialisePersonProfiles(): void {
@@ -10,13 +28,19 @@ function initialisePersonProfiles(): void {
     // A usable native details disclosure remains when modal dialogs are unavailable.
     if (!trigger || !inline || !dialog || !close || typeof dialog.showModal !== 'function') return;
 
+    let entrance: gsap.core.Timeline | undefined;
     trigger.addEventListener('click', () => {
       if (dialog.open) return;
+      entrance?.revert();
       dialog.showModal();
+      entrance = openInvestorProfile(dialog, card);
       close.focus({ preventScroll: true });
     });
     close.addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => {
+      if (dialog.open) return;
+      entrance?.revert();
+      entrance = undefined;
       if (trigger.isConnected && !trigger.closest('[hidden]')) trigger.focus({ preventScroll: true });
     });
     // Escape uses the native dialog cancel/close behaviour and the return-focus handler above.
