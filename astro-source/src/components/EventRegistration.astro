@@ -2,6 +2,7 @@
 import { westStartupApplicationPath, type Summit } from '../data/site';
 import StartupPresentation from './StartupPresentation.astro';
 import RegistrationPassDialog from './RegistrationPassDialog.astro';
+import { formatContentDate } from '../lib/event-content';
 import AttendanceSteps from './AttendanceSteps.astro';
 import { availablePackages } from '../data/presentation-pricing';
 import StartupPricingFilter from './StartupPricingFilter.astro';
@@ -88,7 +89,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
         </div>
         {category.id === 'startups' && <div id="startup-present-content"><StartupPresentation embedded /></div>}
       </section>)}
-      <p class="registration-price-note" data-pass-only>{feeNote} Prices checked <time datetime={registrationPricingMeta.checkedOn}>10 December 2026</time>.</p>
+      <p class="registration-price-note" data-pass-only>{feeNote} Prices checked <time datetime={registrationPricingMeta.checkedOn}>{formatContentDate(registrationPricingMeta.checkedOn)}</time>.</p>
     </div>
   </section>
 
@@ -202,7 +203,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   .registration-event > a:is(:hover, :focus-visible) { color: white; background: #17222c; border-color: #17222c; }
   @media (hover: none) { .registration-event > a { min-height: 44px; } }
   .registration-page :global(.event-nav .container) { max-width: 1720px; }
-  .registration-tickets { --participation-accent: #087be6; --participation-fill: #edf7ff; padding-block: 10px 64px; background: #f3f3f3; border-bottom: 1px solid #dedede; }
+  .registration-tickets { --ticket-surface: #f3f3f3; --participation-accent: #087be6; --participation-fill: #edf7ff; padding-block: 10px 64px; background: var(--ticket-surface); border-bottom: 1px solid #dedede; }
   .registration-section-heading { display: flex; align-items: center; justify-content: space-between; gap: clamp(12px, 2vw, 32px); margin-bottom: 32px; }
   .registration-section-heading h2 { margin: 0; font-size: clamp(1.375rem, 5.75vw - .875rem, var(--type-section)); }
   .registration-text-link { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--type-control); font-weight: 600; text-underline-offset: 6px; }
@@ -254,7 +255,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   [data-registration-ready] .registration-category + .registration-category { margin-top: 0; }
   .registration-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; align-items: stretch; }
   .registration-tier-gold { color: #d6b66b; }
-  .registration-price-note { color: var(--muted); font-size: var(--type-label); margin: 24px 0 0; max-width: 85ch; }
+  .registration-price-note { color: var(--muted); font-size: var(--type-label); margin: 24px auto 0; text-align: center; text-wrap: balance; }
   .registration-comparison { --muted: #cdd1d6; --focus: #fff; padding-block: 80px; background: #111312; color: #fff; }
   .registration-comparison .registration-text-link { flex-shrink: 0; text-align: right; }
   @media (max-width: 850px) {
