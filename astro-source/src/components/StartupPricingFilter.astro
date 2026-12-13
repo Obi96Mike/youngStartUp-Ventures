@@ -7,8 +7,8 @@ const { attendanceHash } = Astro.props;
 const passes = registrationCategories.find(category => category.id === 'startups')!.passes;
 const startingPrice = (prices: number[]) => '$' + Math.min(...prices).toLocaleString('en-US');
 const options = [
-  { value: 'attend', hash: attendanceHash, title: 'Attend as a Startup', price: 'From ' + startingPrice(passes.map(pass => pass.price)) + ' + fees', description: 'Join workshops, watch startup pitches and meet investors.' },
-  { value: 'present', hash: '#apply-to-present', title: 'Present as a Startup', price: availablePackages.length ? 'From ' + startingPrice(availablePackages.map(pkg => pkg.price)) + ' if selected' : 'Slots filled', description: availablePackages.length ? 'Apply at no cost to pitch as a Top Innovator.' : 'All presentation slots are filled.' },
+  { value: 'attend', hash: attendanceHash, title: 'Attend as a Startup', price: 'From ' + startingPrice(passes.map(pass => pass.price)) + ' + fees', description: 'Meet investors, join workshops' },
+  { value: 'present', hash: '#apply-to-present', title: 'Present as a Startup', price: availablePackages.length ? 'From ' + startingPrice(availablePackages.map(pkg => pkg.price)) + ' if selected' : 'Slots filled', description: availablePackages.length ? 'Get Noticed. Get Funded. Grow Faster' : 'All presentation slots are filled.' },
 ];
 ---
 <fieldset class="pricing-picker" data-pricing-picker hidden>
