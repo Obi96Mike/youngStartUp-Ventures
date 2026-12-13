@@ -8,6 +8,7 @@ type Props =
   | { presentation: (typeof availablePackages)[number]; pass?: never; category?: never };
 
 const { pass, category, presentation } = Astro.props;
+const stepCurve = 'M0 0H8A20 20 0 0 1 28 20A20 20 0 0 0 48 40H70A22 22 0 0 1 92 62V76';
 const money = (amount: number) => '$' + amount.toLocaleString('en-US');
 const previousTierId = pass && { silver: null, gold: 'silver', platinum: 'gold' }[pass.id];
 const previousTier = category?.passes.find(tier => tier.id === previousTierId);
@@ -38,6 +39,10 @@ const benefits = presentation ? presentation.features : pass.benefits;
     </>
   ) : (
     <>
+      <svg class="ticket-step" viewBox="0 0 92 76" aria-hidden="true">
+        <path fill="var(--ticket-surface)" d={stepCurve + 'H96V-4H0Z'} />
+        <path fill="none" stroke="var(--ticket-outline)" d={stepCurve} />
+      </svg>
       <div class="registration-card-topline"><h4 data-pass-title><span class={`registration-tier-name registration-tier-${pass.id}`}>{pass.name}</span></h4></div>
       {pass.featured && <span class="registration-ribbon"><strong>Recommended</strong></span>}
       <p class="registration-card-quantity">{pass.quantityLabel}</p>
@@ -51,6 +56,9 @@ const benefits = presentation ? presentation.features : pass.benefits;
     </>
   )}
   <div class="registration-card-benefits">
+    {pass && <svg class="ticket-pattern" viewBox="0 0 160 160" aria-hidden="true">
+      <path d="M0 0h80v80L54 54 28 80 0 52l26-26Zm80 0h80v80l-26-26-26 26-28-28 26-26ZM0 80h80v80l-26-26-26 26-28-28 26-26Zm80 0h80v80l-26-26-26 26-28-28 26-26Z" />
+    </svg>}
     <p class="registration-inclusion-title">Included Benefits</p>
     <ul data-pass-highlights>
       {benefits.map(benefit => (
@@ -62,6 +70,36 @@ const benefits = presentation ? presentation.features : pass.benefits;
     </ul>
   </div>
 </article>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { onPage } from '../scripts/page-lifecycle';
+
+  gsap.registerPlugin(ScrollTrigger);
+  onPage(signal => {
+    const groups = document.querySelectorAll('.registration-cards, .startup-prices .pass-grid');
+    if (!groups.length) return;
+    const media = gsap.matchMedia();
+    signal.addEventListener('abort', () => media.revert(), { once: true });
+    media.add('(prefers-reduced-motion: no-preference)', context => {
+      // Wait for attendance pricing to be visible, including direct links to Present.
+      const observer = new ResizeObserver(() => {
+        const group = Array.from(groups).find(el => el.getClientRects().length);
+        if (!group) return;
+        observer.disconnect();
+        context.add(() => {
+          gsap.from(group, {
+            y: 16, duration: .8, ease: 'power2.out', clearProps: 'transform',
+            scrollTrigger: { trigger: group, start: 'top 92%', once: true },
+          });
+        });
+      });
+      groups.forEach(group => observer.observe(group));
+      return () => observer.disconnect();
+    });
+  });
+</script>
 
 <style>
   .registration-card { display: flex; flex-direction: column; min-width: 0; padding: 28px; background: #fff; border: 1px solid #cfd4dc; border-radius: 8px; box-shadow: 0 8px 24px rgb(15 30 50/.035); }
@@ -75,6 +113,8 @@ const benefits = presentation ? presentation.features : pass.benefits;
     position: relative;
     padding: calc(var(--ticket-inset) - var(--ticket-edge));
     border: var(--ticket-edge) solid var(--ticket-outline);
+    border-radius: 28px 0 28px 28px;
+    isolation: isolate;
     box-shadow: none;
   }
   .registration-card-featured { --ticket-edge: 3px; --ticket-outline: var(--brand-red); --text: #fff; --muted: #cdd1d6; --line: #45494f; --focus: #fff; color: #fff; background: linear-gradient(135deg, #151718 8%, #28151d 56%, #52192e 100%); }
@@ -92,19 +132,32 @@ const benefits = presentation ? presentation.features : pass.benefits;
   .presentation-card[data-presentation-stage="Growth Stage"] { --stage-opacity: .98; }
   .presentation-card h3 { margin: 0; color: #fff; text-transform: uppercase; font-size: clamp(1.2rem, 2.3vw, var(--type-title)); line-height: 1.15; }
   .registration-card-topline { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 42px; font-size: var(--type-label); color: var(--muted); margin-bottom: 8px; }
+  /* The step masks the square corner and carries the border along both curves. */
+  .ticket-step {
+    position: absolute;
+    top: calc(-1 * var(--ticket-edge));
+    right: calc(-1 * var(--ticket-edge));
+    width: 92px;
+    height: 76px;
+    overflow: visible;
+    stroke-width: var(--ticket-edge);
+    pointer-events: none;
+  }
+  /* Keep the SVG box on whole pixels and center the stroke inside the edge. */
+  .ticket-step path { transform: translate(calc(var(--ticket-edge) / -2), calc(var(--ticket-edge) / 2)); }
   .registration-ribbon {
     position: absolute;
     inset: calc(-1 * var(--ticket-edge)) calc(-1 * var(--ticket-edge)) auto auto;
-    width: 140px;
-    height: 140px;
+    width: 152px;
+    height: 152px;
     overflow: hidden;
     pointer-events: none;
   }
   .registration-ribbon strong {
     position: absolute;
-    top: 39px;
-    right: -47px;
-    width: 200px;
+    top: 48px;
+    right: -50px;
+    width: 224px;
     transform: rotate(45deg);
     font-size: 14px;
     line-height: 28px;
@@ -134,12 +187,62 @@ const benefits = presentation ? presentation.features : pass.benefits;
   .registration-price-unit span { margin-left: 8px; }
   .registration-card-cta { width: 100%; margin: 0 0 28px; }
   .registration-card-cta[data-registration-select] {
+    --diamond: #19232c;
+    --hover-fill: #19232c;
+    --hover-ink: #fff;
+    position: relative;
+    align-self: start;
+    justify-self: start;
+    width: fit-content;
+    max-width: 100%;
+    touch-action: manipulation;
     font-size: 22px;
     border-radius: 6px;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), inset 0 -3px 0 rgb(25 34 43 / .25);
   }
-  .presentation-card .registration-card-cta:hover { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .35); }
-  .registration-card-cta:hover {
+  .registration-card-featured [data-registration-select] {
+    --diamond: #ffda82;
+    --hover-fill: #fff;
+    --hover-ink: #85122e;
+  }
+  [data-registration-select]::before {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    top: -5px;
+    left: -5px;
+    transform: rotate(45deg);
+    background: var(--diamond);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .registration-card-cta[data-registration-select], [data-registration-select]::before {
+      transition: transform .3s ease, background-color .3s ease, color .3s ease, border-color .3s ease;
+    }
+    @media (hover: hover) {
+      [data-registration-select]:hover { transform: rotate(2deg); }
+      [data-registration-select]:hover::before { transform: rotate(45deg) scale(1.25); }
+    }
+    .registration-card-cta[data-registration-select]:active { transform: scale(.97); }
+  }
+  @media (hover: hover) {
+    .registration-card-cta[data-registration-select]:hover {
+      background: var(--hover-fill);
+      color: var(--hover-ink);
+      border-color: var(--hover-fill);
+      text-decoration: none;
+    }
+    [data-registration-select]:hover::before { background: var(--brand-red); }
+  }
+  .registration-card-cta[data-registration-select]:active {
+    transition-duration: 0s;
+    color: white;
+    background: var(--brand-red-hover);
+    border-color: var(--brand-red-hover);
+  }
+  .presentation-card .registration-card-cta:hover {
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / .35);
     background: var(--brand-red-hover);
     border-color: var(--brand-red-hover);
     text-decoration: none;
@@ -179,8 +282,23 @@ const benefits = presentation ? presentation.features : pass.benefits;
   .registration-card-benefits li { display: flex; align-items: start; gap: 12px; font-size: var(--type-body); line-height: 1.5; margin: 0; padding: 10px 0; }
   .registration-card-benefits li + li { border-top: 1px solid var(--benefit-divider); }
   :is(.registration-card-featured, .presentation-card) .registration-card-benefits { --benefit-divider: rgb(255 255 255 / .18); }
-  .registration-card-benefits svg { width: 20px; height: 20px; color: var(--brand-red); fill: none; stroke: currentColor; stroke-width: 1.8; flex: 0 0 20px; margin-top: 5px; }
-  :is(.registration-card-featured, .presentation-card) .registration-card-benefits svg { color: #fff; }
+  .registration-card-benefits li svg { width: 20px; height: 20px; color: var(--brand-red); fill: none; stroke: currentColor; stroke-width: 1.8; flex: 0 0 20px; margin-top: 5px; }
+  :is(.registration-card-featured, .presentation-card) .registration-card-benefits li svg { color: #fff; }
+  .ticket-pattern {
+    position: absolute;
+    right: calc(var(--ticket-edge) - var(--cutout));
+    bottom: calc(100% + 1px);
+    width: min(43%, 180px);
+    height: auto;
+    fill: currentColor;
+    opacity: .055;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .registration-card-featured .ticket-pattern { opacity: .075; }
+  @media (max-width: 420px), (min-width: 851px) and (max-width: 1060px) {
+    .ticket-pattern { width: 32%; }
+  }
   @media (min-width: 851px) {
     /* Share the height of each row above the benefits across all three tickets. */
     [data-registration-card] {
