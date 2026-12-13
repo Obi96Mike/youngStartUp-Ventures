@@ -4,7 +4,7 @@ import { isLinkedInEmbedUrl, isYouTubeVideoId } from '../lib/testimonials.ts';
 /** A validated ID is the only visitor-independent input to the embed URL. */
 export function getYouTubeEmbedUrl(videoId: unknown): string | null {
   if (!isYouTubeVideoId(videoId)) return null;
-  return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0&cc_load_policy=1`;
+  return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0`;
 }
 
 /** Coordinates native and embedded players without a third-party player API. */

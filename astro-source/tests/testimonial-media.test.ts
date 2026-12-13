@@ -15,7 +15,7 @@ test('a valid video ID produces only the approved privacy-enhanced YouTube embed
   assert.equal(url.password, '');
   assert.equal(url.hash, '');
   assert.deepEqual(Object.fromEntries(url.searchParams), {
-    autoplay: '1', playsinline: '1', rel: '0', cc_load_policy: '1',
+    autoplay: '1', playsinline: '1', rel: '0',
   });
 });
 

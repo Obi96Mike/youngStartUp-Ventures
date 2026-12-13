@@ -59,7 +59,13 @@ try {
     }
     if (html.includes('data-about-summit-video')) {
       assert.match(html, /data-summit-video-play[\s\S]*?data-inline-video hidden[\s\S]*?data-summit-video-close/, path + ': missing inline video controls');
-      assert.match(html, /<template\b[^>]*>\s*<iframe[^>]*youtube-nocookie\.com\/embed\/[^>]*playsinline=1/, path + ': missing on-demand player');
+      assert.doesNotMatch(html, /video-caption|cc_load_policy=1/, path + ': unexpected poster text or forced subtitles');
+      if (['/about-us/', '/investors/', '/events/vsw27/'].includes(path)) {
+        assert.match(html, /<template\b[^>]*>\s*<video[^>]*src="\/media\/vsw26-recap.mp4"[^>]*controls[^>]*playsinline/, path + ': missing local recap');
+        assert.ok(assets['/media/vsw26-recap.mp4'], 'The local recap must be packaged.');
+      } else {
+        assert.match(html, /<template\b[^>]*>\s*<iframe[^>]*youtube-nocookie\.com\/embed\/[^>]*playsinline=1/, path + ': missing on-demand player');
+      }
       assert.doesNotMatch(html.replace(/<template\b[^>]*>[\s\S]*?<\/template>/g, ''), /<iframe[^>]*youtube-nocookie\.com/, path + ': player loaded before activation');
     }
     assert.doesNotMatch(html, /data-consent-banner|ysv-cookie-inset/, path + ': unexpected cookie banner');
