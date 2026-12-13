@@ -172,7 +172,8 @@ export const registrationBenefitRows: readonly {
   { id: 'guide', label: 'Digital event guide', silver: 'Not listed', gold: 'Included', platinum: 'Included' },
   { id: 'matchmaking', label: 'Matchmaking', silver: 'Not listed', gold: 'Included', platinum: 'Included' },
   { id: 'reception', label: 'Opening reception', silver: 'Not listed', gold: 'Included', platinum: 'Included' },
-  { id: 'early-networking', label: 'Early networking access', silver: 'Not listed', gold: 'Not listed', platinum: '7 days before Gold' },
+  { id: 'early-networking', label: 'Early networking access', silver: 'Not listed', gold: 'Not listed', platinum: '7 days before Gold ticket holders' },
   { id: 'vip-seating', label: 'Main-stage VIP seating', silver: 'Not listed', gold: 'Not listed', platinum: 'Included' },
-  { id: 'email-support', label: 'Email support', silver: 'Not listed', gold: 'Included', platinum: 'Priority support' },
+  { id: 'email-support', label: 'Email support', silver: 'Not listed', gold: 'Included', platinum: 'Included' },
+  { id: 'priority-email-support', label: 'Priority email support', silver: 'Not listed', gold: 'Not listed', platinum: 'Included' },
 ];

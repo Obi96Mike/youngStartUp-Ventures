@@ -133,6 +133,21 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
           </table>
         </div>
       </div>
+      <div class="registration-checkout">
+        <div>
+          <h3>Have a Promo Code?</h3>
+          <p>Choose a pass above, then enter your code at checkout and select <strong>Apply</strong>. Check that the discount appears before you pay.</p>
+        </div>
+        <div>
+          <h3>Accepted Payment Methods</h3>
+          <ul role="list">
+            <li>Visa</li>
+            <li>Mastercard</li>
+            <li>Discover</li>
+            <li>American Express</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -337,6 +352,36 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   @media (max-width: 1100px) {
     .registration-table tfoot td { padding-inline: 10px; }
     .registration-table tfoot .button { padding-inline: 4px; }
+  }
+  .registration-checkout {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+    margin-top: 20px;
+  }
+  .registration-checkout > div:first-child { flex: 1 1 26rem; }
+  .registration-checkout h3 { margin: 0 0 12px; font-size: var(--type-subhead); }
+  .registration-checkout p { margin: 0; color: var(--muted); font-size: var(--type-control); max-width: 62ch; }
+  .registration-checkout strong { color: #fff; }
+  .registration-checkout ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .registration-checkout li {
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: 5px;
+    background: #f4f6f8;
+    color: #19222b;
+    font-size: var(--type-label);
+    font-weight: 650;
+    line-height: 1.4;
+  }
+  @media (max-width: 520px) {
+    .registration-checkout > div { width: 100%; }
+    .registration-checkout ul { display: grid; grid-template-columns: 2fr 3fr; }
+    .registration-checkout li { padding-inline: 6px; font-size: .9375rem; text-align: center; }
   }
   .registration-next-steps { padding-block: 80px; background: #f3f3f3; }
   .registration-next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }

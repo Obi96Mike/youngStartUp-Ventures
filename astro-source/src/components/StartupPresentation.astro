@@ -7,11 +7,8 @@ import RegistrationPassCard from './RegistrationPassCard.astro';
 <section class:list={['opportunities', embedded ? 'embedded' : 'section']} aria-labelledby="apply-to-present">
   <div class:list={{ container: !embedded }}>
     <header class="package-intro">
-      <div>
-        <p class="edition">Venture Summit West 2027</p>
-        <h2 id="apply-to-present">Startup Presentation Opportunities</h2>
-        <p>{availablePackages.length ? 'No cost to apply. Packages close when all presentation slots for that stage are filled.' : 'All presentation slots are filled.'}</p>
-      </div>
+      <h2 id="apply-to-present">Pitch Your Startup to Investors</h2>
+      <p>{availablePackages.length ? 'No cost to apply. Packages close when all presentation slots for that stage are filled.' : 'All presentation slots are filled.'}</p>
     </header>
     {availablePackages.length > 0 && <>
       <div class="packages">
@@ -27,9 +24,8 @@ import RegistrationPassCard from './RegistrationPassCard.astro';
 .opportunities { color:#19232c; background:#fff; }
 .opportunities h2 { color:inherit; margin:0; scroll-margin-top:8rem; }
 .opportunities p { color:#354552; }
-.package-intro { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 24px; margin-bottom:24px; }
+.package-intro { margin-bottom:24px; }
 .package-intro p { margin:8px 0 0; }
-.package-intro .edition { margin:0 0 6px; color:#a80828; font-size:var(--type-label); font-weight:700; }
 .opportunities.embedded { margin-top:36px; background:transparent; }
 .packages { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(26%,1fr)); }
 @media(min-width:1201px){.embedded .packages { gap:24px; }}
