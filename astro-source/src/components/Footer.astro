@@ -1,25 +1,20 @@
 ---
-import { brand, getFeaturedSummit, getSummit } from '../data/site';
+import { brand, getFeaturedSummit } from '../data/site';
 import { summitLinks } from '../data/navigation';
 import { socialProfiles } from '../data/social';
 import SocialIcon from './SocialIcon.astro';
 
-const event = getSummit(Astro.params.event);
-// White mark used on the official New York Venture Summit archive.
-const eventMark = event?.id === 'nyvs26'
-  ? { src: '/images/nyvs-footer.png', width: 1610, height: 494 }
-  : event?.heroLogo;
 const featured = getFeaturedSummit();
 const upcoming = featured && summitLinks(featured);
-const edition = event ? summitLinks(event) : upcoming;
 const groups = [
   { title: 'Attend', links: [
     ['Upcoming Summits', '/summits/#upcoming'],
-    ...(upcoming ? [['Tickets & Pricing', upcoming.tickets]] : []),
-    ...(edition ? [
-      ['Programme', edition.agenda],
-      ['Investors & Speakers', edition.people],
-      ['Venue & Travel', edition.venue],
+    ...(upcoming ? [
+      ['Tickets & Pricing', upcoming.tickets],
+      ['Programme', upcoming.agenda],
+      ['Investors & Speakers', upcoming.people],
+      ['Venue & Travel', upcoming.venue],
+      [featured?.id === 'vsw27' ? 'VSW 2027 FAQs' : 'Summit FAQs', upcoming.faq],
     ] : []),
   ] },
   { title: 'Pitch', links: [
@@ -41,18 +36,14 @@ const groups = [
     ['Past Summits', '/summits/#past-summits'],
     ['Testimonials', '/testimonials/'],
     ['Resources', '/resources/'],
-    ['FAQs', event && edition ? edition.faq : '/faq/'],
+    ['General FAQs', '/faq/'],
   ] },
 ];
 ---
 <footer class="site-footer" id="site-footer">
   <div class="container footer-grid">
     <div class="identity">
-      {event && edition && <a class="event-mark" href={edition.overview}>
-        {eventMark ? <img src={eventMark.src} alt={event.name} width={eventMark.width} height={eventMark.height} loading="lazy" /> : event.name}
-      </a>}
-      <a href="/" class="producer">
-        {event && <span>Produced by</span>}
+      <a href="/">
         <img src="/images/ysv-wordmark.webp" alt={brand.name} width="190" height="51" loading="lazy" />
       </a>
       <p>{brand.tagline}™</p>
@@ -119,9 +110,6 @@ const groups = [
 .footer-grid { display:grid; grid-template-columns:1.32fr 1.1fr 1.05fr 1fr .78fr; gap:clamp(16px,2vw,36px); align-items:start; padding-block:clamp(36px,4.5vw,68px); }
 .identity { display:grid; justify-items:start; align-content:start; }
 .identity img { display:block; max-width:100%; height:auto; }
-.event-mark { max-width:208px; font-size:23px; line-height:1.1; font-weight:750; margin-bottom:18px; }
-.producer span { display:block; font-size:14px; color:#c9c9c9; margin-bottom:6px; }
-.event-mark + .producer img { width:142px; }
 .identity p { margin:14px 0 6px; font-size:15px; line-height:1.5; color:#ddd; }
 .footer-social { display:flex; flex-wrap:wrap; margin-left:-10px; }
 .footer-social a { display:grid; place-items:center; width:44px; height:44px; }
@@ -138,18 +126,13 @@ const groups = [
   .identity { grid-column:1/-1; }
 }
 @media(min-width:701px) and (max-width:1080px) {
-  .identity { grid-template-columns:auto 1fr auto; align-items:center; gap:8px 28px; }
-  .event-mark { grid-row:span 2; max-width:176px; margin:0; }
-  .identity p { grid-row:2; margin:0; }
-  .footer-social { grid-column:3; grid-row:1/3; }
-  .identity:has(.event-mark) p { grid-column:2; }
-  .identity:not(:has(.event-mark)) p { grid-column:1; }
-  .producer span { margin-bottom:2px; }
+  .identity { grid-template-columns:1fr auto; align-items:center; gap:8px 28px; }
+  .identity p { grid-column:1; grid-row:2; margin:0; }
+  .footer-social { grid-column:2; grid-row:1/3; }
 }
 @media(max-width:700px) {
   .footer-grid { grid-template-columns:1fr; gap:0; padding-block:32px 18px; }
   .identity { margin-bottom:16px; }
-  .event-mark { max-width:182px; }
   .footer-group h2 { margin:0; font-size:19px; }
   .footer-group button { width:100%; display:flex; align-items:center; justify-content:space-between; min-height:52px; }
   .footer-group i { position:relative; width:16px; height:2px; margin-right:6px; background:currentColor; }
