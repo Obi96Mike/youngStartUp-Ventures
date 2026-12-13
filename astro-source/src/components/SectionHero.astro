@@ -1,0 +1,115 @@
+---
+interface Props {
+  titleId: string;
+  title: string;
+  intro?: string;
+  image: { src: string; srcSet?: string; width: number; height: number; alt?: string };
+  target: string;
+  scrollLabel: string;
+  surface?: 'white' | 'video' | 'contact' | 'directory' | 'sectors';
+}
+const { titleId, title, intro, image, target, scrollLabel, surface = 'white' } = Astro.props;
+---
+<div class="hero-frame" data-surface={surface}>
+  <section class="section-hero" aria-labelledby={titleId}>
+    <img class="backdrop" src={image.src} srcset={image.srcSet} sizes={image.srcSet && '100vw'}
+      width={image.width} height={image.height} alt={image.alt ?? ''} fetchpriority="high" decoding="async" />
+    <div class="hero-content">
+      <h1 id={titleId}>{title}</h1>
+      {intro && <p>{intro}</p>}
+      {Astro.slots.has('default') && <div class="hero-actions"><slot /></div>}
+      <slot name="details" />
+    </div>
+    <a class="hero-scroll" href={'#' + target} aria-label={scrollLabel}>
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <path d="M16 4v24m-10-10 10 10 10-10" />
+      </svg>
+    </a>
+  </section>
+</div>
+
+<style>
+  /* Carry the next section's surface behind the rounded edge and scroll control. */
+  .hero-frame {
+    --surface-color: #fff;
+    --space: 48px;
+    display: flow-root;
+    padding-bottom: var(--space);
+    background: linear-gradient(to top, var(--surface-color) calc(var(--space) + 24px), #111312 0);
+  }
+  .hero-frame[data-surface="video"] { --surface-color: #e4f1fa; }
+  .hero-frame[data-surface="contact"] { --surface-color: #eef6fb; --space: 64px; }
+  .hero-frame[data-surface="directory"] { --space: 0px; }
+  .hero-frame[data-surface="sectors"] { --space: 0px; --surface-color: transparent; margin-bottom: -24px; }
+  .hero-frame[data-surface="sectors"] .backdrop { object-position: 65% 18%; }
+  .section-hero {
+    position: relative;
+    isolation: isolate;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    min-height: clamp(380px, 36vw, 620px);
+    margin: clamp(12px, 1.8vw, 28px) clamp(10px, 2vw, 32px) 0;
+    padding-block: 72px 88px;
+    border-radius: 22px;
+    color: #f3f1ec;
+    background: #101113;
+    text-align: center;
+  }
+  .backdrop, .section-hero::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+  }
+  .backdrop { object-fit: cover; object-position: center 41%; z-index: -2; }
+  .section-hero::before {
+    content: '';
+    z-index: -1;
+    background: radial-gradient(ellipse at 18% 100%, rgb(215 0 38 / .15), transparent 62%),
+      radial-gradient(ellipse at center, rgb(16 17 19 / .91), rgb(16 17 19 / .5) 90%);
+  }
+  .hero-content { width: 100%; max-width: 1440px; padding-inline: var(--page-gutter, 36px); text-wrap: balance; }
+  h1 { margin: 0; font-size: var(--type-page); line-height: 1.1; color: inherit; }
+  p { max-width: 42ch; margin: 20px auto 0; color: #d2d3d6; font-size: var(--type-lead); line-height: 1.5; }
+  .hero-content:has(.hero-actions) p { max-width: 60ch; }
+  .hero-actions { margin-top: 24px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+  .hero-actions :global(.button-secondary) { color: inherit; background: rgb(17 19 18 / .55); border-color: #dadbe0; }
+  .hero-actions :global(.button-secondary:hover) { background: #24272c; border-color: #fff; }
+  .hero-scroll {
+    display: grid; place-items: center; position: absolute; left: 50%; bottom: 0;
+    transform: translate(-50%, 50%); width: 92px; height: 92px; border-radius: 50%;
+    background: #101113; color: inherit; border: 7px solid #fff;
+  }
+  .hero-scroll::before {
+    content: ''; position: absolute; inset: 7px; border-radius: 50%;
+    border: 1px dashed currentColor; opacity: .45;
+  }
+  .hero-scroll svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .hero-scroll:focus-visible { outline: 3px solid var(--brand-red); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-scroll svg { transition: transform .25s ease; }
+    .hero-scroll:is(:hover,:focus-visible) svg { transform: translateY(4px); }
+  }
+  @media (max-width: 700px) {
+    .section-hero { min-height: 360px; padding-block: 64px 78px; border-radius: 16px; }
+    .hero-content { padding-inline: 20px; }
+    .hero-scroll { width: 72px; height: 72px; border-width: 5px; }
+    .hero-scroll svg { width: 25px; }
+    h1 { font-size: min(var(--type-page), 10vw); }
+    p { margin-top: 16px; }
+    .hero-actions { flex-direction: column; max-width: 320px; margin-inline: auto; }
+    .hero-actions :global(.button) { width: 100%; }
+  }
+  @media (forced-colors: active), print {
+    .hero-frame, .section-hero { background: Canvas; color: CanvasText; }
+    .backdrop, .section-hero::before { display: none; }
+    p { color: CanvasText; }
+  }
+  @media print {
+    .section-hero { min-height: 0; padding-block: 24px; }
+    .hero-scroll, .hero-actions { display: none; }
+  }
+</style>

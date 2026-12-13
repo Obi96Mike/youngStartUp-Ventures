@@ -39,7 +39,7 @@ const filters = [
 ];
 ---
 
-<section class="sponsors-directory" data-sponsor-directory data-active-filter="all" aria-label="2026 partners">
+<section id="partners-directory" class="sponsors-directory" data-sponsor-directory data-active-filter="all" aria-label="2026 partners">
   <div class="sponsors-directory-inner">
     <div class="sponsor-filters" data-sponsor-filters role="group" aria-label="Filter partners by summit" hidden>
       {filters.map(filter => <button type="button" data-sponsor-filter={filter.id} aria-pressed={filter.id === 'all' ? 'true' : 'false'} aria-controls="sponsor-directory-logos">{filter.label}</button>)}

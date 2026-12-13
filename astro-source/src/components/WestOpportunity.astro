@@ -1,4 +1,5 @@
 ---
+import SectionHero from './SectionHero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from './PageHero.astro';
 import EventNav from './EventNav.astro';
@@ -16,6 +17,7 @@ const page = copy[kind];
 const slug = kind === 'nurturing' ? 'venture-nurturing' : kind;
 const path = '/events/vsw27/' + slug + '/';
 const isEventPage = Astro.url.pathname.startsWith('/events/');
+const useSectionHero = isEventPage && kind !== 'nurturing';
 const photo = {
   volunteer: '/images/volunteer-banner-desktop.webp',
   nurturing: '/images/conference-gallery/vsw26-2-136.webp',
@@ -23,13 +25,21 @@ const photo = {
 }[kind];
 ---
 <BaseLayout title={page.title + ' | ' + event.name} description={page.tagline} image={photo} canonicalPath={path} hideBreadcrumbs wideHomepage>
-  <div class="opportunity-hero">
-    <PageHero title={page.title} intro={page.tagline} image={photo} imageAlt="">
-      <div class="button-group"><a class="button" href="#application">{page.cta}</a></div>
-    </PageHero>
-  </div>
+  {useSectionHero ? (
+    <SectionHero titleId="opportunity-title" title={page.title} intro={page.tagline}
+      image={kind === 'volunteer' ? { src: photo, width: 1910, height: 733 } : { src: photo, width: 960, height: 640 }}
+      target="opportunity-details" scrollLabel={page.heading}>
+      <a class="button" href="#application">{page.cta}</a>
+    </SectionHero>
+  ) : (
+    <div class="opportunity-hero">
+      <PageHero title={page.title} intro={page.tagline} image={photo} imageAlt="">
+        <div class="button-group"><a class="button" href="#application">{page.cta}</a></div>
+      </PageHero>
+    </div>
+  )}
   {isEventPage && <EventNav event={event} />}
-  <div class="opportunity">
+  <div class="opportunity" id={useSectionHero ? 'opportunity-details' : undefined}>
     {'benefits' in page ? <>
       <section class="paper band">
         <div class="container pair">

@@ -52,7 +52,7 @@ const people = Array.from({ length: 8 }, (_, index) => ({
   .team-footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand-red); font-size: var(--type-control); font-weight: 600; text-underline-offset: 6px; }
   .team-footer a:hover { color: var(--brand-red-hover); }
   @media (max-width: 900px) { .team-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .team-container { max-width: 760px; } }
-  @media (max-width: 700px) { .about-team { padding-block: 48px; } .team-container { padding-inline: 20px; } .team-heading { margin-bottom: 24px; gap: 16px; } .team-grid { gap: 10px; } .team-card { min-height: 260px; } .team-card-details { gap: 6px 8px; padding: 16px 12px; } .team-card h3 { font-size: var(--type-control); } }
+  @media (max-width: 700px) { .about-team { padding-block: 48px; } .team-container { padding-inline: 20px; } .team-heading { margin-bottom: 24px; gap: 16px; } .team-grid { gap: 10px; } .team-card { max-width: 100%; min-height: 260px; } .team-card-details { gap: 6px 8px; padding: 16px 12px; } .team-card h3 { font-size: var(--type-control); } }
   @media (max-width: 360px) { .team-container { padding-inline: 16px; } .team-card-details { column-gap: 4px; padding-inline: 10px; } }
   @media (forced-colors:active) { .about-team, .team-card, .team-card-details { background: Canvas; color: CanvasText; } .team-card { outline: 1px solid CanvasText; outline-offset: -1px; } .team-footer { border-color: CanvasText; } .team-card::before { display: none; } .team-card h3, .team-card p, .team-footer p { color: CanvasText; } .team-linkedin { color: LinkText; border-color: LinkText; background: Canvas; } .team-linkedin:focus-visible { outline-color: Highlight; } }
 </style>

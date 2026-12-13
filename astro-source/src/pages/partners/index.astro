@@ -1,4 +1,5 @@
 ---
+import SectionHero from '../../components/SectionHero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PartnershipEnquiry from '../../components/PartnershipEnquiry.astro';
 import SponsorDirectory from '../../components/SponsorDirectory.astro';
@@ -6,17 +7,16 @@ import { conferenceGalleryPhotos } from '../../data/conference-gallery';
 import { getFeaturedSummit, getApplicationAction } from '../../data/site';
 const featuredSummit = getFeaturedSummit();
 const applicationAction = getApplicationAction();
+const heroPhoto = conferenceGalleryPhotos.find(photo => photo.id === 'nyvs26-0294')!;
 const partnershipPhoto = conferenceGalleryPhotos.find(photo => photo.id === 'nyvs26-0167')!;
 ---
 
 <BaseLayout title="2026 Partners | youngStartup Ventures" description="Meet the partners of New York Venture Summit 2026 and Venture Summit West 2026, and explore partnership opportunities for an upcoming Venture Summit." hideBreadcrumbs wideHomepage>
-  <section class="sponsors-hero" aria-labelledby="sponsors-title">
-    <div class="sponsors-shell">
-      <h1 id="sponsors-title">Thank You <span>2026</span> Partners</h1>
-      <p>Thanks to the generous support of our partners, youngStartup Ventures hosts must-attend Venture Summits that bring together founders and investors from local, regional and national networks.</p>
-      <a class="button partner-hero-action" href="#partnership-form-heading">Become a Partner</a>
-    </div>
-  </section>
+  <SectionHero titleId="sponsors-title" title="Thank You 2026 Partners" image={heroPhoto}
+    intro="Thanks to the generous support of our partners, youngStartup Ventures hosts must-attend Venture Summits that bring together founders and investors from local, regional and national networks."
+    target="partners-directory" scrollLabel="Browse 2026 partners">
+    <a class="button" href="#partnership-form-heading">Become a Partner</a>
+  </SectionHero>
 
   <SponsorDirectory />
 
@@ -41,10 +41,6 @@ const partnershipPhoto = conferenceGalleryPhotos.find(photo => photo.id === 'nyv
 
 <style>
   .sponsors-shell { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
-  .sponsors-hero { padding-block: 80px 88px; color: #fff; text-align: center; background: radial-gradient(ellipse at 50% 110%, rgb(215 0 38 / .16), transparent 66%), #101113; }
-  .sponsors-hero h1 { margin: 0 0 24px; font-size: var(--type-page); line-height: 1.08; letter-spacing: -.035em; }
-  .sponsors-hero h1 span { color: #ef4055; }
-  .sponsors-hero p { max-width: 51ch; margin: 0 auto; font-size: var(--type-lead); line-height: 1.55; color: #e1e2e5; text-wrap: balance; }
   .become-sponsor { padding-block: 96px; scroll-margin-top: var(--site-header-offset, 100px); color-scheme: dark; color: #fff; border-block: 1px solid #303136; background: radial-gradient(ellipse at 0 100%, rgb(215 0 38 / .14), transparent 65%), #101113; }
   .become-sponsor-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 72px; align-items: start; }
   .become-sponsor-intro, .sponsorship-form { min-width: 0; }
@@ -65,21 +61,16 @@ const partnershipPhoto = conferenceGalleryPhotos.find(photo => photo.id === 'nyv
     .partnership-photo { aspect-ratio: 16 / 7; }
   }
   @media (max-width: 700px) {
-    .sponsors-hero { padding-block: 52px 56px; }
     .become-sponsor { padding-block: 64px; }
     .partnership-photo { aspect-ratio: 4 / 3; }
   }
   @media (forced-colors: active) {
-    .sponsors-hero, .become-sponsor { background: Canvas; color: CanvasText; }
-    .sponsors-hero h1 span, .sponsors-hero p, .become-sponsor-intro > p, .next-sponsor-event p { color: CanvasText; }
+    .become-sponsor { background: Canvas; color: CanvasText; }
+    .become-sponsor-intro > p, .next-sponsor-event p { color: CanvasText; }
     .next-sponsor-event a { color: LinkText; }
   }
   @media print {
-    .sponsors-hero, .become-sponsor { color: #111; background: #fff; padding-block: 24px; }
-    .sponsors-hero p, .become-sponsor-intro > p, .next-sponsor-event p, .next-sponsor-event a { color: #111; }
+    .become-sponsor { color: #111; background: #fff; padding-block: 24px; }
+    .become-sponsor-intro > p, .next-sponsor-event p, .next-sponsor-event a { color: #111; }
   }
-</style>
-
-<style>
-  .partner-hero-action { margin-top: 1.5rem; min-height: 3.25rem; padding-inline: 2rem; }
 </style>
