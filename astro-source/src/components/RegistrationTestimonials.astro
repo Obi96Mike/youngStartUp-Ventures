@@ -22,39 +22,162 @@ const testimonials = testimonialIds.map(id => {
 <section class="registration-testimonials" id="registration-testimonials" aria-labelledby="registration-testimonials-title">
   <div class="registration-testimonials-shell">
     <div class="registration-testimonials-heading">
-      <h2 id="registration-testimonials-title">What Founders and Investors Say.</h2>
+      <h2 id="registration-testimonials-title">Conversations Worth Flying In For.</h2>
       <a href="/testimonials/">Explore all testimonials</a>
     </div>
-    <div class="registration-testimonials-grid">
-      {testimonials.map(({ record, portrait, sourceUrl }) => <figure class="registration-quote-card" data-registration-testimonial={record.id}>
-        <blockquote cite={sourceUrl}><p>“{record.text.body}”</p></blockquote>
-        <figcaption class="registration-quote-person">
-          <img src={portrait.src} alt="" width={portrait.width} height={portrait.height} loading="lazy" decoding="async" />
-          <span class="registration-quote-attribution"><strong>{record.displayName}</strong><span>{record.organisationAsPublished}</span></span>
-        </figcaption>
-      </figure>)}
+    <div class="quote-carousel">
+      <button type="button" class="quote-caret previous" aria-label="Previous testimonial" aria-controls="registration-quotes" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+      </button>
+      <div class="registration-testimonials-grid" id="registration-quotes" tabindex="0" role="group" aria-label="Attendee testimonials" aria-roledescription="carousel">
+        {testimonials.map(({ record, portrait, sourceUrl }) => <figure class="registration-quote-card" data-registration-testimonial={record.id}>
+          <blockquote cite={sourceUrl}><p>“{record.text.body}”</p></blockquote>
+          <figcaption class="registration-quote-person">
+            <img src={portrait.src} alt="" width={portrait.width} height={portrait.height} loading="lazy" decoding="async" />
+            <span class="registration-quote-attribution"><strong>{record.displayName}</strong><span>{record.organisationAsPublished}</span></span>
+          </figcaption>
+        </figure>)}
+      </div>
+      <button type="button" class="quote-caret next" aria-label="Next testimonial" aria-controls="registration-quotes" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+      </button>
+    </div>
+    <div class="quote-dots" role="group" aria-label="Testimonial positions" hidden>
+      {testimonials.map((_, index) => (
+        <button type="button" aria-controls="registration-quotes" aria-label={`Show testimonial position ${index + 1}`}></button>
+      ))}
     </div>
   </div>
 </section>
+
+<script>
+  import { onPage } from '../scripts/page-lifecycle';
+
+  onPage(signal => {
+    const section = document.getElementById('registration-testimonials');
+    if (!section) return;
+    const track = section.querySelector<HTMLElement>('#registration-quotes')!;
+    const cards = [...track.querySelectorAll<HTMLElement>('[data-registration-testimonial]')];
+    const prev = section.querySelector<HTMLButtonElement>('.previous')!;
+    const next = section.querySelector<HTMLButtonElement>('.next')!;
+    const pager = section.querySelector<HTMLElement>('.quote-dots')!;
+    const dots = [...pager.querySelectorAll('button')];
+    let stops: number[] = [];
+    let active = 0;
+
+    function sync() {
+      const left = track.scrollLeft;
+      active = stops.reduce((nearest, stop, i) =>
+        Math.abs(stop - left) < Math.abs(stops[nearest] - left) ? i : nearest, 0);
+      prev.disabled = active === 0;
+      next.disabled = active === stops.length - 1;
+      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(active === i)));
+    }
+
+    function measure() {
+      const limit = Math.max(0, track.scrollWidth - track.clientWidth);
+      // On wide screens the last two cards share the same final scroll position.
+      const start = cards[0].getBoundingClientRect().left;
+      stops = cards.map(card => Math.min(limit, card.getBoundingClientRect().left - start))
+        .filter((stop, i, all) => i === 0 || stop - all[i - 1] > 1);
+      prev.hidden = next.hidden = pager.hidden = stops.length < 2;
+      dots.forEach((dot, i) => { dot.hidden = i >= stops.length; });
+      sync();
+    }
+
+    function goTo(index: number) {
+      if (index >= 0 && index < stops.length) track.scrollTo({ left: stops[index] });
+    }
+
+    prev.addEventListener('click', () => goTo(active - 1));
+    next.addEventListener('click', () => goTo(active + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+    track.addEventListener('scroll', sync, { passive: true });
+    track.addEventListener('keydown', event => {
+      const keys: Record<string, number> = {
+        ArrowLeft: active - 1, ArrowRight: active + 1, Home: 0, End: stops.length - 1,
+      };
+      if (!(event.key in keys)) return;
+      event.preventDefault();
+      goTo(keys[event.key]);
+    });
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    observer.observe(cards[0]);
+    signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+    measure();
+  });
+</script>
 
 <style>
   .registration-testimonials { padding-block: 72px; background: #fff; color: #111312; --focus: var(--brand-red); }
   .registration-testimonials-shell { width: 100%; max-width: 1720px; margin-inline: auto; padding-inline: var(--page-gutter,36px); }
   .registration-testimonials-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px 40px; margin-bottom: 32px; }
-  .registration-testimonials-heading h2 { margin: 0; max-width: 24ch; font-size: var(--type-section); line-height: 1.14; }
+  .registration-testimonials-heading h2 { margin: 0; font-size: var(--type-section); line-height: 1.14; }
   .registration-testimonials-heading > a { display: inline-flex; align-items: center; min-height: 44px; flex-shrink: 0; font-size: var(--type-control); font-weight: 600; text-underline-offset: 6px; }
   .registration-testimonials-heading > a:hover { color: var(--brand-red); }
-  .registration-testimonials-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
-  .registration-quote-card { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 204px; padding: 32px 32px 32px 164px; margin: 0; background: #1c1e20; color: #fff; border: 1px solid #373b3f; border-left: 3px solid var(--brand-red); border-radius: 8px; }
+  .quote-carousel { position: relative; }
+  .registration-testimonials-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 46.5%;
+    gap: 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+  }
+  .registration-testimonials-grid::-webkit-scrollbar { display: none; }
+  .quote-caret {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #d5d9df;
+    border-radius: 50%;
+    color: #1c1e20;
+    background: white;
+    box-shadow: 0 3px 12px rgb(17 19 18 / .14);
+  }
+  .quote-caret.previous { left: 0; transform: translate(-50%, -50%); }
+  .quote-caret.next { right: 0; transform: translate(50%, -50%); }
+  .quote-caret svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .quote-caret:disabled { cursor: default; color: #8a919b; opacity: 1; }
+  .quote-caret:enabled:hover { color: var(--brand-red); }
+  .quote-dots { display: flex; justify-content: center; margin-top: 6px; }
+  .quote-dots button { display: grid; place-items: center; width: 36px; height: 44px; border: 0; padding: 0; border-radius: 50%; }
+  .quote-dots button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #777e88; }
+  .quote-dots button[aria-current="true"]::before { width: 11px; height: 11px; background: var(--brand-red); }
+  .quote-dots button:hover::before { background: var(--brand-red); }
+  @media (prefers-reduced-motion: reduce) { .registration-testimonials-grid { scroll-behavior: auto; } }
+  .registration-quote-card { scroll-snap-align: start; position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 204px; padding: 32px 32px 32px 164px; margin: 0; background: #1c1e20; color: #fff; border-radius: 8px; }
   .registration-quote-card blockquote { margin: 0 0 20px; }
-  .registration-quote-card blockquote p { margin: 0; color: #fff; font-size: var(--type-body); line-height: 1.55; font-weight: 500; }
+  .registration-quote-card blockquote p { margin: 0; color: #fff; font-size: 1.375rem; line-height: 1.5; font-weight: 500; }
   .registration-quote-person { color: #fff; }
   .registration-quote-person img { position: absolute; top: 32px; left: 32px; width: 104px; height: 104px; max-width: none; object-fit: cover; object-position: center; border-radius: 50%; border: 1px solid #62666b; }
   .registration-quote-attribution { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .registration-quote-attribution strong { font-size: var(--type-control); font-weight: 600; line-height: 1.45; }
   .registration-quote-attribution > span { color: #c9ced2; font-size: var(--type-label); line-height: 1.5; }
   @media (max-width: 1100px) { .registration-quote-card { padding: 28px 28px 28px 132px; } .registration-quote-person img { width: 80px; height: 80px; top: 28px; left: 28px; } }
+  @media (max-width: 1000px) {
+    .registration-testimonials-grid { grid-auto-columns: 100%; gap: 16px; }
+    .registration-testimonials-shell { padding-inline: max(28px, var(--page-gutter,36px)); }
+  }
   @media (max-width: 900px) { .registration-testimonials-heading { align-items: start; flex-direction: column; gap: 16px; } .registration-quote-card { padding: 28px; } .registration-quote-person { display: flex; align-items: center; gap: 16px; } .registration-quote-person img { position: static; width: 64px; height: 64px; flex: 0 0 64px; } }
-  @media (max-width: 700px) { .registration-testimonials { padding-block: 48px; } .registration-testimonials-grid { grid-template-columns: 1fr; gap: 20px; } .registration-testimonials-heading { margin-bottom: 24px; } .registration-quote-card { padding: 28px 24px; min-height: 0; } }
+  @media (max-width: 700px) { .registration-testimonials { padding-block: 48px; } .registration-quote-card blockquote p { font-size: 1.25rem; } .registration-testimonials-heading { margin-bottom: 24px; } .registration-quote-card { padding: 28px; min-height: 0; } }
+  @media (max-width: 420px) {
+    .registration-quote-person { gap: 12px; }
+    .registration-quote-person img { width: 48px; height: 48px; flex-basis: 48px; }
+    .registration-quote-attribution { overflow-wrap: anywhere; }
+  }
+  @media (forced-colors: active) {
+    .quote-dots button::before { background: ButtonText; forced-color-adjust: none; }
+    .quote-dots button[aria-current="true"]::before { background: Highlight; outline: 2px solid ButtonText; outline-offset: 2px; }
+  }
   @media (forced-colors: active) { .registration-quote-card { background: Canvas; color: CanvasText; border-color: CanvasText; } .registration-quote-card blockquote p,.registration-quote-person,.registration-quote-attribution > span { color: CanvasText; } }
 </style>
