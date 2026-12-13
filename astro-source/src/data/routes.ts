@@ -3,7 +3,7 @@ export const publicRoutes = [
   '/investors/', '/partners/', '/about-us/', '/contact-us/', '/faq/', '/alumni/', '/testimonials/', '/media/',
   '/resources/', '/resources/nyvs26-top-rated-innovators/', '/resources/company-introduction/', '/resources/summit-preparation/', '/resources/follow-up/',
   '/privacy/', '/cookies/', '/terms/', '/accessibility/', '/signup/', '/homepage-preview/',
-  '/events/vsw27/what-to-expect/',
+  '/events/vsw27/what-to-expect/', '/events/vsw27/volunteer/', '/events/vsw27/press/', '/events/vsw27/venture-nurturing/',
   ...['vsw27','nyvs26'].flatMap(event => ['', 'speakers/', 'agenda/', 'registration/', 'venue/', 'faq/', 'partners/', 'startups/', 'apply/'].map(section => `/events/${event}/${section}`)),
 ];
 

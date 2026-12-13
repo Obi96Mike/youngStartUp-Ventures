@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import EventNav from './EventNav.astro';
+import AboutSummitVideo from './AboutSummitVideo.astro';
+import OpportunityForm from './OpportunityForm.astro';
+import copy from '../data/west-opportunities.json';
+import { getSummit } from '../data/site';
+
+// Official VSW27 /volunteer, /press and /venture-nurturing copy, 13 December 2026.
+interface Props { kind: keyof typeof copy }
+const { kind } = Astro.props;
+const event = getSummit('vsw27')!;
+const page = copy[kind];
+const slug = kind === 'nurturing' ? 'venture-nurturing' : kind;
+const path = '/events/vsw27/' + slug + '/';
+const isEventPage = Astro.url.pathname.startsWith('/events/');
+const photo = {
+  volunteer: '/images/volunteer-banner-desktop.webp',
+  nurturing: '/images/conference-gallery/vsw26-2-136.webp',
+  press: '/images/conference-gallery/vsw26-1-201.webp',
+}[kind];
+---
+<BaseLayout title={page.title + ' | ' + event.name} description={page.tagline} image={photo} canonicalPath={path} hideBreadcrumbs wideHomepage>
+  <div class="opportunity-hero">
+    <PageHero title={page.title} intro={page.tagline} image={photo} imageAlt="">
+      <div class="button-group"><a class="button" href="#application">{page.cta}</a></div>
+    </PageHero>
+  </div>
+  {isEventPage && <EventNav event={event} />}
+  <div class="opportunity">
+    {'benefits' in page ? <>
+      <section class="paper band">
+        <div class="container pair">
+          <div><h2>{page.heading}</h2><p>{page.intro}</p></div>
+          <img class="team" src="/images/volunteer-info.webp" alt="" width="954" height="586" loading="lazy" />
+        </div>
+      </section>
+      <section class="ink band">
+        <div class="container">
+          <div class="invitation">
+            <div><h2>{page.lead}<br /><span>{page.accent}</span></h2><p>{page.invitation}</p></div>
+            <a class="button" href="#application">{page.cta}</a>
+          </div>
+          <div class="cards">
+            {page.benefits.map((item,i) => <article>
+              <img src={'/images/volunteer-cards-' + (i+1) + '.webp'} alt="" width="369" height="192" loading="lazy" />
+              <div><h3>{item.title}</h3><p>{item.text}</p></div>
+            </article>)}
+          </div>
+        </div>
+      </section>
+      <div class="blue band">
+        <div class="container quotes">
+          {page.quotes.map(item => <figure>
+            <blockquote cite="https://www.youngstartup.com/events/vsw27/volunteer">{item.text}</blockquote>
+            <figcaption>{item.attribution}</figcaption>
+          </figure>)}
+        </div>
+      </div>
+      <section class="paper band closed" id="application" tabindex="-1">
+        <div class="container"><h2>{page.application}</h2><p>{page.status}</p></div>
+      </section>
+    </> : <>
+      <section class="paper band">
+        <div class="container pair">
+          <div>
+            <h2>{page.heading}</h2>
+            {page.paragraphs.map(text => <p>{text}</p>)}
+          </div>
+          {'requirements' in page ? <div class="blue qualifications">
+            <p>{page.criteria}</p>
+            <ul role="list">{page.requirements.map(item => <li>
+              <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+                <circle cx="11" cy="11" r="11" fill="var(--brand-red)" />
+                <path d="m6 11 3.3 3.3 6.8-7" fill="none" stroke="white" stroke-width="2" />
+              </svg>
+              {item}
+            </li>)}</ul>
+            <p class="award">{page.award}</p>
+          </div> : <img class="team" src="/images/conference-gallery/vsw26-1-289.webp" alt="" width="960" height="640" loading="lazy" />}
+        </div>
+      </section>
+      <section class="ink band trailer">
+        <div class="container">
+          <h2>{page.trailer}</h2>
+          <AboutSummitVideo playLabel={page.trailer} title={event.shortName} videoId="9o0uXtzun58" poster="/images/conference-gallery/vsw26-1-245.webp" />
+        </div>
+      </section>
+      <section class="blue band" id="application" tabindex="-1">
+        <div class="container pair application">
+          <div>
+            <h2 id="application-title">{page.application}</h2>
+            {page.instructions.map(text => {
+              const hashtag = '#venturesummitwest';
+              return <p>{text.endsWith(hashtag) ? <>{text.slice(0,-hashtag.length)}<strong>{hashtag}</strong></> : text}</p>;
+            })}
+          </div>
+          <OpportunityForm fields={page.fields} />
+        </div>
+      </section>
+    </>}
+  </div>
+</BaseLayout>
+<style>
+  .opportunity-hero :global(.page-hero) { border:0; }
+  .opportunity-hero :global(.lead) { max-width:32ch; text-wrap:balance; }
+  .opportunity-hero :global(.button) { flex:none; }
+  .opportunity { --focus:var(--brand-red); }
+  .band { padding-block:clamp(48px,6vw,96px); }
+  .paper,.blue { --text:#151718; --muted:#384651; color:var(--text); color-scheme:light; }
+  .paper { background:white; }
+  .blue { background:#edf4fb; }
+  .ink { background:#111312; color:#fff; --focus:white; }
+  .opportunity h2 { margin:0 0 22px; color:inherit; }
+  .opportunity p { margin:0; line-height:1.55; }
+  .opportunity p + p { margin-top:16px; }
+  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(32px,6vw,100px); align-items:center; }
+  .pair > div:first-child { max-width:58ch; }
+  .team { width:100%; aspect-ratio:1.6; object-fit:cover; border-radius:10px; }
+  .qualifications { border-radius:12px; padding:clamp(22px,3vw,44px); }
+  .qualifications ul { list-style:none; padding:0; margin:20px 0; }
+  .qualifications li { display:flex; align-items:flex-start; gap:14px; margin:0; padding:14px 0; border-top:1px solid #ccd9e3; font-size:var(--type-control); line-height:1.5; }
+  .qualifications li:last-child { border-bottom:1px solid #ccd9e3; }
+  .qualifications svg { flex:none; margin-top:3px; }
+  .award,.application strong { font-weight:650; color:#ae0021; }
+  .trailer .container { max-width:1100px; }
+  .trailer h2 { text-align:center; margin-bottom:32px; }
+  .trailer :global(.summit-video-trigger > span:last-child) { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  .application { grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr); align-items:start; }
+  .application strong { overflow-wrap:anywhere; }
+  .invitation { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:36px; }
+  .invitation span { color:var(--brand-red-on-dark); }
+  .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+  .cards article { overflow:hidden; border-radius:10px; background:#1e2123; }
+  .cards img { width:100%; aspect-ratio:1.92; object-fit:cover; }
+  .cards article div { padding:clamp(22px,2.2vw,36px); }
+  .cards h3 { font-size:var(--type-card-title); }
+  .cards p { font-size:var(--type-control); color:#e2e6e9; }
+  .quotes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+  figure { display:flex; flex-direction:column; margin:0; border-radius:10px; background:white; padding:clamp(24px,3vw,42px); }
+  blockquote { margin:0 0 24px; font-size:var(--type-subhead); line-height:1.42; letter-spacing:-.02em; }
+  blockquote::before { content:'“'; display:block; color:var(--brand-red); font-size:68px; line-height:1; height:42px; font-weight:700; }
+  figcaption { margin-top:auto; font-size:var(--type-label); font-weight:600; }
+  .closed { text-align:center; }
+  #application { scroll-margin-top:24px; }
+  @media(max-width:1000px) {
+    .application { grid-template-columns:1fr; }
+    .cards { grid-template-columns:1fr; }
+    .cards article { display:grid; grid-template-columns:35% 1fr; }
+    .cards img { height:100%; }
+  }
+  @media(max-width:800px) {
+    .pair,.quotes { grid-template-columns:1fr; }
+    .cards article { display:block; }
+    .cards img { height:auto; }
+    .trailer h2 { font-size:var(--type-title); }
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+interface Props {
+  fields: {label: string; kind: string; required: boolean; options?: string[]}[];
+}
+const { fields } = Astro.props;
+---
+<!-- Design preview. No action, named values, submission endpoint or storage. -->
+<form method="dialog" class="opportunity-form" aria-labelledby="application-title" autocomplete="off">
+  {fields.map(({ label, kind, required, options }, index) => {
+    const id = 'application-field-' + index;
+    return <div class:list={{ full: kind === 'textarea' || index === fields.length - 1 }}>
+      <label for={id}>{label}{required && <span>*</span>}</label>
+      {options ? <select id={id} required={required}>
+        {options.map((option, i) => <option value={i ? option : ''}>{option}</option>)}
+      </select> : kind === 'textarea' ? <textarea id={id} rows="4" required={required}></textarea>
+        : <input type={kind === 'email' || kind === 'url' ? kind : 'text'} id={id} required={required} />}
+    </div>;
+  })}
+  <button class="button" type="submit">Submit</button>
+</form>
+<style>
+  .opportunity-form { background:#fff; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 20px; border-radius:12px; padding:clamp(24px,3vw,48px); color:#151718; }
+  .full { grid-column:1/-1; }
+  .opportunity-form div { display:flex; flex-direction:column; min-width:0; }
+  label { display:block; margin-bottom:8px; font-size:var(--type-label); font-weight:600; line-height:1.4; }
+  label span { color:var(--brand-red); }
+  .opportunity-form :is(input,select,textarea) { width:100%; min-width:0; box-sizing:border-box; min-height:50px; margin:auto 0 0; color:#151718; border:1px solid #aebbc7; border-radius:6px; padding:11px 14px; font-size:16px; line-height:1.45; background-color:white; }
+  textarea { resize:vertical; }
+  .opportunity-form :is(input,select,textarea):focus-visible { border-color:#087be6; outline:3px solid #d8edff; outline-offset:1px; }
+  .button { justify-self:start; min-width:148px; border-radius:6px; }
+  @media(max-width:620px) {
+    .opportunity-form { grid-template-columns:1fr; gap:18px; padding:22px 18px; }
+    .button { width:100%; }
+  }
+</style>

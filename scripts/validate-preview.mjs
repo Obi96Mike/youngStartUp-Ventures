@@ -36,7 +36,10 @@ async function post(input) {
 
 try {
   assert.equal(typeof worker.fetch,'function');
-  assert.equal(publicRoutes.length,43);
+  assert.equal(publicRoutes.length,46);
+  for (const slug of ['volunteer','press','venture-nurturing']) {
+    assert.ok(publicRoutes.includes('/events/vsw27/' + slug + '/'));
+  }
   assert.equal(manifest.publicRoutes,publicRoutes.length);
   assert.equal(Object.keys(assets).length,manifest.assetEntries);
   for (const path of publicRoutes) {
@@ -56,6 +59,19 @@ try {
     assert.match(html,/<link[^>]+rel="canonical"/i,`${path}: missing canonical`);
     for (const [tag] of html.matchAll(/<(?:a|area|base)\b[^>]*>/gi)) {
       assert.doesNotMatch(tag, /\starget\s*=\s*["'](?!_self["'])[^"']+["']/i, path + ': link opens another browsing context');
+    }
+    if (path.endsWith('/press/') || path === '/media/' || path.endsWith('/venture-nurturing/')) {
+      const press = path.endsWith('/press/') || path === '/media/';
+      const form = html.match(/<form[^>]*class="opportunity-form"[^>]*>[\s\S]*?<\/form>/)?.[0];
+      assert.ok(form, path + ': missing application design');
+      assert.match(form, /method="dialog"/);
+      assert.doesNotMatch(form, /\s(?:action|formaction|name)=/);
+      assert.equal((form.match(/<(input|select|textarea)\b/g) || []).length, press ? 7 : 13);
+      assert.match(html, /youtube-nocookie.com\/embed\/9o0uXtzun58/);
+    }
+    if (path === '/events/vsw27/volunteer/') {
+      assert.match(html, /This form is no longer accepting submissions\./);
+      assert.match(html, /id="application"/);
     }
     if (path==='/signup/') {
       assert.match(html,/data-signup-preview/);

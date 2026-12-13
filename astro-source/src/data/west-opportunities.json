@@ -1,0 +1,218 @@
+{
+  "nurturing": {
+    "title": "Venture Nurturing",
+    "tagline": "Helping seed stage startups get where they need to be",
+    "cta": "APPLY NOW",
+    "heading": "Gain visibility for your startup",
+    "paragraphs": [
+      "This unique program provides 25 qualified startups free tickets to attend and network at the Venture Summit.",
+      "The opportunity for Venture Nurturing startups is totally free."
+    ],
+    "criteria": "To qualify, your startup or the startup you nominate must meet the following criteria",
+    "requirements": [
+      "Have not raised any funding to date",
+      "Have less than $100K annual revenue",
+      "Have not previously attended a youngStartup Ventures conference"
+    ],
+    "award": "Startups selected will be awarded one Startup Silver Ticket to attend the Venture Summit",
+    "trailer": "Watch the trailer for the Venture Summit",
+    "application": "To Apply:",
+    "instructions": [
+      "Make a post on Facebook and/or LinkedIn with why you think you should be selected and include the following hashtag: #venturesummitwest",
+      "Make sure to tag us in the post and feel free to share any promotional information you see.",
+      "Fill out the form below"
+    ],
+    "fields": [
+      {
+        "label": "Email",
+        "required": true,
+        "kind": "email"
+      },
+      {
+        "label": "First name",
+        "required": false,
+        "kind": "text"
+      },
+      {
+        "label": "Last name",
+        "required": false,
+        "kind": "text"
+      },
+      {
+        "label": "Job Title",
+        "required": false,
+        "kind": "text"
+      },
+      {
+        "label": "Company name",
+        "required": false,
+        "kind": "text"
+      },
+      {
+        "label": "Website URL",
+        "required": true,
+        "kind": "url"
+      },
+      {
+        "label": "Company Description",
+        "required": false,
+        "kind": "textarea"
+      },
+      {
+        "label": "Company Stage",
+        "required": false,
+        "kind": "select",
+        "options": [
+          "Please Select",
+          "Seed",
+          "Early",
+          "Mid",
+          "Later"
+        ]
+      },
+      {
+        "label": "Company Funding Raised",
+        "required": false,
+        "kind": "text"
+      },
+      {
+        "label": "Company Funding Sought",
+        "required": false,
+        "kind": "text"
+      },
+      {
+        "label": "Industry",
+        "required": false,
+        "kind": "select",
+        "options": [
+          "Please Select",
+          "AI",
+          "Cleantech",
+          "Digital Health",
+          "Fintech",
+          "Life Sciences/BioTech",
+          "Medtech",
+          "Tech"
+        ]
+      },
+      {
+        "label": "Number of Employees",
+        "required": false,
+        "kind": "select",
+        "options": [
+          "Please Select",
+          "1-5",
+          "5-25",
+          "25-50",
+          "50-100",
+          "100-500",
+          "500-1000",
+          "1000+"
+        ]
+      },
+      {
+        "label": "URL link to your post",
+        "required": true,
+        "kind": "url"
+      }
+    ]
+  },
+  "press": {
+    "title": "Media",
+    "tagline": "Share with the Whole World the Best in Tech",
+    "cta": "APPLY NOW",
+    "heading": "Press and Media",
+    "paragraphs": [
+      "As the global leaders of technology assemble, so too do Journalists from the world’s most influential publications.",
+      "Gain access to a massive global, influential network of companies and top innovators and assist us in showcasing these emerging companies to the world.",
+      "Media accreditation will be determined based upon your credentials.",
+      "Apply below and join us for the Venture Summit."
+    ],
+    "trailer": "Watch the trailer for the Venture Summit",
+    "application": "Apply for Press Credentials",
+    "instructions": [
+      "Fill out the form below if you’re interested in attending as an accredited Journalist"
+    ],
+    "fields": [
+      {
+        "label": "First name",
+        "required": true,
+        "kind": "text"
+      },
+      {
+        "label": "Last name",
+        "required": true,
+        "kind": "text"
+      },
+      {
+        "label": "Job Title",
+        "required": true,
+        "kind": "text"
+      },
+      {
+        "label": "Corporate Email",
+        "required": true,
+        "kind": "email"
+      },
+      {
+        "label": "Company name",
+        "required": true,
+        "kind": "text"
+      },
+      {
+        "label": "Corporate Website",
+        "required": true,
+        "kind": "url"
+      },
+      {
+        "label": "Links to articles you've written, covering startups or tech conferences",
+        "required": true,
+        "kind": "textarea"
+      }
+    ]
+  },
+  "volunteer": {
+    "title": "Volunteer",
+    "tagline": "Make Connections that last a lifetime",
+    "cta": "APPLY NOW",
+    "heading": "Your Future Awaits.",
+    "intro": "Our unique Volunteer Program offers students and aspiring professionals a gateway to meet, learn from, and rub elbows with top founders and investors. Whether you have a passion for entrepreneurship or have a dream to join a venture firm, this opportunity is for you!",
+    "lead": "Unlimited Opportunities.",
+    "accent": "Limited Slots",
+    "invitation": "Apply to become a volunteer and join the team behind the Venture Summit.",
+    "benefits": [
+      {
+        "title": "Experience More Valuable Than Gold",
+        "text": "Volunteering at the Summit is an adventure. You may never have a chance to be in a similar experience. Tell us what roles you’d like to undertake, what you’re good at, and we’ll help find a role that’s suitable!"
+      },
+      {
+        "title": "Make Valuable Connections",
+        "text": "The Summit attracts leaders in their fields. Mingle with representatives from 100+ VC firms, world-class speakers from massive corporations, or meet the entrepreneurs shaping the future. Make connections that you’ll keep for years to come!"
+      },
+      {
+        "title": "Experience the Summit during your time off",
+        "text": "As a volunteer, you’ll have full access to the entire Summit. Check out panels, Top Innovator Presentations, or head on over to the Expo floor and network."
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Lots of deal flow. All in one place, all at one time. Lots of great opportunities to network",
+        "attribution": "Daniel Ellis, Investor, InRoad Ventures"
+      },
+      {
+        "text": "This is a phenomenal opportunity to network with investors",
+        "attribution": "Ruben Dua, CEO & Founder, Dubb"
+      },
+      {
+        "text": "The event is fabulous. I’m amazed by the large crowd and great enthusiasm in the room",
+        "attribution": "Jeanne Sullivan, Partner, Starvest Partners"
+      },
+      {
+        "text": "Participation in the event was a great way for me to connect with strategic partners and investors at a national level",
+        "attribution": "Cora Leibig, CEO, Chromatic 3D Materials"
+      }
+    ],
+    "application": "Apply to Volunteer",
+    "status": "This form is no longer accepting submissions. Thank you for your interest."
+  }
+}
