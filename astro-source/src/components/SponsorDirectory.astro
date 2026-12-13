@@ -57,16 +57,66 @@ const filters = [
 </section>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-sponsor-directory]').forEach(directory => {
+  import { onPage } from '../scripts/page-lifecycle';
+
+  onPage(signal => {
+    const directory = document.querySelector<HTMLElement>('[data-sponsor-directory]');
+    if (!directory) return;
     const controls = directory.querySelector<HTMLElement>('[data-sponsor-filters]');
     const buttons = Array.from(directory.querySelectorAll<HTMLButtonElement>('[data-sponsor-filter]'));
     const tiers = Array.from(directory.querySelectorAll<HTMLElement>('[data-sponsor-tier]'));
     const status = directory.querySelector<HTMLElement>('[data-sponsor-status]');
     if (!controls || !buttons.length || !tiers.length || !status) return;
     const liveStatus = status;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const cards = Array.from(directory.querySelectorAll<HTMLElement>('[data-sponsor-entry]'));
+    const targets = Array.from(directory.querySelectorAll<HTMLElement>('[data-tier-heading], [data-sponsor-entry]'));
+    const running = new Map<Element, Animation>();
+    // Observe the stationary grid cells so a turning logo cannot retrigger itself.
+    const observer: IntersectionObserver | null = 'IntersectionObserver' in window && 'animate' in Element.prototype
+      ? new IntersectionObserver(entries => {
+          for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting || reduced.matches || target.closest('[hidden]')) continue;
+            observer?.unobserve(target);
+            const link = target.querySelector('a');
+            const box = target.getBoundingClientRect();
+            const angle = box.left + box.width / 2 < innerWidth / 2 ? -90 : 90;
+            const frames = link
+              ? [{ transform: `perspective(2000px) rotateY(${angle}deg)` }, { transform: 'perspective(2000px) rotateY(0deg)' }]
+              : [{ transform: 'scale(.85)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }];
+            const effect = (link ?? target).animate(frames, {
+              duration: 800, delay: 160, easing: 'ease', fill: 'backwards',
+            });
+            running.set(target, effect);
+            effect.onfinish = () => running.delete(target);
+          }
+        }, { threshold: .1 })
+      : null;
+
+    function stopMotion() {
+      observer?.disconnect();
+      for (const effect of running.values()) effect.cancel();
+      running.clear();
+    }
+    function reveal(entries: HTMLElement[]) {
+      if (!reduced.matches) {
+        for (const entry of entries) if (!entry.closest('[hidden]')) observer?.observe(entry);
+      }
+    }
+    signal.addEventListener('abort', stopMotion, { once: true });
+    reduced.addEventListener('change', stopMotion, { signal });
+    directory.addEventListener('focusin', event => {
+      const card = event.target instanceof Element && event.target.closest('[data-sponsor-entry]');
+      if (card) {
+        observer?.unobserve(card);
+        running.get(card)?.finish();
+      }
+    }, { signal });
 
     const selectSummit = (button: HTMLButtonElement) => {
       const selected = button.dataset.sponsorFilter || 'all';
+      if (selected === directory.dataset.activeFilter) return;
+      stopMotion();
       let total = 0;
       for (const tier of tiers) {
         const entries = Array.from(tier.querySelectorAll<HTMLElement>('[data-sponsor-entry]'));
@@ -86,13 +136,15 @@ const filters = [
       }
       for (const filter of buttons) filter.setAttribute('aria-pressed', String(filter === button));
       directory.dataset.activeFilter = selected;
+      reveal(cards);
       liveStatus.textContent = `Showing ${total} partners for ${button.textContent?.trim()}.`;
     };
 
-    for (const button of buttons) button.addEventListener('click', () => selectSummit(button));
+    for (const button of buttons) button.addEventListener('click', () => selectSummit(button), { signal });
     // All logos are server-rendered. Reveal working controls only after their
     // handlers are attached, so the directory remains useful without JavaScript.
     controls.hidden = false;
+    reveal(targets);
   });
 </script>
 
@@ -106,7 +158,9 @@ const filters = [
   .sponsor-filters button:hover { color: #a9001e; }
   .sponsor-filters button:focus-visible { outline: 3px solid #bd0022; outline-offset: 5px; }
   .sponsor-tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 48px; padding-top: 64px; }
-  .sponsor-tier { min-width: 0; }
+  .sponsor-tier { min-width: 0; --partner-hover: #fcebef; }
+  .sponsor-tier[data-sponsor-tier='platinum'] { --partner-hover: #e4f1fa; }
+  .sponsor-tier[data-sponsor-tier='gold'] { --partner-hover: #fff4d9; }
   .sponsor-tier-full, [data-active-filter='all'] .sponsor-tier[data-sponsor-tier='breakfast'] { grid-column: 1 / -1; }
   .sponsor-tier h2 { display: flex; align-items: center; gap: 24px; margin: 0 0 24px; color: #454b55; font-size: var(--type-subhead); font-weight: 500; line-height: 1.35; text-align: center; }
   .sponsor-tier h2::before, .sponsor-tier h2::after { content: ''; flex: 1; height: 1px; background: #d6d9df; }

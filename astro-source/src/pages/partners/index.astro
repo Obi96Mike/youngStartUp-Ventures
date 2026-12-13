@@ -15,7 +15,7 @@ const partnershipPhoto = conferenceGalleryPhotos.find(photo => photo.id === 'nyv
   <SectionHero titleId="sponsors-title" title="Thank You 2026 Partners" image={heroPhoto}
     intro="Thanks to the generous support of our partners, youngStartup Ventures hosts must-attend Venture Summits that bring together founders and investors from local, regional and national networks."
     target="partners-directory" scrollLabel="Browse 2026 partners">
-    <a class="button" href="#partnership-form-heading">Become a Partner</a>
+    <a class="button" href="#partnership-form-heading">BECOME A PARTNER</a>
   </SectionHero>
 
   <SponsorDirectory />
@@ -40,6 +40,18 @@ const partnershipPhoto = conferenceGalleryPhotos.find(photo => photo.id === 'nyv
 </BaseLayout>
 
 <style>
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.section-hero:has(#sponsors-title)) { overflow: clip visible; }
+    :global(.section-hero:has(#sponsors-title) h1) { animation: partner-title .8s ease .2s backwards; }
+    :global(.section-hero:has(#sponsors-title) p) { animation: partner-intro .8s ease .2s backwards; }
+    :global(.section-hero:has(#sponsors-title) .hero-actions) { animation: partner-action .8s ease .2s backwards; }
+    :global(.section-hero:has(#sponsors-title) .hero-scroll) { animation: partner-arrow .8s ease .2s backwards; }
+    @keyframes partner-title { from { opacity: 0; scale: .85; } }
+    @keyframes partner-intro { from { opacity: 0; translate: -32px; } }
+    @keyframes partner-action { from { opacity: 0; translate: 32px; } }
+    @keyframes partner-arrow { from { opacity: 0; translate: 0 24px; } }
+  }
+
   .sponsors-shell { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
   .become-sponsor { padding-block: 96px; scroll-margin-top: var(--site-header-offset, 100px); color-scheme: dark; color: #fff; border-block: 1px solid #303136; background: radial-gradient(ellipse at 0 100%, rgb(215 0 38 / .14), transparent 65%), #101113; }
   .become-sponsor-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 72px; align-items: start; }

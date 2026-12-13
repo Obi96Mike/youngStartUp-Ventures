@@ -1,4 +1,7 @@
 ---
+import sheet from '../assets/partner-logos.webp';
+import frames from '../data/partner-logo-frames.json';
+
 interface Sponsor {
   name: string;
   website: string;
@@ -7,7 +10,9 @@ interface Sponsor {
 interface Props { sponsor: Sponsor; prominent?: boolean; }
 const { sponsor, prominent = false } = Astro.props;
 const { logo } = sponsor;
-// The lossless WebP uses the original canvas and ink bounds.
+// New logos can use their own URL until the optimized sheet is regenerated.
+const frame = frames[logo.src as keyof typeof frames];
+const source = frame ? sheet : logo;
 const [inkX, inkY, inkWidth, inkHeight] = logo.inkBounds;
 const left = Math.max(0, inkX - 3);
 const top = Math.max(0, inkY - 3);
@@ -15,20 +20,27 @@ const width = Math.min(logo.width, inkX + inkWidth + 3) - left;
 const height = Math.min(logo.height, inkY + inkHeight + 3) - top;
 const scale = Math.min((prominent ? 236 : 214) / width, (prominent ? 106 : 88) / height);
 const frameStyle = `width:${width * scale}px;aspect-ratio:${width}/${height};`;
-const imageStyle = `width:${logo.width / width * 100}%;left:${-left / width * 100}%;top:${-top / height * 100}%;`;
+const imageStyle = `width:${source.width / width * 100}%;left:${-(frame?.left ?? left) / width * 100}%;top:${-(frame?.top ?? top) / height * 100}%;`;
 ---
 
 <a class:list={['sponsor-link', { 'sponsor-link-prominent': prominent }]} href={sponsor.website} aria-label={`Visit ${sponsor.name}`}>
   <span class="sponsor-logo-frame" style={frameStyle}>
-    <img src={logo.src} alt={sponsor.name} width={logo.width} height={logo.height} style={imageStyle} loading={prominent ? 'eager' : 'lazy'} decoding="async" />
+    <img src={source.src} alt={sponsor.name} width={source.width} height={source.height} style={imageStyle} loading="eager" decoding="async" />
   </span>
 </a>
 
 <style>
   .sponsor-link { display: flex; align-items: center; justify-content: center; min-height: 132px; padding: 18px 12px; background: #fff; text-decoration: none; }
   .sponsor-link-prominent { min-height: 156px; padding-block: 24px; }
-  .sponsor-link:hover { outline: 1px solid #dddfe3; outline-offset: -1px; }
-  .sponsor-link:focus-visible { outline: 3px solid #b90022; outline-offset: 3px; }
+  .sponsor-link { isolation: isolate; }
+  .sponsor-logo-frame { mix-blend-mode: multiply; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sponsor-link { transition: background-color .3s ease, outline-color .3s ease; }
+  }
+  @media (hover: hover) {
+    .sponsor-link:hover { background-color: var(--partner-hover); outline: 1px solid #dddfe3; outline-offset: -1px; }
+  }
+  .sponsor-link:focus-visible { background-color: var(--partner-hover); outline: 3px solid #b90022; outline-offset: 3px; }
   .sponsor-logo-frame { display: block; position: relative; max-width: 100%; flex-shrink: 1; overflow: hidden; }
   .sponsor-logo-frame img { position: absolute; display: block; max-width: none; height: auto; }
   @media (max-width: 700px) {
