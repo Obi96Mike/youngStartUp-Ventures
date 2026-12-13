@@ -25,32 +25,13 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
 
 <div class="registration-page" data-registration data-pass-picker>
   <section class="registration-hero" aria-labelledby="registration-title">
-    <div class="registration-shell registration-hero-grid">
-      <div class="registration-intro">
-        <h1 id="registration-title">Get Your <br />Summit Pass</h1>
-        <a class="button registration-hero-action" href="#ticket-options">GET YOUR PASS</a>
-      </div>
-      <div class="registration-event">
-        <svg class="logo-filter" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-          <filter id="registration-logo-ink" color-interpolation-filters="sRGB">
-            <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="black" />
-            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2 0 0 0 -0.85" result="lightLettering" />
-            <feComposite in="black" in2="lightLettering" operator="in" />
-            <feComposite in2="SourceGraphic" operator="atop" />
-          </filter>
-        </defs></svg>
-        {event.heroLogo && <img src={event.heroLogo.src} alt={event.shortName} width={event.heroLogo.width} height={event.heroLogo.height} />}
-        <div class="registration-event-facts">
-          <p><strong>{event.dates}</strong></p>
-          <p>{event.venue}<br /><span>{event.navigationLocation ?? event.city}</span></p>
-        </div>
-        <a href={`/events/${event.id}/venue/`}>
-          Plan your visit
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 8h10m-4-4 4 4-4 4" />
-          </svg>
-        </a>
-      </div>
+    <img class="registration-checkin" src="/images/conference-gallery/vsw26-1-114-1200.webp"
+      srcset="/images/conference-gallery/vsw26-1-114-720.webp 720w, /images/conference-gallery/vsw26-1-114-1200.webp 1200w, /images/conference-gallery/vsw26-1-114-1800.webp 1800w"
+      sizes="100vw" width="1200" height="800" fetchpriority="high" decoding="async"
+      alt="An attendee at the Venture Summit West registration desk" />
+    <div class="registration-shell registration-intro">
+      <h1 id="registration-title">Get Your Summit Pass</h1>
+      <a class="button registration-hero-action" href="#ticket-options">GET YOUR PASS</a>
     </div>
   </section>
 
@@ -191,31 +172,36 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
 <style>
   .registration-page { --text: #111312; --muted: #4d5456; --soft: #252a2c; --line: #d5d9df; --surface: #f4f6f8; --surface-2: #eaf0f6; --accent: var(--brand-red); --focus: var(--brand-red); color: var(--text); color-scheme: light; background: #fff; }
   .registration-shell { width: 100%; max-width: 1720px; margin-inline: auto; padding-inline: var(--page-gutter, 36px); }
-  .registration-hero { padding-block: 64px 56px; background: #000; color: #fff; --text: #fff; --muted: #d8dce0; color-scheme: dark; }
-  .registration-hero-grid { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(324px,.8fr); gap: 64px; align-items: center; }
-  .registration-intro h1 { font-size: min(var(--type-page), 11vw); line-height: 1.08; max-width: 18ch; margin-bottom: 24px; }
-  .registration-event { color-scheme: light; color: #17222c; background: #edf4fb; padding: 32px; border-radius: 8px; border: 1px solid #c8d5df; }
-  .logo-filter { position: absolute; pointer-events: none; }
-  .registration-event > img { filter: url(#registration-logo-ink); width: 260px; max-width: 100%; height: auto; margin-bottom: 28px; }
-  .registration-event-facts { padding-top: 24px; border-top: 1px solid #b9c8d3; }
-  .registration-event-facts p { margin: 0 0 14px; font-size: var(--type-body); line-height: 1.5; }
-  .registration-event-facts p:last-child { margin-bottom: 0; color: #354552; }
-  .registration-event > a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 40px;
-    margin-top: 20px;
-    padding: 8px 13px;
-    border: 1px solid #8795a3;
-    border-radius: 6px;
-    color: inherit;
-    font-size: var(--type-label);
-    line-height: 1.4;
-    text-decoration: none;
+  .registration-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: clamp(340px, 36vw, 580px);
+    padding-block: 64px;
+    background: #101113;
+    color: #fff;
+    color-scheme: dark;
+    text-align: center;
   }
-  .registration-event > a:is(:hover, :focus-visible) { color: white; background: #17222c; border-color: #17222c; }
-  @media (hover: none) { .registration-event > a { min-height: 44px; } }
+  .registration-checkin, .registration-hero::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .registration-checkin { z-index: -2; object-fit: cover; object-position: 50% 24%; }
+  .registration-hero::before {
+    content: '';
+    z-index: -1;
+    background: radial-gradient(ellipse at 18% 100%, rgb(215 0 38 / .15), transparent 62%),
+      radial-gradient(ellipse at center, rgb(16 17 19 / .86), rgb(16 17 19 / .38) 92%);
+  }
+  .registration-intro h1 { font-size: min(var(--type-page), 11vw); line-height: 1.08; margin: 0 auto 24px; text-wrap: balance; }
+  @media (forced-colors: active), print {
+    .registration-checkin, .registration-hero::before { display: none; }
+    .registration-hero { min-height: 0; background: Canvas; color: CanvasText; }
+  }
   .registration-page :global(.event-nav .container) { max-width: 1720px; }
   .registration-tickets { --ticket-surface: #f3f3f3; --participation-accent: #087be6; --participation-fill: #edf7ff; padding-block: 10px 64px; background: var(--ticket-surface); border-bottom: 1px solid #dedede; }
   .registration-section-heading { display: flex; align-items: center; justify-content: space-between; gap: clamp(12px, 2vw, 32px); margin-bottom: 32px; }
@@ -380,12 +366,12 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   .registration-questions details > div { padding: 0 32px 24px 0; }
   .registration-questions details p { margin: 0; color: var(--muted); font-size: var(--type-body); line-height: 1.65; }
   .registration-questions a { color: var(--text); font-weight: 500; }
-  @media (max-width: 1200px) { .registration-hero-grid { gap: 36px; } .registration-cards { gap: 16px; } .registration-table th, .registration-table td { padding-inline: 18px; } }
-  @media (max-width: 1000px) { .registration-hero-grid { grid-template-columns: minmax(0,1fr) 310px; gap: 32px; } .registration-event { padding: 24px; } .registration-title-break { display: none; } .registration-faq-grid { gap: 40px; } .registration-present, .registration-partner { padding: 32px; } }
-  @media (max-width: 850px) { .registration-cards { grid-template-columns: 1fr; gap: 20px; } .registration-hero-grid { grid-template-columns: 1fr; } .registration-intro h1 { max-width: 22ch; } .registration-faq-grid { grid-template-columns: 1fr; } }
-  @media (max-width: 700px) { .registration-hero { padding-block: 40px; } .registration-intro h1 { max-width: 18ch; } .registration-tickets { padding-bottom: 48px; } .registration-schedule { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-bottom: 28px; } .registration-schedule li { padding: 14px; } .registration-category-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; gap: 3px; } .registration-category-tabs a { font-size: var(--type-label); min-height: 54px; padding: 9px 8px; text-align: center; } .registration-category-heading { margin-block: 24px 20px; gap: 8px; } .registration-category-heading h3 { width: 100%; } .registration-comparison { padding-block: 48px; } .comparison-frame { min-width: 700px; --tier-width: 23%; } .registration-table { font-size: var(--type-label); } .registration-table th, .registration-table td { padding: 16px; } .registration-table thead th { font-size: var(--type-control); } .table-header-price { font-size: var(--type-label); } .registration-next-steps { padding-bottom: 48px; } .registration-next-grid { grid-template-columns: 1fr; } .registration-faq { padding-block: 48px 64px; } }
+  @media (max-width: 1200px) { .registration-cards { gap: 16px; } .registration-table th, .registration-table td { padding-inline: 18px; } }
+  @media (max-width: 1000px) { .registration-faq-grid { gap: 40px; } .registration-present, .registration-partner { padding: 32px; } }
+  @media (max-width: 850px) { .registration-cards { grid-template-columns: 1fr; gap: 20px; } .registration-faq-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) { .registration-tickets { padding-bottom: 48px; } .registration-schedule { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-bottom: 28px; } .registration-schedule li { padding: 14px; } .registration-category-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; gap: 3px; } .registration-category-tabs a { font-size: var(--type-label); min-height: 54px; padding: 9px 8px; text-align: center; } .registration-category-heading { margin-block: 24px 20px; gap: 8px; } .registration-category-heading h3 { width: 100%; } .registration-comparison { padding-block: 48px; } .comparison-frame { min-width: 700px; --tier-width: 23%; } .registration-table { font-size: var(--type-label); } .registration-table th, .registration-table td { padding: 16px; } .registration-table thead th { font-size: var(--type-control); } .table-header-price { font-size: var(--type-label); } .registration-next-steps { padding-bottom: 48px; } .registration-next-grid { grid-template-columns: 1fr; } .registration-faq { padding-block: 48px 64px; } }
   @media (max-width: 480px) { .registration-shell { padding-inline: 20px; } .registration-present, .registration-partner { padding: 28px; } }
-  @media (max-width: 700px) { .registration-hero { padding-block: 32px; } .registration-hero-grid { gap: 24px; } .registration-event { padding: 20px; } .registration-event > img { width: min(220px, 80%); margin-bottom: 20px; } .registration-event-facts { padding-top: 18px; } .registration-event-facts p { margin-bottom: 10px; } .registration-schedule { margin-bottom: 0; } }
+  @media (max-width: 700px) { .registration-hero { padding-block: 32px; } .registration-schedule { margin-bottom: 0; } }
   .comparison-tools, .comparison-passes { display: none; }
   @media (max-width: 850px) {
     [data-registration-ready] .registration-comparison .registration-text-link { display: none; }
