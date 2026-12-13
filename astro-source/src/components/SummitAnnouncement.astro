@@ -3,30 +3,26 @@ import type { Summit } from '../data/site';
 
 interface Props { event: Summit; }
 const { event } = Astro.props;
-const location = `${event.venue}, ${event.navigationLocation ?? event.city}`;
-const hasOffer = event.id === 'vsw27';
+const announcements = [
+  [event.name, event.dates.replace('–', '-')],
+  [event.venue, (event.navigationLocation ?? event.city).replace(', CA', ' CA')],
+];
+if (event.id === 'vsw27') {
+  announcements.push(['Save $400 With Early Bird Pricing', 'Through March 25, 2027']);
+}
 ---
 
 <nav class="summit-announcement" aria-label="Upcoming summit announcement" data-summit-announcement>
   <div class="announcement-inner">
-    {hasOffer && <button type="button" aria-label="Previous announcement" data-step="-1" hidden></button>}
+    <button type="button" aria-label="Previous announcement" data-step="-1" hidden></button>
     <a class="announcement-message" href={`/events/${event.id}/registration/`}>
-      <span class="announcement-copy">
-        <strong>{event.name}</strong>
-        <span class="announcement-separator"> · </span>
-        <span>{event.dates}</span>
-        <span class="announcement-separator"> · </span>
-        <span>{location}</span>
-        <span class="announcement-separator"> · </span>
-        <span class="announcement-tickets">Tickets available now</span>
-      </span>
-      {hasOffer && <span class="announcement-copy">
-        <strong>Save $400 With Early Bird Pricing</strong>
-        <span class="announcement-separator"> · </span>
-        <span>Valid Until March 25, 2027</span>
-      </span>}
+      {announcements.map(([title, detail], index) => (
+        <span class="announcement-copy" aria-hidden={index !== 0}>
+          <strong>{title}</strong>{' '}<span>{detail}</span>
+        </span>
+      ))}
     </a>
-    {hasOffer && <button type="button" aria-label="Next announcement" data-step="1" hidden></button>}
+    <button type="button" aria-label="Next announcement" data-step="1" hidden></button>
   </div>
 </nav>
 
@@ -40,21 +36,36 @@ const hasOffer = event.id === 'vsw27';
     if (slides.length < 2) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const hover = window.matchMedia('(hover: hover)');
     let current = 0;
     let timer: number | undefined;
 
     function showSlide(step: number) {
+      const outgoing = slides[current];
       current = (current + step + slides.length) % slides.length;
       slides.forEach((slide, index) => {
+        slide.getAnimations().forEach(animation => animation.cancel());
         slide.setAttribute('aria-hidden', String(index !== current));
       });
+      if (reducedMotion.matches) return;
+      const timing = { duration: 440, easing: 'cubic-bezier(.4, 0, .2, 1)' };
+      // Both slides travel together, including when wrapping between first and last.
+      outgoing.animate([
+        { transform: 'translateX(0)', visibility: 'visible' },
+        { transform: `translateX(${-step * 100}%)`, visibility: 'visible' },
+      ], timing);
+      slides[current].animate([
+        { transform: `translateX(${step * 100}%)` },
+        { transform: 'translateX(0)' },
+      ], timing);
     }
 
     const stop = () => window.clearInterval(timer);
     const syncRotation = () => {
       stop();
-      if (document.hidden || reducedMotion.matches || banner.matches(':focus-within, :hover')) return;
-      timer = window.setInterval(() => showSlide(1), 7000);
+      if (signal.aborted || document.hidden || reducedMotion.matches || banner.querySelector(':focus-visible')
+          || (hover.matches && banner.matches(':hover'))) return;
+      timer = window.setInterval(() => showSlide(1), 4500);
     };
 
     banner.querySelectorAll<HTMLButtonElement>('button[data-step]').forEach(button => {
@@ -85,14 +96,16 @@ const hasOffer = event.id === 'vsw27';
       syncRotation();
     }, { passive: false });
     banner.addEventListener('touchcancel', syncRotation);
-    banner.addEventListener('mouseenter', stop);
+    banner.addEventListener('mouseenter', syncRotation);
     banner.addEventListener('mouseleave', syncRotation);
-    banner.addEventListener('focusin', stop);
+    banner.addEventListener('focusin', syncRotation);
     banner.addEventListener('focusout', () => queueMicrotask(syncRotation));
-    reducedMotion.addEventListener('change', syncRotation, { signal });
+    reducedMotion.addEventListener('change', () => {
+      slides.forEach(slide => slide.getAnimations().forEach(animation => animation.cancel()));
+      syncRotation();
+    }, { signal });
     document.addEventListener('visibilitychange', syncRotation, { signal });
     signal.addEventListener('abort', stop, { once: true });
-    showSlide(0);
     syncRotation();
   });
 </script>
@@ -114,6 +127,7 @@ const hasOffer = event.id === 'vsw27';
   .announcement-message {
     flex: 1;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     min-width: 0;
     min-height: 44px;
@@ -123,6 +137,11 @@ const hasOffer = event.id === 'vsw27';
     touch-action: pan-y pinch-zoom;
   }
   .announcement-copy {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 1.25rem;
     padding-block: 6px;
     font-size: 16px;
     line-height: 1.45;
@@ -130,12 +149,8 @@ const hasOffer = event.id === 'vsw27';
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
-  /* Reserve the taller slide's space so the header stays still as the text changes. */
-  .announcement-copy[aria-hidden] { grid-area: 1 / 1; }
   .announcement-copy[aria-hidden="true"] { visibility: hidden; }
   .announcement-copy strong { font-weight: 600; }
-  .announcement-separator { color: #d5aaa9; margin-inline: .45em; }
-  .announcement-tickets { color: #ffc1bc; text-decoration: underline; text-underline-offset: 4px; }
   .announcement-inner button {
     flex: 0 0 44px;
     height: 44px;
@@ -157,16 +172,12 @@ const hasOffer = event.id === 'vsw27';
   .announcement-inner button[data-step="-1"]::before { transform: rotate(-135deg); }
   .announcement-inner button:hover { color: #ffc1bc; }
   .announcement-inner :focus-visible { outline-offset: -3px; }
-  @media (prefers-reduced-motion: no-preference) {
-    .announcement-copy[aria-hidden="false"] { animation: reveal-announcement .32s ease-out; }
-    @keyframes reveal-announcement {
-      from { transform: translateY(8px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
+  @media (max-width: 800px) {
+    .announcement-inner button { display: none; }
+    .announcement-inner { padding-inline: 12px; }
   }
-  @media (max-width: 700px) {
-    .announcement-inner { padding-inline: 0; }
-    .announcement-separator { margin-inline: .12em; }
+  @media (max-width: 600px) {
+    .announcement-copy { flex-direction: column; gap: 0; font-size: clamp(.875rem, 4vw, 1rem); line-height: 1.35; }
   }
   @media print { .summit-announcement { display: none; } }
 </style>
