@@ -18,7 +18,7 @@ const benefits = presentation ? presentation.features : pass.benefits;
   class:list={['registration-card', pass && `registration-card-${pass.id}`, { 'registration-card-featured': pass?.featured, 'presentation-card': presentation }]}
   data-registration-card={pass && `${category.id}-${pass.id}`}
   data-pass-price={pass && money(pass.price)}
-  data-unit-price={pass?.price}
+  data-unit-price={pass?.price ?? presentation?.price}
   data-attendees={pass?.attendees}
   data-pass-category={category?.label}
   data-presentation-stage={presentation?.title}
@@ -30,7 +30,7 @@ const benefits = presentation ? presentation.features : pass.benefits;
       <p class="registration-card-description">{presentation.subtitle}</p>
       <div class="registration-price"><strong>{money(presentation.price)}</strong></div>
       <p class="registration-price-unit">If selected</p>
-      <a class="button registration-card-cta" href={brand.signup} aria-label={`APPLY NOW — ${presentation.title}`}>APPLY NOW</a>
+      <a class="button registration-card-cta" href={brand.signup} data-presentation-select aria-label={`APPLY NOW — ${presentation.title}`}>APPLY NOW</a>
     </>
   ) : (
     <>

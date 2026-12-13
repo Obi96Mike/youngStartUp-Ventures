@@ -5,11 +5,11 @@ import { publicRoutes } from '../astro-source/src/data/routes.ts';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=relative=>readFile(path.join(root,relative),'utf8');
-const [pageText,assetText,formSource,runtimeSource,hostingText]=await Promise.all([
-  read('preview/pages.json'),read('preview/assets.json'),read('preview/form-handler.mjs'),read('worker/runtime.mjs'),read('.openai/hosting.json')
+const [pageText,assetText,videoText,formSource,runtimeSource,hostingText]=await Promise.all([
+  read('preview/pages.json'),read('preview/assets.json'),read('preview/videos.json'),read('preview/form-handler.mjs'),read('worker/runtime.mjs'),read('.openai/hosting.json')
 ]);
 const pages=JSON.parse(pageText);
-const assets=JSON.parse(assetText);
+const assets={...JSON.parse(assetText), ...JSON.parse(videoText)};
 const hosting=JSON.parse(hostingText);
 if (!hosting.project_id) throw new Error('Missing confirmed Site identity.');
 if (!pages['/404/'] || publicRoutes.some(route => !pages[route])) throw new Error('The complete declared Astro page export is required.');

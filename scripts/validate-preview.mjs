@@ -5,7 +5,10 @@ import { publicRoutes, indexableRoutes, canonicalRouteAliases } from '../astro-s
 import worker from '../dist/server/index.js';
 
 const origin='https://ysv-private-preview.example';
-const assets=JSON.parse(await readFile(new URL('../preview/assets.json',import.meta.url),'utf8'));
+const assets={
+  ...JSON.parse(await readFile(new URL('../preview/assets.json',import.meta.url),'utf8')),
+  ...JSON.parse(await readFile(new URL('../preview/videos.json',import.meta.url),'utf8')),
+};
 const manifest=JSON.parse(await readFile(new URL('../preview/export-manifest.json',import.meta.url),'utf8'));
 const counts={pages:0,assets:0,assetBytes:0,forms:0,missingRoutes:0,headRequests:0,redirects:0,formPosts:0,healthChecks:0,mediaRanges:0,requests:0};
 const previousFetch=globalThis.fetch;

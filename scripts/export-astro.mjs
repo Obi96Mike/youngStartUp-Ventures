@@ -194,7 +194,15 @@ for (const [path,page] of Object.entries(pages)) {
 }
 mkdirSync(target,{recursive:true});
 writeFileSync(join(target,'pages.json'),JSON.stringify(pages));
-writeFileSync(join(target,'assets.json'),JSON.stringify(assets));
-const manifest = {source:'YSV Astro rebuild 1.0.0',exportedAt:new Date().toISOString(),publicRoutes:publicRoutes.length,pageEntries:Object.keys(pages).length,assetEntries:Object.keys(assets).length,inlineScriptsVerified:inlineScripts,handlerRequests:requestNumber,networkRequests:0,listeningServers:0,formMode:'validation-only',formEntriesSaved:false,formMessagesSent:false,modifications,pagesBytes:readFileSync(join(target,'pages.json')).length,assetsBytes:readFileSync(join(target,'assets.json')).length};
+// Keep individual tracked snapshots below the repository's per-file size limit.
+const videos = {};
+const otherAssets = {};
+for (const [path, asset] of Object.entries(assets)) {
+  const group = asset.type.startsWith('video/') ? videos : otherAssets;
+  group[path] = asset;
+}
+writeFileSync(join(target,'assets.json'),JSON.stringify(otherAssets));
+writeFileSync(join(target,'videos.json'),JSON.stringify(videos));
+const manifest = {source:'YSV Astro rebuild 1.0.0',exportedAt:new Date().toISOString(),publicRoutes:publicRoutes.length,pageEntries:Object.keys(pages).length,assetEntries:Object.keys(assets).length,inlineScriptsVerified:inlineScripts,handlerRequests:requestNumber,networkRequests:0,listeningServers:0,formMode:'validation-only',formEntriesSaved:false,formMessagesSent:false,modifications,pagesBytes:readFileSync(join(target,'pages.json')).length,assetsBytes:readFileSync(join(target,'assets.json')).length + readFileSync(join(target,'videos.json')).length};
 writeFileSync(join(target,'export-manifest.json'),JSON.stringify(manifest,null,2));
 console.log(JSON.stringify({...manifest,modifications:Object.keys(modifications).length},null,2));

@@ -12,7 +12,7 @@ The preview is a dated content snapshot. It is not the live youngstartup.com web
 
 - `astro-source/` contains the downloadable Astro project used for this review.
 - `scripts/export-astro.mjs` renders an already built Astro checkout in process, without a listening server.
-- `preview/pages.json` and `preview/assets.json` are the tracked, self-contained page and asset snapshots.
+- `preview/pages.json`, `preview/assets.json` and `preview/videos.json` contain the page, asset and video snapshots. The build combines the two asset files before serving them.
 - `preview/form-handler.mjs` provides standard-Web-API test validation, with no persistence or network calls.
 - `worker/runtime.mjs` serves the snapshot and validation endpoint.
 - `scripts/build-preview.mjs` embeds those inputs into the standalone Worker at `dist/server/index.js`.
