@@ -13,7 +13,9 @@ const legacyAnchors: Record<string, string[]> = {
 };
 ---
 <BaseLayout title="Venture Summit FAQs | youngStartup Ventures" description="Find Venture Summit answers for attendees, startup founders, investors and partners: participation, presentations, networking, passes and practical planning.">
-  <PageHero title="Your Questions About Venture Summits" intro="Find the information that matters to you, from your first visit to presenting a startup, investing or partnering with youngStartup." />
+  <div class="faq-hero">
+    <PageHero title={"Got Questions?\nWe’ve Got Answers"} intro="Find the information that matters to you, from your first visit to presenting a startup, investing or partnering with youngStartup." />
+  </div>
   <div class="faq-directory">
     <div class="container faq-directory-layout">
       <aside class="faq-directory-sidebar">
@@ -40,6 +42,10 @@ const legacyAnchors: Record<string, string[]> = {
   </div>
 </BaseLayout>
 <style>
+  .faq-hero :global(h1) {
+    white-space: pre-line;
+    font-size: min(var(--type-page), max(1.75rem, 9.2vw));
+  }
   .faq-directory { --bg: #f3f1ec; --surface: #e8e6e0; --text: #111312; --soft: #343c36; --muted: #4d5456; --line: #c7cbc7; --focus: #8e1726; --accent: #8e1726; background: var(--bg); color: var(--text); color-scheme: light; padding-block: 72px 96px; }
   .faq-directory-layout { display: grid; grid-template-columns: 240px minmax(0,1fr); gap: 80px; align-items: start; }
   .faq-directory-sidebar { position: sticky; top: var(--site-header-offset); }

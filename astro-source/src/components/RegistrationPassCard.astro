@@ -44,7 +44,7 @@ const benefits = presentation ? presentation.features : pass.benefits;
         <path fill="none" stroke="var(--ticket-outline)" d={stepCurve} />
       </svg>
       <div class="registration-card-topline"><h4 data-pass-title><span class={`registration-tier-name registration-tier-${pass.id}`}>{pass.name}</span></h4></div>
-      {pass.featured && <strong class="registration-badge">Recommended</strong>}
+      {pass.featured && <strong class="registration-badge">RECOMMENDED</strong>}
       <p class="registration-card-quantity">{pass.quantityLabel}</p>
       <p class="registration-card-description">
         <span>{pass.description}</span>
