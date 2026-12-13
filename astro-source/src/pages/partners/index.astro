@@ -15,7 +15,6 @@ const partnershipPhoto = conferenceGalleryPhotos.find(photo => photo.id === 'nyv
 <BaseLayout title="2026 Partners | youngStartup Ventures" description="Meet the partners of New York Venture Summit 2026 and Venture Summit West 2026, and explore partnership opportunities for an upcoming Venture Summit." hideBreadcrumbs wideHomepage>
   <link slot="head" rel="preload" as="image" href={partnerLogos.src} type="image/webp" fetchpriority="high" />
   <SectionHero titleId="sponsors-title" title="Thank You 2026 Partners" image={heroPhoto}
-    intro="Thanks to the generous support of our partners, youngStartup Ventures hosts must-attend Venture Summits that bring together founders and investors from local, regional and national networks."
     target="partners-directory" scrollLabel="Browse 2026 partners">
     <a class="button" href="#partnership-form-heading">BECOME A PARTNER</a>
   </SectionHero>
@@ -45,11 +44,9 @@ const partnershipPhoto = conferenceGalleryPhotos.find(photo => photo.id === 'nyv
   @media (prefers-reduced-motion: no-preference) {
     :global(.section-hero:has(#sponsors-title)) { overflow: clip visible; }
     :global(.section-hero:has(#sponsors-title) h1) { animation: partner-title .8s ease .2s backwards; }
-    :global(.section-hero:has(#sponsors-title) p) { animation: partner-intro .8s ease .2s backwards; }
     :global(.section-hero:has(#sponsors-title) .hero-actions) { animation: partner-action .8s ease .2s backwards; }
     :global(.section-hero:has(#sponsors-title) .hero-scroll) { animation: partner-arrow .8s ease .2s backwards; }
     @keyframes partner-title { from { opacity: 0; scale: .85; } }
-    @keyframes partner-intro { from { opacity: 0; translate: -32px; } }
     @keyframes partner-action { from { opacity: 0; translate: 32px; } }
     @keyframes partner-arrow { from { opacity: 0; translate: 0 24px; } }
   }

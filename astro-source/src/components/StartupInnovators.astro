@@ -29,8 +29,8 @@ const sectors = [
   surface={showWestSectors ? 'sectors' : 'white'}
   target={showWestSectors ? 'featured-sectors' : 'startup-benefits'}
   scrollLabel={showWestSectors ? 'Featured sectors' : 'Startup benefits'}>
-  <a class="button" href={applicationHref}>{applicationLabel}</a>
-  <a class="button button-secondary" href={ticketHref}>{ticketLabel}</a>
+  <a class="button" href={applicationHref}>{applicationLabel.toUpperCase()}</a>
+  <a class="button button-secondary" href={ticketHref}>{ticketLabel.toUpperCase()}</a>
   <Fragment slot="details">
     {event && <div class="innovators-event">
       {event.heroLogo && <img class="innovators-event-logo" src={event.heroLogo.src} alt="" width={event.heroLogo.width} height={event.heroLogo.height} decoding="async" />}
