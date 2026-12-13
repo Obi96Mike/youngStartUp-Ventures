@@ -10,6 +10,45 @@ onPage((signal) => {
 
     const startupPricing = setupStartupPricing(root);
 
+    // Only the external checkout can validate a code and adjust the final price.
+    const promo = root.querySelector<HTMLFormElement>('[data-promo-form]');
+    if (promo) {
+      const input = promo.querySelector('input')!;
+      const button = promo.querySelector('button')!;
+      const status = promo.querySelector<HTMLElement>('[role="status"]')!;
+      let readyToCopy = false;
+      promo.hidden = false;
+      input.addEventListener('input', () => {
+        readyToCopy = false;
+        input.removeAttribute('aria-invalid');
+        button.textContent = 'Apply';
+        status.textContent = '';
+      });
+      promo.addEventListener('submit', async event => {
+        event.preventDefault();
+        const code = input.value.trim();
+        if (!code) {
+          input.setAttribute('aria-invalid', 'true');
+          status.textContent = 'Enter a promo code.';
+          input.focus();
+          return;
+        }
+        if (!readyToCopy) {
+          readyToCopy = true;
+          button.textContent = 'Copy code';
+          status.textContent = 'Apply your code at checkout.';
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(code);
+          status.textContent = 'Copied. Paste at checkout.';
+        } catch {
+          input.select();
+          status.textContent = 'Copy and paste at checkout.';
+        }
+      });
+    }
+
     const selectCategory = (id: string, focus = false) => {
       const chosen = tabs.find(tab => tab.dataset.categoryTab === id);
       if (!chosen) return;

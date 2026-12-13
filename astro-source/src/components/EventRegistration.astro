@@ -134,19 +134,20 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
         </div>
       </div>
       <div class="registration-checkout">
-        <div>
-          <h3>Have a Promo Code?</h3>
-          <p>Choose a pass above, then enter your code at checkout and select <strong>Apply</strong>. Check that the discount appears before you pay.</p>
-        </div>
-        <div>
-          <h3>Accepted Payment Methods</h3>
-          <ul role="list">
-            <li>Visa</li>
-            <li>Mastercard</li>
-            <li>Discover</li>
-            <li>American Express</li>
-          </ul>
-        </div>
+        <form class="promo-form" data-promo-form hidden>
+          <div class="promo-controls">
+            <input type="text" aria-label="Promo code" placeholder="Promo code" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="promo-status" />
+            <button class="button" type="submit">Apply</button>
+          </div>
+          <p id="promo-status" role="status"></p>
+        </form>
+        <!-- Flat Rounded SVGs from aaronfagan/svg-credit-card-payment-icons, Apache 2.0. -->
+        <ul role="list" aria-label="Accepted payment methods">
+          <li><img src="/images/payments/visa.svg" alt="Visa" width="78" height="50" /></li>
+          <li><img src="/images/payments/mastercard.svg" alt="Mastercard" width="78" height="50" /></li>
+          <li><img src="/images/payments/discover.svg" alt="Discover" width="78" height="50" /></li>
+          <li><img src="/images/payments/amex.svg" alt="American Express" width="78" height="50" /></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -355,34 +356,39 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   }
   .registration-checkout {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 24px 48px;
-    margin-top: 20px;
+    gap: 20px 32px;
+    margin-top: 16px;
   }
-  .registration-checkout > div:first-child { flex: 1 1 26rem; }
-  .registration-checkout h3 { margin: 0 0 12px; font-size: var(--type-subhead); }
-  .registration-checkout p { margin: 0; color: var(--muted); font-size: var(--type-control); max-width: 62ch; }
-  .registration-checkout strong { color: #fff; }
-  .registration-checkout ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .registration-checkout li {
+  .promo-form { flex: 0 1 24rem; min-width: 0; }
+  .promo-controls { display: flex; gap: 10px; }
+  .promo-controls input {
+    min-width: 0;
+    width: 100%;
+    border: 1px solid #cfd4dc;
+    border-radius: 4px;
+    background: white;
+    color: #111312;
+    font-size: 1rem;
+    padding: 10px 14px;
+  }
+  .promo-controls input::placeholder { color: #5d646d; }
+  .promo-controls button { flex: none; min-height: 48px; padding: 10px 20px; }
+  #promo-status { font-size: 1rem; margin: 6px 0 0; }
+  #promo-status:empty { display: none; }
+  .registration-checkout ul {
     display: grid;
-    place-items: center;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
     margin: 0;
-    padding: 8px 14px;
-    border-radius: 5px;
-    background: #f4f6f8;
-    color: #19222b;
-    font-size: var(--type-label);
-    font-weight: 650;
-    line-height: 1.4;
+    padding: 0;
+    width: min(100%, 330px);
+    list-style: none;
   }
-  @media (max-width: 520px) {
-    .registration-checkout > div { width: 100%; }
-    .registration-checkout ul { display: grid; grid-template-columns: 2fr 3fr; }
-    .registration-checkout li { padding-inline: 6px; font-size: .9375rem; text-align: center; }
-  }
+  .registration-checkout li { margin: 0; padding: 0; }
+  .registration-checkout img { width: 100%; height: auto; }
   .registration-next-steps { padding-block: 80px; background: #f3f3f3; }
   .registration-next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .registration-present, .registration-partner { padding: 48px; border-radius: 8px; }

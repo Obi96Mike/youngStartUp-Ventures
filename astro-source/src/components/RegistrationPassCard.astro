@@ -30,7 +30,7 @@ const benefits = presentation ? presentation.features : pass.benefits;
       <p class="registration-card-description">{presentation.subtitle}</p>
       <div class="registration-price"><strong>{money(presentation.price)}</strong></div>
       <p class="registration-price-unit">If selected</p>
-      <a class="button registration-card-cta" href={brand.signup} aria-label={`Apply Now — ${presentation.title}`}>Apply Now</a>
+      <a class="button registration-card-cta" href={brand.signup} aria-label={`APPLY NOW — ${presentation.title}`}>APPLY NOW</a>
     </>
   ) : (
     <>
@@ -40,7 +40,7 @@ const benefits = presentation ? presentation.features : pass.benefits;
       <p class="registration-card-description">{pass.description}</p>
       <div class="registration-price"><strong>{money(pass.price)}</strong><del><span class="sr-only">Full price </span>{money(pass.fullPrice)}</del></div>
       <p class="registration-price-unit">{pass.unit} <span>+ fees</span></p>
-      <a class="button registration-card-cta" aria-label={startup ? `Book Now — ${pass.name}` : undefined} href={category.checkoutUrl} data-registration-select={pass.id} data-registration-audience={category.id}>{startup ? 'Book Now' : `Choose ${pass.id === 'platinum' ? 'Platinum' : pass.name}`}</a>
+      <a class="button registration-card-cta" aria-label={startup ? `BOOK NOW — ${pass.name}` : undefined} href={category.checkoutUrl} data-registration-select={pass.id} data-registration-audience={category.id}>{startup ? 'BOOK NOW' : `Choose ${pass.id === 'platinum' ? 'Platinum' : pass.name}`}</a>
     </>
   )}
   <div class="registration-card-benefits">
