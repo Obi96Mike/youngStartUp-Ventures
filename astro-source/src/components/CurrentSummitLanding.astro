@@ -114,7 +114,7 @@ const audiences = [
     <ul role="list" tabindex="0" aria-labelledby="west-photos-title" aria-describedby="photo-help" data-carousel-list>
       {westPhotos.map(([photo, alt, focus]) => (
         <li data-carousel-slide>
-          <img src={`/images/conference-gallery/vsw26-${photo}.webp`} alt={alt} width="960" height="640" style={{ objectPosition: focus + ' center' }} loading="lazy" decoding="async" />
+          <img src={`/images/conference-gallery/vsw26-${photo}.webp`} alt={alt} width="960" height="640" data-focus={focus} loading="lazy" decoding="async" />
         </li>
       ))}
     </ul>
@@ -269,6 +269,9 @@ const audiences = [
     transform: translateX(var(--testimonial-drift-offset, 0px));
   }
   .west-photos img { display: block; width: 100%; height: auto; aspect-ratio: 1.15; object-fit: cover; }
+  .west-photos img[data-focus="65%"] { object-position: 65% center; }
+  .west-photos img[data-focus="45%"] { object-position: 45% center; }
+  .west-photos img[data-focus="52%"] { object-position: 52% center; }
   @media (min-width: 720px) {
     .west-photos ul { grid-auto-columns: calc((100% - 2 * var(--photo-gap)) / 3); }
   }
