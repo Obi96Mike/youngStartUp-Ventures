@@ -1,0 +1,134 @@
+---
+import { socialProfiles } from '../data/social';
+import SocialIcon from './SocialIcon.astro';
+
+interface Props {
+  title: string;
+  tags: { id: string; title: string }[];
+}
+const { title, tags } = Astro.props;
+// The preview export has no public origin at build time. Never share its internal host.
+const fallback = new URL(Astro.url.pathname, 'https://young-start-up-ventures.vercel.app');
+const destinations: Record<string, string> = {
+  linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=',
+  facebook: 'https://www.facebook.com/sharer/sharer.php?u=',
+};
+---
+<div class="article-tools" id="article-sharing" data-article-title={title} data-public-url={fallback.href}>
+  <nav class="tool-row" aria-label="Article tags">
+    <strong>Tags</strong>
+    <div class="tag-list">
+      {tags.map(tag => <a href={'#' + tag.id}>{tag.title}</a>)}
+    </div>
+  </nav>
+  <div class="tool-row" role="group" aria-label="Share this article">
+    <strong>Share</strong>
+    <div class="share-list">
+      {socialProfiles.map(({ name, icon }) => {
+        const destination = destinations[icon];
+        const label = destination ? 'Share on ' + name : 'Copy link for ' + name;
+        return destination ? (
+          <a class="share-control" data-destination={destination} href={destination + encodeURIComponent(fallback.href)} title={label} aria-label={label} rel="noreferrer">
+            <SocialIcon name={icon} />
+          </a>
+        ) : (
+          <button type="button" class="share-control" data-copy={name} title={label} aria-label={label} hidden>
+            <SocialIcon name={icon} />
+          </button>
+        );
+      })}
+      <button type="button" class="share-control" data-copy="" title="Copy link" aria-label="Copy link" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M10 13.8a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 10.2a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7" />
+        </svg>
+      </button>
+      <button type="button" class="share-control" data-device-share title="More sharing options" aria-label="More sharing options" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="share-status" role="status" aria-live="polite"></div>
+  <input type="text" aria-label="Article link" readonly hidden />
+</div>
+
+<script>
+  import { onPage } from '../scripts/page-lifecycle';
+  onPage(signal => {
+    const block = document.querySelector<HTMLElement>('#article-sharing');
+    if (!block) return;
+    // Keep the public article URL clean even after a reader follows a tag or campaign link.
+    const url = location.protocol === 'https:' && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+      ? new URL(location.pathname, location.origin).href
+      : block.dataset.publicUrl!;
+    const message = block.querySelector<HTMLElement>('[role="status"]')!;
+    const manual = block.querySelector('input')!;
+    const native = block.querySelector<HTMLButtonElement>('[data-device-share]')!;
+    let clearMessage: number;
+    signal.addEventListener('abort', () => window.clearTimeout(clearMessage), { once: true });
+
+    async function copy(platform = '') {
+      window.clearTimeout(clearMessage);
+      manual.hidden = true;
+      try {
+        await navigator.clipboard.writeText(url);
+        message.textContent = platform ? 'Link copied. Paste it into ' + platform + '.' : 'Link copied.';
+        clearMessage = window.setTimeout(() => { message.textContent = ''; }, 4500);
+      } catch {
+        message.textContent = 'Select and copy this link to share the article.';
+        manual.value = url;
+        manual.hidden = false;
+        manual.focus();
+        manual.select();
+      }
+    }
+    for (const link of block.querySelectorAll<HTMLAnchorElement>('[data-destination]')) {
+      link.href = link.dataset.destination + encodeURIComponent(url);
+    }
+    for (const button of block.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+      button.hidden = false;
+      button.addEventListener('click', () => copy(button.dataset.copy), { signal });
+    }
+    const data = { url, title: block.dataset.articleTitle };
+    if (typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(data))) {
+      native.hidden = false;
+      native.addEventListener('click', async () => {
+        try { await navigator.share(data); }
+        catch (error) {
+          if (!(error instanceof DOMException && error.name === 'AbortError')) await copy();
+        }
+      }, { signal });
+    }
+  });
+</script>
+
+<style>
+  .article-tools { margin-top:36px; padding-top:28px; border-top:1px solid #dce1e9; scroll-margin-top:24px; }
+  .tool-row { display:grid; grid-template-columns:4.5rem minmax(0,1fr); gap:12px; align-items:start; }
+  .tool-row + .tool-row { margin-top:18px; }
+  .tool-row strong { font-size:var(--type-body); line-height:44px; }
+  .tag-list,.share-list { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+  .article-tools .tag-list a,.article-tools .share-list .share-control {
+    display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+    color:#363d45; background:transparent; text-decoration:none; border:1px solid #cdd5df;
+    font-size:var(--type-label); line-height:1.4;
+  }
+  .article-tools .tag-list a { padding:7px 14px; border-radius:10px; }
+  .share-control { width:44px; padding:0; border-radius:50%; }
+  .share-control :global(svg) { width:21px; height:21px; }
+  .article-tools .tag-list a:is(:hover,:focus-visible),
+  .article-tools .share-list .share-control:is(:hover,:focus-visible) {
+    color:var(--brand-red); border-color:currentColor; background:#f6f8fc;
+  }
+  .article-tools [hidden] { display:none !important; }
+  .share-status { color:#505761; font-size:var(--type-label); }
+  .share-status:not(:empty) { margin-top:12px; }
+  .article-tools input[readonly] { background:#f6f8fc; border:1px solid #cdd5df; border-radius:6px; color:#111312; font-size:var(--type-label); margin-top:8px; }
+  @media(max-width:600px) {
+    .tool-row { grid-template-columns:1fr; gap:10px; }
+    .tool-row strong { line-height:1.4; }
+    .tag-list,.share-list { gap:8px; }
+  }
+  @media print { .article-tools { display:none; } }
+</style>

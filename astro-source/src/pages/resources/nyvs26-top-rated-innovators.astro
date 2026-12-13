@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleSharing from '../../components/ArticleSharing.astro';
 import { brand, getSummit } from '../../data/site';
 import articleData from '../../data/nyvs26-innovators.json';
 
@@ -110,6 +111,8 @@ const articleSchema = {
           <h2 id="innovators-closing-title">{article.closing.title}</h2>
           {article.closing.paragraphsHtml.map(paragraph => <p set:html={paragraph} />)}
         </section>
+
+        <ArticleSharing title={article.title} tags={article.tracks} />
 
         {nextSummit && <section class="innovators-next-step" aria-labelledby="innovators-next-step-title">
           <h2 id="innovators-next-step-title">Join Us at {nextSummit.name}</h2>
