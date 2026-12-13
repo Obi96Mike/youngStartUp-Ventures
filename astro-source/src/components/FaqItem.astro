@@ -1,0 +1,91 @@
+---
+interface Props { question: string; id?: string }
+const { question, id } = Astro.props;
+---
+<details id={id} name="directory-faq">
+  <summary>{question}<span aria-hidden="true"></span></summary>
+  <div class="answer"><slot /></div>
+</details>
+
+<style>
+  details {
+    --inset: clamp(16px, 2vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: clip;
+    scroll-margin-top: var(--topic-offset);
+    transition: background-color .3s, color .3s, border-color .3s;
+  }
+  details ~ details { margin-top: 16px; }
+  details[open] { background: var(--text); border-color: var(--text); color: white; }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px var(--inset);
+    cursor: pointer;
+    list-style: none;
+    font-size: var(--type-body);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 3px solid var(--focus); outline-offset: -5px; border-radius: 14px; }
+  details[open] summary:focus-visible { outline-color: white; }
+  summary span {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    transition: background-color .3s, color .3s, transform .3s;
+  }
+  summary span::before, summary span::after {
+    content: '';
+    grid-area: 1 / 1;
+    width: 16px;
+    height: 2px;
+    background: currentColor;
+    transition: transform .3s;
+  }
+  summary span::after { transform: rotate(90deg); }
+  details[open] summary span { transform: rotate(180deg); }
+  details[open] summary span::after { transform: rotate(0); }
+  summary:is(:hover,:focus-visible) span, details[open] summary span {
+    background: var(--brand-red);
+    color: white;
+  }
+  .answer {
+    padding: 0 var(--inset) 24px;
+    max-width: 78ch;
+    font-size: var(--type-body);
+    line-height: 1.6;
+    color: #edf4fb;
+    overflow-wrap: anywhere;
+  }
+  .answer :global(p), .answer :global(ul) { margin: 0; }
+  .answer :global(p + p), .answer :global(ul + p), .answer :global(ul) { margin-top: .75em; }
+  .answer :global(ul) { padding-inline-start: 1.3em; }
+  .answer :global(a) { color: white; text-decoration: underline; text-underline-offset: .18em; }
+  .answer :global(a:focus-visible) { outline-color: white; }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    details::details-content {
+      interpolate-size: allow-keywords;
+      height: 0;
+      overflow: clip;
+      transition: height .5s ease-in-out, content-visibility .5s allow-discrete;
+    }
+    details[open]::details-content { height: auto; }
+  }
+  @media (max-width: 600px) {
+    summary { gap: 10px; padding: 14px 12px 14px var(--inset); }
+    summary span { width: 34px; height: 34px; }
+    details ~ details { margin-top: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details, summary span, summary span::before, summary span::after { transition: none; }
+    details::details-content { transition: none; }
+  }
+</style>

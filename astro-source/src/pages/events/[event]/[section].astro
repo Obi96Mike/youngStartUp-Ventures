@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
 import WestStartupPage from '../../../components/WestStartupPage.astro';
 import EventNav from '../../../components/EventNav.astro';
+import WestFaq from '../../../components/WestFaq.astro';
 import FAQ from '../../../components/FAQ.astro';
 import LeadForm from '../../../components/LeadForm.astro';
 import CTA from '../../../components/CTA.astro';
@@ -46,6 +47,7 @@ if (!validPage) Astro.response.status = 404;
 const westPartnersPage = isWest && section === 'partners';
 const westSpeakersPage = isWest && section === 'speakers';
 const westProgrammePage = isWest && upcoming && !unavailableState && section === 'agenda';
+const westFaqPage = isWest && upcoming && !unavailableState && section === 'faq';
 const westStartupPage = isWest && upcoming && !unavailableState && section === 'startups';
 const pastShowcase = event && ended ? getArchiveStartupShowcase(event.id) : undefined;
 const name = event?.name ?? 'Venture Summit';
@@ -100,8 +102,10 @@ const pastFaqs = [
 ];
 ---
 
-<BaseLayout title={validPage ? `${westExperience ? 'What to Expect' : section === 'speakers' ? 'Investors & Speakers' : section === 'faq' ? 'FAQs' : section.charAt(0).toUpperCase() + section.slice(1)} | ${name} | youngStartup Ventures` : 'Event Page Not Found | youngStartup Ventures'} description={westProgrammePage ? 'Explore the New York Venture Summit 2026 programme as a preview for Venture Summit West. Browse both days by session, track, room and speaker.' : modernRegistration ? 'Choose your Venture Summit West 2027 pass. Compare startup, investor and general attendance, meeting access and team packages for May 18–19 in Silicon Valley.' : validPage ? unavailableState ? `${name} is ${unavailableState}. Find help with an existing booking or explore other summits.` : intros[section] : 'This event page could not be found. Explore the current Venture Summits.'} noindex={!validPage} hideBreadcrumbs={modernRegistration || westPartnersPage} wideHomepage={modernRegistration}>
-  {event && westPartnersPage ? (
+<BaseLayout title={validPage ? `${westExperience ? 'What to Expect' : section === 'speakers' ? 'Investors & Speakers' : section === 'faq' ? 'FAQs' : section.charAt(0).toUpperCase() + section.slice(1)} | ${name} | youngStartup Ventures` : 'Event Page Not Found | youngStartup Ventures'} description={westProgrammePage ? 'Explore the New York Venture Summit 2026 programme as a preview for Venture Summit West. Browse both days by session, track, room and speaker.' : modernRegistration ? 'Choose your Venture Summit West 2027 pass. Compare startup, investor and general attendance, meeting access and team packages for May 18–19 in Silicon Valley.' : validPage ? unavailableState ? `${name} is ${unavailableState}. Find help with an existing booking or explore other summits.` : intros[section] : 'This event page could not be found. Explore the current Venture Summits.'} noindex={!validPage} hideBreadcrumbs={modernRegistration || westPartnersPage || westFaqPage} wideHomepage={modernRegistration}>
+  {event && westFaqPage ? (
+    <WestFaq event={event} />
+  ) : event && westPartnersPage ? (
     <>
       <h1 class="sr-only">{pageTitles.partners}</h1>
       <EventNav event={event} />

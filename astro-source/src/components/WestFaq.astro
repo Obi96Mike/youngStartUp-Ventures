@@ -1,0 +1,265 @@
+---
+import type { Summit } from '../data/site';
+import { summitLinks } from '../data/navigation';
+import EventNav from './EventNav.astro';
+import FaqItem from './FaqItem.astro';
+import FaqDirectory from './FaqDirectory.astro';
+
+interface Props { event: Summit }
+const { event } = Astro.props;
+const links = summitLinks(event);
+// Adapted from https://www.youngstartup.com/events/vsw27/faq/ with West venue details.
+// The organizer confirmed the cancellation and transfer policy for West.
+const topics = {
+  'faq-about-the-summit': 'About the Summit',
+  'faq-registration': 'Registration',
+  'faq-programme': 'Programme',
+  'faq-networking': 'Networking',
+  'faq-startup-founders': 'Startup Founders',
+  'faq-investors': 'Investors',
+  'faq-venue-travel': 'Venue & Travel',
+  'faq-partners': 'Partners & Sponsors',
+  'faq-event-policies': 'Event Policies',
+  'faq-additional': 'Additional Questions',
+};
+---
+<section class="summit-photo-hero faq-banner">
+  <img class="summit-photo-backdrop" src="/images/conference-gallery/vsw26-1-289.webp" alt="" fetchpriority="high" />
+  <div class="container">
+    <h1>Frequently Asked Questions</h1>
+    <p class="lead">{event.name} · {event.dates}<br />{event.venue}, {event.city}</p>
+    <a class="button" href={links.tickets}>Get Your Ticket</a>
+  </div>
+</section>
+<EventNav event={event} />
+<section class="west-faq" aria-labelledby="west-faq-title">
+  <header>
+    <h2 id="west-faq-title">Got Questions?<br />We’ve Got Answers</h2>
+  </header>
+  <FaqDirectory topics={Object.entries(topics).map(([id, label]) => ({ id, label }))} label="Summit FAQ topics">
+    <section class="topic" id="faq-about-the-summit" aria-labelledby="heading-about-the-summit">
+      <h3 id="heading-about-the-summit">{topics['faq-about-the-summit']}</h3>
+      <FaqItem question="When and where is Venture Summit West?">
+        <p>Venture Summit West takes place <strong>{event.dates}</strong> at the <strong>{event.venue}</strong> in {event.city}.</p>
+        <p>{event.address} · <a href={links.venue}>Venue &amp; Travel</a></p>
+      </FaqItem>
+      <FaqItem question="Who attends Venture Summit West?">
+        <p>Venture Summit West brings together venture capitalists, corporate investors, angel investors, family offices, founders, corporate executives, industry leaders and professional service firms.</p>
+        <p>We expect more than <strong>1,000 attendees</strong>, including over 100 featured investors and more than 100 Top Innovators.</p>
+      </FaqItem>
+      <FaqItem question="What can I expect at the Summit?">
+        <p>The summit includes the following activities.</p>
+        <ul>
+          <li>Startup presentations</li>
+          <li>Venture capital and industry panels</li>
+          <li>Investor and founder networking</li>
+          <li>Expert-led workshops and roundtables</li>
+          <li>Exhibitors and sponsors</li>
+          <li>Dedicated networking opportunities throughout the Summit</li>
+          <li>Matchmaking platform (available to sponsors, presenters, featured investors, and Gold and higher level ticket holders)</li>
+        </ul>
+      </FaqItem>
+    </section>
+    <section class="topic" id="faq-registration" aria-labelledby="heading-registration">
+      <h3 id="heading-registration">{topics['faq-registration']}</h3>
+      <FaqItem question="What does my registration include?">
+        <p>Your registration includes access to the Summit programming, networking opportunities, and other benefits associated with your specific ticket category.</p>
+        <p>Access may vary by registration type, so please review the benefits listed when registering. <a href={links.tickets + "#compare-passes"}>Compare pass benefits</a>.</p>
+      </FaqItem>
+      <FaqItem question="How do I register my team?">
+        <p>A Platinum package covers three attendees. For individual passes, choose the quantity you need when you book. For a larger group, <a href="/contact-us/#enquiry">contact the registration team</a>.</p>
+      </FaqItem>
+      <FaqItem question="Can I register onsite?">
+        <p>A <strong>limited number of onsite registrations</strong> may be available.</p>
+        <p>All onsite registrations are charged at the <strong>at-the-door rate</strong>, which is higher than advance registration pricing.</p>
+        <p>We strongly recommend registering in advance to secure your spot and the best available rate. <a href={links.tickets}>Get your ticket</a>.</p>
+      </FaqItem>
+      <FaqItem question="What is the cancellation and refund policy?">
+        <p>Registration cancellations must be received <strong>at least 14 days before the start of the Summit</strong>.</p>
+        <p>Eligible cancellations will receive a refund equal to <strong>25% of the registration fee paid</strong>.</p>
+        <p>Cancellations received fewer than 14 days before the Summit are <strong>non-refundable</strong>.</p>
+      </FaqItem>
+      <FaqItem question="Can I transfer my registration to someone else?">
+        <p>Registration transfers are permitted <strong>between members of the same team</strong> up to <strong>14 days prior to the Venture Summit</strong> and are subject to approval by the Venture Summit West team.</p>
+        <p>Transfer requests should be emailed to <a href="mailto:rivka@youngstartup.com">rivka@youngstartup.com</a> and must include both the <strong>original registrant</strong> and the <strong>new attendee</strong> on the email.</p>
+      </FaqItem>
+      <FaqItem question="Can I share my badge with another person?">
+        <p>No. Event badges are issued to individual attendees and may not be shared between attendees.</p>
+      </FaqItem>
+      <FaqItem question="Do I need identification to pick up my badge?">
+        <p>Attendees should be prepared to present a valid government-issued photo ID when collecting their event badge.</p>
+      </FaqItem>
+    </section>
+    <section class="topic" id="faq-programme" aria-labelledby="heading-programme">
+      <h3 id="heading-programme">{topics['faq-programme']}</h3>
+      <FaqItem question="Where can I find the Venture Summit agenda?">
+        <p>Visit the <a href={links.agenda}>Summit Programme</a> for updates. The current agenda is a preview from a previous summit. We’ll add the West schedule as speakers, panels, workshops and sessions are confirmed.</p>
+      </FaqItem>
+      <FaqItem question="Can the agenda or speakers change?">
+        <p>Yes. Speakers, investors, session times, room assignments, and programming are subject to change.</p>
+      </FaqItem>
+      <FaqItem question="Do I need to register separately for individual sessions?">
+        <p>Unless otherwise indicated, attendees may participate in sessions included with their registration type without separately registering for each session.</p>
+        <p>Certain workshops, meetings, or special programs may have limited capacity.</p>
+      </FaqItem>
+      <FaqItem question="Will the Summit be livestreamed?">
+        <p>Venture Summit West is primarily an <strong>in-person event</strong>.</p>
+        <p>Any livestreamed or recorded programming will be announced separately.</p>
+      </FaqItem>
+    </section>
+    <section class="topic" id="faq-networking" aria-labelledby="heading-networking">
+      <h3 id="heading-networking">{topics['faq-networking']}</h3>
+      <FaqItem question="Will there be opportunities to meet investors?">
+        <p>Yes. Networking is a central part of Venture Summit West.</p>
+        <p>Participating investors take part in panels, presentations, networking sessions, and meetings throughout the Summit.</p>
+      </FaqItem>
+      <FaqItem question="Can I schedule meetings with other attendees?">
+        <p>Yes. Venture Summit West offers a dedicated <strong>matchmaking and meeting platform</strong> that allows eligible attendees to connect and schedule meetings with other participants before, during, and after the Summit.</p>
+        <p>Access is available to <strong>Sponsors, Presenting Companies, Featured Investors, and Gold-level and higher ticket holders</strong>.</p>
+        <p>Platform access opens at different times depending on registration type, with select participant categories receiving earlier access.</p>
+        <p>The matchmaking platform remains open for <strong>10 days following the Venture Summit</strong>, allowing participants to continue connecting and scheduling follow-up meetings after the event.</p>
+        <p>Eligible attendees will receive access instructions by email. Each meeting depends on both participants’ availability and acceptance.</p>
+      </FaqItem>
+      <FaqItem question="Will there be dedicated networking areas?">
+        <p>Yes. Networking and meeting areas will be available throughout the Summit.</p>
+        <p>Space may be available on a first-come, first-served basis unless specifically reserved as part of a sponsorship or event package.</p>
+      </FaqItem>
+    </section>
+    <section class="topic" id="faq-startup-founders" aria-labelledby="heading-startup-founders">
+      <h3 id="heading-startup-founders">{topics['faq-startup-founders']}</h3>
+      <FaqItem question="Can I attend without presenting my startup?">
+        <p>Yes. Choose <a href={links.startupAttendance}>Attend as a Startup</a> for summit access. Choose <a href={links.apply}>Present as a Startup</a> if you’d also like to apply for a Top Innovator presentation.</p>
+      </FaqItem>
+      <FaqItem question="How do I apply to present my company?">
+        <p>Visit <a href={links.apply}>Present as a Startup</a> to choose your stage and apply to present as a Top Innovator.</p>
+        <p>There is no cost to apply. The Venture Summit West team reviews each application. Applying does not guarantee selection.</p>
+      </FaqItem>
+      <FaqItem question="What types of companies are selected to present?">
+        <p>Venture Summit West features high-growth companies across a variety of sectors and stages.</p>
+        <p>Selection is based on factors including the company, market opportunity, technology or business model, stage of development, and potential fit with participating investors.</p>
+      </FaqItem>
+      <FaqItem question="Do I need to be actively raising capital to present?">
+        <p>While most presenting companies are actively fundraising, current fundraising status is only one factor considered during the selection process.</p>
+        <p>Companies that <strong>expect to seek funding within the next 12–18 months</strong> are also welcome to apply.</p>
+      </FaqItem>
+      <FaqItem question="If I am selected to present, is registration included?">
+        <p>Yes. The Seed Stage package includes one founder pass. The Venture Stage and Growth Stage packages each include three full-access passes. Review the <a href={links.apply}>presentation packages</a> for the registration requirements and benefits at each stage.</p>
+      </FaqItem>
+    </section>
+    <section class="topic" id="faq-investors" aria-labelledby="heading-investors">
+      <h3 id="heading-investors">{topics['faq-investors']}</h3>
+      <FaqItem question="Who qualifies for investor registration?">
+        <p>Investor registration is intended for professional investors actively deploying capital into startups and growth companies.</p>
+        <p>Eligible investors include representatives of the following organizations.</p>
+        <ul>
+          <li>Venture capital firms</li>
+          <li>Corporate venture groups</li>
+          <li>Angel investment organizations</li>
+          <li>Family offices</li>
+          <li>Institutional investors</li>
+          <li>Other qualified investment organizations</li>
+        </ul>
+        <p>Venture Summit West reserves the right to review investor registrations to confirm eligibility.</p>
+      </FaqItem>
+      <FaqItem question="Where can I see the participating investors?">
+        <p>Visit <a href={links.people}>Investors &amp; Speakers</a> and check your summit emails for updates. Profiles from recent summits show who has participated in the past. We’ll announce confirmed West participants as they join.</p>
+      </FaqItem>
+    </section>
+    <section class="topic" id="faq-venue-travel" aria-labelledby="heading-venue-travel">
+      <h3 id="heading-venue-travel">{topics['faq-venue-travel']}</h3>
+      <FaqItem question="How do I get to the Computer History Museum?">
+        <p>The Computer History Museum is at <strong>{event.address}</strong>. The Mountain View Transit Center, served by Caltrain and VTA light rail, is about two miles away. You can continue by bus, taxi or rideshare.</p>
+        <p><a href="https://computerhistory.org/directions-to-the-computer-history-museum/">Get directions to the museum</a></p>
+      </FaqItem>
+      <FaqItem question="Are hotels available nearby?">
+        <p>Yes. Mountain View has several hotels within a short drive of the museum. Attendees arrange their own accommodation unless otherwise indicated.</p>
+        <p>Check <a href={links.venue + "#hotel-blocks"}>hotel room blocks</a> for discounted rates. Availability is limited.</p>
+      </FaqItem>
+      <FaqItem question="Is parking available?">
+        <p>Yes. The Computer History Museum offers free visitor parking. See <a href={links.venue}>Venue &amp; Travel</a> for directions and arrival information.</p>
+      </FaqItem>
+      <FaqItem question="Is the Computer History Museum accessible?">
+        <p>Yes. The museum is wheelchair accessible and has a limited number of wheelchairs at the front desk, available on a first-come basis. If you need a specific accommodation, <a href="/contact-us/#enquiry">contact the summit team</a> in advance so we can coordinate with the venue.</p>
+      </FaqItem>
+      <FaqItem question="Will Wi-Fi be available?">
+        <p>Yes. The Computer History Museum offers free Wi-Fi throughout the venue. We’ll share any additional connection instructions on site.</p>
+      </FaqItem>
+      <FaqItem question="Will food and beverages be available?">
+        <p>The Computer History Museum has a café. Check its hours before your visit. You’ll also find restaurants in Mountain View.</p>
+        <p>Meals are included only when listed as part of your ticket, a reception or a sponsored event.</p>
+      </FaqItem>
+      <FaqItem question="Will there be options for dietary restrictions?">
+        <p>Food vendors generally offer a variety of selections.</p>
+        <p>Attendees with specific dietary requirements should confirm ingredients and preparation directly with the individual food vendor.</p>
+      </FaqItem>
+    </section>
+    <section class="topic" id="faq-partners" aria-labelledby="heading-partners">
+      <h3 id="heading-partners">{topics['faq-partners']}</h3>
+      <FaqItem question="How can my company sponsor or exhibit at Venture Summit West?">
+        <p>Venture Summit West offers sponsorship, exhibition and partnership opportunities for companies looking to reach founders, venture capital investors, corporate executives and other members of the innovation community.</p>
+        <p><a href="/partners/#partnership-enquiry">Contact our partnerships team</a> for current opportunities.</p>
+      </FaqItem>
+      <FaqItem question="Can service providers attend?">
+        <p>Yes. Firms that work with startups and investors are welcome to participate through the appropriate registration or sponsorship category.</p>
+        <p>This includes law firms, accounting firms, banks, consultants, technology providers, recruiting firms, insurance providers, and other professional services companies.</p>
+      </FaqItem>
+    </section>
+    <section class="topic" id="faq-event-policies" aria-labelledby="heading-event-policies">
+      <h3 id="heading-event-policies">{topics['faq-event-policies']}</h3>
+      <FaqItem question="Will photography or video take place during the Summit?">
+        <p>Yes. Photography and video recording may take place throughout the event for editorial, promotional, and marketing purposes.</p>
+        <p>By attending, participants acknowledge that they may appear in event photography or video in accordance with the event's terms and conditions.</p>
+      </FaqItem>
+      <FaqItem question="Is there a dress code?">
+        <p>There is no formal dress code, but <strong>business casual or business attire</strong> is recommended.</p>
+        <p>Venture Summit West is a professional networking event, and attendees should dress accordingly.</p>
+      </FaqItem>
+    </section>
+    <section class="topic" id="faq-additional" aria-labelledby="heading-additional">
+      <h3 id="heading-additional">{topics['faq-additional']}</h3>
+      <FaqItem question="Who should I contact if I have another question?">
+        <p>For questions about registration, presenting, investor participation, sponsorship, partnerships or other summit matters, <a href="/contact-us/#enquiry">contact the Venture Summit West team</a>.</p>
+      </FaqItem>
+    </section>
+  </FaqDirectory>
+</section>
+
+<style>
+  .faq-banner { padding-block: 64px; text-align: center; color: white; }
+  .faq-banner::before { background: linear-gradient(90deg, rgb(7 10 10 / .65), rgb(7 10 10 / .8) 48%, rgb(7 10 10 / .35)); }
+  .faq-banner img { object-position: 68% 4%; }
+  .faq-banner h1 { max-width: 19ch; margin: 0 auto 22px; }
+  .faq-banner .lead { margin: 0 auto 28px; }
+  .west-faq {
+    --directory-bg: white;
+    --text: #19232c;
+    --line: #cfdae1;
+    --focus: #b60023;
+    color-scheme: light;
+    background: white;
+    color: var(--text);
+    padding-block: clamp(48px, 6vw, 96px);
+  }
+
+  header { padding-inline: 16px; text-align: center; margin-bottom: 44px; }
+  h2 { font-size: var(--type-section); margin-bottom: 24px; }
+  .topic { scroll-margin-top: var(--topic-offset); background: #edf4fb; border-radius: 20px; padding: clamp(20px, 2.5vw, 32px); }
+  .topic + .topic { margin-top: 28px; }
+  h3 { margin: 0 0 24px; font-size: var(--type-title); }
+  @media (max-width: 700px) {
+    .faq-banner { align-items: center; min-height: 420px; }
+    .faq-banner::before { background: rgb(7 10 10 / .67); }
+    .topic { padding: 20px 12px 12px; }
+    .topic + .topic { margin-top: 18px; }
+    h3 { font-size: var(--type-card-title); margin: 0 6px 16px; }
+    header { margin-bottom: 28px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-banner h1 { animation: intro .8s ease-out; }
+    @supports (animation-timeline: view()) {
+      .topic { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 20%; }
+    }
+    @keyframes intro { from { opacity: .6; transform: scale(.96); } }
+    @keyframes rise { from { transform: translateY(14px); opacity: .7; } to { transform: none; opacity: 1; } }
+  }
+</style>

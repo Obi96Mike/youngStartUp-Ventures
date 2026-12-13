@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqDirectory from '../../components/FaqDirectory.astro';
+import FaqItem from '../../components/FaqItem.astro';
 import PageHero from '../../components/PageHero.astro';
 import { audienceFaqs } from '../../data/audience-faqs';
 const legacyAnchors: Record<string, string[]> = {
@@ -17,28 +19,22 @@ const legacyAnchors: Record<string, string[]> = {
     <PageHero title={"Got Questions?\nWe’ve Got Answers"} intro="Find the information that matters to you, from your first visit to presenting a startup, investing or partnering with youngStartup." />
   </div>
   <div class="faq-directory">
-    <div class="container faq-directory-layout">
-      <aside class="faq-directory-sidebar">
-        <nav aria-label="FAQ audiences"><ul role="list">{audienceFaqs.map(group => <li><a href={`#${group.id}`}>{group.label}</a></li>)}</ul></nav>
-        <a class="faq-support-link" href="/contact-us/">Contact the team</a>
-      </aside>
-      <div class="faq-directory-content">
-        {audienceFaqs.map(group => <section class="faq-audience-section" id={group.id} aria-labelledby={`faq-${group.id}-heading`}>
-          <h2 id={`faq-${group.id}-heading`}>{group.label}</h2>
-          <p class="faq-group-intro">{group.intro}</p>
-          <div class="faq-list">
-            {group.questions.map(item => <>
-              {(legacyAnchors[`${group.id}/${item.id}`] ?? []).map(anchor => <span class="faq-legacy-anchor" id={anchor} aria-hidden="true"></span>)}
-              <details id={`faq-${group.id}-${item.id}`}>
-                <summary>{item.question}<span class="faq-symbol" aria-hidden="true"></span></summary>
-                <div class="faq-answer"><p>{item.answer}</p>{item.link && <p class="faq-action"><a href={item.link.href}>{item.link.label}</a></p>}</div>
-              </details>
-            </>)}
-          </div>
-        </section>)}
-        <section class="faq-directory-support" aria-labelledby="faq-support-heading"><h2 id="faq-support-heading">Still Have a Question?</h2><p>Tell the team which summit you are interested in and how you would like to take part.</p><div class="button-group"><a class="button" href="/contact-us/#enquiry">Contact the team</a><a class="faq-support-link" href="/media/">Media enquiries</a></div></section>
-      </div>
-    </div>
+    <FaqDirectory topics={audienceFaqs} label="FAQ audiences and topics">
+      {audienceFaqs.map(group => <section class="faq-audience-section" id={group.id} aria-labelledby={`faq-${group.id}-heading`}>
+        <h2 id={`faq-${group.id}-heading`}>{group.label}</h2>
+        <p class="faq-group-intro">{group.intro}</p>
+        <div class="questions">
+          {group.questions.map(item => <>
+            {(legacyAnchors[`${group.id}/${item.id}`] ?? []).map(anchor => <span class="faq-legacy-anchor" id={anchor} aria-hidden="true"></span>)}
+            <FaqItem id={`faq-${group.id}-${item.id}`} question={item.question}>
+              <p>{item.answer}</p>
+              {item.link && <p><a href={item.link.href}>{item.link.label}</a></p>}
+            </FaqItem>
+          </>)}
+        </div>
+      </section>)}
+      <section class="faq-directory-support" aria-labelledby="faq-support-heading"><h2 id="faq-support-heading">Still Have a Question?</h2><p>Tell the team which summit you are interested in and how you would like to take part.</p><div class="button-group"><a class="button" href="/contact-us/#enquiry">Contact the team</a><a class="faq-support-link" href="/media/">Media enquiries</a></div></section>
+    </FaqDirectory>
   </div>
 </BaseLayout>
 <style>
@@ -46,30 +42,21 @@ const legacyAnchors: Record<string, string[]> = {
     white-space: pre-line;
     font-size: min(var(--type-page), max(1.75rem, 9.2vw));
   }
-  .faq-directory { --bg: #f3f1ec; --surface: #e8e6e0; --text: #111312; --soft: #343c36; --muted: #4d5456; --line: #c7cbc7; --focus: #8e1726; --accent: #8e1726; background: var(--bg); color: var(--text); color-scheme: light; padding-block: 72px 96px; }
-  .faq-directory-layout { display: grid; grid-template-columns: 240px minmax(0,1fr); gap: 80px; align-items: start; }
-  .faq-directory-sidebar { position: sticky; top: var(--site-header-offset); }
-  .faq-directory-sidebar ul { list-style: none; padding: 0; margin: 0 0 22px; }
-  .faq-directory-sidebar li { margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
-  .faq-directory-sidebar nav a { display: flex; align-items: center; min-height: 56px; padding: 12px 0; font-size: var(--type-body); font-weight: 600; text-decoration: none; }
-  .faq-directory-sidebar nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 6px; }
-  .faq-directory-content { min-width: 0; }
-  .faq-audience-section { scroll-margin-top: var(--site-header-offset); }
+  .faq-directory { --directory-bg: #f3f1ec; --bg: var(--directory-bg); --surface: #e8e6e0; --text: #111312; --soft: #343c36; --muted: #4d5456; --line: #c7cbc7; --focus: #8e1726; --accent: #8e1726; background: var(--bg); color: var(--text); color-scheme: light; padding-block: 72px 96px; }
+  .faq-audience-section { scroll-margin-top: var(--topic-offset); }
   .faq-audience-section + .faq-audience-section { margin-top: 72px; }
   .faq-audience-section h2 { font-size: var(--type-section); margin-bottom: 14px; }
   .faq-group-intro { color: var(--muted); font-size: var(--type-lead); margin: 0 0 30px; max-width: 700px; }
-  .faq-directory .faq-list summary { font-size: var(--type-body); color: var(--text); }
-  .faq-directory .faq-answer p { color: var(--muted); font-size: var(--type-body); }
-  .faq-directory .faq-action { margin-top: 10px; }
-  .faq-action a,.faq-support-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-size: var(--type-body); font-weight: 600; }
-  .faq-action a:hover,.faq-support-link:hover { color: var(--accent); }
-  .faq-legacy-anchor { display: block; scroll-margin-top: var(--site-header-offset); }
+  .faq-support-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-size: var(--type-body); font-weight: 600; text-decoration: none; }
+  .faq-support-link:hover { color: var(--accent); }
+  .faq-legacy-anchor { display: block; scroll-margin-top: var(--topic-offset); }
   .faq-directory-support { margin-top: 72px; padding-top: 36px; border-top: 1px solid var(--line); }
   .faq-directory-support h2 { font-size: var(--type-title); }
   .faq-directory-support p { color: var(--muted); font-size: var(--type-body); }
   .faq-directory-support .button { background: #d70026; border-color: #d70026; color: #fff; font-size: var(--type-body); }
   .faq-directory-support .button:hover { background: #b80021; border-color: #b80021; }
-  @media(max-width: 900px) { .faq-directory-layout { grid-template-columns: 1fr; gap: 40px; } .faq-directory-sidebar { position: static; } .faq-directory-sidebar ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 24px; margin-bottom: 10px; } .faq-audience-section + .faq-audience-section { margin-top: 56px; } }
-  @media(max-width: 520px) { .faq-directory { padding-block: 42px 56px; } .faq-directory-sidebar ul { gap: 0 18px; } .faq-directory-sidebar nav a { min-height: 52px; } .faq-directory .faq-list summary { font-size: var(--type-body); } .faq-directory-support { margin-top: 48px; } }
-  @media(max-height: 600px) { .faq-directory-sidebar { position: static; } }
+  @media (max-width: 900px) {
+    .faq-directory { padding-block: 42px 56px; }
+    .faq-audience-section + .faq-audience-section, .faq-directory-support { margin-top: 48px; }
+  }
 </style>

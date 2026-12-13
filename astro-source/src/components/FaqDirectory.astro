@@ -1,0 +1,167 @@
+---
+interface Props {
+  topics: { id: string; label: string }[];
+  label: string;
+}
+const { topics, label } = Astro.props;
+---
+<div class="container faq-directory-layout" data-faq-directory>
+  <nav class="faq-directory-sidebar" aria-label={label}>
+    {topics.map(({ id, label }) => <a href={'#' + id} data-topic={id}>{label}</a>)}
+    <a href="/contact-us/#enquiry" class="contact">Contact the Team</a>
+  </nav>
+  <div class="faq-directory-content"><slot /></div>
+</div>
+
+<script>
+  import { onPage } from '../scripts/page-lifecycle';
+  onPage(signal => {
+    const directory = document.querySelector<HTMLElement>('[data-faq-directory]');
+    const sidebar = directory?.querySelector<HTMLElement>('.faq-directory-sidebar');
+    if (!directory || !sidebar) return;
+    const mobile = matchMedia('(max-width: 900px)');
+    const items = Array.from(sidebar.querySelectorAll<HTMLAnchorElement>('a[data-topic]'), link => ({
+      link, group: document.getElementById(link.dataset.topic!)!,
+    }));
+    let selected: HTMLAnchorElement | undefined;
+    let frame = 0;
+    const updateTopic = () => {
+      frame = 0;
+      const bounds = sidebar.getBoundingClientRect();
+      // The sidebar moves up as the footer approaches. Measure from the sticky header.
+      const headerOffset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const marker = headerOffset + (mobile.matches ? bounds.height : 0) + 40;
+      const current = items.filter(item => item.group.getBoundingClientRect().top <= marker).pop() ?? items[0];
+      const link = current.link;
+      if (link === selected) return;
+      selected?.removeAttribute('aria-current');
+      link.setAttribute('aria-current', 'location');
+      selected = link;
+      const rect = link.getBoundingClientRect();
+      if (mobile.matches) {
+        sidebar.scrollLeft += rect.left - bounds.left - (bounds.width - rect.width) / 2;
+      } else if (rect.top < bounds.top || rect.bottom > bounds.bottom) {
+        sidebar.scrollTop += rect.top - bounds.top;
+      }
+    };
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(updateTopic);
+    }
+    function resetLayout() {
+      selected = undefined;
+      scheduleUpdate();
+    }
+    const resize = new ResizeObserver(scheduleUpdate);
+    resize.observe(directory);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true, signal });
+    window.addEventListener('resize', resetLayout, { signal });
+    signal.addEventListener('abort', () => {
+      resize.disconnect();
+      cancelAnimationFrame(frame);
+    }, { once: true });
+    updateTopic();
+
+    // A long answer above the next question can collapse by more than a viewport.
+    const nav = document.querySelector('.event-nav-west') ?? document.querySelector('.site-header');
+    let expanded: HTMLDetailsElement | undefined;
+    const collapse = new ResizeObserver(([entry]) => {
+      const previous = entry.target;
+      if (expanded?.open) {
+        const inset = Math.max(nav?.getBoundingClientRect().bottom ?? 0, mobile.matches ? sidebar.getBoundingClientRect().bottom : 0) + 16;
+        const delta = expanded.getBoundingClientRect().top - inset;
+        if (delta < -1) window.scrollBy({ top: delta, behavior: 'instant' });
+      }
+      if (!expanded?.open || entry.contentRect.height <= previous.querySelector('summary')!.offsetHeight + 1) {
+        collapse.disconnect();
+      }
+    });
+    signal.addEventListener('abort', () => collapse.disconnect(), { once: true });
+    for (const question of directory.querySelectorAll<HTMLDetailsElement>('details')) {
+      question.addEventListener('toggle', () => {
+        if (!question.open) return;
+        collapse.disconnect();
+        if (expanded && (expanded.compareDocumentPosition(question) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+          collapse.observe(expanded);
+        }
+        expanded = question;
+      }, { signal });
+    }
+  });
+</script>
+
+<style>
+  .faq-directory-layout {
+    --topic-offset: 10px;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
+  }
+  .faq-directory-content { min-width: 0; }
+  .faq-directory-sidebar {
+    position: sticky;
+    top: var(--site-header-offset);
+    max-height: calc(100dvh - var(--site-header-offset) - 20px);
+    overflow: auto;
+    scrollbar-width: thin;
+    background: var(--directory-bg);
+    z-index: 2;
+  }
+  .faq-directory-sidebar a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 54px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    font-size: var(--type-body);
+    line-height: 1.35;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color .2s, background-color .2s;
+  }
+  a::before {
+    content: '';
+    position: absolute;
+    inset: 10px auto 10px 0;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--brand-red);
+    transform: scaleY(0);
+    transition: transform .2s;
+  }
+  .faq-directory-sidebar a:is(:hover, :focus-visible, [aria-current]) {
+    text-decoration: none;
+    background: rgb(215 0 38 / .065);
+    color: #a60928;
+  }
+  a:is(:hover, :focus-visible, [aria-current])::before { transform: scaleY(1); }
+  a:focus-visible { outline-offset: -3px; }
+  .faq-directory-sidebar .contact { margin-top: 12px; border: 0; }
+  .contact::after { content: '→'; margin-left: 10px; }
+  @media (max-width: 900px) {
+    .faq-directory-layout { display: block; --topic-offset: 58px; }
+    .faq-directory-sidebar {
+      display: flex;
+      gap: 4px;
+      top: max(0px, calc(var(--site-header-offset) - 21px));
+      padding: 6px 0;
+      box-shadow: 0 -2px 0 var(--directory-bg), 0 5px 0 var(--directory-bg);
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      scrollbar-width: none;
+    }
+    .faq-directory-sidebar::-webkit-scrollbar { display: none; }
+    .faq-directory-sidebar a {
+      flex: none;
+      min-height: 44px;
+      font-size: var(--type-label);
+      border: 0;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .faq-directory-sidebar .contact { margin-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .faq-directory-sidebar a, a::before { transition: none; } }
+</style>
