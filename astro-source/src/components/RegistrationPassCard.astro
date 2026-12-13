@@ -28,6 +28,10 @@ const benefits = presentation ? presentation.features : pass.benefits;
   data-pass-category={category?.label}
   data-presentation-stage={presentation?.title}
 >
+  <svg class="ticket-step" viewBox="0 0 92 76" aria-hidden="true">
+    <path fill="var(--ticket-surface)" d={stepCurve + 'H96V-4H0Z'} />
+    <path fill="none" stroke="var(--ticket-outline)" d={stepCurve} />
+  </svg>
   {presentation ? (
     <>
       <div class="registration-card-topline"><h3>{presentation.title}</h3></div>
@@ -39,10 +43,6 @@ const benefits = presentation ? presentation.features : pass.benefits;
     </>
   ) : (
     <>
-      <svg class="ticket-step" viewBox="0 0 92 76" aria-hidden="true">
-        <path fill="var(--ticket-surface)" d={stepCurve + 'H96V-4H0Z'} />
-        <path fill="none" stroke="var(--ticket-outline)" d={stepCurve} />
-      </svg>
       <div class="registration-card-topline"><h4 data-pass-title><span class={`registration-tier-name registration-tier-${pass.id}`}>{pass.name}</span></h4></div>
       {pass.featured && <strong class="registration-badge">RECOMMENDED</strong>}
       <p class="registration-card-quantity">{pass.quantityLabel}</p>
@@ -56,9 +56,9 @@ const benefits = presentation ? presentation.features : pass.benefits;
     </>
   )}
   <div class="registration-card-benefits">
-    {pass && <svg class="ticket-pattern" viewBox="0 0 160 160" aria-hidden="true">
+    <svg class="ticket-pattern" viewBox="0 0 160 160" aria-hidden="true">
       <path d="M0 0h80v80L54 54 28 80 0 52l26-26Zm80 0h80v80l-26-26-26 26-28-28 26-26ZM0 80h80v80l-26-26-26 26-28-28 26-26Zm80 0h80v80l-26-26-26 26-28-28 26-26Z" />
-    </svg>}
+    </svg>
     <p class="registration-inclusion-title">Included Benefits</p>
     <ul data-pass-highlights>
       {benefits.map(benefit => (
@@ -78,22 +78,23 @@ const benefits = presentation ? presentation.features : pass.benefits;
 
   gsap.registerPlugin(ScrollTrigger);
   onPage(signal => {
-    const groups = document.querySelectorAll('.registration-cards, .startup-prices .pass-grid');
+    const groups = document.querySelectorAll('.registration-cards, .startup-prices .pass-grid, .opportunities .packages');
     if (!groups.length) return;
     const media = gsap.matchMedia();
     signal.addEventListener('abort', () => media.revert(), { once: true });
     media.add('(prefers-reduced-motion: no-preference)', context => {
-      // Wait for attendance pricing to be visible, including direct links to Present.
-      const observer = new ResizeObserver(() => {
-        const group = Array.from(groups).find(el => el.getClientRects().length);
-        if (!group) return;
-        observer.disconnect();
-        context.add(() => {
-          gsap.from(group, {
-            y: 16, duration: .8, ease: 'power2.out', clearProps: 'transform',
-            scrollTrigger: { trigger: group, start: 'top 92%', once: true },
+      // Mount each animation when its panel first becomes visible.
+      const observer = new ResizeObserver(entries => {
+        for (const { target: group } of entries) {
+          if (!group.getClientRects().length) continue;
+          observer.unobserve(group);
+          context.add(() => {
+            gsap.from(group, {
+              y: 16, duration: .8, ease: 'power2.out', clearProps: 'transform',
+              scrollTrigger: { trigger: group, start: 'top 92%', once: true },
+            });
           });
-        });
+        }
       });
       groups.forEach(group => observer.observe(group));
       return () => observer.disconnect();
@@ -106,7 +107,7 @@ const benefits = presentation ? presentation.features : pass.benefits;
   .registration-card-silver { background: linear-gradient(145deg, #fff 15%, #f7f8fa 58%, #dfe2e6 100%); }
   .registration-card-platinum { background: linear-gradient(145deg, #fff 15%, #f1f5f8 58%, #d5e2eb 100%); }
   /* Equal outside-to-content distances keep all tiers on the same grid. */
-  [data-registration-card] {
+  .registration-card {
     --ticket-edge: 1px;
     --ticket-outline: #cfd4dc;
     --ticket-inset: 29px;
@@ -126,11 +127,15 @@ const benefits = presentation ? presentation.features : pass.benefits;
     --focus: #fff;
     color: #fff;
     background: rgb(0 0 0 / var(--stage-opacity));
-    border-color: transparent;
+    --ticket-outline: transparent;
   }
   .presentation-card[data-presentation-stage="Venture Stage"] { --stage-opacity: .91; }
   .presentation-card[data-presentation-stage="Growth Stage"] { --stage-opacity: .98; }
-  .presentation-card h3 { margin: 0; color: #fff; text-transform: uppercase; font-size: clamp(1.2rem, 2.3vw, var(--type-title)); line-height: 1.15; }
+  .presentation-card .registration-card-topline {
+    container-type: inline-size;
+    padding-right: calc(94px - var(--ticket-inset));
+  }
+  .presentation-card h3 { margin: 0; color: #fff; text-transform: uppercase; font-size: clamp(1rem, 11cqi, var(--type-title)); line-height: 1.15; }
   .registration-card-topline { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 42px; font-size: var(--type-label); color: var(--muted); margin-bottom: 8px; }
   /* The step masks the square corner and carries the border along both curves. */
   .ticket-step {
@@ -177,14 +182,14 @@ const benefits = presentation ? presentation.features : pass.benefits;
   .registration-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
   .registration-price > strong { font-size: var(--type-section); letter-spacing: -.045em; line-height: 1.1; font-weight: 650; }
   .registration-price > del { color: #626970; font-size: var(--type-subhead); font-weight: 400; text-decoration-thickness: 1px; }
-  [data-registration-card] .registration-price { container-type: inline-size; }
-  [data-registration-card] .registration-price > strong { font-size: clamp(2rem, 19cqi, var(--type-section)); }
-  [data-registration-card] .registration-price > del { font-size: clamp(1rem, 8.5cqi, var(--type-subhead)); }
+  .registration-card .registration-price { container-type: inline-size; }
+  .registration-card .registration-price > strong { font-size: clamp(2rem, 19cqi, var(--type-section)); }
+  .registration-card .registration-price > del { font-size: clamp(1rem, 8.5cqi, var(--type-subhead)); }
   .registration-card-featured .registration-price > del { color: #bdc3ca; }
   .registration-price-unit { font-size: var(--type-label); color: var(--muted); margin: 8px 0 24px; }
   .registration-price-unit span { margin-left: 8px; }
-  .registration-card-cta { width: 100%; margin: 0 0 28px; }
-  .registration-card-cta[data-registration-select] {
+  .registration-card-cta {
+    margin: 0 0 28px;
     --diamond: #19232c;
     --hover-fill: #19232c;
     --hover-ink: #fff;
@@ -198,12 +203,13 @@ const benefits = presentation ? presentation.features : pass.benefits;
     border-radius: 6px;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), inset 0 -3px 0 rgb(25 34 43 / .25);
   }
-  .registration-card-featured [data-registration-select] {
+  .presentation-card .registration-card-cta { --diamond: #fff; --hover-fill: #fff; --hover-ink: #141414; }
+  .registration-card-featured .registration-card-cta {
     --diamond: #ffda82;
     --hover-fill: #fff;
     --hover-ink: #85122e;
   }
-  [data-registration-select]::before {
+  .registration-card-cta::before {
     content: '';
     position: absolute;
     width: 12px;
@@ -215,46 +221,40 @@ const benefits = presentation ? presentation.features : pass.benefits;
     pointer-events: none;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .registration-card-cta[data-registration-select], [data-registration-select]::before {
+    .registration-card-cta, .registration-card-cta::before {
       transition: transform .3s ease, background-color .3s ease, color .3s ease, border-color .3s ease;
     }
     @media (hover: hover) {
-      [data-registration-select]:hover { transform: rotate(2deg); }
-      [data-registration-select]:hover::before { transform: rotate(45deg) scale(1.25); }
+      .registration-card-cta:hover { transform: rotate(2deg); }
+      .registration-card-cta:hover::before { transform: rotate(45deg) scale(1.25); }
     }
-    .registration-card-cta[data-registration-select]:active { transform: scale(.97); }
+    .registration-card-cta:active { transform: scale(.97); }
   }
   @media (hover: hover) {
-    .registration-card-cta[data-registration-select]:hover {
+    .registration-card-cta:hover {
       background: var(--hover-fill);
       color: var(--hover-ink);
       border-color: var(--hover-fill);
       text-decoration: none;
     }
-    [data-registration-select]:hover::before { background: var(--brand-red); }
+    .registration-card-cta:hover::before { background: var(--brand-red); }
   }
-  .registration-card-cta[data-registration-select]:active {
+  .registration-card-cta:active {
     transition-duration: 0s;
     color: white;
     background: var(--brand-red-hover);
     border-color: var(--brand-red-hover);
   }
-  .presentation-card .registration-card-cta:hover {
-    box-shadow: inset 0 0 0 2px rgb(255 255 255 / .35);
-    background: var(--brand-red-hover);
-    border-color: var(--brand-red-hover);
-    text-decoration: none;
-  }
   .registration-card-benefits { --benefit-divider: rgb(25 35 44 / .14); border-top: 1px solid var(--line); padding-top: 24px; }
   /* The diameter is centered on the divider, even when the copy wraps. */
-  [data-registration-card] .registration-card-benefits {
+  .registration-card .registration-card-benefits {
     --cutout: 14px;
     position: relative;
     margin-inline: calc(var(--cutout) - var(--ticket-inset));
     padding-inline: calc(var(--ticket-inset) - var(--cutout));
   }
-  [data-registration-card] .registration-card-benefits::before,
-  [data-registration-card] .registration-card-benefits::after {
+  .registration-card .registration-card-benefits::before,
+  .registration-card .registration-card-benefits::after {
     content: '';
     position: absolute;
     top: calc(-.5px - var(--cutout));
@@ -265,12 +265,12 @@ const benefits = presentation ? presentation.features : pass.benefits;
     border: var(--ticket-edge) solid var(--ticket-outline);
     pointer-events: none;
   }
-  [data-registration-card] .registration-card-benefits::before {
+  .registration-card .registration-card-benefits::before {
     left: calc(-1 * var(--cutout));
     border-left: 0;
     border-radius: 0 var(--cutout) var(--cutout) 0;
   }
-  [data-registration-card] .registration-card-benefits::after {
+  .registration-card .registration-card-benefits::after {
     right: calc(-1 * var(--cutout));
     border-right: 0;
     border-radius: var(--cutout) 0 0 var(--cutout);
@@ -299,7 +299,7 @@ const benefits = presentation ? presentation.features : pass.benefits;
   }
   @media (min-width: 851px) {
     /* Share the height of each row above the benefits across all three tickets. */
-    [data-registration-card] {
+    .registration-card {
       display: grid;
       grid-row: span 7;
       grid-template-rows: subgrid;
@@ -308,16 +308,13 @@ const benefits = presentation ? presentation.features : pass.benefits;
     }
   }
   @media (max-width: 1200px) {
-    [data-registration-card] { --ticket-inset: 25px; }
-    .presentation-card { padding: 24px; }
+    .registration-card { --ticket-inset: 25px; }
     .registration-card h4 { font-size: var(--type-card-title); }
     .registration-card-description { min-height: 6em; }
   }
   @media (max-width: 850px) {
-    [data-registration-card] { --ticket-inset: 29px; }
-    .presentation-card { padding: 28px; }
+    .registration-card { --ticket-inset: 29px; }
     .registration-card-description { min-height: 0; max-width: 55ch; }
-    .presentation-card h3 { font-size: clamp(1.55rem, 7.3vw, var(--type-title)); }
     .registration-card h4 { font-size: var(--type-title); }
     .registration-card-topline { margin-bottom: 8px; }
     .registration-card-benefits ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 24px; }
@@ -327,12 +324,11 @@ const benefits = presentation ? presentation.features : pass.benefits;
     .registration-card-benefits li:nth-child(2) { border-top: 0; }
   }
   @media (max-width: 480px) {
-    [data-registration-card] { --ticket-inset: 25px; }
-    .presentation-card { padding: 24px; }
+    .registration-card { --ticket-inset: 25px; }
     .registration-card-topline { font-size: var(--type-label); gap: 6px; }
     .registration-card-benefits ul { grid-template-columns: 1fr; }
     .registration-card h4 { font-size: var(--type-title); }
-    [data-registration-card] .registration-price { --type-section: 3rem; }
+    .registration-card .registration-price { --type-section: 3rem; }
     .registration-price > strong { font-size: 3rem; }
     .registration-price > del { font-size: var(--type-control); }
   }

@@ -26,6 +26,7 @@ import RegistrationPassCard from './RegistrationPassCard.astro';
 .opportunities p { color:#354552; }
 .package-intro { margin-bottom:24px; }
 .package-intro p { margin:8px 0 0; }
+.opportunities:not(.embedded) { --ticket-surface:#fff; }
 .opportunities.embedded { margin-top:36px; background:transparent; }
 .packages { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(26%,1fr)); }
 @media(min-width:1201px){.embedded .packages { gap:24px; }}
@@ -34,7 +35,7 @@ import RegistrationPassCard from './RegistrationPassCard.astro';
 .process h3,.process h4 { color:inherit; margin:0 0 8px; }
 .steps { display:grid; gap:16px; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; margin:20px 0 0; padding:0; }
 .steps li { border-top:2px solid #75bdda; padding-top:12px; }
-.steps p { margin:0; color:#deecf4; }
+.steps p { font-size:16px; line-height:1.5; margin:0; color:#deecf4; }
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
 </style>

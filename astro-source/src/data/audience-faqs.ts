@@ -4,6 +4,7 @@
  * https://youngstartup.com/about-us
  * https://www.youngstartup.com/upcoming/startups
  * https://youngstartup.com/events/vsw27/
+ * West 2027 details follow the published /events/vsw27/faq/ answers.
  * https://www.youngstartup.com/events/nevs25/partners
  * Edition-specific prices, refund terms and access are not generalized.
  * Competitor structure: TechBBQ FAQ, Slush FAQ, Bits & Pretzels Startups.
@@ -42,25 +43,43 @@ export const audienceFaqs: FaqAudience[] = [
       {
         "id": "choose-pass",
         "question": "How do I choose the right summit and pass?",
-        "answer": "Compare the dates, location, programme and participation options against your goals. Check what your pass includes, especially the number of attendees, programme access and any meeting services, before purchasing.",
+        "answer": "Choose a summit by date, location and programme. Compare how many people each pass admits, which sessions you can join and whether it includes one-to-one matchmaking. At Venture Summit West 2027, choose your attendee category to see the prices and benefits that apply to you.",
         "link": {
-          "label": "Explore upcoming editions",
-          "href": "/summits/"
+          "label": "Compare West tickets and benefits",
+          "href": "/events/vsw27/registration/#ticket-options"
+        }
+      },
+      {
+        "id": "door-registration",
+        "question": "Can I register when I arrive?",
+        "answer": "Check your summit’s registration page before travelling. Venture Summit West 2027 may have a limited number of places at the door. Onsite rates are higher than advance prices.",
+        "link": {
+          "label": "View West registration options",
+          "href": "/events/vsw27/registration/"
         }
       },
       {
         "id": "networking",
         "question": "How can I meet other attendees?",
-        "answer": "Use the summit’s networking opportunities to introduce yourself and make relevant connections. Where matchmaking is offered, check your access, build your profile and request conversations. Scheduled meetings depend on acceptance and availability.",
+        "answer": "Meet investors and founders at panels, company presentations and networking sessions. At Venture Summit West 2027, you can also use the dedicated meeting areas. Unreserved space is available on a first-come, first-served basis.",
         "link": {
           "label": "Meetings at Venture Summit West",
           "href": "/events/vsw27/faq/#faq-networking"
         }
       },
       {
+        "id": "matchmaking",
+        "question": "Who can request meetings, and when does matchmaking open?",
+        "answer": "At Venture Summit West 2027, sponsors, presenting companies, featured investors and Gold and Platinum pass holders receive access instructions by email. Access opens in stages by registration type and stays open for 10 days after the summit. Each meeting depends on the other person’s availability and acceptance.",
+        "link": {
+          "label": "Explore West matchmaking",
+          "href": "/events/vsw27/faq/#faq-networking"
+        }
+      },
+      {
         "id": "venue-programme",
         "question": "Where can I find the venue and programme?",
-        "answer": "Open your chosen summit and use its Venue & Travel and Programme pages. Check the latest information before making arrangements, including dates, location and session details.",
+        "answer": "Choose your summit and open Venue & Travel for directions or Programme for the latest schedule. Check again before you leave for the venue, as speakers, session times and rooms can change.",
         "link": {
           "label": "Choose your summit",
           "href": "/summits/"
@@ -77,11 +96,20 @@ export const audienceFaqs: FaqAudience[] = [
       },
       {
         "id": "booking-changes",
-        "question": "Where do I check refunds, transfers or changes to a booking?",
-        "answer": "Refund and transfer rules vary by summit. Check the terms in your booking confirmation. For Venture Summit West 2027, see Registration for deadlines, refund amounts and team transfers.",
+        "question": "Can I cancel my registration and get a refund?",
+        "answer": "Check the terms in your booking confirmation. For Venture Summit West 2027, eligible cancellations received at least 14 days before the summit qualify for a refund of 25% of the registration fee paid. Later cancellations are non-refundable.",
         "link": {
           "label": "West Registration Policies",
           "href": "/events/vsw27/faq/#faq-registration"
+        }
+      },
+      {
+        "id": "team-transfer",
+        "question": "Can a colleague take my place?",
+        "answer": "For Venture Summit West 2027, you can request a transfer to someone on your team at least 14 days before the summit. Email rivka@youngstartup.com and include both the original attendee and the replacement on the email. The summit team must approve the transfer.",
+        "link": {
+          "label": "Request a West registration transfer",
+          "href": "mailto:rivka@youngstartup.com"
         }
       }
     ]
@@ -117,7 +145,7 @@ export const audienceFaqs: FaqAudience[] = [
       {
         "id": "company-fit",
         "question": "What types of companies can apply?",
-        "answer": "Review the chosen summit’s sectors and stage criteria. Selection considers the company, its market opportunity, technology or business model, progress and fit with the programme and participating investment community.",
+        "answer": "Check the sectors and funding stages listed for your summit. The Venture Summit West team considers your technology or business model, market opportunity, progress and fit with participating investors.",
         "link": {
           "label": "Explore startup opportunities",
           "href": "/startups/"
@@ -126,10 +154,10 @@ export const audienceFaqs: FaqAudience[] = [
       {
         "id": "raising-capital",
         "question": "Do I need to be raising capital right now?",
-        "answer": "Current fundraising status is one consideration in the selection process. Check your chosen edition’s guidance if you are preparing for a future raise, and share your plans with the team if you need help assessing fit.",
+        "answer": "You can apply to present at Venture Summit West 2027 if you expect to seek funding in the next 12–18 months. Tell the team when you plan to raise and how much capital you expect to need. Check the criteria for other editions before applying.",
         "link": {
-          "label": "Ask about presentation eligibility",
-          "href": "/contact-us/#enquiry"
+          "label": "Review West presentation options",
+          "href": "/events/vsw27/startups/#apply-to-present"
         }
       },
       {
@@ -169,7 +197,7 @@ export const audienceFaqs: FaqAudience[] = [
       {
         "id": "eligibility",
         "question": "Who can participate as an investor?",
-        "answer": "Professional investors deploying capital into startups and growth companies can explore the investor route. This includes venture capital firms, corporate venture groups, angels, family offices and other investment organisations. Review the chosen edition’s eligibility and registration requirements.",
+        "answer": "Investor registration is for professionals actively investing in startups and growth companies. This includes venture capital firms, corporate venture groups, angel investment organisations, family offices and institutional investors. Venture Summit West may review registrations to confirm eligibility.",
         "link": {
           "label": "Explore investor participation",
           "href": "/investors/"
@@ -226,6 +254,15 @@ export const audienceFaqs: FaqAudience[] = [
         "link": {
           "label": "Explore partnerships",
           "href": "/partners/"
+        }
+      },
+      {
+        "id": "service-providers",
+        "question": "Can I attend if my firm provides services to startups?",
+        "answer": "Yes. Law firms, banks, accountants, consultants, recruiters, insurers and technology providers can attend Venture Summit West 2027 as general attendees. If you want to exhibit or sponsor a session, ask the partnerships team about available options.",
+        "link": {
+          "label": "Explore partnerships",
+          "href": "/partners/#partnership-enquiry"
         }
       },
       {
@@ -293,7 +330,7 @@ export const audienceFaqs: FaqAudience[] = [
       {
         "id": "check-in",
         "question": "What should I bring to check-in?",
-        "answer": "Bring a valid government-issued photo ID to pick up your badge. Each attendee needs their own badge, including colleagues registered together.",
+        "answer": "Bring a valid government-issued photo ID to pick up your badge. Everyone needs their own badge, even if you registered as a team. Badges cannot be shared.",
         "link": {
           "label": "West Registration & Badges",
           "href": "/events/vsw27/faq/#faq-registration"
@@ -309,12 +346,30 @@ export const audienceFaqs: FaqAudience[] = [
         }
       },
       {
-        "id": "on-site",
-        "question": "Can I get online or buy food at the venue?",
-        "answer": "The Computer History Museum offers free Wi-Fi and has a café. Check the café’s opening hours and confirm dietary requirements directly with the food vendor.",
+        "id": "streaming",
+        "question": "Can I watch the summit online or see a recording later?",
+        "answer": "Venture Summit West 2027 is an in-person event. The team will announce any livestreams or session recordings separately.",
         "link": {
-          "label": "West Venue Amenities",
-          "href": "/events/vsw27/faq/#faq-venue-travel"
+          "label": "West streaming information",
+          "href": "/events/vsw27/faq/#faq-accessibility-technology"
+        }
+      },
+      {
+        "id": "on-site",
+        "question": "Is Wi-Fi available at the venue?",
+        "answer": "The Computer History Museum offers Wi-Fi throughout the venue. Look for connection details onsite.",
+        "link": {
+          "label": "West accessibility and technology",
+          "href": "/events/vsw27/faq/#faq-accessibility-technology"
+        }
+      },
+      {
+        "id": "meals",
+        "question": "Are meals included, and can I request dietary accommodations?",
+        "answer": "Meals are included only when listed with your ticket, reception or sponsored event. The Computer History Museum has a café, and there are restaurants nearby in Mountain View. If you have dietary restrictions, ask the vendor about ingredients and preparation before ordering.",
+        "link": {
+          "label": "West food and beverages",
+          "href": "/events/vsw27/faq/#faq-food-beverages"
         }
       },
       {
@@ -323,6 +378,15 @@ export const audienceFaqs: FaqAudience[] = [
         "answer": "Business casual or business attire is recommended. Choose something comfortable for presentations, meetings and networking throughout the day.",
         "link": {
           "label": "West Event Policies",
+          "href": "/events/vsw27/faq/#faq-event-policies"
+        }
+      },
+      {
+        "id": "photography",
+        "question": "Will I appear in event photos or videos?",
+        "answer": "You may appear in photographs or video taken during Venture Summit West for editorial, promotional or marketing use. Review the event terms for details.",
+        "link": {
+          "label": "West event policies",
           "href": "/events/vsw27/faq/#faq-event-policies"
         }
       }

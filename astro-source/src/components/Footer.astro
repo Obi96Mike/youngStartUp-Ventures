@@ -1,64 +1,171 @@
 ---
-import { brand, getFeaturedSummit, getApplicationAction } from '../data/site';
+import { brand, getFeaturedSummit, getSummit } from '../data/site';
 import { summitLinks } from '../data/navigation';
 import { socialProfiles } from '../data/social';
 import SocialIcon from './SocialIcon.astro';
-const featuredSummit = getFeaturedSummit();
-const eventLinks = featuredSummit ? summitLinks(featuredSummit) : undefined;
-const application = getApplicationAction();
-const isStartupPage = Astro.url.pathname === '/events/vsw27/startups/';
+
+const event = getSummit(Astro.params.event);
+// White mark used on the official New York Venture Summit archive.
+const eventMark = event?.id === 'nyvs26'
+  ? { src: '/images/nyvs-footer.png', width: 1610, height: 494 }
+  : event?.heroLogo;
+const featured = getFeaturedSummit();
+const upcoming = featured && summitLinks(featured);
+const edition = event ? summitLinks(event) : upcoming;
+const groups = [
+  { title: 'Attend', links: [
+    ['Upcoming Summits', '/summits/#upcoming'],
+    ...(upcoming ? [['Tickets & Pricing', upcoming.tickets]] : []),
+    ...(edition ? [
+      ['Programme', edition.agenda],
+      ['Investors & Speakers', edition.people],
+      ['Venue & Travel', edition.venue],
+    ] : []),
+  ] },
+  { title: 'Pitch', links: [
+    ['Attend as a Startup', upcoming?.startupAttendance ?? '/startups/'],
+    ['Present as a Startup', upcoming?.apply ?? '/startups/apply/'],
+    ...(upcoming ? [['Featured Sectors', upcoming.startups + '#sectors']] : []),
+    ['Startup Alumni', '/alumni/'],
+    ['Venture Nurturing', '/startups/venture-nurturing/'],
+  ] },
+  { title: 'Connect', links: [
+    ['For Investors', '/investors/'],
+    ['Apply to Speak', '/investors/#apply-to-speak'],
+    ['Become a Partner', '/partners/#partnership-enquiry'],
+    ['Media Enquiries', '/media/'],
+    ['Contact Us', '/contact-us/'],
+  ] },
+  { title: 'Discover', links: [
+    ['About Us', '/about-us/'],
+    ['Past Summits', '/summits/#past-summits'],
+    ['Testimonials', '/testimonials/'],
+    ['Resources', '/resources/'],
+    ['FAQs', event && edition ? edition.faq : '/faq/'],
+  ] },
+];
 ---
 <footer class="site-footer" id="site-footer">
-  <div class="container footer-layout">
-    <div class="brand-panel">
-      {featuredSummit?.heroLogo && <span class="footer-event-logo"><img src={featuredSummit.heroLogo.src} width={featuredSummit.heroLogo.width} height={featuredSummit.heroLogo.height} alt={featuredSummit.name} loading="lazy" /></span>}
-      <div>{featuredSummit?.heroLogo && <p>Produced by</p>}<a href="/" aria-label="youngStartup Ventures home"><img src="/images/ysv-wordmark.webp" alt={brand.name} width="190" height="51" loading="lazy" /></a></div>
+  <div class="container footer-grid">
+    <div class="identity">
+      {event && edition && <a class="event-mark" href={edition.overview}>
+        {eventMark ? <img src={eventMark.src} alt={event.name} width={eventMark.width} height={eventMark.height} loading="lazy" /> : event.name}
+      </a>}
+      <a href="/" class="producer">
+        {event && <span>Produced by</span>}
+        <img src="/images/ysv-wordmark.webp" alt={brand.name} width="190" height="51" loading="lazy" />
+      </a>
+      <p>{brand.tagline}™</p>
+      <nav class="footer-social" aria-label="Follow youngStartup">
+        {socialProfiles.map(profile => <a href={profile.href} rel="noopener noreferrer" aria-label={profile.name} title={profile.name}><SocialIcon name={profile.icon} /></a>)}
+      </nav>
     </div>
-    <div class="footer-links">
-    <nav aria-labelledby="footer-attend"><h2 id="footer-attend">Attend</h2>
-      <a href="/summits/">Find a Venture Summit</a>
-      {eventLinks && <a href={eventLinks.startupAttendance}>Attend as a Startup</a>}
-      {eventLinks && <><a href={eventLinks.overview}>Explore Venture Summit West</a><a href={eventLinks.agenda}>Browse the Programme</a><a href={eventLinks.people}>Meet Investors and Speakers</a><a href={eventLinks.venue}>Plan Your Visit</a></>}
-      <a href="/faq/">Event FAQs</a>
-    </nav>
-    <nav aria-labelledby="footer-pitch"><h2 id="footer-pitch">Pitch</h2>
-      <a href="/startups/">Explore Startup Opportunities</a>
-      {isStartupPage && <a href={application.href}>{application.label}</a>}
-      {eventLinks && <a href={eventLinks.startups + '#sectors'}>Find Your Presentation Track</a>}
-      <a href="/resources/company-introduction/">Prepare Your Company Introduction</a><a href="/alumni/">Explore Startup Alumni</a><a href="/resources/">Browse Founder Resources</a>
-    </nav>
-    <nav aria-labelledby="footer-connect"><h2 id="footer-connect">Connect</h2>
-      <a href="/investors/">Explore Investor Participation</a><a href="/investors/#apply-to-speak">Apply to Speak</a><a href="/partners/#partnership-enquiry">Become a Partner</a><a href="/about-us/">Meet youngStartup Ventures</a><a href="/media/">Make a Media Enquiry</a><a href="/contact-us/">Contact the Team</a>
+    {groups.map(({ title, links }) => (
+      <nav class="footer-group" aria-label={title}>
+        <h2>
+          <span>{title}</span>
+          <button type="button" aria-expanded="true" aria-controls={'footer-' + title.toLowerCase()} hidden>{title}<i aria-hidden="true"></i></button>
+        </h2>
+        <ul role="list" id={'footer-' + title.toLowerCase()}>
+          {links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+        </ul>
+      </nav>
+    ))}
+  </div>
+  <div class="container fine-print">
+    <p>© 1999–{new Date().getFullYear()} {brand.name}. <span>All Rights Reserved.</span></p>
+    <nav aria-label="Legal">
+      <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+      <a href="/cookies/">Cookies</a><a href="/accessibility/">Accessibility</a>
+      <button type="button" data-cookie-settings>Cookie Settings</button>
     </nav>
   </div>
-  </div>
-  <div class="footer-strip"><div class="container strip-inner">
-    <p>© {new Date().getFullYear()} youngStartup Ventures.</p>
-    <nav class="footer-social" aria-label="Follow youngStartup">{socialProfiles.map(profile => <a href={profile.href} rel="noopener noreferrer" aria-label={profile.name} title={profile.name}><SocialIcon name={profile.icon} /></a>)}</nav>
-    <nav class="footer-legal" aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/terms/">Terms</a><a href="/accessibility/">Accessibility</a><button type="button" data-cookie-settings>Cookie Settings</button></nav>
-  </div></div>
 </footer>
+<script>
+  import { onPage } from '../scripts/page-lifecycle';
+  onPage(signal => {
+    const mobile = matchMedia('(max-width: 700px)');
+    const groups = Array.from(document.querySelectorAll<HTMLElement>('#site-footer .footer-group'), nav => ({
+      title: nav.querySelector('h2 span')!,
+      toggle: nav.querySelector('button')!,
+      list: nav.querySelector('ul')!,
+    }));
+    function expand(active?: HTMLButtonElement) {
+      for (const { toggle, list } of groups) {
+        list.hidden = mobile.matches && toggle !== active;
+        toggle.setAttribute('aria-expanded', String(!list.hidden));
+      }
+    }
+    function layout() {
+      for (const { title, toggle } of groups) {
+        title.toggleAttribute('hidden', mobile.matches);
+        toggle.hidden = !mobile.matches;
+      }
+      expand();
+    }
+    layout();
+    mobile.addEventListener('change', layout, { signal });
+    for (const { toggle, list } of groups) {
+      toggle.addEventListener('click', () => expand(list.hidden ? toggle : undefined), { signal });
+    }
+  });
+</script>
 <style>
-.site-footer { padding:0; background:#000; color:#f3f1ec; border-top:1px solid #414449; }
-.footer-layout { display:grid; grid-template-columns:minmax(200px, .85fr) 2.75fr; align-items:start; gap:clamp(24px,5vw,72px); padding-block:clamp(36px,5vw,68px); }
-.brand-panel { display:grid; gap:32px; align-content:space-between; padding:clamp(22px,2.5vw,36px); color:#fff; background:#151718; border-top:4px solid var(--brand-red); }
-.brand-panel img { width:min(100%,174px); height:auto; }
-.footer-event-logo img { width:min(100%,210px); }
-.brand-panel p { margin:0 0 9px; font-size:var(--type-label); color:#e4e7e9; }
-.footer-layout .footer-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; padding:0; border:0; gap:clamp(18px,3vw,42px); }
-.footer-links h2 { padding:0 0 12px; border-bottom:2px solid #414449; margin:0 0 10px; color:#fff; line-height:1.3; }
-.footer-links a,.footer-control { color:#e4e7e9; text-align:left; }
-.footer-links a:hover,.footer-control:hover { color:var(--brand-red-on-dark); }
-.footer-strip { background:#000; border-top:1px solid #414449; color:#f3f1ec; }
-.strip-inner { display:grid; grid-template-columns:1fr auto 1fr; gap:18px; align-items:center; padding-block:16px; }
-.strip-inner p { font-size:var(--type-label); margin:0; }
-.footer-social,.footer-legal { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
-.footer-social a { display:grid; place-items:center; color:#fff; width:44px; height:44px; }
+.site-footer { background:#000; color:#fff; padding:0; border:0; }
+.site-footer [hidden] { display:none; }
+.site-footer :is(a,button) { color:inherit; text-decoration:none; }
+.site-footer button { background:none; border:0; padding:0; font:inherit; cursor:pointer; }
+.site-footer :is(a,button):is(:hover,:focus-visible) { color:var(--brand-red-on-dark); text-decoration:none; }
+.footer-grid { display:grid; grid-template-columns:1.32fr 1.1fr 1.05fr 1fr .78fr; gap:clamp(16px,2vw,36px); align-items:start; padding-block:clamp(36px,4.5vw,68px); }
+.identity { display:grid; justify-items:start; align-content:start; }
+.identity img { display:block; max-width:100%; height:auto; }
+.event-mark { max-width:208px; font-size:23px; line-height:1.1; font-weight:750; margin-bottom:18px; }
+.producer span { display:block; font-size:14px; color:#c9c9c9; margin-bottom:6px; }
+.event-mark + .producer img { width:142px; }
+.identity p { margin:14px 0 6px; font-size:15px; line-height:1.5; color:#ddd; }
+.footer-social { display:flex; flex-wrap:wrap; margin-left:-10px; }
+.footer-social a { display:grid; place-items:center; width:44px; height:44px; }
 .footer-social :global(svg) { width:22px; height:22px; }
-.footer-legal { justify-self:end; gap:16px; }
-.footer-legal button { background:transparent; border:0; padding:0; text-decoration:underline; cursor:pointer; font-family:inherit; }
-.footer-legal a,.footer-legal button { display:inline-flex; align-items:center; min-height:44px; color:#e4e7e9; font-size:var(--type-label); }
-@media(max-width:900px) { .footer-layout { grid-template-columns:1fr; } .brand-panel { display:flex; align-items:center; justify-content:space-between; } }
-@media(max-width:700px) { .strip-inner { display:flex; flex-wrap:wrap; justify-content:space-between; } .strip-inner p { flex-basis:100%; } }
-@media(max-width:550px) { .footer-layout .footer-links { grid-template-columns:1fr; gap:24px; } .footer-links nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:18px; } .footer-links h2 { grid-column:1/-1; } .brand-panel img { max-width:140px; } }
+.footer-group h2 { font-size:21px; color:white; margin:0 0 12px; line-height:1.3; letter-spacing:-.02em; font-weight:700; }
+.footer-group ul,.footer-group li { margin:0; padding:0; list-style:none; }
+.footer-group a { display:flex; align-items:center; min-height:39px; padding:7px 0; line-height:1.4; font-size:16px; color:#dadada; }
+.fine-print { display:flex; align-items:center; justify-content:space-between; gap:6px 24px; flex-wrap:wrap; border-top:1px solid #333; padding-block:18px; color:#c5c5c5; font-size:14px; }
+.fine-print p { margin:0; font-size:inherit; color:inherit; }
+.fine-print nav { display:flex; gap:0 20px; align-items:center; flex-wrap:wrap; }
+.fine-print :is(a,button) { display:flex; align-items:center; min-height:44px; }
+@media(max-width:1080px) {
+  .footer-grid { grid-template-columns:1.12fr 1.1fr 1fr .8fr; gap:24px 14px; }
+  .identity { grid-column:1/-1; }
+}
+@media(min-width:701px) and (max-width:1080px) {
+  .identity { grid-template-columns:auto 1fr auto; align-items:center; gap:8px 28px; }
+  .event-mark { grid-row:span 2; max-width:176px; margin:0; }
+  .identity p { grid-row:2; margin:0; }
+  .footer-social { grid-column:3; grid-row:1/3; }
+  .identity:has(.event-mark) p { grid-column:2; }
+  .identity:not(:has(.event-mark)) p { grid-column:1; }
+  .producer span { margin-bottom:2px; }
+}
+@media(max-width:700px) {
+  .footer-grid { grid-template-columns:1fr; gap:0; padding-block:32px 18px; }
+  .identity { margin-bottom:16px; }
+  .event-mark { max-width:182px; }
+  .footer-group h2 { margin:0; font-size:19px; }
+  .footer-group button { width:100%; display:flex; align-items:center; justify-content:space-between; min-height:52px; }
+  .footer-group i { position:relative; width:16px; height:2px; margin-right:6px; background:currentColor; }
+  .footer-group i::after { content:''; position:absolute; inset:0; background:currentColor; transform:rotate(90deg); }
+  .footer-group [aria-expanded="true"] i::after { transform:rotate(0); }
+  .footer-group a { min-height:44px; }
+  .fine-print nav { column-gap:16px; }
+  .fine-print p span { display:inline-block; }
+}
+@media(max-width:475px) {
+  .fine-print nav { display:grid; grid-template-columns:repeat(3,auto); column-gap:20px; }
+  .fine-print p span { display:block; }
+  .fine-print button { grid-column:span 2; justify-self:start; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .footer-group i::after { transition:transform .2s ease; }
+  .site-footer :is(a,button) { transition:color .18s ease; }
+}
 </style>
