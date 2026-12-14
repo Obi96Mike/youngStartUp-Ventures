@@ -2,7 +2,7 @@
 interface Props { id: string; total: number }
 const { id, total } = Astro.props;
 ---
-<p class="sr-only" id={`${id}-instructions`}>Swipe or use the arrow keys to browse testimonials. Home and End move to the first and last stories.</p>
+<p class="sr-only" id={`${id}-instructions`}>Click, swipe or use the arrow keys to browse testimonials. Home and End move to the first and last stories.</p>
 <div class="deck-navigation" hidden>
   <span class="deck-position" aria-hidden="true"><span data-deck-number>01</span> / {total}</span>
   {['Previous', 'Next'].map((label, i) => (
@@ -15,86 +15,15 @@ const { id, total } = Astro.props;
 </div>
 <p class="sr-only" data-deck-status role="status" aria-atomic="true"></p>
 
+<div class="deck-cursor" aria-hidden="true">Next</div>
+
 <script>
   import { onPage } from '../scripts/page-lifecycle';
-  onPage(signal => {
+  onPage(async signal => {
     const section = document.querySelector<HTMLElement>('[data-community-deck]');
     if (!section) return;
-    const list = section.querySelector<HTMLUListElement>('[data-carousel-list]')!;
-    const slides = Array.from(list.querySelectorAll<HTMLElement>('[data-carousel-slide]'));
-    const controls = section.querySelector<HTMLElement>('.deck-navigation')!;
-    const number = controls.querySelector<HTMLElement>('[data-deck-number]')!;
-    const status = section.querySelector<HTMLElement>('[data-deck-status]')!;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let current = 0;
-
-    function show(index: number, announce = true) {
-      const next = (index + slides.length) % slides.length;
-      if (announce && next === current) return;
-      const outgoing = slides[current];
-      if (outgoing.contains(document.activeElement)) list.focus({ preventScroll: true });
-      outgoing.dispatchEvent(new CustomEvent('testimonial:visibilitychange', { bubbles: true, detail: { visible: false } }));
-      const direction = Math.sign(index - current);
-      current = next;
-      slides.forEach((slide, i) => {
-        const depth = (i - current + slides.length) % slides.length;
-        slide.inert = depth !== 0;
-        slide.dataset.depth = String(Math.min(depth, 3));
-      });
-      number.textContent = String(current + 1).padStart(2, '0');
-      if (!announce) return;
-      const front = slides[current];
-      status.textContent = `${current + 1} of ${slides.length}. ${front.dataset.carouselName}`;
-      if (!reduced.matches) {
-        front.querySelector('.story-reel')?.animate([
-          { transform: `translateX(${direction * 4}%)`, opacity: .4 },
-          { transform: 'translateX(0)', opacity: 1 },
-        ],
-          { duration: 420, easing: 'cubic-bezier(.18,.8,.22,1)' });
-      }
-    }
-
-    controls.addEventListener('click', event => {
-      const button = event.target instanceof Element && event.target.closest<HTMLElement>('[data-deck-step]');
-      if (button) show(current + Number(button.dataset.deckStep));
-    }, { signal });
-    section.addEventListener('keydown', event => {
-      if (event.altKey || event.ctrlKey || event.metaKey || !(event.target instanceof Element)) return;
-      if (!list.contains(event.target) && !controls.contains(event.target)) return;
-      const actions: Record<string, number> = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: slides.length - 1 };
-      if (!(event.key in actions)) return;
-      event.preventDefault();
-      show(actions[event.key]);
-    }, { signal });
-
-    let start: { x: number; y: number; pointer: number } | undefined;
-    let swiped = false;
-    list.addEventListener('pointerdown', event => {
-      swiped = false;
-      if (!event.isPrimary || event.button !== 0) return;
-      start = { x: event.clientX, y: event.clientY, pointer: event.pointerId };
-    }, { signal });
-    list.addEventListener('pointercancel', () => { start = undefined; }, { signal });
-    window.addEventListener('pointerup', event => {
-      if (event.pointerId !== start?.pointer) return;
-      const dx = event.clientX - start.x;
-      const dy = event.clientY - start.y;
-      start = undefined;
-      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-      if (event.pointerType === 'mouse' && !window.getSelection()?.isCollapsed) return;
-      swiped = true;
-      show(current + (dx < 0 ? 1 : -1));
-    }, { signal });
-    list.addEventListener('click', event => {
-      if (swiped && event.detail) {
-        event.preventDefault();
-        event.stopPropagation();
-        swiped = false;
-      } else if (event.target === list && event.clientX > slides[current].getBoundingClientRect().right) show(current + 1);
-    }, { capture: true, signal });
-    show(0, false);
-    section.dataset.deckReady = '';
-    controls.hidden = false;
+    const { mountDeck } = await import('../scripts/community-deck');
+    if (!signal.aborted) mountDeck(section, signal);
   });
 </script>
 
@@ -116,39 +45,91 @@ const { id, total } = Astro.props;
     --mango: #ffdb6b;
     --lagoon: #91edff;
     --tangerine: #ffac73;
-    --edge: clamp(12px, 2vw, 32px);
+    --edge: 34px;
     --inset: clamp(40px, 6.3vw, 94px);
     --bottom: clamp(38px, 4vw, 64px);
     position: relative;
     isolation: isolate;
   }
-  #who-attends [data-community-deck] [data-carousel-slide]:nth-child(4n+1) { --paper: var(--orchid); --quote: var(--mango); }
-  #who-attends [data-community-deck] [data-carousel-slide]:nth-child(4n+2) { --paper: var(--mango); --quote: var(--orchid); }
-  #who-attends [data-community-deck] [data-carousel-slide]:nth-child(4n+3) { --paper: var(--lagoon); --quote: var(--tangerine); }
-  #who-attends [data-community-deck] [data-carousel-slide]:nth-child(4n) { --paper: var(--tangerine); --quote: var(--lagoon); }
-  #who-attends [data-deck-ready] .testimonials-horizontal {
-    grid-template-columns: minmax(0,1fr);
-    grid-auto-flow: row;
-    gap: 0;
-    padding: 0 calc(2 * var(--edge)) 0 0;
+  #who-attends [data-community-deck] [data-carousel-slide][data-tone="0"] { --paper: var(--orchid); --quote: var(--mango); }
+  #who-attends [data-community-deck] [data-carousel-slide][data-tone="1"] { --paper: var(--mango); --quote: var(--orchid); }
+  #who-attends [data-community-deck] [data-carousel-slide][data-tone="2"] { --paper: var(--lagoon); --quote: var(--tangerine); }
+  #who-attends [data-community-deck] [data-carousel-slide][data-tone="3"] { --paper: var(--tangerine); --quote: var(--lagoon); }
+  #who-attends [data-deck-ready] .testimonials-content {
+    padding-right: calc(2 * var(--edge));
     overflow: clip;
     border-radius: 24px;
     touch-action: pan-y pinch-zoom;
     cursor: pointer;
   }
+  /* Before the first two turns, the exposed edges have no previous cards yet. */
+  #who-attends [data-deck-ready] .testimonials-content::before,
+  #who-attends [data-deck-ready] .testimonials-content::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: calc(2 * var(--edge) + 24px);
+    border-radius: inherit;
+    background: var(--lagoon);
+    z-index: -2;
+  }
+  #who-attends [data-deck-ready] .testimonials-content::before {
+    right: var(--edge);
+    width: calc(var(--edge) + 24px);
+    background: var(--mango);
+    z-index: -1;
+  }
+  #who-attends [data-deck-ready] .testimonials-horizontal {
+    display: flex;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    gap: 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+    border-radius: inherit;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #who-attends [data-deck-ready] .testimonials-content:has(.testimonials-horizontal:focus-visible) { outline: 3px solid var(--brand-red); outline-offset: 4px; }
   #who-attends [data-deck-ready] .testimonials-horizontal > li {
-    grid-area: 1 / 1;
+    position: relative;
+    flex: 0 0 auto;
+    width: 100%;
     min-width: 0;
     overflow: clip;
     background: var(--paper);
     border-radius: inherit;
-    cursor: auto;
+    transition-property: transform, opacity;
+    transition-timing-function: ease;
+    backface-visibility: hidden;
   }
-  #who-attends [data-deck-ready] [data-depth="0"] { z-index: 3; }
-  #who-attends [data-deck-ready] [data-depth="1"] { transform: translateX(var(--edge)); z-index: 2; }
-  #who-attends [data-deck-ready] [data-depth="2"] { transform: translateX(calc(2 * var(--edge))); z-index: 1; }
-  #who-attends [data-deck-ready] [data-depth="3"],
-  #who-attends [data-deck-ready] [inert] > .story-reel { visibility: hidden; }
+  #who-attends [data-community-deck] .deck-cursor { display: none; }
+  @media (max-width: 767px) {
+    #who-attends [data-community-deck] .testimonials-content { --edge: 14px; }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    #who-attends [data-deck-ready] .deck-cursor {
+      position: absolute;
+      inset: 0 auto auto 0;
+      z-index: 5;
+      display: grid;
+      place-items: center;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: var(--deck-ink);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity .15s;
+      pointer-events: none;
+    }
+    #who-attends [data-deck-ready] [data-show-cursor] { cursor: none; }
+    #who-attends [data-deck-ready] [data-show-cursor] .deck-cursor { opacity: 1; }
+  }
   #who-attends [data-deck-ready] .testimonials-horizontal .story-reel {
     min-height: clamp(424px, 34vw, 530px);
     height: auto;
@@ -237,8 +218,8 @@ const { id, total } = Astro.props;
     #who-attends [data-community-deck] .testimonials-all-link { grid-area: auto; justify-self: start; }
   }
   @media (max-width: 720px) {
-    #who-attends [data-community-deck] .testimonials-content { --inset: clamp(20px, 5.5vw, 35px); --bottom: 30px; --edge: 10px; }
-    #who-attends [data-deck-ready] .testimonials-horizontal { border-radius: 18px; }
+    #who-attends [data-community-deck] .testimonials-content { --inset: clamp(20px, 5.5vw, 35px); --bottom: 30px; }
+    #who-attends [data-deck-ready] .testimonials-content { border-radius: 18px; }
     #who-attends [data-deck-ready] .story-reel-copy { padding-bottom: 26px; }
     #who-attends [data-deck-ready] .story-quote-mark { width: 32px; margin-bottom: 18px; }
     #who-attends [data-deck-ready] .story-reel-quote p { font-size: clamp(22px, 6.4vw, 32px); line-height: 1.16; }
