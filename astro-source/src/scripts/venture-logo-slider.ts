@@ -1,3 +1,5 @@
+import { ROW_SPEED } from '../lib/row-motion.ts';
+
 /** Progressively enhance three complete logo rows with quiet, continuous motion. */
 document.querySelectorAll<HTMLElement>('[data-venture-logo-slider]').forEach(section => {
   if (section.dataset.vcLogoReady === 'true') return;
@@ -11,6 +13,20 @@ document.querySelectorAll<HTMLElement>('[data-venture-logo-slider]').forEach(sec
   let stopped = false;
   let pageActive = true;
   let inView = typeof IntersectionObserver === 'undefined';
+
+  // One cycle covers one of the two equal groups. Keep the same phase on resize.
+  const sizing = new ResizeObserver(entries => {
+    for (const { target, contentRect } of entries) {
+      if (!(target instanceof HTMLElement) || !contentRect.width) continue;
+      const seconds = contentRect.width / 2 / ROW_SPEED;
+      const animation = target.getAnimations()[0];
+      const previous = parseFloat(target.style.getPropertyValue('--logo-duration'));
+      const phase = previous && animation ? Number(animation.currentTime) / (1000 * previous) : 0;
+      target.style.setProperty('--logo-duration', seconds + 's');
+      if (animation) animation.currentTime = phase * seconds * 1000;
+    }
+  });
+  section.querySelectorAll('.vc-logo-track').forEach(track => sizing.observe(track));
 
   const update = () => {
     const animated = !reducedMotion.matches && !stopped;

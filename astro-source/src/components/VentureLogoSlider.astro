@@ -197,7 +197,7 @@ const rows = vcLogoRows;
 
   .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-track {
     min-width: 200%;
-    animation: vc-logo-drift 80s linear infinite;
+    animation: vc-logo-drift var(--logo-duration, 0s) linear infinite;
     animation-play-state: paused;
     will-change: transform;
   }
@@ -206,12 +206,7 @@ const rows = vcLogoRows;
   .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-group > li { flex-grow: 1; }
 
   .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-row:nth-child(2) .vc-logo-track {
-    animation-duration: 88s;
     animation-direction: reverse;
-  }
-
-  .vc-logo-section[data-vc-logo-animated="true"] .vc-logo-row:nth-child(3) .vc-logo-track {
-    animation-duration: 84s;
   }
 
   .vc-logo-section[data-vc-logo-active="true"] .vc-logo-track {

@@ -1,3 +1,5 @@
+import { ROW_SPEED } from '../lib/row-motion.ts';
+
 // CSS supplies continuous motion; JavaScript only handles playback and manual browsing.
 document.querySelectorAll<HTMLElement>('[data-conference-gallery]').forEach(root => {
   const viewport = root.querySelector<HTMLElement>('[data-photo-viewport]');
@@ -24,7 +26,7 @@ document.querySelectorAll<HTMLElement>('[data-conference-gallery]').forEach(root
     if (!width || Math.abs(width - measuredWidth) < 1) return;
     const animation = track!.getAnimations()[0];
     const progress = animation?.effect?.getComputedTiming().progress ?? 0;
-    const duration = width / (Number(root.dataset.photoSpeed) || 20);
+    const duration = width / ROW_SPEED;
     measuredWidth = width;
     root.style.setProperty('--photo-duration', `${duration}s`);
     if (animation) {

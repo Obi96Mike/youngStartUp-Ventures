@@ -1,3 +1,5 @@
+import { ROW_SPEED } from '../lib/row-motion.ts';
+
 export interface CarouselGeometry {
   scrollLeft: number;
   width: number;
@@ -91,11 +93,8 @@ function visibleRange(visible: number[], total: number): string {
   return `${first + 1}${first === last ? '' : `–${last + 1}`} of ${total}`;
 }
 
-/** Slow drift keeps native scrolling available and never clones interactive cards. */
-export const TESTIMONIAL_SCROLL_SPEED = 8;
-
-/** Keep the same gentle speed on slower foreground devices without a large catch-up jump. */
-export function getTestimonialDriftDistance(previousTick: number | undefined, now: number, speed = TESTIMONIAL_SCROLL_SPEED): number {
+/** Keep the same speed on slower foreground devices without a large catch-up jump. */
+export function getTestimonialDriftDistance(previousTick: number | undefined, now: number, speed = ROW_SPEED): number {
   if (previousTick === undefined) return 0;
   return speed * Math.max(0, Math.min((now - previousTick) / 1000, 1));
 }
@@ -161,7 +160,7 @@ function initialiseTestimonialCarousels(): void {
     const drift = (now: number) => {
       animationFrame = undefined;
       if (!canMove()) return;
-      const distance = getTestimonialDriftDistance(lastTick, now, continuousMotion ? 12 : TESTIMONIAL_SCROLL_SPEED);
+      const distance = getTestimonialDriftDistance(lastTick, now);
       lastTick = now;
       const maximum = Math.max(0, list.scrollWidth - list.clientWidth);
       if (now >= restUntil && maximum > SCROLL_TOLERANCE) {

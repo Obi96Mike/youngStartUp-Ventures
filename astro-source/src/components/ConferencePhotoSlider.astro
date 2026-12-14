@@ -17,7 +17,7 @@ const photoSizes = (photo: Photo) => variant === 'about'
   : '(max-width: 600px) 294px, (max-width: 991px) 347px, 427px';
 ---
 
-<div class:list={['conference-gallery', { 'conference-gallery-about': variant === 'about' }]} data-conference-gallery data-photo-speed="20">
+<div class:list={['conference-gallery', { 'conference-gallery-about': variant === 'about' }]} data-conference-gallery>
   <p class="sr-only" id={`${id}-instructions`} data-photo-instructions>
     Explore {photos.length} youngStartup event photographs. Swipe or scroll horizontally. When this area has focus, use the Left and Right Arrow keys, Home or End to browse.
   </p>

@@ -256,7 +256,18 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   .registration-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; align-items: stretch; }
   .registration-tier-gold { color: #d6b66b; }
   .registration-price-note { color: var(--muted); font-size: var(--type-label); margin: 24px auto 0; text-align: center; text-wrap: balance; }
-  .registration-comparison { --muted: #cdd1d6; --focus: #fff; padding-block: 80px; background: #111312; color: #fff; }
+  .registration-comparison {
+    --muted: #cdd1d6;
+    --focus: #fff;
+    --halftone: radial-gradient(circle, rgb(255 255 255 / 4.5%) 1.25px, transparent 2.25px);
+    padding-block: 80px;
+    background:
+      linear-gradient(90deg, transparent, rgb(17 19 18 / 48%) 50%, transparent),
+      var(--halftone) 0 0 / 20px 20px,
+      var(--halftone) 10px 10px / 20px 20px,
+      #111312;
+    color: #fff;
+  }
   .registration-comparison .registration-text-link { flex-shrink: 0; text-align: right; }
   @media (max-width: 850px) {
     .registration-comparison .registration-text-link { font-size: var(--type-label); }

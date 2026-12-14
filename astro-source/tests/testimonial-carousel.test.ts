@@ -25,14 +25,14 @@ test('ordinary vertical page scrolling does not suspend continuous testimonials'
   assert.equal(isHorizontalCarouselWheel({ deltaX: 0, deltaY: 80, shiftKey: true }), true);
 });
 
-test('slow drift covers the same distance at normal and sparse foreground frame rates', () => {
+test('automatic drift covers the same distance at normal and sparse foreground frame rates', () => {
   for (const interval of [1000 / 60, 100, 500, 1000]) {
     const frames = Math.round(10_000 / interval);
     let distance = 0;
     for (let frame = 1; frame <= frames; frame++) {
       distance += getTestimonialDriftDistance((frame - 1) * interval, frame * interval);
     }
-    assert.ok(Math.abs(distance - 80) < .00001, `${interval}ms frames should move 80px in 10 seconds, got ${distance}.`);
+    assert.ok(Math.abs(distance - 500) < .00001, `${interval}ms frames should move 500px in 10 seconds, got ${distance}.`);
   }
 });
 
@@ -40,7 +40,7 @@ test('new or resumed drift does not catch up from a pause and a long stall stays
   assert.equal(getTestimonialDriftDistance(undefined, 60_000), 0);
   assert.equal(getTestimonialDriftDistance(1000, 1000), 0);
   assert.equal(getTestimonialDriftDistance(1000, 900), 0);
-  assert.equal(getTestimonialDriftDistance(1000, 61_000), 8);
+  assert.equal(getTestimonialDriftDistance(1000, 61_000), 50);
 });
 
 test('a wide viewport reports all visible cards, including its partially visible next card', () => {
