@@ -34,7 +34,7 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
       </ul>
     </nav>
     <div class="header-actions">
-      <a class="button header-ticket" data-ticket-action={featuredSummit ? "" : undefined} href={ticketHref}><span class="desktop-label">{featuredSummit ? 'Get Tickets' : 'Get Updates'}</span><span class="mobile-label">{featuredSummit ? 'Tickets' : 'Updates'}</span>{featuredSummit && <span class="ticket-dots" aria-hidden="true"></span>}</a>
+      <a class="button header-ticket" data-ticket-action={featuredSummit ? "" : undefined} href={ticketHref}><span class="desktop-label">{featuredSummit ? 'Get Tickets' : 'Get Updates'}</span><span class="mobile-label">{featuredSummit ? 'Tickets' : 'Updates'}</span></a>
       <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobile-navigation" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
@@ -51,7 +51,7 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
       </a>
       {eventLinks && <nav class="mobile-event-links" aria-label="Current summit shortcuts"><a href={eventLinks.people}>Investors &amp; speakers</a><a href={eventLinks.agenda}>Programme</a><a href={eventLinks.startups}>For startups</a><a href={eventLinks.venue}>Venue &amp; travel</a></nav>}
     </details>}
-    <div class="mobile-menu-bottom"><a class="button" href={ticketHref}>{ticketLabel}</a><a class="button button-secondary" href={applicationAction.href}>{applicationAction.label}</a></div>
+    <div class="mobile-menu-bottom"><a class="button" data-ticket-action={featuredSummit ? "" : undefined} href={ticketHref}>{ticketLabel}</a><a class="button button-secondary" href={applicationAction.href}>{applicationAction.label}</a></div>
   </dialog>
   <noscript><nav class="no-script-navigation" aria-label="Site navigation">{navigation.map(item => <a href={item.href}>{item.label}</a>)}</nav></noscript>
 </header>
@@ -157,50 +157,6 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
   .header-ticket[data-ticket-action] {
     gap: 6px;
     padding-inline: 14px;
-    transition: background-color .7s cubic-bezier(.15,.7,.2,1), color .7s cubic-bezier(.15,.7,.2,1), border-color .7s cubic-bezier(.15,.7,.2,1);
-  }
-  .header-ticket[data-ticket-action]::after { content: none; }
-  .ticket-dots {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 14px;
-    height: 14px;
-  }
-  .ticket-dots::before, .ticket-dots::after {
-    content: '';
-    grid-area: 1 / 1;
-    width: 2px;
-    height: 2px;
-    border-radius: 50%;
-    background: currentColor;
-  }
-  .ticket-dots::after { box-shadow: 0 6px, 0 -6px, 6px 0, -6px 0; }
-  .header-ticket[data-ticket-action]:is(:focus-visible, :active) {
-    background: white;
-    border-color: white;
-    color: var(--brand-red);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .header-ticket[data-ticket-action]:hover {
-      background: white;
-      border-color: white;
-      color: var(--brand-red);
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .header-ticket:is(:hover, :focus-visible) .ticket-dots::after {
-      animation: ticket-orbit 1.62s linear infinite;
-    }
-    @keyframes ticket-orbit {
-      0%, 50%, 100% { box-shadow: 0 6px, 0 -6px, 6px 0, -6px 0; }
-      1%, 51% { box-shadow: 0 0, 0 0, 0 0, 0 0; animation-timing-function: cubic-bezier(.18, .6, .18, 1); }
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(90deg); }
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .header-ticket[data-ticket-action] { transition: none; }
   }
   @media (max-width: 520px) {
     .header-ticket[data-ticket-action] { padding-inline: 10px; }

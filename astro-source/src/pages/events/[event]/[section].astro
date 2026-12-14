@@ -120,7 +120,7 @@ const pastFaqs = [
       {!westProgrammePage && !westStartupPage && !modernRegistration && <>
         {westHeroPhoto ? (
           <WestHero title={pageTitles[section]} intro={section === 'venue' ? undefined : intros[section]} photo={westHeroPhoto} event={event}>
-            {section === 'venue' && <a class="button" href={eventBase + 'registration/'}>Get Tickets</a>}
+            {section === 'venue' && <a class="button" data-ticket-action href={eventBase + 'registration/'}>Get Tickets</a>}
           </WestHero>
         ) : (
           <PageHero title={unavailableState ? `${name} Is ${unavailableState === 'postponed' ? 'Postponed' : 'Cancelled'}` : pageTitles[section]}

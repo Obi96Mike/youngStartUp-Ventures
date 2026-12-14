@@ -79,7 +79,7 @@ const benefits = [
         <div class="why-benefit-copy" data-feature-copy>
           <h3 id={`benefit-${benefit.id}-heading`}>{benefit.id === 'meetings' ? <>Matchmaking & <span class="why-no-wrap">1-on-1</span> Meetings</> : benefit.title}</h3>
           {benefit.paragraphs.map(paragraph => <p>{paragraph}</p>)}
-          <a class="button" href={benefit.href}>{benefit.action}</a>
+          <a class="button" data-ticket-action={benefit.action === "Get Tickets" ? "" : undefined} href={benefit.href}>{benefit.action}</a>
           {benefit.note && <p class="why-benefit-note">{benefit.note}</p>}
         </div>
       </article>)}

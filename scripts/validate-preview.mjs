@@ -56,6 +56,12 @@ try {
     if (html.includes('astro-view-transitions-enabled')) {
       assert.doesNotMatch(html, /<style\b/i, path + ': inline CSS can be blocked when switching summit pages');
     }
+    for (const [, attrs, content] of html.matchAll(/<(?:a|button)\b([^>]*)>([\s\S]*?)<\/(?:a|button)>/gi)) {
+      const classes = attrs.match(/\bclass="([^"]*)"/)?.[1].split(/\s+/) ?? [];
+      const label = content.replace(/<[^>]*>/g, ' ').trim();
+      const isButton = classes.includes('button') || classes.includes('summit-card-action');
+      assert.equal(/\bdata-ticket-action\b/.test(attrs), isButton && /\btickets?\b/i.test(label), path + ': ticket effect for ' + label);
+    }
     if (html.includes('class="site-header')) {
       assert.match(html, /<button\b[^>]*aria-controls="mobile-navigation"[^>]*aria-expanded="false"/, path + ': missing closed menu trigger');
       assert.match(html, /<dialog\b[^>]*id="mobile-navigation"[\s\S]*?class="menu-close"[\s\S]*?class="menu-pages"/, path + ': missing navigation panel');

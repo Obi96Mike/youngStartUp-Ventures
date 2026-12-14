@@ -195,7 +195,7 @@ html:has(.site-header-event){--site-header-offset:96px}
     .button, .summit-card-action, .offer-grid .offer > span, .summit-video-trigger > span,
     .share-control, .tag-list a, .startup-value-cta-icon, .impact-link-icon,
     button:not(.person-profile-trigger, .story-reel-trigger, .summit-video-trigger, .quote-dots button)
-  ):where(:not(:disabled, [aria-disabled="true"])) {
+  ):where(:not(:disabled, [aria-disabled="true"], [data-ticket-action])) {
     position: relative;
     isolation: isolate;
     --button-wipe: rgb(215 0 38 / .13);
@@ -247,6 +247,53 @@ html:has(.site-header-event){--site-header-offset:96px}
   0%, 100% { translate: 0; clip-path: inset(0); }
   49% { translate: 100% 0; clip-path: inset(0 100% 0 0); }
   50% { translate: -100% 0; clip-path: inset(0 0 0 100%); }
+}
+
+/* Shared ticket action. Keep the sizing and corners from each placement. */
+.button[data-ticket-action] { gap: 6px; }
+a[data-ticket-action]::after {
+  content: '';
+  flex: none;
+  width: 2px;
+  height: 2px;
+  margin: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 6px, 0 -6px, 6px 0, -6px 0;
+}
+@media (forced-colors: none) {
+  /* Override the individual sections' button palettes during interaction only. */
+  a[data-ticket-action]:is(:focus-visible, :active) {
+    background: white !important;
+    border-color: white !important;
+    color: var(--brand-red) !important;
+    text-decoration: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  a[data-ticket-action]:hover {
+    background: white !important;
+    border-color: white !important;
+    color: var(--brand-red) !important;
+    text-decoration: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  a[data-ticket-action] {
+    transition: background-color .7s cubic-bezier(.15,.7,.2,1), color .7s cubic-bezier(.15,.7,.2,1), border-color .7s cubic-bezier(.15,.7,.2,1);
+  }
+  a[data-ticket-action]:is(:hover, :focus-visible, :active)::after {
+    animation: ticket-orbit 1.62s linear infinite;
+  }
+  @keyframes ticket-orbit {
+    0%, 50%, 100% { box-shadow: 0 6px, 0 -6px, 6px 0, -6px 0; }
+    1%, 51% { box-shadow: 0 0, 0 0, 0 0, 0 0; animation-timing-function: cubic-bezier(.18, .6, .18, 1); }
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(90deg); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  a[data-ticket-action] { transition: none; }
 }
 
 /* Hero actions only. Keep headings and in-page ticket links in title case. */

@@ -86,7 +86,7 @@ const participation = [
             <h2 id={`about-${item.id}-title`}>{item.title}</h2>
             <p>{item.text}</p>
             {item.id === 'attend' && event && <p class="about-attend-event">{event.dates} · {event.navigationLocation ?? event.city}</p>}
-            <a class="button" href={item.href}>{item.action}</a>
+            <a class="button" data-ticket-action={item.id === "attend" ? "" : undefined} href={item.href}>{item.action}</a>
           </div>
           <figure><img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" decoding="async" /></figure>
         </div>

@@ -65,7 +65,7 @@ const audiences = [
     <div class="shell stage-copy">
       <p class="stage-date">{event.dates}</p><h1 id="west-title">{event.heroLogo ? <><span class="sr-only">{event.name}</span><img class="stage-wordmark" src={event.heroLogo.src} width={event.heroLogo.width} height={event.heroLogo.height} alt="" decoding="async" /></> : event.name}</h1>
       <p>{event.venue} · {event.city}</p>
-      <div class="actions"><a class="button" href={links.tickets}>Get Tickets</a><a class="stage-link" href="#explore-summit">What to Expect ↓</a></div>
+      <div class="actions"><a class="button" data-ticket-action href={links.tickets}>Get Tickets</a><a class="stage-link" href="#explore-summit">What to Expect ↓</a></div>
     </div>
   </section>
   <EventNav event={event} />
@@ -108,7 +108,7 @@ const audiences = [
     data-testimonial-carousel data-carousel-autoplay="continuous" data-carousel-label="Summit photos">
     <div class="shell photo-heading">
       <h2 id="west-photos-title">Relive the Moments That Shaped the 2026 Summit</h2>
-      <a class="button" href={links.tickets}>Get Tickets</a>
+      <a class="button" data-ticket-action href={links.tickets}>Get Tickets</a>
     </div>
     <p class="sr-only" id="photo-help">Use the arrow keys to browse. Press Escape to pause and Enter to resume.</p>
     <ul role="list" tabindex="0" aria-labelledby="west-photos-title" aria-describedby="photo-help" data-carousel-list>
@@ -146,7 +146,7 @@ const audiences = [
     </a>)}</div><p class="fees">Prices in USD per attendee. Additional fees apply.</p>
   </div></section>
   <section class="band" id="updates"><div class="shell split-layout closing">
-    <div><h2>Join Us in Silicon Valley</h2><p class="intro">{event.dates}<br />{event.venue}<br />{event.city}</p><div class="actions"><a class="button" href={links.tickets}>Get Tickets</a><a class="text-link" href={links.apply}>Apply to Present</a></div><p class="calendar"><a class="text-link" href={links.calendar}>Add to calendar</a></p></div>
+    <div><h2>Join Us in Silicon Valley</h2><p class="intro">{event.dates}<br />{event.venue}<br />{event.city}</p><div class="actions"><a class="button" data-ticket-action href={links.tickets}>Get Tickets</a><a class="text-link" href={links.apply}>Apply to Present</a></div><p class="calendar"><a class="text-link" href={links.calendar}>Add to calendar</a></p></div>
     <LeadForm kind="updates" heading="Keep Up With the Summit" defaultEvent={event.id} defaultIntent="general" />
   </div></section>
   <Testimonials placement="home" limit={8} carousel id="testimonials" title={`Connecting Founders and Investors Since ${organisationImpactEvidence.foundedYear}`} intro="Founders and investors share their experiences across the youngStartup Ventures community." />
