@@ -187,3 +187,64 @@ html:has(.site-header-event){--site-header-offset:96px}
   .summit-photo-hero { align-items: end; min-height: 540px; }
   .summit-photo-hero::before { background: linear-gradient(0deg, rgb(7 10 10 / .97), rgb(7 10 10 / .77) 46%, rgb(7 10 10 / .07)); }
 }
+
+/* Wipe behind the label. Only the visible controls get a fill, not the
+   invisible hit targets covering a whole photo or testimonial. */
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :where(
+    .button, .summit-card-action, .offer-grid .offer > span, .summit-video-trigger > span,
+    .share-control, .tag-list a, .startup-value-cta-icon, .impact-link-icon,
+    button:not(.person-profile-trigger, .story-reel-trigger, .summit-video-trigger, .quote-dots button)
+  ):where(:not(:disabled, [aria-disabled="true"])) {
+    position: relative;
+    isolation: isolate;
+    --button-wipe: rgb(215 0 38 / .13);
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: inherit;
+      background: var(--button-wipe);
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path .42s cubic-bezier(.64, 0, .85, .38);
+    }
+    &:is(:hover, :focus-visible)::after {
+      clip-path: inset(0);
+      transition-timing-function: cubic-bezier(.18, .78, .28, 1);
+    }
+  }
+
+  .button, .summit-ticket-action, .summit-video-trigger > span,
+  .startup-value-cta-icon { --button-wipe: rgb(60 0 16 / .31); }
+  .registration-table tfoot .button { --button-wipe: rgb(255 255 255 / .43); }
+  /* Keep the ticket's tilt, diamond and individual light/dark hover palette. */
+  .button.registration-card-cta {
+    --button-wipe: var(--hover-fill);
+    transition: transform .3s ease, color .12s ease .19s, border-color .3s ease;
+  }
+  .button.registration-card-cta:is(:hover, :focus-visible):not(:active) {
+    background: var(--brand-red);
+    color: var(--hover-ink);
+    transition-delay: 0s, .04s, 0s;
+  }
+  .registration-card-cta::after, .registration-table tfoot .button::after { inset: 1px 0 3px; }
+  .offer-grid .offer > span { --button-wipe: var(--brand-red); }
+  .button-secondary { --button-wipe: color-mix(in srgb, currentColor 17%, transparent); }
+
+  :is(.resource-feature-link, .offer, .summit-video-trigger, .startup-value-cta, .impact-about-link):is(:hover, :focus-visible)
+    :is(.resource-feature-action, .offer > span, .summit-video-trigger > span, .startup-value-cta-icon, .impact-link-icon)::after {
+    clip-path: inset(0);
+    transition-timing-function: cubic-bezier(.18, .78, .28, 1);
+  }
+  :is(.resource-feature-link, .offer, .summit-card-action, .startup-value-cta, .impact-about-link, .summit-video-trigger):is(:hover, :focus-visible)
+    :is(.resource-feature-action svg, .offer > span i, .summit-card-action svg, .startup-value-cta-icon svg, .impact-link-icon svg, .summit-video-trigger svg) {
+    animation: button-icon-pass .48s both;
+  }
+}
+@keyframes button-icon-pass {
+  0%, 100% { translate: 0; clip-path: inset(0); }
+  49% { translate: 100% 0; clip-path: inset(0 100% 0 0); }
+  50% { translate: -100% 0; clip-path: inset(0 0 0 100%); }
+}

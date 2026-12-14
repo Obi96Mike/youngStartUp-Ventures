@@ -21,11 +21,11 @@ const backdrop = conferenceGalleryPhotos.find(photo => photo.id === 'nyvs26-0357
 <section class="resource-feature-section" id="featured-article" aria-label="Featured article">
   <div class="resource-hub-shell">
     <article class="resource-feature">
-      <a class="resource-feature-link" href={featuredResource.href} aria-labelledby="resource-feature-title">
-        <figure class="resource-feature-image">
+      <a class="resource-feature-link" data-feature-row href={featuredResource.href} aria-labelledby="resource-feature-title">
+        <figure class="resource-feature-image" data-feature-photo="left">
           <img src={featureImage.src} srcset={featureImage.srcSet} alt={featureImage.alt} width={featureImage.width} height={featureImage.height} fetchpriority="high" decoding="async" />
         </figure>
-        <div class="resource-feature-copy">
+        <div class="resource-feature-copy" data-feature-copy>
           <span class="resource-feature-publisher">{featuredResource.publisher}</span>
           <h2 id="resource-feature-title">{featuredResource.title}</h2>
           <p>{featuredResource.description}</p>
@@ -35,6 +35,8 @@ const backdrop = conferenceGalleryPhotos.find(photo => photo.id === 'nyvs26-0357
     </article>
   </div>
 </section>
+
+<script src="../scripts/benefit-motion.ts"></script>
 
 <style>
   .resource-hub-shell { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--page-gutter, 36px); }
@@ -80,10 +82,10 @@ const backdrop = conferenceGalleryPhotos.find(photo => photo.id === 'nyvs26-0357
   .resource-scroll:focus-visible { outline: 3px solid var(--brand-red); outline-offset: 2px; }
   .resource-hub-hero h1 { margin: 0 0 20px; font-size: var(--type-page); line-height: 1.1; }
   .resource-hub-hero p { max-width: 42ch; margin: 0 auto; color: #d2d3d6; font-size: var(--type-lead); line-height: 1.5; text-wrap: balance; }
-  .resource-feature-section { --focus: var(--brand-red); color-scheme: light; color: #111312; padding-block: 128px 76px; border-bottom: 1px solid #dce1e9; background: linear-gradient(125deg, #fff 20%, #f1f5fd 100%); margin-top: -24px; }
+  .resource-feature-section { overflow-x: clip; --focus: var(--brand-red); color-scheme: light; color: #111312; padding-block: 128px 76px; border-bottom: 1px solid #dce1e9; background: linear-gradient(125deg, #fff 20%, #f1f5fd 100%); margin-top: -24px; }
   .resource-feature { margin: 0; }
   .resource-feature-link { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 4vw, 64px); text-decoration: none; }
-  .resource-feature-image { margin: 0; overflow: hidden; border-radius: 14px; background: #1b1d21; }
+  .resource-feature-image { translate: var(--photo-slide, 0px); margin: 0; overflow: hidden; border-radius: 14px; background: #1b1d21; }
   .resource-feature-image img { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: contain; object-position: center; }
   .resource-feature-copy { min-width: 0; }
   .resource-feature-copy h2 { margin: 0 0 24px; font-size: var(--type-title); font-weight: 600; line-height: 1.2; letter-spacing: -.03em; text-wrap: initial; }

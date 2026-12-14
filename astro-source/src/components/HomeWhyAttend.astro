@@ -63,7 +63,7 @@ const benefits = [
 ];
 ---
 
-<section class="why-attend-section" id="why-attend" aria-labelledby="why-attend-heading" data-benefit-animations>
+<section class="why-attend-section" id="why-attend" aria-labelledby="why-attend-heading">
   <div class="why-attend-container">
     <h2 id="why-attend-heading">Why Attend a Venture Summit?</h2>
     <div class="why-benefits">
@@ -71,12 +71,12 @@ const benefits = [
         id={benefit.id}
         class:list={['why-benefit', { 'why-benefit-reverse': index % 2 === 1 }]}
         aria-labelledby={`benefit-${benefit.id}-heading`}
-        data-benefit-row
+        data-feature-row
       >
-        <figure class="why-benefit-media" data-benefit-media>
+        <figure class="why-benefit-media" data-feature-photo={index % 2 ? "right" : "left"}>
           <img src={benefit.image} alt={benefit.alt} width={benefit.width} height={benefit.height} loading="lazy" decoding="async" />
         </figure>
-        <div class="why-benefit-copy" data-benefit-copy>
+        <div class="why-benefit-copy" data-feature-copy>
           <h3 id={`benefit-${benefit.id}-heading`}>{benefit.id === 'meetings' ? <>Matchmaking & <span class="why-no-wrap">1-on-1</span> Meetings</> : benefit.title}</h3>
           {benefit.paragraphs.map(paragraph => <p>{paragraph}</p>)}
           <a class="button" href={benefit.href}>{benefit.action}</a>
@@ -95,10 +95,10 @@ const benefits = [
   .why-attend-section { --text: #f3f1ec; --soft: #c5c9cb; --focus: var(--brand-red); color-scheme: dark; color: var(--text); padding-block: var(--home-section-space, 96px); background: radial-gradient(ellipse at 100% 35%, rgb(215 0 38 / .055), transparent 50%), #101113; border-block: 1px solid #292c30; }
   .why-attend-container { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, 36px); }
   .why-attend-container > h2 { max-width: 900px; margin: 0 0 64px; font-size: var(--type-section); font-weight: 600; line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
-  .why-benefits { display: grid; gap: 64px; }
+  .why-benefits { overflow-x: clip; display: grid; gap: 64px; }
   .why-benefit { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); align-items: center; gap: clamp(32px, 4vw, 64px); padding: 0 40px 32px 0; }
   .why-benefit::before { content: ''; position: absolute; z-index: -1; inset: 28px 0 0 24px; border: 1px solid #363439; border-radius: 8px; background: radial-gradient(ellipse at 100% 0, rgb(215 0 38 / .11), transparent 60%), #1b1d21; }
-  .why-benefit-media { min-width: 0; margin: 0; overflow: hidden; border-radius: 6px; align-self: start; }
+  .why-benefit-media { translate: var(--photo-slide, 0px); min-width: 0; margin: 0; overflow: hidden; border-radius: 6px; align-self: start; }
   .why-benefit-media img { display: block; width: 100%; max-height: 480px; aspect-ratio: 1.55; object-fit: cover; object-position: 50% 50%; }
   #innovative-technologies .why-benefit-media img { object-position: 25% 50%; }
   #insightful-content .why-benefit-media img { object-position: 65% 50%; }

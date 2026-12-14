@@ -142,7 +142,7 @@ const audiences = [
     <div class="offer-grid">{registrationCategories.map(category => <a class="offer" href={links.tickets + '#tickets-' + category.id}>
       <h3>{category.label === 'General' ? 'General Attendees' : category.label}</h3><p>Silver · Two-Day Pass</p>
       <p class="starting-price">Starting from</p><div class="offer-price"><strong>${category.passes[0].price}</strong> <s>${category.passes[0].fullPrice}</s></div>
-      <p>{category.description}</p><span>View {category.id === 'general' ? 'general' : category.id === 'startups' ? 'startup' : 'investor'} passes →</span>
+      <p>{category.description}</p><span>View {category.id === 'general' ? 'General' : category.id === 'startups' ? 'Startup' : 'Investor'} Passes <i aria-hidden="true">→</i></span>
     </a>)}</div><p class="fees">Prices in USD per attendee. Additional fees apply.</p>
   </div></section>
   <section class="band" id="updates"><div class="shell split-layout closing">
@@ -318,7 +318,8 @@ const audiences = [
   .offer-price strong { font-size: clamp(2.5rem,4.8vw,4.7rem); line-height: 1; letter-spacing: -.05em; }
   .offer-price s { color: #d1d3d8; }
   .offer span { font-weight: 650; margin-top: auto; padding: .55em 1em; border: 1px solid #b6b6bd; border-radius: 24px; }
-  .offer:is(:hover,:focus-visible) span { color: #181b20; background: white; }
+  .offer span i { display: inline-block; font-style: normal; }
+  .offer:is(:hover,:focus-visible) span { border-color: white; }
   .pricing .fees { font-size: var(--type-label); margin: 18px 0 0; }
   .questions { background: #fff; border-top: 1px solid var(--line); }
   .questions .shell { max-width: 1060px; }

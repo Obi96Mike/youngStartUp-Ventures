@@ -55,9 +55,9 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
     </div>
   </section>
 
-  <section class="speaking-invitation" aria-labelledby="speaking-title">
-    <img src={speakingPhoto.src} srcset={speakingPhoto.srcSet} sizes="(max-width: 700px) 100vw, 52vw" width={speakingPhoto.width} height={speakingPhoto.height} alt={speakingPhoto.alt} loading="lazy" decoding="async" />
-    <div class="invitation-copy">
+  <section class="speaking-invitation" data-feature-row aria-labelledby="speaking-title">
+    <img data-feature-photo="left" src={speakingPhoto.src} srcset={speakingPhoto.srcSet} sizes="(max-width: 700px) 100vw, 52vw" width={speakingPhoto.width} height={speakingPhoto.height} alt={speakingPhoto.alt} loading="lazy" decoding="async" />
+    <div class="invitation-copy" data-feature-copy>
       <h2 id="speaking-title">Apply to Speak</h2>
       <p>Bring your experience to the stage. Join an investor panel or host a workshop for founders and fellow investors at a Venture Summit.</p>
       <a class="button" href="#apply-to-speak">Apply to Speak</a>
@@ -68,8 +68,11 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
   <SpeakerApplication eventId={summit?.id || 'general'} />
 </BaseLayout>
 
+<script src="../../scripts/benefit-motion.ts"></script>
+
 <style>
   .speaking-invitation {
+    overflow-x: clip;
     display: grid;
     grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
     background: #141517;
@@ -87,6 +90,7 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
     line-height: 1.5;
   }
   .speaking-invitation > img {
+    translate: var(--photo-slide, 0px);
     display: block;
     width: 100%;
     height: 100%;

@@ -1,68 +1,55 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { onPage } from './page-lifecycle';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const cleanups = new Map<HTMLElement, () => void>();
+onPage(signal => {
+  const rows = document.querySelectorAll<HTMLElement>('[data-feature-row]');
+  if (!rows.length) return;
+  const media = gsap.matchMedia();
+  media.add('(prefers-reduced-motion: no-preference) and (forced-colors: none)', () => {
+    const listeners = new AbortController();
+    rows.forEach(row => {
+      const photo = row.querySelector<HTMLElement>('[data-feature-photo]');
+      const copy = row.querySelector<HTMLElement>('[data-feature-copy]');
+      if (!photo || !copy || row.matches(':focus-within, :target')) return;
+      const tweens: gsap.core.Tween[] = [];
 
-function initialiseBenefitMotion(): void {
-  document.querySelectorAll<HTMLElement>('[data-benefit-animations]').forEach(section => {
-    if (cleanups.has(section)) return;
-    const rows = [...section.querySelectorAll<HTMLElement>('[data-benefit-row]')];
-    const animations = new Map<HTMLElement, gsap.core.Timeline>();
-    const media = gsap.matchMedia();
-    section.dataset.benefitMotion = 'reduced';
-
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      section.dataset.benefitMotion = 'ready';
-      rows.forEach(row => {
-        // Direct anchors, restored positions and keyboard focus remain still.
-        if (row.getBoundingClientRect().top < window.innerHeight * .85 || row.contains(document.activeElement)) return;
-        const parts = [...row.querySelectorAll<HTMLElement>('[data-benefit-media], [data-benefit-copy]')];
-        const photo = row.querySelector<HTMLImageElement>('[data-benefit-media] img');
-        row.dataset.benefitAnimation = 'pending';
-        const timeline = gsap.timeline({
-          scrollTrigger: { trigger: row, start: 'top 85%', once: true },
-          onStart: () => { row.dataset.benefitAnimation = 'running'; },
-          onComplete: () => { row.dataset.benefitAnimation = 'complete'; },
-        });
-        timeline.fromTo(parts, { y: 20 }, {
-          y: 0, duration: .75, stagger: .1, ease: 'power2.out',
-          immediateRender: false, clearProps: 'transform',
-        });
-        if (photo) timeline.fromTo(photo, { scale: 1.025 }, {
-          scale: 1, duration: 1, ease: 'power2.out',
-          immediateRender: false, clearProps: 'transform',
-        }, 0);
-        animations.set(row, timeline);
-      });
-      return () => {
-        animations.clear();
-        rows.forEach(row => { delete row.dataset.benefitAnimation; });
-        section.dataset.benefitMotion = 'reduced';
+      // The photo slides in from its outside edge once enough of it is visible.
+      // Use a separate translation so the article's hover lift stays independent.
+      // An article cover can already be visible below a short hero. Keep its
+      // printed title inside the gutter until the reader reaches the article.
+      const inView = photo.getBoundingClientRect().top < window.innerHeight;
+      const distance = () => {
+        const sign = photo.dataset.featurePhoto === 'right' ? 1 : -1;
+        const fraction = window.innerWidth <= 900 ? .12 : .26;
+        const limit = inView ? Math.max(0, row.getBoundingClientRect().left - 4) : 250;
+        return sign * Math.min(limit, photo.offsetWidth * fraction) + 'px';
       };
+      const revealAt = () => inView
+        ? window.innerHeight * .44
+        : Math.min(photo.offsetHeight * .45, window.innerHeight * .32);
+      if (photo.getBoundingClientRect().top > window.innerHeight - revealAt()) {
+        tweens.push(gsap.fromTo(photo, { '--photo-slide': distance }, {
+          '--photo-slide': '0px', duration: .68, ease: 'power3.inOut', clearProps: '--photo-slide',
+          scrollTrigger: { trigger: photo, start: () => 'top bottom-=' + revealAt(), once: true, invalidateOnRefresh: true },
+        }));
+      }
+      if (copy.getBoundingClientRect().top > window.innerHeight * .94) {
+        tweens.push(gsap.fromTo(copy, { y: 20 }, {
+          y: 0, duration: .55, ease: 'power2.out', clearProps: 'transform',
+          scrollTrigger: { trigger: copy, start: 'top 94%', once: true },
+        }));
+      }
+      row.addEventListener('focusin', () => {
+        tweens.forEach(tween => {
+          tween.scrollTrigger?.kill(false);
+          tween.progress(1);
+        });
+      }, { signal: listeners.signal, once: true });
     });
-
-    const finishFocusedRow = (event: FocusEvent) => {
-      const row = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-benefit-row]') : null;
-      const timeline = row ? animations.get(row) : undefined;
-      if (!timeline) return;
-      timeline.progress(1);
-      timeline.scrollTrigger?.kill();
-    };
-    section.addEventListener('focusin', finishFocusedRow);
-    cleanups.set(section, () => {
-      media.revert();
-      section.removeEventListener('focusin', finishFocusedRow);
-      delete section.dataset.benefitMotion;
-    });
+    return () => listeners.abort();
   });
-}
-
-// Authored content is always visible; GSAP only enhances its entrance.
-initialiseBenefitMotion();
-document.addEventListener('astro:page-load', initialiseBenefitMotion);
-document.addEventListener('astro:before-swap', () => {
-  cleanups.forEach(cleanup => cleanup());
-  cleanups.clear();
+  signal.addEventListener('abort', () => media.revert(), { once: true });
 });
