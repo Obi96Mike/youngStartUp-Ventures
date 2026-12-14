@@ -1,4 +1,5 @@
 ---
+import MobileSummitMenu from './MobileSummitMenu.astro';
 import type { Summit } from '../data/site';
 import { summitNavigation } from '../data/navigation';
 interface Props { event: Summit; }
@@ -22,10 +23,21 @@ const currentLabel = applicationPage ? 'Apply to Present' : extraLabels[Astro.ur
       <ul>{links.map(item => <li><a href={item.href} aria-current={Astro.url.pathname === item.href ? 'page' : applicationPage && item.label === 'For Startups' ? 'location' : undefined}>{item.label}</a></li>)}</ul>
     </details>
   </div>
+  {event.id === 'vsw27' && <MobileSummitMenu links={links} applicationPage={applicationPage} />}
 </nav>
 
 <style>
   .event-nav-sentinel { display: block; height: 1px; margin-top: -1px; pointer-events: none; }
+  @media screen and (max-width: 767px) {
+    .event-nav-west:has(> :global(.summit-launcher[data-ready])) {
+      position: relative;
+      z-index: 60;
+      height: 0;
+      border: none;
+      background: transparent;
+    }
+    .event-nav-west:has(> :global(.summit-launcher[data-ready])) > .container { display: none; }
+  }
   @media (min-width: 1101px) {
     .event-nav-west[data-stuck] .event-nav-desktop a { padding-block: 21px; }
   }

@@ -1,0 +1,171 @@
+---
+interface Props {
+  links: { label: string; href: string }[];
+  applicationPage: boolean;
+}
+const { links, applicationPage } = Astro.props;
+---
+<button type="button" class="summit-control summit-launcher" aria-haspopup="dialog" aria-controls="summit-popup" aria-expanded="false">
+  <svg viewBox="0 0 44 44" width="32" height="32" aria-hidden="true" focusable="false">
+    <circle cx="22" cy="22" r="21" fill="#eaf7ff"/>
+    <path d="M8 38c1-7 6-10 14-10 6 0 12 3 13 10-4 3-8 5-13 5-6 0-10-2-14-5Z" fill="#24689c"/>
+    <path d="M15 19c0-5 3-8 7-8s8 3 8 8c0 4-3 9-8 9-4 0-7-4-7-9Z" fill="#ae6c48"/>
+    <path d="M14 21c-1-7 2-12 8-12 5 0 9 4 9 10l-3-3c-4 1-6 .2-8-1-1 2-4 4-6 6Z" fill="#192e47"/>
+    <path d="M20 23q2 2 4 0" stroke="#643521" stroke-linecap="round" fill="none"/>
+    <path d="M32 34q4-2 5-6l4 1q-.5 6-6 9" fill="#24689c"/>
+    <path d="M37 29c-2-2-2-4-2-6 1-1 2 1 2 2v-6a1 1 0 0 1 2 0v4l1-3a1 1 0 0 1 2 .5l-1 3 1-1a1 1 0 0 1 1 1l-1 4q-.5 3-5 2Z" fill="#ae6c48"/>
+  </svg>
+  Summit menu
+</button>
+<dialog id="summit-popup" class="summit-popup" aria-labelledby="summit-menu-heading">
+  <div class="summit-sheet">
+    <div class="summit-intro">
+      <strong id="summit-menu-heading">Explore Venture Summit West 2027</strong>
+      <span>Computer History Museum, Silicon Valley</span>
+    </div>
+    <ul>
+      {links.map((link, index) => <li>
+        <a href={link.href} aria-current={Astro.url.pathname === link.href ? 'page' : applicationPage && link.label === 'For Startups' ? 'location' : undefined}>
+          {link.label}
+          {index < 2 && <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 19 19 5M7 5h12v12" stroke="currentColor" stroke-width="2"/>
+          </svg>}
+        </a>
+      </li>)}
+    </ul>
+  </div>
+  <button type="button" class="summit-control summit-dismiss" autofocus>
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+      <path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+    Close menu
+  </button>
+</dialog>
+
+<script>
+  import { onPage } from '../scripts/page-lifecycle';
+
+  onPage(signal => {
+    const launcher = document.querySelector<HTMLButtonElement>('.summit-launcher');
+    const popup = document.querySelector<HTMLDialogElement>('#summit-popup');
+    const panel = popup?.querySelector<HTMLElement>('.summit-sheet');
+    if (!launcher || !popup || !panel || !popup.showModal) return;
+
+    const mobile = matchMedia('(max-width: 767px)');
+    const close = () => { if (popup.open) popup.close(); };
+    launcher.addEventListener('click', () => {
+      if (!mobile.matches || popup.open) return;
+      popup.showModal();
+      panel.scrollTop = 0;
+      launcher.setAttribute('aria-expanded', 'true');
+    }, { signal });
+    popup.addEventListener('click', event => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest('a');
+      // Reselecting this page should dismiss the menu without restarting the route.
+      if (link?.getAttribute('aria-current') === 'page') event.preventDefault();
+      if (link || event.target === popup || event.target.closest('.summit-dismiss')) close();
+    }, { signal });
+    // The native dialog also handles Escape, focus trapping and focus return.
+    popup.addEventListener('close', () => launcher.setAttribute('aria-expanded', 'false'), { signal });
+    mobile.addEventListener('change', close, { signal });
+    window.addEventListener('pagehide', close, { signal });
+    signal.addEventListener('abort', close, { once: true });
+    launcher.dataset.ready = '';
+  });
+</script>
+
+<style>
+  .summit-launcher { display: none; }
+  @media screen and (max-width: 767px) {
+    :global(html:has(#summit-popup[open])) { overflow: hidden; overscroll-behavior: none; }
+    .summit-popup {
+      position: fixed;
+      inset: 0;
+      margin: 0;
+      padding: 0;
+      border: none;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      overflow: hidden;
+      background: transparent;
+      color-scheme: light;
+      font-family: var(--font);
+    }
+    .summit-popup::backdrop { background: rgb(8 9 10 / 48%); touch-action: none; }
+    .summit-control, .summit-sheet {
+      position: fixed;
+      right: calc(14px + env(safe-area-inset-right, 0px));
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      max-width: calc(100vw - 28px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+    }
+    .summit-control {
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 58px;
+      padding: 6px 15px 6px 12px;
+      font-size: 18px;
+      line-height: 1.2;
+      font-weight: 750;
+      color: white;
+      background: #08090a;
+      border: 1px solid #08090a;
+      border-radius: 22px;
+      box-shadow: 0 6px 22px rgb(20 28 42 / 17%);
+    }
+    .summit-launcher[data-ready], .summit-dismiss { display: flex; }
+    .summit-launcher:has(+ .summit-popup[open]) { visibility: hidden; }
+    .summit-control:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+    .summit-sheet {
+      bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+      width: 360px;
+      max-height: calc(100dvh - 100px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      background: white;
+      border: 1px solid #edeef0;
+      border-radius: 24px;
+      box-shadow: 0 10px 32px rgb(19 27 43 / 19%);
+    }
+    .summit-intro {
+      display: grid;
+      gap: 3px;
+      padding: 15px 24px 4px;
+      color: #34383d;
+      font-size: 14px;
+      line-height: 1.25;
+    }
+    .summit-intro span { font-size: 13px; }
+    .summit-sheet ul { display: block; padding: 0 8px 10px; }
+    .summit-sheet li:nth-child(2) { padding-bottom: 6px; margin-bottom: 7px; border-bottom: 1px solid #b9bdc3; }
+    .summit-sheet li a {
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 45px;
+      padding: 8px 15px;
+      color: #505862;
+      border: 0;
+      border-radius: 10px;
+      font-size: clamp(18px, 5.35vw, 22px);
+      line-height: 1.2;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .summit-sheet li:nth-child(-n+2) a {
+      min-height: 57px;
+      padding-block: 11px;
+      color: #19232c;
+      font-size: clamp(22px, 6.25vw, 27px);
+      font-weight: 700;
+      letter-spacing: -.025em;
+    }
+    .summit-sheet svg { color: #34383d; flex: none; }
+    .summit-sheet li a:focus-visible { outline: 2px solid #263dcc; outline-offset: -3px; }
+    .summit-sheet li a:hover { background: #f3f5ff; }
+    .summit-sheet li a[aria-current] { color: #b60023; background: #eef2ff; font-weight: 750; }
+  }
+</style>
