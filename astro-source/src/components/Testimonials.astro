@@ -89,12 +89,12 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
           data-carousel-name={canCarousel ? record.sampleProfile?.name ?? record.displayName : undefined}
           data-testimonials-item={directory ? record.id : undefined}
         >
-          <TestimonialReel record={record} source={source} gradient={directory} dialogId={canOpenTestimonial(record) ? `${id}-story-${record.id}` : undefined} />
+          <TestimonialReel record={record} source={source} gradient={directory} storyId={canOpenTestimonial(record) ? `${id}-story-${record.id}` : undefined} />
         </li>;
       })}
     </ul>
 
-    {records.filter(record => canOpenTestimonial(record) && record.media.external?.kind !== 'youtube').map(record => {
+    {records.filter(record => record.media.video && record.media.external?.kind !== 'youtube').map(record => {
       const source = feed.sourceCollections.find(item => item.id === record.sourcePageEventId)!;
       return <TestimonialStoryDialog record={record} source={source} dialogId={`${id}-story-${record.id}`} />;
     })}

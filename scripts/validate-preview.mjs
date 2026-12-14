@@ -60,6 +60,16 @@ try {
       assert.match(html, /<button\b[^>]*aria-controls="mobile-navigation"[^>]*aria-expanded="false"/, path + ': missing closed menu trigger');
       assert.match(html, /<dialog\b[^>]*id="mobile-navigation"[\s\S]*?class="menu-close"[\s\S]*?class="menu-pages"/, path + ': missing navigation panel');
     }
+    if (['/', '/homepage-preview/', '/testimonials/'].includes(path)) {
+      const cards = [...html.matchAll(/<article\b[^>]*class="story-reel[^"]*"[^>]*>[\s\S]*?<\/article>/g)]
+        .map(match => match[0]).filter(card => card.includes('data-linkedin-embed'));
+      assert.ok(cards.length, path + ': missing inline LinkedIn testimonials');
+      for (const card of cards) {
+        const id = card.match(/<div\b[^>]*id="([^"]+)"[^>]*hidden[^>]*data-story-linkedin\b/)?.[1];
+        assert.ok(id && card.includes('data-linkedin-open="' + id + '"') && card.includes('data-linkedin-close'), path + ': missing inline post controls');
+        assert.doesNotMatch(card, /data-story-open|<iframe\b/, path + ': post must load in the card only after activation');
+      }
+    }
     if (html.includes('data-about-summit-video')) {
       assert.match(html, /data-summit-video-play[\s\S]*?data-inline-video hidden/, path + ': missing inline player');
       assert.doesNotMatch(html, /video-caption|cc_load_policy=1|summit-video-controls|data-summit-video-close|summit-video-dialog/, path + ': unexpected video overlay or toolbar');

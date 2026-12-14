@@ -2,12 +2,13 @@
 import AboutSummitVideo from './AboutSummitVideo.astro';
 import { testimonialPresentation } from '../lib/testimonial-presentation';
 import type { Testimonial, TestimonialCollection } from '../lib/testimonials';
-interface Props { record: Testimonial; source: TestimonialCollection; dialogId?: string; gradient?: boolean; }
-const { record, source, dialogId, gradient = false } = Astro.props;
+interface Props { record: Testimonial; source: TestimonialCollection; storyId?: string; gradient?: boolean; }
+const { record, source, storyId, gradient = false } = Astro.props;
 const story = testimonialPresentation(record, source);
+const linkedin = storyId && story.social?.provider === 'linkedin' ? story.social.embedUrl : null;
 const portrait = record.media.portrait;
 const isCompanyProfile = record.displayName === record.organisationAsPublished && !story.sample;
-const externalStory = Boolean(dialogId) && !story.youtube;
+const externalStory = Boolean(storyId) && !story.youtube;
 ---
 <article
   class:list={['story-reel', { 'story-reel--video': story.hasVideo, 'story-reel--linked': externalStory, 'story-reel--gradient': gradient }]}
@@ -28,23 +29,34 @@ const externalStory = Boolean(dialogId) && !story.youtube;
     {record.text.kind === 'excerpt'
       ? <blockquote class="story-reel-quote" cite={story.sourceUrl}><p data-testimonial-copy>{record.text.body}</p></blockquote>
       : <p class="story-reel-summary" data-testimonial-copy>{record.text.body}</p>}
+    {linkedin && <div id={storyId} hidden class="story-linkedin" data-story-linkedin data-linkedin-embed={linkedin} data-post-title={`Full LinkedIn post by ${record.displayName}`}>
+      <div class="story-linkedin-player" data-story-linkedin-player></div>
+      <div class="story-embed-message" data-story-linkedin-error hidden>
+        <p role="status">This post could not load.</p>
+        <button type="button" data-story-linkedin-retry>Try again</button>
+      </div>
+    </div>}
   </div>}
   <div class="story-reel-attribution">
     <span class:list={['story-profile-picture', { 'story-profile-picture--company': isCompanyProfile }]} aria-hidden="true">
       {portrait ? <img src={portrait.src} alt="" width={portrait.width} height={portrait.height} loading="lazy" decoding="async" /> : <span>{story.initials}</span>}
     </span>
+    {linkedin && <button type="button" class="story-profile-picture story-linkedin-close" data-linkedin-close aria-label="Close LinkedIn post">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M6 18 18 6" /></svg>
+    </button>}
     <div class="story-profile-text">
       <h3>{story.name}</h3>
       <p class="story-company">{story.company}</p>
       {story.sample && <p class="story-profile-note">Sample profile</p>}
     </div>
   </div>
-  {externalStory && dialogId && <button
+  {externalStory && storyId && <button
     class="story-reel-trigger"
     type="button"
-    data-story-open={dialogId}
-    aria-haspopup="dialog"
-    aria-controls={dialogId}
+    data-story-open={linkedin ? undefined : storyId}
+    data-linkedin-open={linkedin ? storyId : undefined}
+    aria-haspopup={linkedin ? undefined : "dialog"}
+    aria-controls={storyId}
     aria-label={story.hasVideo ? `Play ${story.sample ? 'the video template' : `${story.name}’s video`} on this page` : `View ${story.name}’s testimonial on this page`}
   >
     <span class="story-reel-open-cue" aria-hidden="true">
@@ -60,6 +72,22 @@ const externalStory = Boolean(dialogId) && !story.youtube;
   .story-reel--gradient .story-reel-panel, .story-reel--gradient .story-reel-attribution { position: relative; z-index: 1; }
   .story-reel-panel { position: relative; isolation: isolate; flex: 1 0 auto; min-height: 280px; overflow: hidden; }
   .story-reel-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 28px 28px 24px; }
+  .story-linkedin { position: absolute; inset: 0; color-scheme: light; background: #fff; }
+  .story-linkedin[aria-busy="true"] { opacity: 0; pointer-events: none; }
+  .story-reel-copy:has(.story-linkedin[aria-busy="true"])::after { content: ""; position: absolute; top: 22px; right: 22px; width: 24px; height: 24px; border-radius: 50%; border: 3px solid #fff4; border-top-color: #fff; }
+  @media (prefers-reduced-motion: no-preference) {
+    .story-reel-copy:has(.story-linkedin[aria-busy="true"])::after { animation: story-loading .8s linear infinite; }
+    @keyframes story-loading { to { transform: rotate(360deg); } }
+  }
+  .story-reel-copy:has(.story-linkedin:not([hidden], [aria-busy="true"])) > :not(.story-linkedin) { visibility: hidden; }
+  .story-reel:has(.story-linkedin:not([hidden])) :is(.story-reel-trigger, span.story-profile-picture),
+  .story-reel:has(.story-linkedin[hidden]) .story-linkedin-close { display: none; }
+  .story-linkedin-close { padding: 0; cursor: pointer; }
+  .story-linkedin-close:hover { background: var(--brand-red); }
+  .story-linkedin-player, .story-linkedin-player :global(iframe) { display: block; width: 100%; height: 100%; border: 0; }
+  .story-embed-message:not([hidden]) { position: absolute; inset: 0; display: grid; place-content: center; gap: 16px; padding: 24px; text-align: center; background: #24282e; color: #fff; }
+  .story-embed-message p { margin: 0; }
+  .story-embed-message button { min-height: 44px; padding: 10px 20px; border: 1px solid var(--brand-red); border-radius: 4px; color: #fff; background: var(--brand-red); }
   .story-quote-mark { flex-shrink: 0; color: var(--brand-red); margin-bottom: 20px; }
   .story-summary-label { margin-bottom: 20px; font-size: var(--type-meta); font-weight: 500; line-height: 1.5; color: #d1d5dc; }
   .story-reel-quote { margin: 0; padding: 0; border: 0; }

@@ -148,8 +148,13 @@ export function initialiseTestimonialMedia(root: Document): () => void {
     const status = container.querySelector<HTMLElement>('[data-story-player-status]');
     if (status) status.hidden = true;
   };
+  const setLinkedInOpen = (container: HTMLElement, open: boolean) => {
+    container.hidden = !open;
+    container.dispatchEvent(new CustomEvent('linkedin:change', { bubbles: true }));
+  };
   const resetLinkedIn = (container: HTMLElement) => {
     container.querySelector<HTMLElement>('[data-story-linkedin-player]')?.replaceChildren();
+    setLinkedInOpen(container, false);
     container.removeAttribute('aria-busy');
     const error = container.querySelector<HTMLElement>('[data-story-linkedin-error]');
     if (error) error.hidden = true;
@@ -158,7 +163,6 @@ export function initialiseTestimonialMedia(root: Document): () => void {
     playback.stopWithin(owner => owner instanceof Node && dialog.contains(owner));
     pauseNative(dialog);
     dialog.querySelectorAll<HTMLElement>('[data-story-youtube]').forEach(resetYouTube);
-    dialog.querySelectorAll<HTMLElement>('[data-story-linkedin]').forEach(resetLinkedIn);
   };
   const startLinkedIn = (container: HTMLElement): boolean => {
     const player = container.querySelector<HTMLElement>('[data-story-linkedin-player]');
@@ -166,6 +170,7 @@ export function initialiseTestimonialMedia(root: Document): () => void {
     if (!player || !isLinkedInEmbedUrl(src) || root.hidden) return false;
     if (player.querySelector('iframe')) return true;
     playback.start(container, () => resetLinkedIn(container));
+    setLinkedInOpen(container, true);
     const iframe = root.createElement('iframe');
     iframe.src = src;
     iframe.title = container.dataset.postTitle?.trim() || 'Full LinkedIn testimonial';
@@ -180,10 +185,12 @@ export function initialiseTestimonialMedia(root: Document): () => void {
     }, { once: true });
     iframe.addEventListener('error', () => {
       if (!player.contains(iframe)) return;
-      playback.stop(container);
+      player.replaceChildren();
+      container.removeAttribute('aria-busy');
       if (error) error.hidden = false;
     }, { once: true });
     player.replaceChildren(iframe);
+    iframe.focus({ preventScroll: true });
     return true;
   };
   const startYouTube = (container: HTMLElement, focusPlayer = false): boolean => {
@@ -226,11 +233,6 @@ export function initialiseTestimonialMedia(root: Document): () => void {
   const startStory = (dialog: HTMLDialogElement) => {
     updateNavigation(dialog);
     if (root.hidden) return;
-    const linkedin = dialog.querySelector<HTMLElement>('[data-story-linkedin]');
-    if (linkedin) {
-      startLinkedIn(linkedin);
-      return;
-    }
     const youtube = dialog.querySelector<HTMLElement>('[data-story-youtube]');
     if (youtube) {
       startYouTube(youtube);
@@ -267,6 +269,17 @@ export function initialiseTestimonialMedia(root: Document): () => void {
 
   root.addEventListener('click', event => {
     if (event.defaultPrevented || !(event.target instanceof Element) || !isPlainActivation(event)) return;
+    const control = event.target.closest('button[data-linkedin-open], button[data-linkedin-close], button[data-story-linkedin-retry]');
+    if (control) {
+      const card = control.closest('.story-reel');
+      const post = card?.querySelector<HTMLElement>('[data-story-linkedin]');
+      if (!post) return;
+      if (control.hasAttribute('data-linkedin-close')) {
+        playback.stop(post);
+        card?.querySelector<HTMLButtonElement>('[data-linkedin-open]')?.focus({ preventScroll: true });
+      } else startLinkedIn(post);
+      return;
+    }
     const trigger = event.target.closest<StoryTrigger>('button[data-story-open], a[data-story-open]');
     if (trigger) {
       const dialog = storyFor(trigger);
@@ -279,12 +292,6 @@ export function initialiseTestimonialMedia(root: Document): () => void {
     if (event.target.closest('[data-story-close]')) {
       event.preventDefault();
       session.close();
-      return;
-    }
-    const linkedinRetry = event.target.closest<HTMLButtonElement>('[data-story-linkedin-retry]');
-    const linkedin = linkedinRetry?.closest<HTMLElement>('[data-story-linkedin]');
-    if (linkedin && startLinkedIn(linkedin)) {
-      event.preventDefault();
       return;
     }
     const direction = event.target.closest('[data-story-previous]') ? 'previous' : event.target.closest('[data-story-next]') ? 'next' : null;
@@ -336,6 +343,7 @@ export function initialiseTestimonialMedia(root: Document): () => void {
   root.addEventListener('testimonial:visibilitychange', event => {
     if (!(event instanceof CustomEvent) || event.detail?.visible !== false || !(event.target instanceof Element)) return;
     const slide = event.target.closest<HTMLElement>('[data-carousel-slide], [data-testimonials-item]');
+    if (slide) playback.stopWithin(owner => owner instanceof Node && slide.contains(owner));
     const dialog = session.current;
     if (!slide || !dialog || collectionOf(slide) !== collectionOf(dialog)) return;
     // Scrolling a reel outside the rail must not interrupt its open story.
