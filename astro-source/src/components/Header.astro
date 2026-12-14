@@ -155,9 +155,8 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
   }
 
   .header-ticket[data-ticket-action] {
-    gap: 9px;
+    gap: 6px;
     padding-inline: 14px;
-    border-radius: 999px;
     transition: background-color .7s cubic-bezier(.15,.7,.2,1), color .7s cubic-bezier(.15,.7,.2,1), border-color .7s cubic-bezier(.15,.7,.2,1);
   }
   .header-ticket[data-ticket-action]::after { content: none; }
@@ -204,7 +203,7 @@ const navState = (href: string) => path === href ? 'page' : (href === '/summits/
     .header-ticket[data-ticket-action] { transition: none; }
   }
   @media (max-width: 520px) {
-    .header-ticket[data-ticket-action] { gap: 6px; padding-inline: 10px; }
+    .header-ticket[data-ticket-action] { padding-inline: 10px; }
   }
   @media (max-width: 360px) {
     .header-ticket[data-ticket-action] { gap: 4px; padding-inline: 6px; }
