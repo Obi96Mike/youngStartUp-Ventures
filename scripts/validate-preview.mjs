@@ -61,14 +61,13 @@ try {
       assert.match(html, /<dialog\b[^>]*id="mobile-navigation"[\s\S]*?class="menu-close"[\s\S]*?class="menu-pages"/, path + ': missing navigation panel');
     }
     if (html.includes('data-about-summit-video')) {
-      assert.match(html, /data-summit-video-play[\s\S]*?data-inline-video hidden[\s\S]*?data-summit-video-close/, path + ': missing inline video controls');
-      assert.doesNotMatch(html, /video-caption|cc_load_policy=1/, path + ': unexpected poster text or forced subtitles');
+      assert.match(html, /data-summit-video-play[\s\S]*?data-inline-video hidden/, path + ': missing inline player');
+      assert.doesNotMatch(html, /video-caption|cc_load_policy=1|summit-video-controls|data-summit-video-close|summit-video-dialog/, path + ': unexpected video overlay or toolbar');
+      assert.match(html, /<template\b[^>]*data-embed-player[^>]*>\s*<iframe[^>]*youtube-nocookie\.com\/embed\/[^>]*autoplay=1[^>]*playsinline=1[^>]*allowfullscreen/, path + ': missing on-demand inline player');
       if (['/about-us/', '/investors/', '/events/vsw27/'].includes(path)) {
-        assert.match(html, /<template\b[^>]*>\s*<video[^>]*src="\/media\/vsw26-recap.mp4"[^>]*controls[^>]*playsinline/, path + ': missing local recap');
-        assert.ok(assets['/media/vsw26-recap.mp4'], 'The local recap must be packaged.');
-      } else {
-        assert.match(html, /<template\b[^>]*>\s*<iframe[^>]*youtube-nocookie\.com\/embed\/[^>]*playsinline=1/, path + ': missing on-demand player');
+        assert.match(html, /youtube-nocookie\.com\/embed\/RnGcaDW2o7w\?/, path + ': missing official YouTube recap');
       }
+      assert.doesNotMatch(html, /vsw26-recap\.mp4/, path + ': unexpected local recap');
       assert.doesNotMatch(html.replace(/<template\b[^>]*>[\s\S]*?<\/template>/g, ''), /<iframe[^>]*youtube-nocookie\.com/, path + ': player loaded before activation');
     }
     assert.doesNotMatch(html, /data-consent-banner|ysv-cookie-inset/, path + ': unexpected cookie banner');
