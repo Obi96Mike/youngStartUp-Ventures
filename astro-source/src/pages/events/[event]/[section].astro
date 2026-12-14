@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import WestHero from '../../../components/WestHero.astro';
 import PageHero from '../../../components/PageHero.astro';
 import WestStartupPage from '../../../components/WestStartupPage.astro';
 import EventNav from '../../../components/EventNav.astro';
@@ -47,7 +48,8 @@ if (!validPage) Astro.response.status = 404;
 const westPartnersPage = isWest && section === 'partners';
 const westSpeakersPage = isWest && section === 'speakers';
 const westProgrammePage = isWest && upcoming && !unavailableState && section === 'agenda';
-const westVenuePage = isWest && upcoming && !unavailableState && section === 'venue';
+const westHeroPhoto = isWest && upcoming && !unavailableState &&
+  (section === 'venue' || section === 'speakers' || section === 'what-to-expect') ? section : undefined;
 const westFaqPage = isWest && upcoming && !unavailableState && section === 'faq';
 const westStartupPage = isWest && upcoming && !unavailableState && section === 'startups';
 const pastShowcase = event && ended ? getArchiveStartupShowcase(event.id) : undefined;
@@ -103,7 +105,7 @@ const pastFaqs = [
 ];
 ---
 
-<BaseLayout title={validPage ? `${westExperience ? 'What to Expect' : section === 'speakers' ? 'Investors & Speakers' : section === 'faq' ? 'FAQs' : section.charAt(0).toUpperCase() + section.slice(1)} | ${name} | youngStartup Ventures` : 'Event Page Not Found | youngStartup Ventures'} description={westProgrammePage ? 'Explore the New York Venture Summit 2026 programme as a preview for Venture Summit West. Browse both days by session, track, room and speaker.' : modernRegistration ? 'Choose your Venture Summit West 2027 pass. Compare startup, investor and general attendance, meeting access and team packages for May 18–19 in Silicon Valley.' : validPage ? unavailableState ? `${name} is ${unavailableState}. Find help with an existing booking or explore other summits.` : intros[section] : 'This event page could not be found. Explore the current Venture Summits.'} noindex={!validPage} hideBreadcrumbs={modernRegistration || westPartnersPage || westFaqPage} wideHomepage={modernRegistration}>
+<BaseLayout title={validPage ? `${westExperience ? 'What to Expect' : section === 'speakers' ? 'Investors & Speakers' : section === 'faq' ? 'FAQs' : section.charAt(0).toUpperCase() + section.slice(1)} | ${name} | youngStartup Ventures` : 'Event Page Not Found | youngStartup Ventures'} description={westProgrammePage ? 'Explore the New York Venture Summit 2026 programme as a preview for Venture Summit West. Browse both days by session, track, room and speaker.' : modernRegistration ? 'Choose your Venture Summit West 2027 pass. Compare startup, investor and general attendance, meeting access and team packages for May 18–19 in Silicon Valley.' : validPage ? unavailableState ? `${name} is ${unavailableState}. Find help with an existing booking or explore other summits.` : intros[section] : 'This event page could not be found. Explore the current Venture Summits.'} noindex={!validPage} hideBreadcrumbs={modernRegistration || westPartnersPage || westFaqPage || westStartupPage || westProgrammePage || Boolean(westHeroPhoto)} wideHomepage={modernRegistration}>
   {event && westFaqPage ? (
     <WestFaq event={event} />
   ) : event && westPartnersPage ? (
@@ -115,11 +117,19 @@ const pastFaqs = [
     <>
       {westStartupPage && <WestStartupPage event={event} />}
       {westProgrammePage && <WestProgrammePreview event={event} />}
-      {!westProgrammePage && !westStartupPage && !modernRegistration && <><PageHero title={unavailableState ? `${name} Is ${unavailableState === 'postponed' ? 'Postponed' : 'Cancelled'}` : pageTitles[section]} intro={unavailableState ? 'Find support for an existing booking or application, or explore other Venture Summits.' : westVenuePage ? undefined : intros[section]}>
-        {!unavailableState && !westVenuePage && <div class="event-facts"><p>{event.dates}</p><p>{event.venue} · {event.city}</p></div>}
-        {westVenuePage && <div class="button-group"><a class="button" href={eventBase + 'registration/'}>Get Tickets</a></div>}
-      </PageHero>
-      <EventNav event={event} /></>}
+      {!westProgrammePage && !westStartupPage && !modernRegistration && <>
+        {westHeroPhoto ? (
+          <WestHero title={pageTitles[section]} intro={section === 'venue' ? undefined : intros[section]} photo={westHeroPhoto} event={event}>
+            {section === 'venue' && <a class="button" href={eventBase + 'registration/'}>Get Tickets</a>}
+          </WestHero>
+        ) : (
+          <PageHero title={unavailableState ? `${name} Is ${unavailableState === 'postponed' ? 'Postponed' : 'Cancelled'}` : pageTitles[section]}
+            intro={unavailableState ? 'Find support for an existing booking or application, or explore other Venture Summits.' : intros[section]}>
+            {!unavailableState && <div class="event-facts"><p>{event.dates}</p><p>{event.venue} · {event.city}</p></div>}
+          </PageHero>
+        )}
+        <EventNav event={event} />
+      </>}
       {modernRegistration && <EventRegistration event={event} />}
 
       {ended && <div class="container"><p class="notice"><strong>Past event.</strong> {event.name} has ended. Registration and presentation applications are closed. <a href="/summits/">Explore upcoming summits</a>.</p></div>}

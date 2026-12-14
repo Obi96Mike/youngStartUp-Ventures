@@ -248,3 +248,10 @@ html:has(.site-header-event){--site-header-offset:96px}
   49% { translate: 100% 0; clip-path: inset(0 100% 0 0); }
   50% { translate: -100% 0; clip-path: inset(0 0 0 100%); }
 }
+
+/* Hero actions only. Keep headings and in-page ticket links in title case. */
+:is(.page-hero, .section-hero, .summit-hero, .summit-photo-hero, .edition-hero,
+    .west-stage, .west-hero, .registration-hero, .opportunity-hero)
+  :is(.button, .stage-link, button) {
+  text-transform: uppercase;
+}

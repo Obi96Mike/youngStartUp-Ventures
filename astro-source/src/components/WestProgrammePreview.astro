@@ -1,4 +1,5 @@
 ---
+import WestHero from './WestHero.astro';
 import archive from '../data/nyvs26-programme.json';
 import { formatSessionTime } from '../lib/event-content';
 import type { Summit } from '../data/site';
@@ -18,13 +19,11 @@ const dayLabel = (day:string) => new Intl.DateTimeFormat('en-US',{weekday:'short
 const options = (values:string[]) => [...new Set(values)].sort();
 const time = (s:string) => formatSessionTime(s.slice(11,16));
 ---
-<section class="programme-hero summit-photo-hero">
-  <img class="summit-photo-backdrop" src="/images/conference-gallery/nyvs26-0231-1800.webp" alt="A speaker at the New York Venture Summit lectern" fetchpriority="high" />
-  <div class="container hero-inner"><div><p>{event.shortName}</p><h1>Summit Programme</h1>
-  <p>Explore the New York Venture Summit 2026 agenda for a look at two days of founder presentations, investor panels and networking.</p>
-  <a class="button" href="#schedule">Browse the Programme</a></div>
-
-</div></section>
+<WestHero title="Summit Programme" eyebrow={event.shortName}
+  photo="agenda"
+  intro="Explore the New York Venture Summit 2026 agenda for a look at two days of founder presentations, investor panels and networking.">
+  <a class="button" href="#schedule">Browse the Programme</a>
+</WestHero>
 <EventNav event={event} />
 <section class="schedule" id="schedule" aria-labelledby="schedule-title">
 <div class="container"><header class="schedule-heading"><div><p class="edition">Past Summit Programme</p><h2 id="schedule-title">{archive.edition}</h2><p>November 18–19, 2026 · All times Eastern</p></div><a class="source" href={archive.source}>Official New York Agenda</a></header>
@@ -65,12 +64,6 @@ const time = (s:string) => formatSessionTime(s.slice(11,16));
 </script>
 <style>
 
-.hero-inner { width:100%; }
-.hero-inner>div { align-self:center; padding-block:clamp(40px,5vw,76px); }
-
-.hero-inner h1 { color:#fff; font-size:var(--type-page); line-height:1.02; margin:8px 0 18px; }
-.hero-inner p { margin:0; max-width:54ch; color:#e2e6e9; }
-.hero-inner .button { margin-top:24px; }
 .schedule { color-scheme:light; --text:#19232c; --muted:#475967; --line:#cbd5de; --focus:#af0728; color:var(--text); background:#edf4fb; padding-block:clamp(36px,5vw,72px); }
 .schedule-heading { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:18px; margin-bottom:32px; }
 .schedule-heading h2 { color:var(--text); margin:3px 0 6px; font-size:var(--type-section); }

@@ -1,4 +1,5 @@
 ---
+import WestHero from './WestHero.astro';
 import type { Summit } from '../data/site';
 import { summitLinks } from '../data/navigation';
 import EventNav from './EventNav.astro';
@@ -25,14 +26,11 @@ const topics = {
   'faq-additional': 'Additional Questions',
 };
 ---
-<section class="summit-photo-hero faq-banner">
-  <img class="summit-photo-backdrop" src="/images/conference-gallery/vsw26-1-289.webp" alt="" fetchpriority="high" />
-  <div class="container">
-    <h1 id="west-faq-title">FAQs</h1>
-    <p class="lead">Please see our comprehensive list of FAQs below</p>
-    <a class="button" href={links.tickets}>Get Your Ticket</a>
-  </div>
-</section>
+<WestHero titleId="west-faq-title" title="FAQs"
+  photo="faq"
+  intro="Please see our comprehensive list of FAQs below">
+  <a class="button" href={links.tickets}>Get Your Ticket</a>
+</WestHero>
 <EventNav event={event} />
 <section class="west-faq" aria-labelledby="west-faq-title">
   <FaqDirectory topics={Object.entries(topics).map(([id, label]) => ({ id, label }))} label="Summit FAQ topics">
@@ -227,11 +225,6 @@ const topics = {
 </section>
 
 <style>
-  .faq-banner { padding-block: 64px; text-align: center; color: white; }
-  .faq-banner::before { background: linear-gradient(90deg, rgb(7 10 10 / .65), rgb(7 10 10 / .8) 48%, rgb(7 10 10 / .35)); }
-  .faq-banner img { object-position: 68% 4%; }
-  .faq-banner h1 { max-width: 19ch; margin: 0 auto 22px; }
-  .faq-banner .lead { margin: 0 auto 28px; }
   .west-faq {
     --directory-bg: white;
     --text: #19232c;
@@ -247,18 +240,14 @@ const topics = {
   .topic + .topic { margin-top: 28px; }
   h2 { margin: 0 0 24px; font-size: var(--type-title); }
   @media (max-width: 700px) {
-    .faq-banner { align-items: center; min-height: 420px; }
-    .faq-banner::before { background: rgb(7 10 10 / .67); }
     .topic { padding: 20px 12px 12px; }
     .topic + .topic { margin-top: 18px; }
     h2 { font-size: var(--type-card-title); margin: 0 6px 16px; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .faq-banner h1 { animation: intro .8s ease-out; }
     @supports (animation-timeline: view()) {
       .topic { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 20%; }
     }
-    @keyframes intro { from { opacity: .6; transform: scale(.96); } }
     @keyframes rise { from { transform: translateY(14px); opacity: .7; } to { transform: none; opacity: 1; } }
   }
 </style>

@@ -1,0 +1,101 @@
+---
+import type { Summit } from '../data/site';
+
+// Original VSW26 gallery selections, exported at 720 and 1800 pixels wide.
+// Keep the subject in frame when the same photograph is cropped on phones.
+const photos = {
+  venue: '50% 42%',              // Day 2, 134
+  speakers: '54% 46%',           // Day 1, 258
+  startups: '50% 27%',           // Day 2, 238
+  agenda: '50% 44%',             // Day 1, 270
+  faq: '53% 27%',                // Day 1, 141
+  volunteer: '40% 21%',          // Day 1, 118
+  press: '50% 37%',              // Day 1, 198
+  'venture-nurturing': '50% 38%', // Day 2, 143
+  'what-to-expect': '50% 44%',   // Day 1, 335
+};
+interface Props {
+  title: string;
+  titleId?: string;
+  photo: keyof typeof photos;
+  intro?: string;
+  eyebrow?: string;
+  event?: Summit;
+  scrollLabel?: string;
+}
+
+const { title, titleId = 'west-page-title', photo, intro, eyebrow, event, scrollLabel } = Astro.props;
+const src = '/images/west-heroes/' + photo;
+---
+<section class="west-hero" aria-labelledby={titleId}>
+  <img src={src + '-1800.webp'} srcset={src + '-720.webp 720w, ' + src + '-1800.webp 1800w'}
+    sizes="100vw" style={{ objectPosition: photos[photo] }} alt="" fetchpriority="high" decoding="async" />
+  <div class="west-hero-copy">
+    {eyebrow && <p>{eyebrow}</p>}
+    <h1 id={titleId}>{title}</h1>
+    {intro && <p class="west-hero-intro">{intro}</p>}
+    {event && <div class="event-facts">
+      <p>{event.dates}</p>
+      <p>{event.venue}<span class="separator"> · </span><span class="city">{event.city}</span></p>
+    </div>}
+    {Astro.slots.has('default') && <div class="west-hero-actions"><slot /></div>}
+  </div>
+  {scrollLabel && <a class="details-link" href="#opportunity-details" aria-label={scrollLabel}>
+    <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M16 4v24m-10-10 10 10 10-10"/>
+    </svg>
+  </a>}
+</section>
+<style>
+  .west-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: clamp(340px, 36vw, 580px);
+    padding: 64px var(--page-gutter, 36px);
+    color: white;
+    background: #101113;
+    color-scheme: dark;
+    text-align: center;
+  }
+  .west-hero > img, .west-hero::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .west-hero > img { z-index: -2; object-fit: cover; }
+  .west-hero::before {
+    content: '';
+    z-index: -1;
+    background: radial-gradient(ellipse at 18% 100%, rgb(215 0 38 / .15), transparent 62%),
+      radial-gradient(ellipse at center, rgb(16 17 19 / .86), rgb(16 17 19 / .38) 92%);
+  }
+  .west-hero-copy { display: grid; justify-items: center; gap: 20px; max-width: 100%; min-width: 0; }
+  h1 { margin: 0; max-width: 24ch; font-size: min(var(--type-page), 11vw); line-height: 1.08; white-space: pre-line; text-wrap: balance; }
+  p { margin: 0; line-height: 1.5; text-wrap: balance; }
+  .west-hero-intro { max-width: 60ch; font-size: var(--type-body); }
+  .event-facts, .west-hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 24px; }
+  .event-facts { color: #f3f1ec; }
+  .west-hero-actions { margin-top: 4px; }
+  .west-hero-actions:empty { display: none; }
+  .west-hero-actions :global(.button-secondary) { color: white; border-color: white; background: #15181ccc; }
+  .details-link { position: absolute; bottom: 18px; right: 20px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid; border-radius: 50%; color: #fff; background: #15181c99; }
+  @media (max-width: 700px) {
+    .west-hero { padding: 32px 20px; }
+    .west-hero::before { background: radial-gradient(ellipse at center, #101113d6, #10111399); }
+    .west-hero:has(.details-link) { padding-block: 64px; }
+    .west-hero-copy { gap: 16px; }
+    .event-facts { flex-direction: column; gap: 6px; }
+    .separator { display: none; }
+    .city { display: block; }
+    .west-hero-actions { flex-direction: column; max-width: 100%; }
+    .west-hero-actions :global(.button) { padding-inline: 16px; }
+    .details-link { bottom: 10px; right: calc(50% - 22px); }
+  }
+  @media (forced-colors: active), print {
+    .west-hero > img, .west-hero::before { display: none; }
+    .west-hero { min-height: 0; background: Canvas; color: CanvasText; }
+  }
+</style>
