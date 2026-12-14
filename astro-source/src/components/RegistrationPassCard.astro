@@ -86,13 +86,11 @@ const benefitGroups = pass && previousTier ? [
 
   gsap.registerPlugin(ScrollTrigger);
   onPage(signal => {
-    const groups = document.querySelectorAll('.registration-cards, .startup-prices .pass-grid, .opportunities .packages');
+    const groups = document.querySelectorAll<HTMLElement>('.registration-cards, .startup-prices .pass-grid, .opportunities .packages');
     if (!groups.length) return;
     const media = gsap.matchMedia();
     signal.addEventListener('abort', () => media.revert(), { once: true });
     media.add('(max-width: 850px) and (prefers-reduced-motion: no-preference)', () => {
-      const stacks = document.querySelectorAll<HTMLElement>('[data-registration] :is(.registration-cards, .packages)');
-      if (!stacks.length) return;
       const nav = document.querySelector<HTMLElement>('.event-nav');
       const frames = new Map<HTMLElement, () => void>();
       let pending = 0;
@@ -107,7 +105,7 @@ const benefitGroups = pass && previousTier ? [
       const measure = () => {
         frames.clear();
         const top = (nav?.offsetHeight ?? 0) + 16;
-        for (const group of stacks) {
+        for (const group of groups) {
           if (!group.offsetHeight) continue;
           const cards = Array.from(group.querySelectorAll<HTMLElement>('.registration-card'));
           const gap = parseFloat(getComputedStyle(group).rowGap);
@@ -134,7 +132,7 @@ const benefitGroups = pass && previousTier ? [
       };
       const observer = new ResizeObserver(measure);
       if (nav) observer.observe(nav);
-      for (const group of stacks) {
+      for (const group of groups) {
         group.setAttribute('data-ticket-stack', '');
         group.querySelectorAll('.registration-card').forEach(card => observer.observe(card));
       }
@@ -146,7 +144,7 @@ const benefitGroups = pass && previousTier ? [
         window.removeEventListener('scroll', schedule);
         window.removeEventListener('resize', measure);
         cancelAnimationFrame(pending);
-        for (const group of stacks) {
+        for (const group of groups) {
           group.removeAttribute('data-ticket-stack');
           group.querySelectorAll<HTMLElement>('.registration-card').forEach(card => {
             for (const name of ['--ticket-pin', '--ticket-origin', '--ticket-progress']) card.style.removeProperty(name);
