@@ -47,6 +47,7 @@ if (!validPage) Astro.response.status = 404;
 const westPartnersPage = isWest && section === 'partners';
 const westSpeakersPage = isWest && section === 'speakers';
 const westProgrammePage = isWest && upcoming && !unavailableState && section === 'agenda';
+const westVenuePage = isWest && upcoming && !unavailableState && section === 'venue';
 const westFaqPage = isWest && upcoming && !unavailableState && section === 'faq';
 const westStartupPage = isWest && upcoming && !unavailableState && section === 'startups';
 const pastShowcase = event && ended ? getArchiveStartupShowcase(event.id) : undefined;
@@ -114,9 +115,9 @@ const pastFaqs = [
     <>
       {westStartupPage && <WestStartupPage event={event} />}
       {westProgrammePage && <WestProgrammePreview event={event} />}
-      {!westProgrammePage && !westStartupPage && !modernRegistration && <><PageHero title={unavailableState ? `${name} Is ${unavailableState === 'postponed' ? 'Postponed' : 'Cancelled'}` : pageTitles[section]} intro={unavailableState ? 'Find support for an existing booking or application, or explore other Venture Summits.' : intros[section]}>
-        {!unavailableState && <div class="event-facts"><p>{event.dates}</p><p>{event.venue} · {event.city}</p></div>}
-        {isWest && upcoming && section === 'venue' && <a class="button" href={eventBase + 'registration/'}>Get Tickets</a>}
+      {!westProgrammePage && !westStartupPage && !modernRegistration && <><PageHero title={unavailableState ? `${name} Is ${unavailableState === 'postponed' ? 'Postponed' : 'Cancelled'}` : pageTitles[section]} intro={unavailableState ? 'Find support for an existing booking or application, or explore other Venture Summits.' : westVenuePage ? undefined : intros[section]}>
+        {!unavailableState && !westVenuePage && <div class="event-facts"><p>{event.dates}</p><p>{event.venue} · {event.city}</p></div>}
+        {westVenuePage && <div class="button-group"><a class="button" href={eventBase + 'registration/'}>Get Tickets</a></div>}
       </PageHero>
       <EventNav event={event} /></>}
       {modernRegistration && <EventRegistration event={event} />}
