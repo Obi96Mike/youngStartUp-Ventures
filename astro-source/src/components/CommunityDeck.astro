@@ -1,0 +1,259 @@
+---
+interface Props { id: string; total: number }
+const { id, total } = Astro.props;
+---
+<p class="sr-only" id={`${id}-instructions`}>Swipe or use the arrow keys to browse testimonials. Home and End move to the first and last stories.</p>
+<div class="deck-navigation" hidden>
+  <span class="deck-position" aria-hidden="true"><span data-deck-number>01</span> / {total}</span>
+  {['Previous', 'Next'].map((label, i) => (
+    <button type="button" aria-label={label + ' testimonial'} aria-controls={`${id}-list`} data-deck-step={i ? 1 : -1}>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d={i ? 'M4 12h16m-7-7 7 7-7 7' : 'M20 12H4m7 7-7-7 7-7'}/>
+      </svg>
+    </button>
+  ))}
+</div>
+<p class="sr-only" data-deck-status role="status" aria-atomic="true"></p>
+
+<script>
+  import { onPage } from '../scripts/page-lifecycle';
+  onPage(signal => {
+    const section = document.querySelector<HTMLElement>('[data-community-deck]');
+    if (!section) return;
+    const list = section.querySelector<HTMLUListElement>('[data-carousel-list]')!;
+    const slides = Array.from(list.querySelectorAll<HTMLElement>('[data-carousel-slide]'));
+    const controls = section.querySelector<HTMLElement>('.deck-navigation')!;
+    const number = controls.querySelector<HTMLElement>('[data-deck-number]')!;
+    const status = section.querySelector<HTMLElement>('[data-deck-status]')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+
+    function show(index: number, announce = true) {
+      const next = (index + slides.length) % slides.length;
+      if (announce && next === current) return;
+      const outgoing = slides[current];
+      if (outgoing.contains(document.activeElement)) list.focus({ preventScroll: true });
+      outgoing.dispatchEvent(new CustomEvent('testimonial:visibilitychange', { bubbles: true, detail: { visible: false } }));
+      const direction = Math.sign(index - current);
+      current = next;
+      slides.forEach((slide, i) => {
+        const depth = (i - current + slides.length) % slides.length;
+        slide.inert = depth !== 0;
+        slide.dataset.depth = String(Math.min(depth, 3));
+      });
+      number.textContent = String(current + 1).padStart(2, '0');
+      if (!announce) return;
+      const front = slides[current];
+      status.textContent = `${current + 1} of ${slides.length}. ${front.dataset.carouselName}`;
+      if (!reduced.matches) {
+        front.querySelector('.story-reel')?.animate([
+          { transform: `translateX(${direction * 4}%)`, opacity: .4 },
+          { transform: 'translateX(0)', opacity: 1 },
+        ],
+          { duration: 420, easing: 'cubic-bezier(.18,.8,.22,1)' });
+      }
+    }
+
+    controls.addEventListener('click', event => {
+      const button = event.target instanceof Element && event.target.closest<HTMLElement>('[data-deck-step]');
+      if (button) show(current + Number(button.dataset.deckStep));
+    }, { signal });
+    section.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || !(event.target instanceof Element)) return;
+      if (!list.contains(event.target) && !controls.contains(event.target)) return;
+      const actions: Record<string, number> = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: slides.length - 1 };
+      if (!(event.key in actions)) return;
+      event.preventDefault();
+      show(actions[event.key]);
+    }, { signal });
+
+    let start: { x: number; y: number; pointer: number } | undefined;
+    let swiped = false;
+    list.addEventListener('pointerdown', event => {
+      swiped = false;
+      if (!event.isPrimary || event.button !== 0) return;
+      start = { x: event.clientX, y: event.clientY, pointer: event.pointerId };
+    }, { signal });
+    list.addEventListener('pointercancel', () => { start = undefined; }, { signal });
+    window.addEventListener('pointerup', event => {
+      if (event.pointerId !== start?.pointer) return;
+      const dx = event.clientX - start.x;
+      const dy = event.clientY - start.y;
+      start = undefined;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      if (event.pointerType === 'mouse' && !window.getSelection()?.isCollapsed) return;
+      swiped = true;
+      show(current + (dx < 0 ? 1 : -1));
+    }, { signal });
+    list.addEventListener('click', event => {
+      if (swiped && event.detail) {
+        event.preventDefault();
+        event.stopPropagation();
+        swiped = false;
+      } else if (event.target === list && event.clientX > slides[current].getBoundingClientRect().right) show(current + 1);
+    }, { capture: true, signal });
+    show(0, false);
+    section.dataset.deckReady = '';
+    controls.hidden = false;
+  });
+</script>
+
+<style is:global>
+  /* Only the homepage opts into the stacked presentation. Each testimonial
+     keeps its existing profile, quote, video and LinkedIn controls. */
+  #who-attends [data-community-deck] .testimonials-layout { gap: clamp(28px, 3vw, 44px); }
+  #who-attends [data-community-deck] .testimonials-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 28px;
+    align-items: center;
+  }
+  #who-attends [data-community-deck] .testimonials-intro p { margin: 0; max-width: none; }
+  #who-attends [data-community-deck] .testimonials-all-link { grid-area: 1 / 2 / 3; margin: 0; }
+  #who-attends [data-community-deck] .testimonials-content {
+    --deck-ink: #111312;
+    --orchid: #e7acff;
+    --mango: #ffdb6b;
+    --lagoon: #91edff;
+    --tangerine: #ffac73;
+    --edge: clamp(12px, 2vw, 32px);
+    --inset: clamp(40px, 6.3vw, 94px);
+    --bottom: clamp(38px, 4vw, 64px);
+    position: relative;
+    isolation: isolate;
+  }
+  #who-attends [data-community-deck] [data-carousel-slide]:nth-child(4n+1) { --paper: var(--orchid); --quote: var(--mango); }
+  #who-attends [data-community-deck] [data-carousel-slide]:nth-child(4n+2) { --paper: var(--mango); --quote: var(--orchid); }
+  #who-attends [data-community-deck] [data-carousel-slide]:nth-child(4n+3) { --paper: var(--lagoon); --quote: var(--tangerine); }
+  #who-attends [data-community-deck] [data-carousel-slide]:nth-child(4n) { --paper: var(--tangerine); --quote: var(--lagoon); }
+  #who-attends [data-deck-ready] .testimonials-horizontal {
+    grid-template-columns: minmax(0,1fr);
+    grid-auto-flow: row;
+    gap: 0;
+    padding: 0 calc(2 * var(--edge)) 0 0;
+    overflow: clip;
+    border-radius: 24px;
+    touch-action: pan-y pinch-zoom;
+    cursor: pointer;
+  }
+  #who-attends [data-deck-ready] .testimonials-horizontal > li {
+    grid-area: 1 / 1;
+    min-width: 0;
+    overflow: clip;
+    background: var(--paper);
+    border-radius: inherit;
+    cursor: auto;
+  }
+  #who-attends [data-deck-ready] [data-depth="0"] { z-index: 3; }
+  #who-attends [data-deck-ready] [data-depth="1"] { transform: translateX(var(--edge)); z-index: 2; }
+  #who-attends [data-deck-ready] [data-depth="2"] { transform: translateX(calc(2 * var(--edge))); z-index: 1; }
+  #who-attends [data-deck-ready] [data-depth="3"],
+  #who-attends [data-deck-ready] [inert] > .story-reel { visibility: hidden; }
+  #who-attends [data-deck-ready] .testimonials-horizontal .story-reel {
+    min-height: clamp(424px, 34vw, 530px);
+    height: auto;
+    color-scheme: light;
+    color: var(--deck-ink);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    border-radius: inherit;
+    transform: none;
+  }
+  #who-attends [data-deck-ready] .story-reel-copy {
+    flex: 1 0 auto;
+    min-height: auto;
+    padding: var(--bottom) var(--inset) 36px;
+  }
+  #who-attends [data-deck-ready] .story-quote-mark {
+    width: 43px;
+    height: auto;
+    color: var(--quote);
+    margin-bottom: 22px;
+  }
+  #who-attends [data-deck-ready] .story-reel-quote p, #who-attends [data-deck-ready] .story-reel-summary {
+    font-size: clamp(30px, 3.05vw, 48px);
+    font-weight: 750;
+    line-height: 1.13;
+    letter-spacing: -.043em;
+    color: inherit;
+    text-wrap: pretty;
+  }
+  #who-attends [data-deck-ready] [data-quote-size="short"] .story-reel-quote p { font-size: clamp(36px, 3.6vw, 58px); }
+  #who-attends [data-deck-ready] [data-quote-size="long"] .story-reel-quote p { font-size: clamp(21px, 1.97vw, 32px); line-height: 1.23; letter-spacing: -.025em; }
+  #who-attends [data-deck-ready] .story-reel-quote p::after { content: none; }
+  #who-attends [data-deck-ready] .story-reel-attribution {
+    min-height: 68px;
+    padding: 0;
+    margin: 0 calc(var(--inset) + 218px) var(--bottom) var(--inset);
+    gap: 16px;
+    border: none;
+  }
+  #who-attends [data-deck-ready] .story-profile-picture {
+    width: 68px;
+    height: 68px;
+    flex-basis: 68px;
+    border: 3px solid #fff;
+    background: var(--deck-ink);
+  }
+  #who-attends [data-deck-ready] .story-profile-text h3 { color: inherit; font-weight: 750; font-size: 20px; letter-spacing: -.02em; }
+  #who-attends [data-deck-ready] .story-company, #who-attends [data-deck-ready] .story-profile-note { color: inherit; margin-top: 0; font-size: 16px; }
+  #who-attends [data-deck-ready] .story-reel-media,
+  #who-attends [data-deck-ready] .story-reel-copy:has(.story-linkedin:not([hidden])) { min-height: 335px; margin-bottom: 22px; }
+  #who-attends [data-deck-ready] .story-reel-media .summit-video-poster img { object-fit: contain; }
+  #who-attends [data-deck-ready] .story-reel-media .summit-video-stage { aspect-ratio: auto; height: 100%; }
+  #who-attends [data-deck-ready] .story-reel-open-cue { top: 18px; right: 18px; border: none; background: var(--deck-ink); }
+  #who-attends [data-deck-ready] .story-reel:has(.story-reel-trigger:focus-visible) { outline: 3px solid var(--deck-ink); outline-offset: -6px; }
+  #who-attends [data-deck-ready] .story-linkedin-close:hover { background: var(--brand-red); }
+  #who-attends [data-deck-ready] .deck-navigation {
+    position: absolute;
+    right: calc(var(--inset) + 2 * var(--edge));
+    bottom: calc(var(--bottom) + 8px);
+    z-index: 4;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: var(--deck-ink);
+  }
+  #who-attends [data-deck-ready] .deck-position { font-size: 15px; font-weight: 550; margin-right: 10px; font-variant-numeric: tabular-nums; }
+  #who-attends [data-deck-ready] [data-deck-number] { font-weight: 750; }
+  #who-attends [data-deck-ready] .deck-navigation button {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    color: inherit;
+    background: transparent;
+  }
+  #who-attends [data-deck-ready] .deck-navigation button::after { content: none; }
+  #who-attends [data-deck-ready] .deck-navigation button:is(:hover,:focus-visible) { color: white; background: var(--deck-ink); border-color: var(--deck-ink); }
+  #who-attends [data-deck-ready] .deck-navigation button:focus-visible { outline: 2px solid var(--deck-ink); outline-offset: 4px; }
+
+  @media (max-width: 900px) {
+    #who-attends [data-community-deck] .testimonials-intro { grid-template-columns: 1fr; }
+    #who-attends [data-community-deck] .testimonials-all-link { grid-area: auto; justify-self: start; }
+  }
+  @media (max-width: 720px) {
+    #who-attends [data-community-deck] .testimonials-content { --inset: clamp(20px, 5.5vw, 35px); --bottom: 30px; --edge: 10px; }
+    #who-attends [data-deck-ready] .testimonials-horizontal { border-radius: 18px; }
+    #who-attends [data-deck-ready] .story-reel-copy { padding-bottom: 26px; }
+    #who-attends [data-deck-ready] .story-quote-mark { width: 32px; margin-bottom: 18px; }
+    #who-attends [data-deck-ready] .story-reel-quote p { font-size: clamp(22px, 6.4vw, 32px); line-height: 1.16; }
+    #who-attends [data-deck-ready] [data-quote-size="short"] .story-reel-quote p { font-size: clamp(28px, 7.5vw, 38px); }
+    #who-attends [data-deck-ready] [data-quote-size="long"] .story-reel-quote p { font-size: clamp(16px, 4.25vw, 22px); line-height: 1.32; }
+    #who-attends [data-deck-ready] .story-reel-attribution { margin: 0 var(--inset) 98px; min-height: 54px; gap: 12px; }
+    #who-attends [data-deck-ready] .story-profile-picture { width: 54px; height: 54px; flex-basis: 54px; }
+    #who-attends [data-deck-ready] .story-profile-text h3 { font-size: 17px; }
+    #who-attends [data-deck-ready] .story-company, #who-attends [data-deck-ready] .story-profile-note { font-size: 14px; }
+    #who-attends [data-deck-ready] .deck-navigation { left: var(--inset); bottom: 22px; }
+    #who-attends [data-deck-ready] .deck-position { margin-right: auto; }
+    #who-attends [data-deck-ready] .deck-navigation button { width: 44px; height: 44px; }
+  }
+  @media (forced-colors: active) {
+    #who-attends [data-deck-ready] .testimonials-horizontal > li { background: Canvas; border: 1px solid CanvasText; }
+    #who-attends [data-deck-ready] .story-quote-mark { color: CanvasText; }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import rawFeed from '../data/testimonials.json';
+import CommunityDeck from './CommunityDeck.astro';
 import TestimonialReel from './TestimonialReel.astro';
 import TestimonialStoryDialog from './TestimonialStoryDialog.astro';
 import {
@@ -25,7 +26,7 @@ interface Props {
   /** Show four cards across large screens while retaining every record in one carousel. */
   visibleCards?: 4;
   /** Place the existing introduction beside the carousel without changing its cards. */
-  layout?: 'stacked' | 'split';
+  layout?: 'stacked' | 'split' | 'deck';
   introAction?: { href: string; label: string };
   /** Feature visual stories while keeping text-only accounts in the directory. */
   requireMedia?: boolean;
@@ -45,6 +46,7 @@ const records = directory ? eligible : eligible
   .filter(record => !requireMedia || record.media.portrait || record.media.video || record.media.external)
   .slice(0, Math.max(0, Math.floor(limit)));
 const canCarousel = carousel && !directory && records.length > 1;
+const deck = canCarousel && layout === 'deck';
 const directoryLink = '/testimonials/';
 const reviewDates = [...new Set(records.map(record => record.sourceCheckedAt))].sort();
 const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
@@ -57,7 +59,8 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
   aria-label={cardsOnly ? title : undefined}
   data-testimonial-collection
   data-testimonials-directory={directory ? '' : undefined}
-  data-testimonial-carousel={canCarousel ? '' : undefined}
+  data-testimonial-carousel={canCarousel && !deck ? '' : undefined}
+  data-community-deck={deck ? '' : undefined}
   data-carousel-autoplay={canCarousel && continuousMotion ? 'continuous' : undefined}
   data-carousel-visible-cards={canCarousel && visibleCards === 4 ? '4' : undefined}
 >
@@ -72,7 +75,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
     </div>}
 
     <div class="testimonials-content">
-    {canCarousel && <p id={`${id}-instructions`} class="sr-only">Testimonials move slowly and automatically unless your device requests reduced motion. {continuousMotion ? 'Focus the cards with the keyboard to pause.' : 'Hover over a card or use keyboard focus to pause.'} Swipe or scroll horizontally to browse. With the cards focused, use the Left and Right Arrow keys, Home or End. Press Escape to stop movement, or Enter to resume after leaving the cards.</p>}
+    {canCarousel && !deck && <p id={`${id}-instructions`} class="sr-only">Testimonials move slowly and automatically unless your device requests reduced motion. {continuousMotion ? 'Focus the cards with the keyboard to pause.' : 'Hover over a card or use keyboard focus to pause.'} Swipe or scroll horizontally to browse. With the cards focused, use the Left and Right Arrow keys, Home or End. Press Escape to stop movement, or Enter to resume after leaving the cards.</p>}
     <ul
       id={`${id}-list`}
       class:list={['testimonials-list', { 'testimonials-directory-list': directory, 'testimonials-horizontal': canCarousel }]}
@@ -85,6 +88,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
       {records.map(record => {
         const source = feed.sourceCollections.find(item => item.id === record.sourcePageEventId)!;
         return <li
+          data-quote-size={deck ? (record.text.body.length > 200 ? 'long' : record.text.body.length < 85 ? 'short' : 'regular') : undefined}
           data-carousel-slide={canCarousel ? '' : undefined}
           data-carousel-name={canCarousel ? record.sampleProfile?.name ?? record.displayName : undefined}
           data-testimonials-item={directory ? record.id : undefined}
@@ -99,7 +103,8 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
       return <TestimonialStoryDialog record={record} source={source} dialogId={`${id}-story-${record.id}`} />;
     })}
 
-    {canCarousel && <p class="sr-only" data-carousel-announcement role="status" aria-live="polite" aria-atomic="true"></p>}
+    {deck && <CommunityDeck id={id} total={records.length} />}
+    {canCarousel && !deck && <p class="sr-only" data-carousel-announcement role="status" aria-live="polite" aria-atomic="true"></p>}
     {directory && !cardsOnly && <div class="testimonials-foot">
       <p class="proof-note">Community accounts and media published by YSV or shared by participants; affiliations are as published. These stories do not confirm participation in an upcoming summit. Individual experiences do not guarantee investment outcomes.</p>
     </div>}
