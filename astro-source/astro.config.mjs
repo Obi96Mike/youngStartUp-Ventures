@@ -11,7 +11,7 @@ export default defineConfig({
   devToolbar: { enabled: false },
   security: {
     checkOrigin: true,
-    csp: { directives: ["default-src 'self'", "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "frame-src 'self' https://www.youtube-nocookie.com https://www.google.com/maps/embed", "object-src 'none'", "base-uri 'self'", "form-action 'self'"] },
+    csp: { directives: ["default-src 'self'", "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "frame-src 'self' https://www.youtube-nocookie.com https://www.google.com/maps/embed https://www.linkedin.com/embed/feed/update/", "object-src 'none'", "base-uri 'self'", "form-action 'self'"] },
   },
   // Summit navigation keeps the original document's CSP. External styles
   // remain loadable when a new route needs different component CSS.

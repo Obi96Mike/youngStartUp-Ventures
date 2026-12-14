@@ -187,6 +187,12 @@ for (const path of ['/startups/apply/', '/events/vsw27/']) {
 // Check every executable inline script's hash after copy adaptation.
 let inlineScripts = 0;
 for (const [path,page] of Object.entries(pages)) {
+  if (page.body.includes('data-linkedin-embed')) {
+    const frames = page.headers['content-security-policy']?.split(';').find(rule => rule.trim().startsWith('frame-src '));
+    if (!frames?.split(/\s+/).includes('https://www.linkedin.com/embed/feed/update/')) {
+      throw new Error(`${path}: LinkedIn post embeds blocked by the Astro response policy`);
+    }
+  }
   for (const script of page.body.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/giu)) {
     if (/\bsrc=|application\/ld\+json|application\/json/iu.test(script[1]) || !script[2].trim()) continue;
     const digest = `sha256-${hash(script[2])}`;
