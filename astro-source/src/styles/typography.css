@@ -21,7 +21,13 @@
   font-family: 'Anton', Impact, sans-serif;
   font-weight: 400;
   font-synthesis: none;
-  letter-spacing: -.01em;
+}
+
+/* Give Anton's tall letters room between lines, especially on narrow screens. */
+#main-content :is(h1, h2, .impact-heading-text) {
+  letter-spacing: .005em;
+  word-spacing: .04em;
+  line-height: 1.16;
 }
 
 #main-content :is(h1, h2, .impact-stat dd) span {
@@ -36,8 +42,9 @@
 /* Keep the angled uppercase treatment exclusive to the homepage headline. */
 .home-page-wide #hero-title {
   font-size: clamp(72px, min(6.75vw, 14svh), 146px);
-  line-height: .975;
-  letter-spacing: -.02em;
+  line-height: 1.075;
+  letter-spacing: -.005em;
+  word-spacing: .025em;
   text-transform: uppercase;
   transform: skew(-7deg);
   margin-left: .032em;
