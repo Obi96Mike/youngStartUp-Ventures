@@ -19,7 +19,12 @@ export function mountDeck(section: HTMLElement, signal: AbortSignal) {
   const speed = () => reduced.matches ? 0 : 500;
   let current = 0;
 
-  slides.forEach(slide => slide.classList.add('swiper-slide'));
+  // Swiper reorders nodes when it loops. Keep the gradient with its story.
+  const tones = ['sky', 'cobalt', 'aqua', 'crimson'];
+  slides.forEach((slide, index) => {
+    slide.classList.add('swiper-slide');
+    slide.dataset.tone = tones[index % tones.length];
+  });
   section.dataset.deckReady = '';
   const deck = new Swiper(frame, {
     modules: [EffectCreative],
@@ -44,6 +49,7 @@ export function mountDeck(section: HTMLElement, signal: AbortSignal) {
     slides.forEach((slide, index) => {
       slide.inert = index !== current;
     });
+    controls.dataset.tone = slides[current].dataset.tone;
     number.textContent = String(current + 1).padStart(2, '0');
   }
   sync();
