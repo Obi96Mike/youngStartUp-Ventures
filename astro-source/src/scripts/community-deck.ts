@@ -1,12 +1,6 @@
 import Swiper from 'swiper';
 import { EffectCreative } from 'swiper/modules';
 
-const effect = (offset: number) => ({
-  limitProgress: 2,
-  prev: { translate: [offset, 0, 0], opacity: 1 },
-  next: { translate: [offset, 0, 0], opacity: 0 },
-});
-
 export function mountDeck(section: HTMLElement, signal: AbortSignal) {
   const frame = section.querySelector<HTMLElement>('.testimonials-content')!;
   const list = frame.querySelector<HTMLUListElement>('[data-carousel-list]')!;
@@ -32,8 +26,11 @@ export function mountDeck(section: HTMLElement, signal: AbortSignal) {
     loop: true,
     speed: speed(),
     effect: 'creative',
-    creativeEffect: effect(14),
-    breakpoints: { 768: { creativeEffect: effect(34) } },
+    creativeEffect: {
+      limitProgress: 2,
+      prev: { translate: [-24, 0, 0], opacity: 0 },
+      next: { translate: [24, 0, 0], opacity: 0 },
+    },
     noSwipingSelector: '.deck-navigation, .story-linkedin, [data-inline-video]',
   });
 
@@ -49,6 +46,7 @@ export function mountDeck(section: HTMLElement, signal: AbortSignal) {
     slides.forEach((slide, index) => {
       slide.inert = index !== current;
     });
+    section.dataset.tone = slides[current].dataset.tone;
     number.textContent = String(current + 1).padStart(2, '0');
   }
   sync();

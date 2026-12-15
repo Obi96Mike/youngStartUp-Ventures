@@ -81,7 +81,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
       class:list={['testimonials-list', { 'testimonials-directory-list': directory, 'testimonials-horizontal': canCarousel }]}
       role="list"
       tabindex={canCarousel ? '0' : undefined}
-      aria-label={canCarousel ? 'Community testimonials and videos' : undefined}
+      aria-label={deck ? 'Venture Summit stories' : canCarousel ? 'Community testimonials and videos' : undefined}
       aria-describedby={canCarousel ? `${id}-instructions` : undefined}
       data-carousel-list={canCarousel ? '' : undefined}
     >

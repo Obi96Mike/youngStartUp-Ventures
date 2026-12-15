@@ -2,11 +2,11 @@
 interface Props { id: string; total: number }
 const { id, total } = Astro.props;
 ---
-<p class="sr-only" id={`${id}-instructions`}>Click, swipe or use the arrow keys to browse testimonials. Home and End move to the first and last stories.</p>
+<p class="sr-only" id={`${id}-instructions`}>Click, swipe or use the arrow keys to browse stories. Home and End move to the first and last stories.</p>
 <div class="deck-navigation" hidden>
   <span class="deck-position" aria-hidden="true"><span data-deck-number>01</span> / {total}</span>
   {['Previous', 'Next'].map((label, i) => (
-    <button type="button" aria-label={label + ' testimonial'} aria-controls={`${id}-list`} data-deck-step={i ? 1 : -1}>
+    <button type="button" aria-label={label + ' story'} aria-controls={`${id}-list`} data-deck-step={i ? 1 : -1}>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d={i ? 'M4 12h16m-7-7 7 7-7 7' : 'M20 12H4m7 7-7-7 7-7'}/>
       </svg>
@@ -31,14 +31,6 @@ const { id, total } = Astro.props;
   /* Only the homepage opts into the stacked presentation. Each testimonial
      keeps its existing profile, quote, video and LinkedIn controls. */
   #who-attends [data-community-deck] .testimonials-layout { gap: clamp(28px, 3vw, 44px); }
-  #who-attends [data-community-deck] .testimonials-intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 12px 28px;
-    align-items: center;
-  }
-  #who-attends [data-community-deck] .testimonials-intro p { margin: 0; max-width: none; }
-  #who-attends [data-community-deck] .testimonials-all-link { grid-area: 1 / 2 / 3; margin: 0; }
   #who-attends [data-community-deck] .testimonials-content {
     --deck-ink: #111820;
     --deck-middle: linear-gradient(170deg, #54abff, #2564e4);
@@ -50,15 +42,19 @@ const { id, total } = Astro.props;
     position: relative;
     isolation: isolate;
   }
+  #who-attends [data-deck-ready][data-tone="sky"],
   #who-attends [data-deck-ready] [data-tone="sky"] {
     --deck-paper: linear-gradient(115deg, #e6f3ff 0%, #c5e3ff 53%, #89bdff 100%);
   }
+  #who-attends [data-deck-ready][data-tone="periwinkle"],
   #who-attends [data-deck-ready] [data-tone="periwinkle"] {
     --deck-paper: linear-gradient(115deg, #d9e5ff, #b1c4ff 53%, #8198ff);
   }
+  #who-attends [data-deck-ready][data-tone="azure"],
   #who-attends [data-deck-ready] [data-tone="azure"] {
     --deck-paper: linear-gradient(115deg, #c2e4ff, #89c8ff 53%, #4d9aff);
   }
+  #who-attends [data-deck-ready][data-tone="cyan"],
   #who-attends [data-deck-ready] [data-tone="cyan"] {
     --deck-paper: linear-gradient(115deg, #c5f3ff, #74dcff 53%, #43b0fa);
   }
@@ -221,10 +217,6 @@ const { id, total } = Astro.props;
   #who-attends [data-deck-ready] .deck-navigation button:is(:hover,:focus-visible) { color: white; background: var(--deck-ink); border-color: var(--deck-ink); }
   #who-attends [data-deck-ready] .deck-navigation button:focus-visible { outline: 2px solid var(--deck-ink); outline-offset: 4px; }
 
-  @media (max-width: 900px) {
-    #who-attends [data-community-deck] .testimonials-intro { grid-template-columns: 1fr; }
-    #who-attends [data-community-deck] .testimonials-all-link { grid-area: auto; justify-self: start; }
-  }
   @media (max-width: 720px) {
     #who-attends [data-community-deck] .testimonials-content { --inset: clamp(20px, 5.5vw, 35px); --bottom: 30px; }
     #who-attends [data-deck-ready] .testimonials-content { border-radius: 18px; }

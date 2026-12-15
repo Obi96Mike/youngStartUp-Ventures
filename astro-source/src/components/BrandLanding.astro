@@ -26,14 +26,15 @@ const faqs = [
   <VisualAbout />
   <VentureLogoSlider />
 
-  <div class="brand-testimonials" id="who-attends">
+  <div class="brand-testimonials" id="who-attends" data-quote-only={proofPreview ? undefined : ''}>
     <Testimonials
       placement="home"
       limit={24}
       carousel={true}
       layout={proofPreview ? 'split' : 'deck'}
       id="testimonials"
-      title="Meet Your"
+      cardsOnly={!proofPreview}
+      title={proofPreview ? 'Meet Your' : 'Venture Summit stories'}
       accentTitle="Venture Community"
       intro="Connect with founders, investors and corporate teams at youngStartup Venture Summits."
     />
@@ -88,6 +89,50 @@ const faqs = [
   .brand-testimonials { background: var(--brand-light-gradient); color: #111312; }
   .brand-testimonials :global(.testimonials-section) { border-color: #c5d2e6; padding-block: var(--home-section-space, 88px); }
   .brand-testimonials :global(.container) { max-width: var(--page-shell-max, 1440px); padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
+
+  /* Extend the active story's gradient to both edges, with the fade below the controls. */
+  #who-attends[data-quote-only] :global(.testimonials-section) {
+    --fade: clamp(62px, 6vw, 96px);
+    border: 0;
+    background:
+      linear-gradient(transparent calc(100% - var(--fade)), rgb(28 32 36 / 10%) calc(100% - var(--fade) * .8), rgb(28 32 36 / 90%) calc(100% - var(--fade) * .2), #1c2024 calc(100% - 3px)),
+      var(--deck-paper, var(--brand-light-gradient));
+    padding-block: clamp(48px, 4.6vw, 74px) var(--fade);
+  }
+  #who-attends[data-quote-only] + :global(.summit-showcase) { padding-top: clamp(24px, 2.4vw, 38px); }
+  #who-attends[data-quote-only] :global([data-deck-ready] .testimonials-content) {
+    --edge: 0px;
+    --inset: clamp(4px, 2.5vw, 40px);
+    --bottom: clamp(16px, 1.7vw, 26px);
+    --portrait: clamp(68px, 8vw, 88px);
+    border-radius: 0;
+  }
+  #who-attends[data-quote-only] :global(.testimonials-content::before),
+  #who-attends[data-quote-only] :global(.testimonials-content::after) { content: none; }
+  #who-attends[data-quote-only] :global([data-deck-ready] .testimonials-horizontal > li) { background: transparent; box-shadow: none; }
+  #who-attends[data-quote-only] :global([data-deck-ready] .story-reel) { min-height: 0; }
+  #who-attends[data-quote-only] :global([data-deck-ready] .story-reel-copy) { padding-bottom: clamp(20px, 2vw, 28px); }
+  #who-attends[data-quote-only] :global([data-deck-ready] .story-reel-media) { flex-basis: 260px; min-height: 260px; margin-bottom: 16px; }
+  #who-attends[data-quote-only] :global([data-deck-ready] .story-quote-mark) { width: clamp(36px, 4vw, 58px); margin-bottom: 14px; }
+  #who-attends[data-quote-only] :global([data-deck-ready] .story-profile-picture) {
+    width: var(--portrait);
+    height: var(--portrait);
+    flex-basis: var(--portrait);
+    font-size: clamp(20px, 2vw, 26px);
+  }
+  #who-attends[data-quote-only] :global([data-deck-ready] .story-profile-text h3) { font-size: clamp(19px, 2vw, 24px); }
+  #who-attends[data-quote-only] :global([data-deck-ready] .story-company) { font-size: clamp(15px, 1.5vw, 18px); }
+  @media (min-width: 721px) {
+    #who-attends[data-quote-only] :global([data-deck-ready] .deck-navigation) { bottom: calc(var(--bottom) + (var(--portrait) - 52px) / 2); }
+  }
+  #who-attends[data-quote-only] :global([data-deck-ready] [data-quote-size="regular"] .story-reel-quote p) { font-size: clamp(24px, 3.6vw, 56px); line-height: 1.1; }
+  @media (max-width: 900px) {
+    #who-attends[data-quote-only] :global([data-deck-ready] [data-quote-size="regular"] .story-reel-quote p) { font-size: clamp(22px, 6.4vw, 34px); }
+  }
+  @media (max-width: 720px) {
+    #who-attends[data-quote-only] :global([data-deck-ready] .story-reel-attribution) { margin-bottom: 72px; }
+    #who-attends[data-quote-only] :global([data-deck-ready] .deck-navigation) { bottom: 12px; }
+  }
 
   .brand-faq { --text: #111312; --soft: #50555a; --brand-muted: #50555a; --brand-line: #cdd0d3; --line: #cdd0d3; --focus: var(--brand-red); color-scheme: light; color: #111312; background: #fff; }
   .faq-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: var(--home-column-gap, clamp(40px, 7vw, 100px)); }
