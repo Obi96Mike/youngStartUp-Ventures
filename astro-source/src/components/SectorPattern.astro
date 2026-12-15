@@ -1,0 +1,38 @@
+---
+interface Props { index: number }
+const { index } = Astro.props;
+
+// Sample the sector curves on a shared dot grid. Grouping by size keeps the
+// artwork to three paths per card, with no client script or canvas required.
+function distance(x: number, y: number) {
+  const a = x - 11.5;
+  const b = y - 3;
+  switch (index) {
+    case 0: return Math.abs(b - 2.2 * Math.sin(x * .54));
+    case 1: return Math.abs(y - 5 + (x % 8) * .59);
+    case 2: return Math.abs(Math.hypot(x % 8 - 3.5, b) - 2.5);
+    case 3: return Math.abs(b - 3 * Math.cos(a * 1.45) * Math.exp(-a * a / 22));
+    case 4: return Math.abs(b) - Math.abs(2.5 * Math.sin(x * .35));
+    case 5: return Math.abs(Math.abs(b) - Math.abs(2.5 * Math.cos(x * .42)));
+    case 6: return Math.min(Math.abs(x % 6 - 2), Math.abs(b));
+    default: return Math.abs(y - Math.abs(x % 8 - 3.5) * 1.4);
+  }
+}
+
+const paths = ['', '', ''];
+for (let y = 0; y < 7; y++) {
+  for (let x = 0; x < 24; x++) {
+    const d = distance(x, y);
+    paths[d < .55 ? 2 : d < 1.2 ? 1 : 0] += `M${x * 8 + 4} ${y * 8 + 4}h.01`;
+  }
+}
+---
+<svg viewBox="0 0 192 56" width="192" height="56" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
+  <path d={paths[0]} stroke-width="1.6" opacity=".22" />
+  <path d={paths[1]} stroke-width="3.6" opacity=".58" />
+  <path d={paths[2]} stroke-width="6.2" />
+</svg>
+<style>
+  svg { display: block; width: min(100%, 11rem); height: auto; }
+  @media (forced-colors: active), print { svg { display: none; } }
+</style>
