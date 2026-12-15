@@ -23,10 +23,11 @@ test('historical edition remains closed and upcoming selection is explicit', () 
   assert.equal(isUpcoming(summits.find(e=>e.id==='nyvs26')!,now),false);
   assert.equal(getFeaturedSummit(now)?.id,'vsw27');
 });
-test('ticket and presentation paths keep the current event context', () => {
+test('startup actions reach pricing and presentation sections for the current event', () => {
   const now = new Date('2026-12-07T12:00:00Z');
-  assert.equal(getTicketAction(now).href, '/events/vsw27/registration/');
-  assert.equal(getApplicationAction(now).href, '/events/vsw27/apply/');
+  assert.equal(getTicketAction(now).label, 'Attend as a Startup');
+  assert.equal(getTicketAction(now).href, '/events/vsw27/startups/#startup-pricing');
+  assert.equal(getApplicationAction(now).href, '/events/vsw27/startups/#apply-to-present');
 });
 test('marketing actions retire when the featured summit ends', () => {
   const now = new Date('2027-05-20T07:00:00Z');
