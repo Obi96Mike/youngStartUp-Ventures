@@ -130,8 +130,11 @@ const faqs = [
     #who-attends[data-quote-only] :global([data-deck-ready] [data-quote-size="regular"] .story-reel-quote p) { font-size: clamp(22px, 6.4vw, 34px); }
   }
   @media (max-width: 720px) {
-    #who-attends[data-quote-only] :global([data-deck-ready] .story-reel-attribution) { margin-bottom: 72px; }
-    #who-attends[data-quote-only] :global([data-deck-ready] .deck-navigation) { bottom: 12px; }
+    #who-attends[data-quote-only] :global(.testimonials-section) { --fade: 74px; padding-top: 64px; }
+    #who-attends[data-quote-only] :global([data-deck-ready] .story-quote-mark) { margin-bottom: 20px; }
+    #who-attends[data-quote-only] :global([data-deck-ready] .story-reel-copy) { padding-bottom: 26px; }
+    #who-attends[data-quote-only] :global([data-deck-ready] .story-reel-attribution) { margin-bottom: 100px; }
+    #who-attends[data-quote-only] :global([data-deck-ready] .deck-navigation) { bottom: 28px; }
   }
 
   .brand-faq { --text: #111312; --soft: #50555a; --brand-muted: #50555a; --brand-line: #cdd0d3; --line: #cdd0d3; --focus: var(--brand-red); color-scheme: light; color: #111312; background: #fff; }
