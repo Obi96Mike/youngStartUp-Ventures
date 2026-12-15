@@ -94,8 +94,7 @@ const backdrop = conferenceGalleryPhotos.find(photo => photo.id === 'nyvs26-0357
   .resource-feature-publisher::before { content: ''; width: 30px; height: 2px; background: var(--brand-red); }
   .resource-feature-action { width: fit-content; gap: 14px; border-radius: 999px; }
   @media (prefers-reduced-motion: no-preference) {
-    .resource-feature-action svg, .resource-scroll svg, .resource-feature-image { transition: transform .25s ease; }
-    .resource-scroll:is(:hover,:focus-visible) svg { transform: translateY(4px); }
+    .resource-feature-action svg, .resource-feature-image { transition: transform .25s ease; }
     .resource-feature-link:is(:hover,:focus-visible) .resource-feature-action svg { transform: translate(2px,-2px); }
     .resource-feature-link:is(:hover,:focus-visible) .resource-feature-image { transform: translateY(-4px); }
   }

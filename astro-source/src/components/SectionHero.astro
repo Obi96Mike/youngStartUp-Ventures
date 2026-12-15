@@ -89,10 +89,6 @@ const { titleId, title, intro, image, target, scrollLabel, surface = 'white' } =
   }
   .hero-scroll svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .hero-scroll:focus-visible { outline: 3px solid var(--brand-red); outline-offset: 2px; }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-scroll svg { transition: transform .25s ease; }
-    .hero-scroll:is(:hover,:focus-visible) svg { transform: translateY(4px); }
-  }
   @media (max-width: 700px) {
     .section-hero { min-height: 360px; padding-block: 64px 78px; border-radius: 16px; }
     .hero-content { padding-inline: 20px; }

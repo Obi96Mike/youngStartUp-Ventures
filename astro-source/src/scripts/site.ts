@@ -6,6 +6,32 @@ document.addEventListener('click', event => {
   if (link?.target && link.target !== '_self') link.target = '_self';
 }, { capture: true });
 
+// Touch browsers can defer :active until release. Give immediate feedback
+// without capturing the pointer or interfering with scrolling and navigation.
+let pressedAction: Element | null = null;
+function releaseAction() {
+  pressedAction?.removeAttribute('data-touch-pressed');
+  pressedAction = null;
+}
+document.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.pointerType !== 'touch' || !(event.target instanceof Element)) return;
+  releaseAction();
+  // Let a short tap finish the arrow roll without delaying the native anchor.
+  const arrow = event.target.closest('.hero-scroll, .resource-scroll');
+  if (arrow) {
+    arrow.setAttribute('data-hero-pulse', '');
+    window.setTimeout(() => arrow.removeAttribute('data-hero-pulse'), 530);
+    return;
+  }
+  pressedAction = event.target.closest('.button, [data-ticket-action], .cookie-choice, .cookie-save');
+  pressedAction?.setAttribute('data-touch-pressed', '');
+}, { passive: true });
+for (const type of ['pointerup', 'pointercancel', 'astro:before-swap']) {
+  document.addEventListener(type, releaseAction, true);
+}
+window.addEventListener('blur', releaseAction);
+window.addEventListener('pagehide', releaseAction);
+
 onPage((signal) => {
   const siteHeader = document.querySelector<HTMLElement>('.site-header');
   const eventNavigation = document.querySelector<HTMLElement>('.event-nav');

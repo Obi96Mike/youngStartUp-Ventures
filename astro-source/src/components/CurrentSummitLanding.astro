@@ -89,7 +89,7 @@ const audiences = [
   <section class="band speakers" id="community-investors" aria-labelledby="investor-title" data-testimonial-carousel data-carousel-autoplay="continuous" data-carousel-label="Investor profiles"><div class="shell">
     <h2 id="investor-title">Investors at {event.shortName}</h2>
     <div class="investor-intro"><p>{confirmed.length ? 'Meet the participants confirmed for ' + event.name + '.' : 'Meet members of the venture community from recent summits. The 2027 lineup will appear here as investors are confirmed.'}</p>
-      <a class="button" aria-label="See more investors and speakers" href={links.people}>See More →</a></div>
+      <a class="button" aria-label="See more investors and speakers" href={links.people}>See More</a></div>
     <p id="investor-track-help" class="sr-only">Focus the investor list to browse with the arrow keys. Press Escape to stop movement.</p>
     <ul aria-describedby="investor-track-help" id="investor-track" role="list" tabindex="0" aria-label="Featured investor profiles" data-carousel-list>
       {featuredInvestors.map(person => <li data-carousel-slide><PersonCard person={person} featured id={'west-overview-' + person.id} /></li>)}
