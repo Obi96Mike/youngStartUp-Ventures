@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { Server } from 'node:http';
 import { publicRoutes, indexableRoutes, canonicalRouteAliases } from '../astro-source/src/data/routes.ts';
+import { homeTestimonials } from '../astro-source/src/data/home-testimonials.ts';
 import worker from '../dist/server/index.js';
 
 const origin='https://ysv-private-preview.example';
@@ -66,7 +67,15 @@ try {
       assert.match(html, /<button\b[^>]*aria-controls="mobile-navigation"[^>]*aria-expanded="false"/, path + ': missing closed menu trigger');
       assert.match(html, /<dialog\b[^>]*id="mobile-navigation"[\s\S]*?class="menu-close"[\s\S]*?class="menu-pages"/, path + ': missing navigation panel');
     }
-    if (['/', '/homepage-preview/', '/testimonials/'].includes(path)) {
+    if (path === '/') {
+      const deck = html.match(/<section\b[^>]*data-community-deck[^>]*>[\s\S]*?<\/section>/)?.[0];
+      assert.ok(deck, 'Homepage testimonial carousel missing');
+      const names = [...deck.matchAll(/data-carousel-name="([^"]+)"/g)].map(match => match[1]);
+      assert.deepEqual(names, homeTestimonials.records.map(record => record.displayName));
+      assert.equal((deck.match(/<blockquote\b/g) ?? []).length, 8);
+      assert.doesNotMatch(deck, /data-linkedin-embed|data-about-summit-video/);
+    }
+    if (['/homepage-preview/', '/testimonials/'].includes(path)) {
       const cards = [...html.matchAll(/<article\b[^>]*class="story-reel[^"]*"[^>]*>[\s\S]*?<\/article>/g)]
         .map(match => match[0]).filter(card => card.includes('data-linkedin-embed'));
       assert.ok(cards.length, path + ': missing inline LinkedIn testimonials');

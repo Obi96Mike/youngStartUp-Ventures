@@ -9,6 +9,7 @@ import HomeNewsletter from './HomeNewsletter.astro';
 import HomeWhyAttend from './HomeWhyAttend.astro';
 import type { Summit } from '../data/site';
 import { summitLinks } from '../data/navigation';
+import { homeTestimonials } from '../data/home-testimonials';
 
 interface Props { event?: Summit; proofPreview?: boolean; }
 const { event, proofPreview = false } = Astro.props;
@@ -28,8 +29,9 @@ const faqs = [
 
   <div class="brand-testimonials" id="who-attends" data-quote-only={proofPreview ? undefined : ''}>
     <Testimonials
+      feed={proofPreview ? undefined : homeTestimonials}
       placement="home"
-      limit={24}
+      limit={proofPreview ? 24 : homeTestimonials.records.length}
       carousel={true}
       layout={proofPreview ? 'split' : 'deck'}
       id="testimonials"

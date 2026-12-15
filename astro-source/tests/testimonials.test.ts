@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { homeTestimonials } from '../src/data/home-testimonials.ts';
+import archive from '../docs/sources/home-testimonials-2026-12-15/lineup.json' with { type: 'json' };
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import {
@@ -36,16 +38,48 @@ function isExactUserSuppliedDanQuote(record: Testimonial): boolean {
     record.permissionRecord === suppliedDanQuote.permissionRecord;
 }
 
-test('seed preserves the 13 original attributions with three added YSV accounts, three LinkedIn stories and a video preview', () => {
+test('the general homepage selects six startup stories then two investor stories with original attributions', () => {
+  const home = selectTestimonials(validateTestimonialFeed(homeTestimonials), { placement: 'home' });
+  assert.deepEqual(home.map(record => record.personId), [
+    'dave-gwozdz', 'cora-leibig', 'igal-ladabaum', 'ross-bundy', 'samantha-scott',
+    'stephen-mckay', 'chenoa-farnsworth', 'sonali-vijayavargiya',
+  ]);
+  for (const record of home) {
+    const original = feed.records.find(item => item.id === record.id);
+    assert.ok(original?.media.portrait);
+    assert.deepEqual(record, { ...original, allowedPlacements: ['home'], featuredPriority: record.featuredPriority });
+  }
+  assert.equal(selectTestimonials(feed, { placement: 'home' })[0].personId, 'stephen-mckay');
+});
+
+test('all 25 stories remain available from the shared feed and the two archived drafts', () => {
+  const library = validateTestimonialFeed({
+    ...feed,
+    sourceCollections: [...feed.sourceCollections, ...archive.sourceCollections],
+    records: [...feed.records, ...archive.additionalRecords],
+  });
+  assert.equal(archive.orderedIds.length, 25);
+  assert.equal(new Set(archive.orderedIds).size, 25);
+  for (const id of archive.orderedIds) assert.ok(library.records.some(record => record.id === id), id);
+  for (const draft of archive.additionalRecords) {
+    assert.equal(draft.status, 'draft');
+    const file = new URL(`../docs/sources/home-testimonials-2026-12-15/${draft.personId}.png`, import.meta.url);
+    const png = readFileSync(file);
+    assert.equal(png.readUInt32BE(16), draft.media.portrait.width);
+    assert.equal(png.readUInt32BE(20), draft.media.portrait.height);
+  }
+});
+
+test('seed preserves the 13 original attributions with six added YSV accounts, three LinkedIn stories and a video preview', () => {
   const personal = feed.records.filter(record => record.contentType !== 'event-video');
   assert.equal(originalAccounts.length, 13);
   assert.deepEqual(originalAccounts.map(record => record.personId).sort(), [...originalPeople].sort());
   assert.ok(originalAccounts.every(record => record.id === `ysv-t-${record.personId}-01` && record.contentType !== 'event-video'));
-  assert.equal(personal.length, 19);
-  assert.equal(feed.records.length, 20);
-  assert.equal(new Set(feed.records.map(record => record.personId)).size, 20);
+  assert.equal(personal.length, 22);
+  assert.equal(feed.records.length, 23);
+  assert.equal(new Set(feed.records.map(record => record.personId)).size, 23);
   assert.equal(feed.records.filter(record => record.sourcePageEventId === 'vsw27').length, 8);
-  assert.equal(feed.records.filter(record => record.sourcePageEventId === 'nyvs25').length, 8);
+  assert.equal(feed.records.filter(record => record.sourcePageEventId === 'nyvs25').length, 11);
   assert.ok(originalAccounts.every(record => record.experienceEventId === null && record.experienceDate === null));
   assert.ok(originalAccounts.every(record => record.roleAsPublished === null));
   assert.ok(originalAccounts.filter(record => record.personId !== 'dan-burstein').every(record => record.permissionRecord === null));
@@ -67,9 +101,12 @@ test('YSV testimonials retain verified source words and social excerpts keep the
     assert.equal(record.text.kind, 'excerpt');
     assert.equal(record.displayName, evidence.displayName);
     assert.equal(record.organisationAsPublished, evidence.organisationAsPublished);
-    assert.equal(record.text.body, evidence.chosenBody);
+    // The retained VEL story uses the full source rather than the earlier excerpt.
+    const fullQuote = record.id === 'ysv-t-mo-hamzian-01';
+    assert.equal(record.text.body, fullQuote ? evidence.exactOriginalSourceBody : evidence.chosenBody);
     assert.ok(evidence.exactOriginalSourceBody.includes(record.text.body), evidence.recordId);
-    assert.equal(createHash('sha256').update(record.text.body).digest('hex'), evidence.chosenBodySha256);
+    assert.equal(createHash('sha256').update(record.text.body).digest('hex'),
+      fullQuote ? 'c3db9d0395abd12cac9b299a4002333e99a6fb277f4eb8d52599ef70fadd9079' : evidence.chosenBodySha256);
   }
   assert.equal(originalAccounts.filter(record => record.text.kind === 'excerpt').length, 13);
   assert.equal(originalAccounts.filter(record => record.text.kind === 'summary').length, 0);
@@ -87,7 +124,7 @@ test('YSV testimonials retain verified source words and social excerpts keep the
     linkedInSources.add(source.url);
   }
   assert.equal(linkedInSources.size, 3);
-  assert.equal(feed.records.filter(record => record.text.kind === 'excerpt').length, 19);
+  assert.equal(feed.records.filter(record => record.text.kind === 'excerpt').length, 22);
   assert.equal(feed.records.filter(record => record.text.kind === 'summary').length, 1);
 });
 
@@ -154,7 +191,7 @@ test('selection respects placement, source collection, publication state and lim
   const unpublished = structuredClone(feed);
   unpublished.records[0].status = 'draft';
   unpublished.records[1].status = 'retired';
-  assert.equal(publishedTestimonials(unpublished).length, 18);
+  assert.equal(publishedTestimonials(unpublished).length, 21);
   assert.ok(selectTestimonials(unpublished, { placement: 'home' }).every(record => !['stephen-mckay', 'scott-larson'].includes(record.personId)));
 });
 
@@ -166,8 +203,8 @@ test('filters combine search, editorial audience, topic and published collection
   assert.equal(results[0].id, 'ysv-t-chenoa-farnsworth-01');
   assert.equal(index.filter(entry => matchesTestimonial(entry, { ...filters, collection: 'nyvs25' })).length, 0);
   assert.equal(index.filter(entry => matchesTestimonial(entry, { query: 'no matching person' })).length, 0);
-  assert.equal(index.filter(entry => matchesTestimonial(entry, { query: '   ', audience: '', theme: '', collection: '' })).length, 20);
-  assert.equal(index.filter(entry => matchesTestimonial(entry, { collection: 'nyvs25' })).length, 8);
+  assert.equal(index.filter(entry => matchesTestimonial(entry, { query: '   ', audience: '', theme: '', collection: '' })).length, 23);
+  assert.equal(index.filter(entry => matchesTestimonial(entry, { collection: 'nyvs25' })).length, 11);
   assert.deepEqual(index.filter(entry => matchesTestimonial(entry, { query: 'LOULOU', collection: 'nyvs26-linkedin-margaret-seeley' })).map(entry => entry.id), ['ysv-t-margaret-seeley-linkedin-nyvs26']);
 });
 
