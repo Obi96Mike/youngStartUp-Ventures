@@ -67,13 +67,12 @@
 #main-content .impact-years { letter-spacing: 0; }
 #main-content .impact-stat dd { letter-spacing: .005em; }
 
-/* Keep the angled uppercase treatment exclusive to the homepage headline. */
+/* Keep the angled treatment exclusive to the homepage headline. */
 .home-page-wide #hero-title {
   font-size: clamp(72px, min(6.75vw, 14svh), 146px);
   line-height: 1.075;
   letter-spacing: -.005em;
   word-spacing: .025em;
-  text-transform: uppercase;
   transform: skew(-7deg);
   margin-left: .032em;
 }
