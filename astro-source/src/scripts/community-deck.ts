@@ -20,7 +20,7 @@ export function mountDeck(section: HTMLElement, signal: AbortSignal) {
   let current = 0;
 
   // Swiper reorders nodes when it loops. Keep the gradient with its story.
-  const tones = ['sky', 'cobalt', 'aqua', 'crimson'];
+  const tones = ['sky', 'periwinkle', 'azure', 'cyan'];
   slides.forEach((slide, index) => {
     slide.classList.add('swiper-slide');
     slide.dataset.tone = tones[index % tones.length];
@@ -49,7 +49,6 @@ export function mountDeck(section: HTMLElement, signal: AbortSignal) {
     slides.forEach((slide, index) => {
       slide.inert = index !== current;
     });
-    controls.dataset.tone = slides[current].dataset.tone;
     number.textContent = String(current + 1).padStart(2, '0');
   }
   sync();

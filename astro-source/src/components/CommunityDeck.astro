@@ -41,8 +41,6 @@ const { id, total } = Astro.props;
   #who-attends [data-community-deck] .testimonials-all-link { grid-area: 1 / 2 / 3; margin: 0; }
   #who-attends [data-community-deck] .testimonials-content {
     --deck-ink: #111820;
-    --deck-inverse: #fff;
-    --deck-quote: var(--brand-red);
     --deck-middle: linear-gradient(170deg, #54abff, #2564e4);
     --deck-back: #193c74;
     --deck-line: rgb(20 64 123 / 12%);
@@ -55,19 +53,14 @@ const { id, total } = Astro.props;
   #who-attends [data-deck-ready] [data-tone="sky"] {
     --deck-paper: linear-gradient(115deg, #e6f3ff 0%, #c5e3ff 53%, #89bdff 100%);
   }
-  #who-attends [data-deck-ready] [data-tone="cobalt"] {
-    --deck-paper: linear-gradient(115deg, #173c9d, #1558df 55%, #0066d5);
+  #who-attends [data-deck-ready] [data-tone="periwinkle"] {
+    --deck-paper: linear-gradient(115deg, #d9e5ff, #b1c4ff 53%, #8198ff);
   }
-  #who-attends [data-deck-ready] [data-tone="aqua"] {
-    --deck-paper: linear-gradient(115deg, #bbf9f2, #64e4e3 55%, #31c3e8);
+  #who-attends [data-deck-ready] [data-tone="azure"] {
+    --deck-paper: linear-gradient(115deg, #c2e4ff, #89c8ff 53%, #4d9aff);
   }
-  #who-attends [data-deck-ready] [data-tone="crimson"] {
-    --deck-paper: linear-gradient(115deg, #e6193d, var(--brand-red) 55%, #990b45);
-  }
-  #who-attends [data-deck-ready] :is([data-tone="cobalt"], [data-tone="crimson"]) {
-    --deck-ink: #fff;
-    --deck-inverse: #111820;
-    --deck-quote: #fff;
+  #who-attends [data-deck-ready] [data-tone="cyan"] {
+    --deck-paper: linear-gradient(115deg, #c5f3ff, #74dcff 53%, #43b0fa);
   }
   #who-attends [data-deck-ready] .testimonials-content {
     padding-right: calc(2 * var(--edge));
@@ -164,7 +157,7 @@ const { id, total } = Astro.props;
   #who-attends [data-deck-ready] .story-quote-mark {
     width: 43px;
     height: auto;
-    color: var(--deck-quote);
+    color: var(--brand-red);
     margin-bottom: 22px;
   }
   #who-attends [data-deck-ready] .story-reel-quote p, #who-attends [data-deck-ready] .story-reel-summary {
@@ -198,7 +191,7 @@ const { id, total } = Astro.props;
   #who-attends [data-deck-ready] .story-reel-copy:has(.story-linkedin:not([hidden])) { min-height: 335px; margin-bottom: 22px; }
   #who-attends [data-deck-ready] .story-reel-media .summit-video-poster img { object-fit: contain; }
   #who-attends [data-deck-ready] .story-reel-media .summit-video-stage { aspect-ratio: auto; height: 100%; }
-  #who-attends [data-deck-ready] .story-reel-open-cue { top: 18px; right: 18px; border: none; background: #111820; }
+  #who-attends [data-deck-ready] .story-reel-open-cue { top: 18px; right: 18px; border: none; background: var(--deck-ink); }
   #who-attends [data-deck-ready] .story-reel:has(.story-reel-trigger:focus-visible) { outline: 3px solid var(--deck-ink); outline-offset: -6px; }
   #who-attends [data-deck-ready] .story-linkedin-close:hover { background: var(--brand-red); }
   #who-attends [data-deck-ready] .deck-navigation {
@@ -225,7 +218,7 @@ const { id, total } = Astro.props;
     background: transparent;
   }
   #who-attends [data-deck-ready] .deck-navigation button::after { content: none; }
-  #who-attends [data-deck-ready] .deck-navigation button:is(:hover,:focus-visible) { color: var(--deck-inverse); background: var(--deck-ink); border-color: var(--deck-ink); }
+  #who-attends [data-deck-ready] .deck-navigation button:is(:hover,:focus-visible) { color: white; background: var(--deck-ink); border-color: var(--deck-ink); }
   #who-attends [data-deck-ready] .deck-navigation button:focus-visible { outline: 2px solid var(--deck-ink); outline-offset: 4px; }
 
   @media (max-width: 900px) {
