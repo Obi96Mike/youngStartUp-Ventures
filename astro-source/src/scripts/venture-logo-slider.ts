@@ -1,7 +1,10 @@
-import { ROW_SPEED } from '../lib/row-motion.ts';
+import { onPage } from './page-lifecycle';
+import { setupRipple } from './venture-ripple';
+
+const LOGO_SPEED = 24;
 
 /** Progressively enhance three complete logo rows with quiet, continuous motion. */
-document.querySelectorAll<HTMLElement>('[data-venture-logo-slider]').forEach(section => {
+onPage(signal => document.querySelectorAll<HTMLElement>('[data-venture-logo-slider]').forEach(section => {
   if (section.dataset.vcLogoReady === 'true') return;
 
   const viewport = section.querySelector<HTMLElement>('[data-vc-logo-viewport]');
@@ -15,6 +18,7 @@ document.querySelectorAll<HTMLElement>('[data-venture-logo-slider]').forEach(sec
   });
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const syncRipple = setupRipple(section, signal);
   const staticInstructions = instructions.textContent?.trim() ?? '';
   let stopped = false;
   let pageActive = true;
@@ -24,7 +28,7 @@ document.querySelectorAll<HTMLElement>('[data-venture-logo-slider]').forEach(sec
   const sizing = new ResizeObserver(entries => {
     for (const { target, contentRect } of entries) {
       if (!(target instanceof HTMLElement) || !contentRect.width) continue;
-      const seconds = contentRect.width / 2 / ROW_SPEED;
+      const seconds = contentRect.width / 2 / LOGO_SPEED;
       const animation = target.getAnimations()[0];
       const previous = parseFloat(target.style.getPropertyValue('--logo-duration'));
       const phase = previous && animation ? Number(animation.currentTime) / (1000 * previous) : 0;
@@ -44,6 +48,7 @@ document.querySelectorAll<HTMLElement>('[data-venture-logo-slider]').forEach(sec
       // A manual scroll offset must not shift the seamless animated viewport.
       viewport.scrollLeft = 0;
     }
+    syncRipple?.();
 
     if (animated) {
       instructions.textContent = 'The logos move automatically. Hover over a row to pause it. Focus this area with the keyboard to pause all rows. Press Escape to stop movement and browse horizontally.';
@@ -67,17 +72,18 @@ document.querySelectorAll<HTMLElement>('[data-venture-logo-slider]').forEach(sec
       stopped = false;
       update();
     }
-  });
+  }, { signal });
 
   // Touching the rows gives the same pause-on-focus behavior as keyboard use.
   viewport.addEventListener('pointerdown', event => {
     if (event.pointerType === 'touch') viewport.focus({ preventScroll: true });
-  }, { passive: true });
+  }, { passive: true, signal });
 
-  reducedMotion.addEventListener('change', update);
-  document.addEventListener('visibilitychange', update);
-  window.addEventListener('pagehide', () => { pageActive = false; update(); });
-  window.addEventListener('pageshow', () => { pageActive = true; update(); });
+  signal.addEventListener('abort', () => sizing.disconnect(), { once: true });
+  reducedMotion.addEventListener('change', update, { signal });
+  document.addEventListener('visibilitychange', update, { signal });
+  window.addEventListener('pagehide', () => { pageActive = false; update(); }, { signal });
+  window.addEventListener('pageshow', () => { pageActive = true; update(); }, { signal });
 
   if (typeof IntersectionObserver !== 'undefined') {
     const observer = new IntersectionObserver(entries => {
@@ -85,8 +91,9 @@ document.querySelectorAll<HTMLElement>('[data-venture-logo-slider]').forEach(sec
       update();
     });
     observer.observe(viewport);
+    signal.addEventListener('abort', () => observer.disconnect(), { once: true });
   }
 
   update();
   section.dataset.vcLogoReady = 'true';
-});
+}));

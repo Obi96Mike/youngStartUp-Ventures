@@ -1,12 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import pages from '../preview/pages.json' with { type: 'json' };
+import { seasonFor } from '../astro-source/src/scripts/venture-ripple.ts';
+
+test('VC artwork follows US seasons and accepts only known preview choices', () => {
+  const months = Array.from({ length: 12 }, (_, i) => seasonFor(i + 1));
+  assert.deepEqual(months, [
+    'Winter', 'Winter', 'Spring', 'Spring', 'Spring', 'Summer',
+    'Summer', 'Summer', 'Fall', 'Fall', 'Fall', 'Winter',
+  ]);
+  for (const season of new Set(months)) assert.equal(seasonFor(1, season.toLowerCase()), season);
+  assert.equal(seasonFor(6, 'unknown'), 'Summer');
+});
 
 for (const path of ['/', '/homepage-preview/']) {
   test(`${path} keeps VC logo sizing independent of inline styles in both scrolling copies`, () => {
     const { body } = pages[path];
     const section = body.match(/<section\b[^>]*data-venture-logo-slider[^>]*>([\s\S]*?)<\/section>/)?.[1];
     assert.ok(section, 'Missing venture firm logos');
+    assert.match(section, /<canvas class="vc-landscape" aria-hidden="true"/);
+    assert.match(section, /<canvas class="vc-motifs" aria-hidden="true"/);
+    assert.doesNotMatch(section, /<button\b/);
+    assert.doesNotMatch(body, /data-hero-toggle|data-video-pause|hero-video-toggle/);
+    assert.match(body, /<video\b[^>]*data-hero-video/);
     const firms = [...section.matchAll(/data-vc-firm="([^"]+)"/g)].map(match => match[1]);
     assert.equal(new Set(firms).size, 36);
     const artwork = [...section.matchAll(/<span\b[^>]*class="vc-logo-artwork\b[^>]*>[\s\S]*?<\/span>/g)];

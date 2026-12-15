@@ -3,11 +3,8 @@ import { onPage } from './page-lifecycle';
 onPage((signal) => {
   document.querySelectorAll<HTMLElement>('[data-hero-media]').forEach(hero => {
     const video = hero.querySelector<HTMLVideoElement>('[data-hero-video]');
-    const toggle = hero.querySelector<HTMLButtonElement>('[data-hero-toggle]');
-    const label = hero.querySelector<HTMLElement>('[data-video-label]');
-    const playIcon = hero.querySelector<HTMLElement>('[data-video-play]');
-    const pauseIcon = hero.querySelector<HTMLElement>('[data-video-pause]');
-    if (!video || !toggle || !label || !playIcon || !pauseIcon) return;
+    const media = hero.querySelector<HTMLElement>('.summit-hero-media');
+    if (!video || !media) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
@@ -17,10 +14,7 @@ onPage((signal) => {
 
     const updateControl = () => {
       const playing = !video.paused && !video.ended;
-      toggle.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
-      label.textContent = playing ? 'Pause video' : 'Play video';
-      playIcon.toggleAttribute('hidden', playing);
-      pauseIcon.toggleAttribute('hidden', !playing);
+      if (!unavailable) media.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
     };
     const loadVideo = () => {
       if (video.getAttribute('src')) return;
@@ -40,11 +34,23 @@ onPage((signal) => {
       void video.play().catch(() => { updateControl(); });
     };
 
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
+    media.tabIndex = 0;
+    media.setAttribute('role', 'button');
+    const togglePlayback = () => {
+      if (unavailable) return;
       userIntent = video.paused ? 'play' : 'pause';
       reconcilePlayback();
-    });
+    };
+    media.addEventListener('keydown', event => {
+      if (event.repeat || !['Enter', ' '].includes(event.key)) return;
+      event.preventDefault();
+      togglePlayback();
+    }, { signal });
+    // Text overlays the background video. Leave links, selections and actions alone.
+    hero.addEventListener('click', event => {
+      if (!(event.target instanceof Element) || event.target.closest('a,button') || window.getSelection()?.toString()) return;
+      togglePlayback();
+    }, { signal });
     video.addEventListener('playing', () => {
       hero.setAttribute('data-video-ready', '');
       updateControl();
@@ -53,7 +59,9 @@ onPage((signal) => {
     video.addEventListener('error', () => {
       unavailable = true;
       hero.removeAttribute('data-video-ready');
-      toggle.hidden = true;
+      media.removeAttribute('role');
+      media.removeAttribute('aria-label');
+      media.removeAttribute('tabindex');
     });
     reducedMotion.addEventListener('change', () => {
       if (reducedMotion.matches) userIntent = 'pause';
