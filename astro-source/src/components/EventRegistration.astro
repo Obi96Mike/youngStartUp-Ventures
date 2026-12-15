@@ -360,7 +360,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   .registration-partner p { color: var(--muted); }
   .registration-present > span { display: block; max-width: 38ch; font-size: var(--type-label); line-height: 1.55; color: #354552; margin-top: 22px; }
   .registration-button-dark { background: #151718; border-color: #151718; }
-  .registration-button-dark:hover { background: var(--brand-red); border-color: var(--brand-red); }
+  @media (hover: hover) { .registration-button-dark:hover { background: var(--brand-red); border-color: var(--brand-red); } }
   .registration-faq { border-top: 1px solid var(--line); padding-block: 80px 96px; background: #fff; }
   .registration-faq-grid { display: grid; grid-template-columns: .8fr 1.35fr; gap: 72px; align-items: start; }
   .registration-faq h2 { font-size: var(--type-section); margin-bottom: 24px; }

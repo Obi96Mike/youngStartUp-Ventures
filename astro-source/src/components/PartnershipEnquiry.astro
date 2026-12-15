@@ -88,7 +88,7 @@ const fields = [
   .partnership-bottom { display: grid; gap: 24px; align-items: start; margin-top: 28px; }
   .partnership-legal { margin: 0; color: #c0c3ca; font-size: var(--type-label); line-height: 1.6; }
   .partnership-submit { width: 100%; min-height: 58px; padding: 15px 24px; border: 1px solid var(--brand-red); border-radius: 3px; background: var(--brand-red); color: #fff; font-size: var(--type-control); font-weight: 600; }
-  .partnership-submit:hover { background: var(--brand-red-hover); border-color: var(--brand-red-hover); }
+  @media (hover: hover) { .partnership-submit:hover { background: var(--brand-red-hover); border-color: var(--brand-red-hover); } }
   .partnership-submit:disabled { cursor: wait; opacity: .65; }
   .partnership-status:not(:empty), .partnership-error-summary { margin: 24px 0 0; padding: 20px; border: 1px solid #85888e; background: #202126; color: #fff; line-height: 1.6; overflow-wrap: anywhere; }
   .partnership-error-summary { margin: 0 0 24px; border-color: #ff718a; }

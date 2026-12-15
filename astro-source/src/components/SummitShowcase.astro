@@ -151,7 +151,7 @@ const cards = [...upcoming.map(summit => registeredCard(summit, 'upcoming')), ..
   .summit-card-action svg { flex-shrink: 0; }
   .summit-card-action:hover { text-decoration: underline; }
   .summit-ticket-action { padding: 10px 14px; border: 1px solid var(--brand-red); border-radius: 2px; background: var(--brand-red); color: #fff; font-weight: 600; }
-  .summit-ticket-action:hover { border-color: var(--brand-red-hover); background: var(--brand-red-hover); text-decoration: none; }
+  @media (hover: hover) { .summit-ticket-action:hover { border-color: var(--brand-red-hover); background: var(--brand-red-hover); text-decoration: none; } }
   .summit-showcase a:focus-visible { outline: 3px solid #f4ce7d; outline-offset: 5px; }
   .showcase-updates { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin-bottom: 32px; padding: 24px; border: 1px solid var(--showcase-line); }
   .showcase-updates p { margin: 0; color: var(--showcase-muted); font-size: var(--type-body); }

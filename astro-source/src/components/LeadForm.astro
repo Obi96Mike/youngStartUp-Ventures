@@ -223,7 +223,7 @@ const messageLabel = kind === 'sponsor' ? 'Who do you want to reach, and what ar
   .lead-panel-contact a { color: #fff; }
   .lead-panel-contact a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .lead-panel-contact .lead-submit { display: flex; justify-content: center; width: fit-content; max-width: 100%; min-width: 176px; min-height: 52px; margin: 0 auto; padding: 12px 24px; border: 1px solid var(--brand-red); border-radius: 3px; background: var(--brand-red); color: #fff; font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
-  .lead-panel-contact .lead-submit:hover { border-color: var(--brand-red-hover); background: var(--brand-red-hover); }
+  @media (hover: hover) { .lead-panel-contact .lead-submit:hover { border-color: var(--brand-red-hover); background: var(--brand-red-hover); } }
   .lead-panel-contact .lead-submit:focus-visible, .lead-panel-contact .lead-again:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .lead-panel-contact .form-status:not(:empty) { border-color: #94a3b8; background: #f5f8fc; color: #243244; }
   .lead-panel-contact .form-error-summary { border-color: #c1243f; background: #fff3f5; color: #85162a; }

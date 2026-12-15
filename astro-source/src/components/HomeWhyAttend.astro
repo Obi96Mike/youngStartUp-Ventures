@@ -107,7 +107,7 @@ const benefits = [
   .why-no-wrap { white-space: nowrap; }
   .why-benefit-copy p { max-width: 55ch; margin: 0 0 20px; color: var(--soft); font-size: var(--type-body); line-height: 1.65; }
   .why-benefit-copy .button { margin-top: 8px; background: var(--brand-red); border-color: var(--brand-red); color: #fff; }
-  .why-benefit-copy .button:hover { background: var(--brand-red-hover); border-color: var(--brand-red-hover); }
+  @media (hover: hover) { .why-benefit-copy .button:hover { background: var(--brand-red-hover); border-color: var(--brand-red-hover); } }
   .why-benefit-copy .why-benefit-note { margin: 16px 0 0; font-size: var(--type-label); line-height: 1.6; }
   .why-benefit-reverse { grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); padding: 0 0 32px 40px; }
   .why-benefit-reverse::before { inset: 28px 24px 0 0; background: radial-gradient(ellipse at 0 100%, rgb(215 0 38 / .11), transparent 60%), #1b1d21; }

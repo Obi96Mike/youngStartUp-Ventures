@@ -8,14 +8,16 @@ document.addEventListener('click', event => {
 
 // Touch browsers can defer :active until release. Give immediate feedback
 // without capturing the pointer or interfering with scrolling and navigation.
-let pressedAction: Element | null = null;
-function releaseAction() {
-  pressedAction?.removeAttribute('data-touch-pressed');
+let pressedAction: { element: Element; pointerId: number; started: number } | null = null;
+let pressTimer: number | undefined;
+function clearPress() {
+  window.clearTimeout(pressTimer);
+  pressedAction?.element.removeAttribute('data-touch-pressed');
   pressedAction = null;
 }
 document.addEventListener('pointerdown', event => {
   if (!event.isPrimary || event.pointerType !== 'touch' || !(event.target instanceof Element)) return;
-  releaseAction();
+  clearPress();
   // Let a short tap finish the arrow roll without delaying the native anchor.
   const arrow = event.target.closest('.hero-scroll, .resource-scroll');
   if (arrow) {
@@ -23,14 +25,27 @@ document.addEventListener('pointerdown', event => {
     window.setTimeout(() => arrow.removeAttribute('data-hero-pulse'), 530);
     return;
   }
-  pressedAction = event.target.closest('.button, [data-ticket-action], .cookie-choice, .cookie-save');
-  pressedAction?.setAttribute('data-touch-pressed', '');
+  const element = event.target.closest('.button, [data-ticket-action], .cookie-choice, .cookie-save');
+  if (!element || element.matches(':disabled, [aria-disabled="true"], .registration-card-cta, [data-registration-select], .resource-feature-action')) return;
+  pressedAction = { element, pointerId: event.pointerId, started: performance.now() };
+  element.setAttribute('data-touch-pressed', 'down');
 }, { passive: true });
-for (const type of ['pointerup', 'pointercancel', 'astro:before-swap']) {
-  document.addEventListener(type, releaseAction, true);
-}
-window.addEventListener('blur', releaseAction);
-window.addEventListener('pagehide', releaseAction);
+document.addEventListener('pointerup', event => {
+  if (pressedAction?.pointerId !== event.pointerId) return;
+  const { element, started } = pressedAction;
+  // Keep even a quick tap visible for 130ms. Only the visual state waits.
+  pressTimer = window.setTimeout(() => {
+    element.setAttribute('data-touch-pressed', 'releasing');
+    // Allow the 320ms twist to finish even if the first frame was delayed.
+    pressTimer = window.setTimeout(clearPress, 300);
+  }, Math.max(0, 130 - (performance.now() - started)));
+}, true);
+document.addEventListener('pointercancel', event => {
+  if (pressedAction?.pointerId === event.pointerId) clearPress();
+}, true);
+document.addEventListener('astro:before-swap', clearPress, true);
+window.addEventListener('blur', clearPress);
+window.addEventListener('pagehide', clearPress);
 
 onPage((signal) => {
   const siteHeader = document.querySelector<HTMLElement>('.site-header');

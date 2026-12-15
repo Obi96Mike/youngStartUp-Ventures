@@ -54,7 +54,7 @@ const legacyAnchors: Record<string, string[]> = {
   .faq-directory-support h2 { font-size: var(--type-title); }
   .faq-directory-support p { color: var(--muted); font-size: var(--type-body); }
   .faq-directory-support .button { background: #d70026; border-color: #d70026; color: #fff; font-size: var(--type-body); }
-  .faq-directory-support .button:hover { background: #b80021; border-color: #b80021; }
+  @media (hover: hover) { .faq-directory-support .button:hover { background: #b80021; border-color: #b80021; } }
   @media (max-width: 900px) {
     .faq-directory { padding-block: 42px 56px; }
     .faq-audience-section + .faq-audience-section, .faq-directory-support { margin-top: 48px; }
