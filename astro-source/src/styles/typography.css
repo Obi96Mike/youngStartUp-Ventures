@@ -1,4 +1,4 @@
-/* Only the homepage imports this stylesheet. */
+/* Shared by every page, including summit routes loaded without a full reload. */
 @font-face {
   font-family: 'Anton';
   src: url('../assets/fonts/anton.woff2') format('woff2');
@@ -13,25 +13,25 @@
   font-display: swap;
 }
 
-body.home-page-wide {
-  --font: 'Inter', Arial, sans-serif;
+:is(button, input, select, textarea, nav) {
   font-family: var(--font);
 }
 
-.home-page-wide :is(button, input, select, textarea, nav) {
-  font-family: var(--font);
-}
-
-.home-page-wide main :is(h1, h2, .impact-stat dd, .impact-years) {
+#main-content :is(h1, h2, .impact-stat dd) {
   font-family: 'Anton', Impact, sans-serif;
   font-weight: 400;
   font-synthesis: none;
+  letter-spacing: -.01em;
 }
 
-.home-page-wide main :is(h1, h2, .impact-stat dd) span {
+#main-content :is(h1, h2, .impact-stat dd) span {
   font-family: inherit;
   font-weight: inherit;
 }
+
+/* Keep adjacent digits and the plus sign distinct in the condensed face. */
+#main-content .impact-years { letter-spacing: 0; }
+#main-content .impact-stat dd { letter-spacing: .005em; }
 
 /* Keep the angled uppercase treatment exclusive to the homepage headline. */
 .home-page-wide #hero-title {

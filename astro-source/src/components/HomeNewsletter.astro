@@ -116,5 +116,6 @@ const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
   @media (max-width: 1000px) { .newsletter-container { grid-template-columns: minmax(0, 1fr); gap: 40px; } .newsletter-intro { align-self: start; } .newsletter-intro > p { max-width: 45ch; } .newsletter-form { max-width: none; justify-self: stretch; } }
   @media (max-width: 600px) { .home-newsletter { padding-block: 64px; } .newsletter-container { gap: 32px; } .newsletter-fields { grid-template-columns: minmax(0, 1fr); gap: 20px; } .newsletter-intro h2 { text-wrap: initial; } .newsletter-intro > p { font-size: var(--type-body); } .newsletter-bottom { margin-top: 24px; } }
   @media (prefers-contrast: more) { .home-newsletter { background-image: none; } .newsletter-legal, .newsletter-field label > span { color: #e1e2e5; } }
+  @media (max-width: 360px) { .newsletter-intro h2 span { white-space: normal; } }
   @media (forced-colors: active) { .home-newsletter { background: Canvas; color: CanvasText; } .newsletter-intro h2 span { color: CanvasText; } .newsletter-select-wrap::after { border-color: CanvasText; } .newsletter-submit { border-color: ButtonText; } }
 </style>
