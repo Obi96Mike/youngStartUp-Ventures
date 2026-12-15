@@ -19,11 +19,7 @@ export function mountDeck(section: HTMLElement, signal: AbortSignal) {
   const speed = () => reduced.matches ? 0 : 500;
   let current = 0;
 
-  // Looping rearranges the list. Keep each color and attribution tied to its story.
-  slides.forEach((slide, i) => {
-    slide.classList.add('swiper-slide');
-    slide.dataset.tone = String(i % 4);
-  });
+  slides.forEach(slide => slide.classList.add('swiper-slide'));
   section.dataset.deckReady = '';
   const deck = new Swiper(frame, {
     modules: [EffectCreative],
