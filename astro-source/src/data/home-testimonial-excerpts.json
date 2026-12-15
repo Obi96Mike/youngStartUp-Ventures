@@ -1,0 +1,98 @@
+{
+  "sourceCollections": [
+    {
+      "id": "ysv-stories",
+      "label": "youngStartup Ventures testimonials",
+      "url": "https://youngstartup.com/testimonials",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "vsw27-stories",
+      "label": "Venture Summit West testimonials",
+      "url": "https://youngstartup.com/events/vsw27/testimonials",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "records": [
+    {
+      "personId": "walter-greenblatt",
+      "displayName": "Walter Greenblatt",
+      "organisationAsPublished": "Hygeia Therapeutics",
+      "sourcePageEventId": "ysv-stories",
+      "sourceLocator": "Walter Greenblatt, Hygeia Therapeutics. Ellipsis marks an omission within the first sentence. Portrait at https://youngstartup.com/assets/media/testimonials/walter_greenblatt-150x150.png",
+      "themes": [
+        "investor-conversations"
+      ],
+      "id": "ysv-t-walter-greenblatt-01",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "excerpt",
+        "body": "Looking for investors … is a needle in a haystack. And there were several needles in the haystack at the youngStartup Ventures conference."
+      },
+      "sourceCheckedAt": "2026-12-15",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "startups"
+      ],
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-15",
+      "media": {
+        "portrait": {
+          "src": "/images/testimonials/walter-greenblatt.png",
+          "alt": "",
+          "width": 150,
+          "height": 150
+        },
+        "video": null
+      },
+      "allowedPlacements": [
+        "home"
+      ],
+      "featuredPriority": 6
+    },
+    {
+      "personId": "ali-tehrani",
+      "displayName": "Ali Tehrani",
+      "organisationAsPublished": "Zymeworks",
+      "sourcePageEventId": "vsw27-stories",
+      "sourceLocator": "Ali Tehrani, Zymeworks. Final sentence. Portrait at https://youngstartup.com/assets/media/testimonials/ali_tehrani.png",
+      "themes": [
+        "company-discovery"
+      ],
+      "id": "ysv-t-ali-tehrani-01",
+      "roleAsPublished": null,
+      "text": {
+        "kind": "excerpt",
+        "body": "Being able to tell our story to a large audience and get our name out there is what we, like any small company, really need."
+      },
+      "sourceCheckedAt": "2026-12-15",
+      "experienceEventId": null,
+      "experienceDate": null,
+      "contextNote": null,
+      "audiences": [
+        "startups"
+      ],
+      "status": "published",
+      "reuseBasis": "existing-ysv-publication",
+      "permissionRecord": null,
+      "reviewedAt": "2026-12-15",
+      "media": {
+        "portrait": {
+          "src": "/images/testimonials/ali-tehrani.png",
+          "alt": "",
+          "width": 225,
+          "height": 225
+        },
+        "video": null
+      },
+      "allowedPlacements": [
+        "home"
+      ],
+      "featuredPriority": 7
+    }
+  ]
+}

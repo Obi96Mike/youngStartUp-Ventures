@@ -2,9 +2,9 @@
 
 ## Homepage selection and retention
 
-The general homepage uses the ordered IDs in [home-testimonials.ts](../src/data/home-testimonials.ts). Six startup stories lead, followed by two investor accounts. Change that list to change the homepage rotation. Event pages and the preview still use the shared placement order.
+The general homepage uses the ordered IDs in [home-testimonials.ts](../src/data/home-testimonials.ts). Eight startup stories lead, followed by two investor accounts. Walter Greenblatt and Ali Tehrani appear sixth and seventh using [homepage excerpts](../src/data/home-testimonial-excerpts.json). Event pages, the directory and the preview still use the shared feed.
 
-Keep all stories, media and source records until the site is finished and the owner explicitly requests removal. The [full 25-slide order](sources/home-testimonials-2026-12-15/lineup.json) references all 23 shared records by ID. It also contains the two additional excerpts from Walter Greenblatt and Ali Tehrani as unpublished drafts. Their original PNGs are beside the manifest. The portrait paths in the drafts indicate where to copy the files under `public` if those stories are used later. The homepage imports neither the archive nor the unpublished portraits.
+Keep all stories, media and source records until the site is finished and the owner explicitly requests removal. The [full 25-slide order](sources/home-testimonials-2026-12-15/lineup.json) references all 23 shared records by ID and preserves the two original drafts. The homepage uses copies of the two archived portraits under `public/images/testimonials/`. The archive retains the original order and source credits.
 
 ## Shared collection
 

@@ -72,7 +72,7 @@ try {
       assert.ok(deck, 'Homepage testimonial carousel missing');
       const names = [...deck.matchAll(/data-carousel-name="([^"]+)"/g)].map(match => match[1]);
       assert.deepEqual(names, homeTestimonials.records.map(record => record.displayName));
-      assert.equal((deck.match(/<blockquote\b/g) ?? []).length, 8);
+      assert.equal((deck.match(/<blockquote\b/g) ?? []).length, homeTestimonials.records.length);
       assert.doesNotMatch(deck, /data-linkedin-embed|data-about-summit-video/);
     }
     if (['/homepage-preview/', '/testimonials/'].includes(path)) {

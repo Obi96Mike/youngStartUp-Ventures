@@ -38,16 +38,17 @@ function isExactUserSuppliedDanQuote(record: Testimonial): boolean {
     record.permissionRecord === suppliedDanQuote.permissionRecord;
 }
 
-test('the general homepage selects six startup stories then two investor stories with original attributions', () => {
+test('the general homepage selects eight startup stories then two investor stories with original attributions', () => {
   const home = selectTestimonials(validateTestimonialFeed(homeTestimonials), { placement: 'home' });
   assert.deepEqual(home.map(record => record.personId), [
     'dave-gwozdz', 'cora-leibig', 'igal-ladabaum', 'ross-bundy', 'samantha-scott',
-    'stephen-mckay', 'chenoa-farnsworth', 'sonali-vijayavargiya',
+    'walter-greenblatt', 'ali-tehrani', 'stephen-mckay', 'chenoa-farnsworth', 'sonali-vijayavargiya',
   ]);
-  for (const record of home) {
-    const original = feed.records.find(item => item.id === record.id);
+  for (const [index, record] of home.entries()) {
+    const original = feed.records.find(item => item.id === record.id)
+      ?? archive.additionalRecords.find(item => item.id === record.id);
     assert.ok(original?.media.portrait);
-    assert.deepEqual(record, { ...original, allowedPlacements: ['home'], featuredPriority: record.featuredPriority });
+    assert.deepEqual(record, { ...original, status: 'published', allowedPlacements: ['home'], featuredPriority: index + 1 });
   }
   assert.equal(selectTestimonials(feed, { placement: 'home' })[0].personId, 'stephen-mckay');
 });
@@ -65,6 +66,7 @@ test('all 25 stories remain available from the shared feed and the two archived 
     assert.equal(draft.status, 'draft');
     const file = new URL(`../docs/sources/home-testimonials-2026-12-15/${draft.personId}.png`, import.meta.url);
     const png = readFileSync(file);
+    assert.deepEqual(readFileSync(new URL(`../public${draft.media.portrait.src}`, import.meta.url)), png);
     assert.equal(png.readUInt32BE(16), draft.media.portrait.width);
     assert.equal(png.readUInt32BE(20), draft.media.portrait.height);
   }
