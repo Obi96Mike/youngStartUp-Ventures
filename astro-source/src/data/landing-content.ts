@@ -43,7 +43,7 @@ export const landingContent: Record<string, LandingContent> = {
       { value: '1:1', label: 'Matchmaking opportunities', detail: 'Profile, suggested matches and meeting requests with Gold and Platinum access.' },
     ],
     meetings: {
-      title: 'Make the Right Conversations Happen.',
+      title: 'Make the Right Conversations Happen',
       intro: 'Meet investors, other founders and potential partners with a clearer idea of who you want to connect with. Venture Summit West brings startup presentations, investor perspectives and networking into one programme.',
       steps: [
         { title: 'Introduce Your Company', text: 'Build your profile in the matchmaking app so other participants can understand your business and what you are looking for.' },
@@ -53,12 +53,12 @@ export const landingContent: Record<string, LandingContent> = {
       access: 'The matchmaking and scheduling app is included with Gold and Platinum participation. Meeting requests depend on the other participant’s acceptance and availability.',
     },
     startups: {
-      title: 'Put Your Startup in the Conversation.',
+      title: 'Put Your Startup in the Conversation',
       intro: 'Bring the business you are building to an audience of investors and the wider venture community. Apply to be considered for a Top Innovator presentation at Venture Summit West.',
       selection: 'YSV is seeking more than 100 Top Innovators across emerging technology sectors. Companies are selected through an application review; a startup pass does not itself include a presentation slot.',
     },
     programme: {
-      title: 'A Programme Built for the Next Conversation.',
+      title: 'A Programme Built for the Next Conversation',
       intro: 'Get to know emerging companies, hear how investors think and make time for the connections that matter to your business.',
       formats: [
         { title: 'Company Presentations', text: 'Meet selected startups presenting their businesses, technology and the problems they are working to solve.' },
@@ -71,7 +71,7 @@ export const landingContent: Record<string, LandingContent> = {
       { name: 'Gold', description: 'Add access to the event app and matchmaking service.' },
       { name: 'Platinum', description: 'Explore the package with earlier networking access and additional participation benefits.' },
     ],
-    venueTitle: 'Meet in Silicon Valley.',
+    venueTitle: 'Meet in Silicon Valley',
     faqs: [
       { question: 'Who is Venture Summit West for?', answer: 'The summit connects startups with the investment community and potential partners. Founders can attend the programme or apply to present. Investors can explore participation, while partners and sponsors can discuss opportunities to reach founders and investors.' },
       { question: 'How do I meet investors?', answer: 'Gold and Platinum participation include the matchmaking and scheduling app. Create your profile, review suggested matches and send meeting requests. Meetings require acceptance and availability; attendance does not guarantee a meeting or investment.' },
