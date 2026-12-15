@@ -16,6 +16,13 @@ function releaseAction() {
 document.addEventListener('pointerdown', event => {
   if (!event.isPrimary || event.pointerType !== 'touch' || !(event.target instanceof Element)) return;
   releaseAction();
+  // Let a short tap finish the arrow roll without delaying the native anchor.
+  const arrow = event.target.closest('.hero-scroll, .resource-scroll');
+  if (arrow) {
+    arrow.setAttribute('data-hero-pulse', '');
+    window.setTimeout(() => arrow.removeAttribute('data-hero-pulse'), 530);
+    return;
+  }
   pressedAction = event.target.closest('.button, [data-ticket-action], .cookie-choice, .cookie-save');
   pressedAction?.setAttribute('data-touch-pressed', '');
 }, { passive: true });

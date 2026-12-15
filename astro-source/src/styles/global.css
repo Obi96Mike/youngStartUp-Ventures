@@ -318,6 +318,55 @@ html:has(.site-header-event){--site-header-offset:96px}
   50% { transform: rotate(90deg); }
 }
 
+/* Keep the round hero link stationary while the dashed ring turns and
+   the arrow rolls through its own view box. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :is(.hero-scroll, .resource-scroll) {
+    isolation: isolate;
+    --arrow-ease: cubic-bezier(.2,.8,.25,1);
+  }
+  :is(.hero-scroll, .resource-scroll)::after {
+    content: '';
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: var(--brand-red);
+    transform: scale(var(--arrow-fill, 0));
+    transition: transform .35s var(--arrow-ease);
+  }
+  :is(.hero-scroll, .resource-scroll)::before {
+    z-index: -1;
+    transform: rotate(var(--arrow-turn, 0deg));
+    opacity: var(--arrow-fill, .45);
+    transition: transform .65s var(--arrow-ease), opacity .25s;
+  }
+  :is(.hero-scroll, .resource-scroll) svg { overflow: hidden; }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.hero-scroll, .resource-scroll):hover {
+      --arrow-fill: 1;
+      --arrow-turn: 80deg;
+      --arrow-roll: arrow-through;
+    }
+  }
+  :is(.hero-scroll, .resource-scroll):is(:focus-visible, :active, [data-hero-pulse]) {
+    --arrow-fill: 1;
+    --arrow-turn: 80deg;
+    --arrow-roll: arrow-through;
+  }
+  :is(.hero-scroll, .resource-scroll) path {
+    animation: var(--arrow-roll, none) .52s both;
+  }
+  @keyframes arrow-through {
+    0% { transform: translateY(0); animation-timing-function: ease-in; }
+    37% { transform: translateY(32px); }
+    38% { transform: translateY(-32px); animation-timing-function: cubic-bezier(.16,.8,.25,1.25); }
+    100% { transform: translateY(0); }
+  }
+}
+
 /* Hero actions only. Keep headings and in-page ticket links in title case. */
 :is(.page-hero, .section-hero, .summit-hero, .summit-photo-hero, .edition-hero,
     .west-stage, .west-hero, .registration-hero, .opportunity-hero)
