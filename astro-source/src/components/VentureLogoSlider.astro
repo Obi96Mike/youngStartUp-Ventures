@@ -108,6 +108,7 @@ const rows = vcLogoRows;
   }
   .vc-logo-inner {
     position: absolute;
+    inset-inline: 0;
     top: 24%;
     transform: translateY(-50%);
     box-sizing: border-box;
@@ -118,11 +119,11 @@ const rows = vcLogoRows;
     padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px));
   }
 
-  .vc-logo-header { text-align: center; pointer-events: auto; }
+  .vc-logo-header { text-align: left; pointer-events: auto; }
 
   .vc-logo-header h2 {
-    max-width: 780px;
-    margin: 0 auto;
+    width: fit-content;
+    margin: 0;
     color: #f3f1ec;
     font-size: var(--type-section);
     font-weight: 600;

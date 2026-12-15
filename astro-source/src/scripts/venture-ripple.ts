@@ -156,8 +156,7 @@ export function setupRipple(section: HTMLElement, signal: AbortSignal) {
     elapsed = 0,
     still = true,
     clipPath: Path2D;
-  let titleWidth = 0,
-    titleHeight = 0;
+  let title = new DOMRect();
   const smooth = (n: number) => {
     n = clamp(n);
     return n * n * (3 - 2 * n);
@@ -245,7 +244,7 @@ export function setupRipple(section: HTMLElement, signal: AbortSignal) {
         const y = top + (bottom - top) * descent;
         const extent = r * (season === 'Summer' && !fixed ? 0.45 : 1);
         const soft = clamp(w * 0.028, 11, 24);
-        const fromTitle = Math.max(Math.abs(x - w / 2) - titleWidth / 2, Math.abs(y - h * 0.24) - titleHeight / 2);
+        const fromTitle = Math.max(title.left - x, x - title.right, title.top - y, y - title.bottom);
         let space = smooth((fromTitle - extent) / soft);
         for (const logo of visible) {
           const gap = Math.max(Math.abs(x - logo.x) - mw * 0.56, Math.abs(y - logo.y) - mh * 0.52);
@@ -301,8 +300,9 @@ export function setupRipple(section: HTMLElement, signal: AbortSignal) {
     const logo = rows[0].items[0];
     mw = logo.offsetWidth;
     mh = logo.offsetHeight;
-    titleWidth = heading!.offsetWidth;
-    titleHeight = heading!.offsetHeight;
+    // Keep the falling artwork clear of the heading in canvas coordinates.
+    const rect = heading!.getBoundingClientRect();
+    title = new DOMRect(rect.left - box.left, rect.top - box.top, rect.width, rect.height);
     const ratio = Math.min(2, window.devicePixelRatio || 1);
     for (const ctx of [bgCtx!, paint!]) {
       ctx.canvas.width = Math.round(w * ratio);
