@@ -192,9 +192,9 @@ html:has(.site-header-event){--site-header-offset:96px}
    invisible hit targets covering a whole photo or testimonial. */
 @media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   :where(
-    .button, .summit-card-action, .offer-grid .offer > span, .summit-video-trigger > span,
+    .registration-card-cta, [data-registration-select], .resource-feature-action, .summit-card-action, .offer-grid .offer > span, .summit-video-trigger > span,
     .share-control, .tag-list a, .startup-value-cta-icon, .impact-link-icon,
-    button:not(.person-profile-trigger, .story-reel-trigger, .summit-video-trigger, .quote-dots button)
+    button:not(.button, .cookie-choice, .cookie-save, .person-profile-trigger, .story-reel-trigger, .summit-video-trigger, .quote-dots button)
   ):where(:not(:disabled, [aria-disabled="true"], [data-ticket-action])) {
     position: relative;
     isolation: isolate;
@@ -249,51 +249,73 @@ html:has(.site-header-event){--site-header-offset:96px}
   50% { translate: -100% 0; clip-path: inset(0 0 0 100%); }
 }
 
-/* Shared ticket action. Keep the sizing and corners from each placement. */
 .button[data-ticket-action] { gap: 6px; }
-a[data-ticket-action]::after {
-  content: '';
-  flex: none;
-  width: 2px;
-  height: 2px;
-  margin: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 6px, 0 -6px, 6px 0, -6px 0;
+
+/* Standard actions share the Get Tickets interaction. Booking, comparison
+   and card controls retain their own tilt, inset or arrow treatments. */
+:is(.cookie-choice, .cookie-save) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
 }
-@media (forced-colors: none) {
-  /* Override the individual sections' button palettes during interaction only. */
-  a[data-ticket-action]:is(:focus-visible, :active) {
-    background: white !important;
-    border-color: white !important;
-    color: var(--brand-red) !important;
-    text-decoration: none;
+
+:is(
+  [data-ticket-action], .cookie-choice, .cookie-save,
+  .button:where(:not(.registration-card-cta, [data-registration-select], .resource-feature-action))
+) {
+  &:where(:not(.summit-card-action, .header-ticket)) { gap: 6px; }
+
+  &::after {
+    content: '';
+    flex: none;
+    width: 2px;
+    height: 2px;
+    margin: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 6px, 0 -6px, 6px 0, -6px 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color .7s cubic-bezier(.15,.7,.2,1),
+      color .7s cubic-bezier(.15,.7,.2,1), border-color .7s cubic-bezier(.15,.7,.2,1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  /* On touch screens use the pressed state, avoiding sticky hover. */
+  @media (forced-colors: none) {
+    &:not(:disabled, [aria-disabled="true"]) {
+      &:is(:focus-visible, :active, [data-touch-pressed]) {
+        background: white !important;
+        border-color: white !important;
+        color: var(--brand-red) !important;
+        text-decoration: none;
+        @media (prefers-reduced-motion: no-preference) {
+          &::after { animation: ticket-orbit 1.62s linear infinite; }
+        }
+      }
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          background: white !important;
+          border-color: white !important;
+          color: var(--brand-red) !important;
+          text-decoration: none;
+          @media (prefers-reduced-motion: no-preference) {
+            &::after { animation: ticket-orbit 1.62s linear infinite; }
+          }
+        }
+      }
+    }
   }
 }
-@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
-  a[data-ticket-action]:hover {
-    background: white !important;
-    border-color: white !important;
-    color: var(--brand-red) !important;
-    text-decoration: none;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  a[data-ticket-action] {
-    transition: background-color .7s cubic-bezier(.15,.7,.2,1), color .7s cubic-bezier(.15,.7,.2,1), border-color .7s cubic-bezier(.15,.7,.2,1);
-  }
-  a[data-ticket-action]:is(:hover, :focus-visible, :active)::after {
-    animation: ticket-orbit 1.62s linear infinite;
-  }
-  @keyframes ticket-orbit {
-    0%, 50%, 100% { box-shadow: 0 6px, 0 -6px, 6px 0, -6px 0; }
-    1%, 51% { box-shadow: 0 0, 0 0, 0 0, 0 0; animation-timing-function: cubic-bezier(.18, .6, .18, 1); }
-    0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(90deg); }
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  a[data-ticket-action] { transition: none; }
+
+@keyframes ticket-orbit {
+  0%, 50%, 100% { box-shadow: 0 6px, 0 -6px, 6px 0, -6px 0; }
+  1%, 51% { box-shadow: 0 0, 0 0, 0 0, 0 0; animation-timing-function: cubic-bezier(.18, .6, .18, 1); }
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(90deg); }
 }
 
 /* Hero actions only. Keep headings and in-page ticket links in title case. */
