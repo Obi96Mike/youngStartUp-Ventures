@@ -1,4 +1,5 @@
 ---
+import SummitArrow from './SummitArrow.astro';
 import AboutSummitVideo from './AboutSummitVideo.astro';
 import EventNav from './EventNav.astro';
 import LeadForm from './LeadForm.astro';
@@ -124,7 +125,9 @@ const audiences = [
     <a href={links.startups} class="startup-story"><div><h2>For Startups</h2>
       <p>Attend as a startup to meet investors and potential partners, or apply to present your company in the Top Innovator showcase.</p>
       <span>Explore startup participation →</span></div>
-      <img src="/images/conference-gallery/nyvs26-0339-1200.webp" width="1200" height="801" alt="A founder presenting on a Venture Summit stage" loading="lazy" />
+      <figure><img src="/images/conference-gallery/nyvs26-0339-1200.webp" width="1200" height="801" alt="A founder presenting on a Venture Summit stage" loading="lazy" />
+        <div class="story-arrow"><SummitArrow /></div>
+      </figure>
     </a>
   </div></section>
   <section class="band directory"><div class="shell"><h2>Plan Your Summit</h2><div class="card-grid">{features.map(card => <a class="summit-card" id={card.id} href={card.href}>
@@ -278,12 +281,15 @@ const audiences = [
   @media (min-width: 1050px) {
     .west-photos ul { grid-auto-columns: min(500px, calc((100% - 3 * var(--photo-gap)) / 4)); }
   }
-  .startup-feature { background: #ae0828; color: white; }
+  .startup-feature { background: radial-gradient(ellipse at 44% 120%, #d700263b, transparent 58%), #111312; color: white; }
+  .startup-story figure { position: relative; margin: 0; }
+  .story-arrow { position: absolute; width: 26%; right: 6%; bottom: 8%; transition: transform 220ms ease-out; }
+  .startup-story:is(:hover, :focus-visible) .story-arrow { transform: translate(3px, -3px); }
   .startup-story { display: grid; grid-template-columns: 1fr 1fr; color: white; text-decoration: none; align-items: stretch; }
   .startup-story > div { align-self: center; padding: clamp(30px,5vw,75px) clamp(28px,5vw,70px) clamp(30px,5vw,75px) 0; }
   .startup-story img { width: 100%; height: 100%; max-height: 410px; object-fit: cover; }
   .startup-story p { color: white; max-width: 48ch; }
-  .startup-story span { font-weight: 650; text-decoration: underline; }
+  .startup-story span { color: var(--sea-glass); font-weight: 650; text-decoration: underline; }
   .venue-band, .directory, .expect { background: linear-gradient(125deg,#f6f9ff,#e6f0ff 65%,#e8f7ff); }
   .venue-layout { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: clamp(30px,6vw,96px); }
   .venue-figure { margin: 0; text-align: center; }

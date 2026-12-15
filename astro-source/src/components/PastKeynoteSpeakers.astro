@@ -23,7 +23,7 @@ const currentEvent = getFeaturedSummit();
     <ul class="past-keynote-grid" role="list" aria-label="Keynote speakers from previous Venture Summit editions">
       {pastKeynoteSpeakers.map(person => <li>
         <article class="past-keynote-card" aria-labelledby={`keynote-${person.id}`} data-keynote-id={person.id}>
-          <div class="past-keynote-portrait">
+          <div class="past-keynote-portrait" data-home-enter>
             <img src={person.portrait.src} alt={`Portrait of ${person.name}`} width={person.portrait.width} height={person.portrait.height}
               loading="lazy" decoding="async" style={`object-position: ${person.portrait.position}; --portrait-scale: ${person.portrait.scale}; --portrait-origin: ${person.portrait.origin}`} />
           </div>
@@ -48,7 +48,7 @@ const currentEvent = getFeaturedSummit();
 <style>
   .past-keynote-section {
     color: #111312;
-    background: var(--brand-light-gradient, linear-gradient(135deg, #fff 0%, #f5f8ff 32%, #e7efff 68%, #e9f7ff 100%));
+    background: linear-gradient(135deg, #fff, var(--mist));
     border-bottom: 1px solid #afbcd0;
     padding-block: var(--home-section-space, 112px);
     color-scheme: light;
@@ -58,6 +58,13 @@ const currentEvent = getFeaturedSummit();
   .past-keynote-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 40px; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid #afbcd0; }
   .past-keynote-heading > div { min-width: 0; }
   .past-keynote-heading h2 { margin: 0; color: #111312; font-size: var(--type-section); font-weight: 600; line-height: 1.15; letter-spacing: -.03em; }
+  @media (min-width: 620px) and (forced-colors: none) {
+    .past-keynote-heading h2::after {
+      content: ''; display: inline-block; width: 88px; height: 44px; margin-left: 22px; vertical-align: middle;
+      background: radial-gradient(circle, #11131299 2.3px, transparent 2.6px) 0 0 / 11px 11px;
+      mask-image: linear-gradient(50deg, black, transparent 85%);
+    }
+  }
   .featured-speakers-context { margin: 12px 0 0; color: #4d5456; font-size: var(--type-body); line-height: 1.6; }
   .featured-event-link { display: inline-flex; align-items: center; gap: 18px; flex-shrink: 0; min-height: 48px; max-width: 25rem; padding-block: 10px; color: #111312; font-size: var(--type-body); font-weight: 600; line-height: 1.5; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
   .featured-event-link svg { flex-shrink: 0; }
@@ -83,7 +90,6 @@ const currentEvent = getFeaturedSummit();
     flex-direction: column;
     min-width: 0;
     overflow: hidden;
-    border-radius: 12px;
     background: #101013;
   }
   .past-keynote-card[data-keynote-id="bob-metcalfe"] { --fade-start: 58%; }

@@ -1,5 +1,5 @@
 ---
-import SectionHero from './SectionHero.astro';
+import SummitArrow from './SummitArrow.astro';
 import { conferenceGalleryPhotos } from '../data/conference-gallery';
 import type { Summit } from '../data/site';
 import { summitLinks } from '../data/navigation';
@@ -14,6 +14,7 @@ interface Props {
 }
 const { event, applicationHref, applicationLabel, ticketHref, ticketLabel } = Astro.props;
 const heroPhoto = conferenceGalleryPhotos.find(photo => photo.id === 'presentation')!;
+const insetPhoto = conferenceGalleryPhotos.find(photo => photo.id === 'window-conversation')!;
 const links = event ? summitLinks(event) : undefined;
 const showWestSectors = event?.id === 'vsw27';
 const sectors = [
@@ -22,16 +23,16 @@ const sectors = [
 ];
 ---
 
-<SectionHero titleId="innovators-title" title="Call for Top Innovators" image={heroPhoto}
-  intro={showWestSectors
-    ? 'Venture Summit West is selecting more than 100 Top Innovators to showcase their technology and investment opportunities to venture capitalists, corporate and private investors, investment bankers and strategic partners.'
-    : 'Introduce your technology and investment opportunity to venture capitalists, corporate investors and strategic partners. Apply to be considered for a Top Innovator presentation at a Venture Summit.'}
-  surface={showWestSectors ? 'sectors' : 'white'}
-  target={showWestSectors ? 'featured-sectors' : 'startup-benefits'}
-  scrollLabel={showWestSectors ? 'Featured sectors' : 'Startup benefits'}>
-  <a class="button" href={applicationHref}>{applicationLabel.toUpperCase()}</a>
-  <a class="button button-secondary" href={ticketHref}>{ticketLabel.toUpperCase()}</a>
-  <Fragment slot="details">
+<section class="section-hero innovators-hero" aria-labelledby="innovators-title">
+  <div class="hero-content">
+    <h1 id="innovators-title">Call for <span>Top Innovators</span></h1>
+    <p>{showWestSectors
+      ? 'Venture Summit West is selecting more than 100 Top Innovators to showcase their technology and investment opportunities to venture capitalists, corporate and private investors, investment bankers and strategic partners.'
+      : 'Introduce your technology and investment opportunity to venture capitalists, corporate investors and strategic partners. Apply to be considered for a Top Innovator presentation at a Venture Summit.'}</p>
+    <div class="hero-actions">
+      <a class="button" href={applicationHref}>{applicationLabel.toUpperCase()}</a>
+      <a class="button button-secondary" href={ticketHref}>{ticketLabel.toUpperCase()}</a>
+    </div>
     {event && <div class="innovators-event">
       {event.heroLogo && <img class="innovators-event-logo" src={event.heroLogo.src} alt="" width={event.heroLogo.width} height={event.heroLogo.height} decoding="async" />}
       <div class="innovators-event-details">
@@ -39,74 +40,191 @@ const sectors = [
         <p><span>{event.dates}</span><span>{event.navigationLocation ?? event.city}</span></p>
       </div>
     </div>}
-  </Fragment>
-</SectionHero>
+  </div>
+  <div class="stage">
+    <img class="stage-photo" src={heroPhoto.src} srcset={heroPhoto.srcSet} sizes="(max-width: 800px) 100vw, 45vw"
+      width={heroPhoto.width} height={heroPhoto.height} alt={heroPhoto.alt} fetchpriority="high" decoding="async" />
+    <img class="stage-inset" src={insetPhoto.src} srcset={insetPhoto.srcSet} sizes="(max-width: 800px) 36vw, 21vw"
+      width={insetPhoto.width} height={insetPhoto.height} alt="" decoding="async" />
+    <div class="stage-arrow"><SummitArrow /></div>
+  </div>
+  <a class="hero-scroll" href={showWestSectors ? '#featured-sectors' : '#startup-benefits'} aria-label={showWestSectors ? 'Featured sectors' : 'Startup benefits'}>
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+      <path d="M16 4v24m-10-10 10 10 10-10" />
+    </svg>
+  </a>
+</section>
 
 {showWestSectors && <section class="innovators-sectors" id="featured-sectors" aria-labelledby="featured-sectors-title">
-  <div class="innovators-container">
+  <div class="innovators-container" data-sector-picker style={`--count: ${sectors.length}`}>
     <div class="innovators-sector-heading">
-      <div><h2 id="featured-sectors-title">Featured Sectors</h2><p>Explore the sectors featured at Venture Summit West and find where your company fits.</p></div>
+      <h2 id="featured-sectors-title">Featured Sectors</h2>
+      <p>Explore the sectors featured at Venture Summit West and find where your company fits.</p>
       <a class="text-link" href={links!.startups}>View the Startup Programme</a>
     </div>
-    <div class="innovators-sector-grid">
-      {sectors.map((sector, index) => <details class="innovators-sector">
-        <summary><h3>{sector.name}</h3><span class="sector-toggle" aria-hidden="true"></span></summary>
-        <div class="innovators-sector-body" id={`startup-sector-${index}`}>
-          {sector.seed && <p>Seed-stage companies across these areas and more.</p>}
-          <ul role="list">{sector.items.map(item => <li>{item}</li>)}</ul>
-        </div>
-      </details>)}
-    </div>
+    <canvas width="1014" height="390" aria-hidden="true"></canvas>
+    {sectors.map((sector, index) => <>
+      <h3>
+        <button type="button" id={`sector-choice-${index}`} aria-controls={`startup-sector-${index}`} disabled>
+          {sector.name}
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M3 12h18m-7-7 7 7-7 7" />
+          </svg>
+        </button>
+      </h3>
+      <div class="innovators-sector-body" role="region" aria-labelledby={`sector-choice-${index}`} id={`startup-sector-${index}`}>
+        {sector.seed && <p>Seed-stage companies across these areas and more.</p>}
+        <ul role="list">{sector.items.map(item => <li>{item}</li>)}</ul>
+      </div>
+    </>)}
   </div>
 </section>}
 
+<script>
+  import '../scripts/startup-sectors';
+</script>
+
 <style>
-  .innovators-container { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, 36px); }
-  .innovators-event { display: flex; align-items: center; justify-content: center; gap: 24px; width: fit-content; max-width: 100%; margin: 24px auto 0; padding-top: 20px; border-top: 1px solid rgb(243 241 236 / .28); }
-  .innovators-event-logo { display: block; width: 140px; height: auto; object-fit: contain; }
-  .innovators-event-details { min-width: 0; text-align: left; }
+  .innovators-hero {
+    position: relative;
+    isolation: isolate;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    color: #fff;
+    background: radial-gradient(ellipse at 50% 115%, rgb(215 0 38 / .23), transparent 46%), #111312;
+  }
+  .hero-content { align-self: center; padding: clamp(40px, 4vw, 88px) 5vw clamp(56px, 5vw, 100px) var(--page-gutter, 4vw); }
+  #innovators-title { margin: 0; font-size: clamp(3.5rem, 6.6vw, 9rem); }
+  #innovators-title span { display: block; color: var(--sea-glass); }
+  .hero-content > p { margin: 22px 0 0; max-width: 50ch; color: #f3f1ec; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+  .hero-actions .button-secondary { color: white; border-color: #ffffff9c; background: transparent; }
+  .innovators-event { display: flex; align-items: center; gap: 20px; max-width: 34rem; margin-top: 26px; padding-top: 20px; border-top: 1px solid #ffffff38; }
+  .innovators-event-logo { width: 30%; max-width: 140px; height: auto; }
+  .innovators-event-details { min-width: 0; }
   .innovators-event a { font-size: var(--type-control); font-weight: 600; text-decoration: none; }
-  .innovators-event a:is(:hover, :focus-visible) { color: #fff; text-decoration: none; }
+  .innovators-event a:is(:hover, :focus-visible) { color: var(--sea-glass); }
   .innovators-event p { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 4px 0 0; color: #f3f1ec; font-size: var(--type-label); line-height: 1.5; }
-  .innovators-sectors { --text: #111312; --soft: #50555a; --focus: var(--brand-red); color-scheme: light; color: var(--text); padding-block: 120px 48px; border-bottom: 1px solid #cdd5e2; background: linear-gradient(135deg, #fff 0%, #f5f8ff 32%, #e7efff 68%, #e9f7ff 100%); }
-  .innovators-sector-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px 48px; margin-bottom: 24px; }
-  .innovators-sector-heading h2 { margin: 0 0 12px; font-size: var(--type-section); font-weight: 600; line-height: 1.15; }
-  .innovators-sector-heading p { max-width: 52ch; margin: 0; color: var(--soft); font-size: var(--type-body); line-height: 1.65; }
-  .innovators-sector-heading > a { flex-shrink: 0; }
-  .innovators-sector-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; align-items: start; border-top: 1px solid #c4cedd; }
-  .innovators-sector { min-width: 0; border: 0; border-bottom: 1px solid #c4cedd; border-radius: 0; background: transparent; }
-  .innovators-sector:hover, .innovators-sector[open] { border-color: var(--brand-red); }
-  .innovators-sector summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; padding: 18px 0; list-style: none; cursor: pointer; }
-  .innovators-sector summary::-webkit-details-marker { display: none; }
-  .innovators-sector summary h3 { min-width: 0; margin: 0; font-size: var(--type-body); font-weight: 600; line-height: 1.4; text-wrap: initial; }
-  .innovators-sector summary:hover, .innovators-sector summary:focus-visible { color: var(--brand-red); }
-  .innovators-sector summary:focus-visible { outline-offset: 4px; }
-  .sector-toggle { position: relative; flex: 0 0 18px; width: 18px; height: 18px; color: var(--brand-red); }
-  .sector-toggle::before, .sector-toggle::after { content: ''; position: absolute; inset: 8px 0 auto; height: 2px; background: currentColor; }
-  .sector-toggle::after { transform: rotate(90deg); }
-  .innovators-sector[open] .sector-toggle::after { transform: none; }
-  .innovators-sector[open] summary { color: var(--brand-red); }
-  .innovators-sector-body { padding: 0 0 22px; }
-  .innovators-sector-body > p { margin: 0 0 16px; color: var(--soft); font-size: var(--type-body); line-height: 1.6; }
-  .innovators-sector-body ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; padding: 0; margin: 0; list-style: none; }
-  .innovators-sector-body li { position: relative; padding: 0 0 0 16px; margin: 0; color: #50555a; font-size: var(--type-body); line-height: 1.5; }
-  .innovators-sector-body li::before { content: ''; position: absolute; top: .65em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--brand-red); }
-  .innovators-sectors .text-link { min-height: 44px; display: inline-flex; align-items: center; font-size: var(--type-control); }
+  .stage { position: relative; min-height: min(46vw, 920px); }
+  .stage::before {
+    content: ''; position: absolute; inset: 0 auto auto -12%; width: 30%; height: 22%;
+    background: radial-gradient(circle, #ffffff38 1px, transparent 1.6px) 0 0 / 13px 13px;
+    mask-image: linear-gradient(90deg, transparent, black 55%);
+  }
+  .stage-photo {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 76% 42%;
+    clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%, 0 18%, 12% 18%);
+  }
+  .stage-inset {
+    position: absolute; bottom: 7%; left: -6%; width: 45%; height: auto; aspect-ratio: 1.33; object-fit: cover;
+    transform: rotate(-5deg); box-shadow: -10px 11px var(--brand-red);
+  }
+  .stage-arrow { position: absolute; bottom: 6%; right: 7%; width: 48%; }
+  .hero-scroll {
+    display: grid; place-items: center; position: absolute; bottom: 0; left: 44%;
+    width: 72px; height: 72px; border: 5px solid #f3f1ec; border-radius: 50%; transform: translate(-50%, 50%);
+    background: #111312; color: inherit;
+  }
+  .hero-scroll svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .stage-photo { animation: stage-wipe 520ms cubic-bezier(.22,.7,.25,1); }
+    .stage-inset { animation: settle 480ms 140ms ease-out backwards; }
+  }
+  @keyframes stage-wipe { from { clip-path: polygon(100% 0,100% 0,100% 100%,100% 100%,100% 18%,100% 18%); } }
+  @keyframes settle { from { opacity: 0; transform: translate(-14px, 22px); } }
+
+  .innovators-sectors {
+    --text: #111312; --focus: var(--brand-red); --rule: rgb(17 19 18 / .22);
+    color-scheme: light; color: var(--text); background: #f3f1ec;
+  }
+  .innovators-container { padding: clamp(64px, 5vw, 112px) var(--page-gutter, 4vw); }
+  .innovators-sector-heading { margin-bottom: 24px; }
+  .innovators-sector-heading h2 { margin: 0 0 12px; font-size: var(--type-section); }
+  .innovators-sector-heading p { max-width: 48ch; margin: 0; color: #424847; font-size: var(--type-body); line-height: 1.5; }
+  .innovators-sectors .text-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: var(--type-control); color: inherit; }
   .innovators-sectors .text-link:hover { color: var(--brand-red); }
-  @media (max-width: 1100px) { .innovators-sector-body ul { grid-template-columns: minmax(0, 1fr); } .innovators-sector-heading { align-items: start; flex-direction: column; gap: 16px; } }
+  .innovators-container h3 { margin: 0; font-size: var(--type-body); border-top: 1px solid var(--rule); }
+  .innovators-container button {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    width: 100%; height: 100%; min-height: 56px; padding: 12px 7px 12px 0; text-align: left; border: 0; background: transparent;
+    font: inherit; line-height: 1.3; font-weight: 500; color: inherit; cursor: pointer;
+  }
+  .innovators-container button:disabled { cursor: auto; opacity: 1; font-weight: 600; }
+  .innovators-container button:disabled svg, canvas { display: none; }
+  .innovators-container button svg { flex-shrink: 0; transform: rotate(-45deg); transition: transform 220ms ease-out; }
+  .innovators-container button:is([aria-pressed="true"], :enabled:hover, :focus-visible) { color: var(--brand-red); }
+  .innovators-container button[aria-pressed="true"] { font-weight: 700; }
+  .innovators-container button:is([aria-pressed="true"], :hover, :focus-visible) svg { transform: translateX(2px); }
+  .innovators-sector-body { margin-bottom: 24px; }
+  .innovators-sector-body > p { margin: 0 0 16px; font-size: var(--type-body); }
+  .innovators-sector-body ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; padding: 0; margin: 0; list-style: none; }
+  .innovators-sector-body li { margin: 0; padding: 12px 0; border-top: 1px solid var(--rule); font-size: var(--type-control); line-height: 1.45; }
+  .is-ready { display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); column-gap: 8vw; position: relative; isolation: isolate; }
+  .is-ready::before {
+    content: ''; position: absolute; inset: 0 0 0 44%; z-index: -1;
+    background: linear-gradient(140deg, var(--sea-glass), var(--mist) 90%);
+  }
+  .is-ready .innovators-sector-heading, .is-ready h3 { grid-column: 1; }
+  .is-ready .innovators-sector-body { grid-column: 2; grid-row: 2 / span var(--count); }
+  .is-ready canvas { display: block; grid-area: 1 / 2; width: 100%; height: auto; align-self: center; margin-bottom: 28px; }
+
+  @media (max-width: 1200px) {
+    .hero-actions .button { padding-inline: 14px; font-size: var(--type-label); }
+    .hero-actions { gap: 10px; }
+    .innovators-sector-body ul { gap: 0 16px; }
+    .innovators-sector-body li { font-size: var(--type-label); }
+  }
+  @media (min-width: 801px) and (max-width: 1000px) {
+    .hero-actions { display: grid; max-width: 320px; }
+    .stage-inset { left: -2%; }
+  }
+  @media (max-width: 900px) {
+    .is-ready { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; padding-bottom: 36px; }
+    .is-ready .innovators-sector-heading { grid-column: 1 / -1; }
+    .is-ready h3 { grid-column: auto; font-size: var(--type-label); }
+    .is-ready button { gap: 4px; }
+    .is-ready button svg { width: 18px; }
+    .is-ready::before { display: none; }
+    .is-ready canvas, .is-ready .innovators-sector-body { grid-column: 1 / -1; grid-row: auto; order: 1; margin: 0; padding: 20px; background: var(--mist); }
+    .is-ready .innovators-sector-body li { overflow-wrap: anywhere; }
+    .is-ready canvas { margin-top: 18px; background: linear-gradient(155deg, var(--sea-glass), var(--mist) 85%); }
+    .is-ready .innovators-sector-body { order: 2; padding-top: 0; }
+  }
   @media (max-width: 800px) {
-    .innovators-sectors { padding-block: 96px 36px; }
-    .innovators-sector-grid { gap: 0 28px; }
-    .innovators-sector-heading { margin-bottom: 20px; }
-  }
-  @media (max-width: 640px) { .innovators-sector-grid { grid-template-columns: minmax(0, 1fr); } .innovators-sector summary { min-height: 64px; padding-block: 16px; } .innovators-sector-body ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 520px) {
-    .innovators-event { gap: 14px; }
-    .innovators-event-logo { width: 30%; max-width: 110px; }
+    .innovators-hero { grid-template-columns: minmax(0, 1fr); }
+    .hero-content { padding: 32px var(--page-gutter, 20px); }
+    #innovators-title { font-size: clamp(2.5rem, 12.8vw, 5rem); }
+    .hero-content > p { margin-top: 16px; }
+    .hero-actions { margin-top: 20px; }
+    .innovators-event { gap: 14px; margin-top: 20px; padding-top: 16px; }
     .innovators-event a { font-size: var(--type-label); }
-    .innovators-sector summary { gap: 18px; }
-    .innovators-sector-body ul { grid-template-columns: minmax(0, 1fr); }
+    .stage { min-height: 0; aspect-ratio: 1.6; }
+    .stage-photo { object-position: 65% 30%; }
+    .stage-inset { width: 36%; left: 6%; bottom: 10%; box-shadow: -6px 7px var(--brand-red); }
+    .stage-arrow { width: 29%; right: 5%; bottom: 6%; }
+    .hero-scroll { left: 50%; height: 56px; width: 56px; }
   }
-  @media (forced-colors: active) { .innovators-sectors, .innovators-sector { background: Canvas; color: CanvasText; } .innovators-event p, .innovators-sector[open] summary { color: CanvasText; } .innovators-sector, .innovators-sector-grid, .innovators-event { border-color: CanvasText; } .sector-toggle { color: ButtonText; } }
-  @media print { .innovators-event { border-color: #777; } }
+  @media (max-width: 520px) {
+    .hero-content { padding-block: 24px; }
+    .hero-actions .button { width: 100%; }
+    .innovators-event { gap: 10px; margin-top: 16px; padding-top: 14px; }
+    .innovators-event-logo { width: 26%; }
+    .innovators-sector-body ul { grid-template-columns: 1fr; }
+    .innovators-sector-body li { padding-block: 8px; }
+  }
+  @media (max-width: 360px) {
+    .is-ready button svg { display: none; }
+    .is-ready button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 3px; }
+  }
+  @media (forced-colors: active), print {
+    .innovators-hero, .innovators-sectors { background: Canvas; color: CanvasText; }
+    .stage, .is-ready canvas, .hero-scroll { display: none; }
+    .innovators-hero { display: block; }
+    .innovators-container button[aria-pressed="true"] { text-decoration: underline; }
+  }
+  @media print {
+    .is-ready { display: block; }
+    .innovators-sector-body[hidden] { display: block !important; }
+  }
 </style>

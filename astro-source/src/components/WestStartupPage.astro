@@ -24,7 +24,7 @@ const stories = { ...feed, records: feed.records.filter(person => participants.i
 <EventNav event={event} />
 <WestStartupSectors />
 <div id="startup-pricing" class="startup-pricing" data-west-startup-pricing data-pass-picker>
-  <div class="container pricing-selector"><StartupPricingFilter attendanceHash="#startup-pricing" /></div>
+  <div class="container pricing-selector"><StartupPricingFilter illustrated attendanceHash="#startup-pricing" /></div>
   <div id="startup-attend-content"><WestStartupPricing /></div>
   <RegistrationPassDialog event={event} />
   <div id="startup-present-content"><StartupPresentation /></div>
@@ -49,7 +49,8 @@ const stories = { ...feed, records: feed.records.filter(person => participants.i
   });
 </script>
 <style>
-.startup-pricing { background:#edf4fb; scroll-margin-top:8rem; }
+:global(#startup-title)::first-line { color:var(--sea-glass); }
+.startup-pricing { background:var(--mist); }
 .pricing-selector { padding-block:clamp(32px,4vw,64px) 24px; }
 .startup-pricing [hidden] { display:none !important; }
 </style>

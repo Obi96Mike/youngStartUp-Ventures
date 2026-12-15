@@ -2,6 +2,8 @@
    Component overrides select a role; display sizes step up on wide screens.
    Values use rem to respect browser text preferences. Logo artwork is separate. */
 :root {
+  --sea-glass: #9de9df;
+  --mist: #eaf7f5;
   --type-meta: .875rem;
   --type-label: 1rem;
   --type-body: 1.25rem;

@@ -136,8 +136,18 @@ const participation = [
   .about-participation-copy h2 { max-width: 18ch; margin: 0 0 24px; }
   .about-participation-copy p { max-width: 47ch; margin-bottom: 28px; }
   .about-participation-copy .about-attend-event { font-size: var(--type-label); }
-  .about-participation-grid figure { margin: 0; min-width: 0; }
-  .about-participation-grid img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 8px; }
+  .about-participation-grid figure { position: relative; margin: 12px; min-width: 0; }
+  .about-participation-grid figure::before {
+    content: ''; position: absolute; top: -26px; right: -19px; width: 38%; height: 68%;
+    background: radial-gradient(circle, currentColor 1.4px, transparent 1.8px) 0 0 / 12px 12px;
+    opacity: .34;
+  }
+  .about-participation-grid img {
+    position: relative; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover;
+    transform: rotate(-1.8deg); box-shadow: -8px 8px var(--sea-glass);
+  }
+  .about-participation-reverse img { transform: rotate(1.8deg); box-shadow: 8px 8px var(--brand-red); }
+  .about-participation-reverse figure::before { right: auto; left: -19px; }
   .about-participation-reverse .about-participation-copy { grid-column: 2; grid-row: 1; }
   .about-participation-reverse figure { grid-column: 1; grid-row: 1; }
   @media (max-width: 1100px) { .about-participation-grid { gap: 32px; } .about-purpose-card { padding: 24px; } }

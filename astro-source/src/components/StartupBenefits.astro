@@ -14,9 +14,9 @@ const { event, applicationHref, applicationLabel, ticketHref, ticketLabel } = As
 const photograph = conferenceGalleryPhotos.find(photo => photo.id === 'window-conversation');
 if (!photograph) throw new Error('Missing startup networking photograph.');
 const outcomes = [
-  { id: 'get-noticed', first: 'Get', second: 'Noticed' },
-  { id: 'get-funded', first: 'Get', second: 'Funded' },
-  { id: 'grow-faster', first: 'Grow', second: 'Faster' },
+  { id: 'get-noticed', first: 'Get', second: 'Noticed', photo: conferenceGalleryPhotos.find(photo => photo.id === 'nyvs26-0465')! },
+  { id: 'get-funded', first: 'Get', second: 'Funded', photo: conferenceGalleryPhotos.find(photo => photo.id === 'nyvs26-0176')! },
+  { id: 'grow-faster', first: 'Grow', second: 'Faster', photo: conferenceGalleryPhotos.find(photo => photo.id === 'nyvs26-0555')! },
 ];
 const benefits = [
   {
@@ -52,9 +52,11 @@ const benefits = [
 <section class="startup-outcomes" id="startup-benefits" aria-label="Get Noticed. Get Funded. Grow Faster." data-startup-benefits>
   <div class="startup-benefit-shell">
     {outcomes.map(outcome => <div class="startup-outcome-row" id={outcome.id} data-startup-benefit>
+      <img src={outcome.photo.src} srcset={outcome.photo.srcSet} sizes="(max-width: 700px) 100vw, 33vw"
+        alt="" width={outcome.photo.width} height={outcome.photo.height} loading="lazy" decoding="async" />
       <h2 class="startup-outcome-heading" aria-label={`${outcome.first} ${outcome.second}`}>
         <span class="startup-outcome-first" aria-hidden="true">{outcome.first}</span>
-        <span class="startup-outcome-mask" aria-hidden="true"><span class="startup-outcome-word" data-startup-motion-word>{outcome.second}</span></span>
+        <span class="startup-outcome-word" aria-hidden="true">{outcome.second}</span>
       </h2>
     </div>)}
   </div>
@@ -104,14 +106,32 @@ const benefits = [
 
 <style>
   .startup-benefit-shell { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, 36px); }
-  .startup-outcomes { color-scheme: dark; color: #f3f1ec; padding-block: 48px; background: radial-gradient(ellipse at 100% 100%, rgb(215 0 38 / .07), transparent 65%), #101113; }
-  .startup-outcome-row { border-bottom: 1px solid #ffffff26; scroll-margin-top: calc(var(--site-header-offset, 96px) + 24px); }
-  .startup-outcome-row:last-child { border-bottom: 0; }
-  .startup-outcome-heading { display: flex; align-items: center; justify-content: center; column-gap: .45em; margin: 0; min-height: 1.9em; font-size: clamp(64px, 9.5vw, 140px); font-weight: 650; line-height: 1.05; letter-spacing: -.055em; text-wrap: nowrap; }
-  .startup-outcome-first { flex: 0 0 auto; }
-  .startup-outcome-mask { display: grid; align-items: center; min-height: 1.9em; overflow: clip; padding-inline: .02em; }
-  .startup-outcome-word { display: block; padding-block: .08em .12em; color: var(--brand-red); }
-  [data-startup-benefit-motion='ready'] .startup-outcome-word { will-change: transform; }
+  .startup-outcomes { color-scheme: dark; color: white; background: #111312; }
+  .startup-outcomes .startup-benefit-shell { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 0; max-width: none; }
+  .startup-outcome-row {
+    position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end;
+    min-height: clamp(320px, 32vw, 700px); scroll-margin-top: calc(var(--site-header-offset, 96px) + 24px);
+  }
+  .startup-outcome-row img, .startup-outcome-row::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .startup-outcome-row img { object-fit: cover; object-position: 66% 38%; z-index: -2; }
+  #get-funded img { object-position: 42% 38%; }
+  #grow-faster img { object-position: 50% 38%; }
+  .startup-outcome-row::after {
+    content: ''; z-index: -1;
+    background: linear-gradient(to top, #0a0c0bed, transparent 76%), linear-gradient(45deg, #0a0c0bb3, transparent 65%);
+  }
+  .startup-outcome-heading { display: grid; margin: 0; padding: 2.7vw; font-size: clamp(2.75rem, 5.2vw, 7rem); }
+  .startup-outcome-word { color: var(--sea-glass); }
+  @media (max-width: 700px) {
+    .startup-outcomes .startup-benefit-shell { grid-template-columns: 1fr; }
+    .startup-outcome-row { min-height: clamp(180px, 50vw, 300px); }
+    .startup-outcome-heading { font-size: clamp(2.25rem, 9vw, 3.5rem); padding: 20px; }
+    .startup-outcome-row::after { background: linear-gradient(50deg, #0a0c0bfa, #0a0c0b80 34%, transparent 70%); }
+  }
+  @media (forced-colors: active), print {
+    .startup-outcome-row img, .startup-outcome-row::after { display: none; }
+    .startup-outcome-row { min-height: 0; }
+  }
   .startup-value { --focus: var(--brand-red); color-scheme: dark; color: #f3f1ec; background: radial-gradient(ellipse at 85% 90%, rgb(215 0 38 / .1), transparent 65%), #111214; padding-block: 80px; }
   .startup-value h2 { margin: 0 0 40px; max-width: 100%; font-size: var(--type-section); line-height: 1.15; text-wrap: balance; }
   .startup-value-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: start; gap: clamp(32px, 4.5vw, 64px); }
@@ -148,17 +168,12 @@ const benefits = [
     .startup-value-photo img { height: auto; aspect-ratio: 1.65; max-height: 400px; }
   }
   @media (max-width: 800px) {
-    .startup-outcomes { padding-block: 24px; }
-    .startup-outcome-heading { font-size: clamp(44px, 9.5vw, 76px); min-height: 2em; column-gap: .35em; }
-    .startup-outcome-mask { min-height: 2em; }
     .startup-value { padding-block: 56px; }
     .startup-value h2 { margin-bottom: 28px; }
     .startup-value-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .startup-value-photo img { aspect-ratio: 1.65; max-height: 400px; }
   }
   @media (max-width: 520px) {
-    .startup-outcome-heading { font-size: 44px; column-gap: .3em; min-height: 2.25em; }
-    .startup-outcome-mask { min-height: 2.25em; }
     .startup-value-list { gap: 22px; }
     .startup-value-item summary { grid-template-columns: 30px minmax(0, 1fr); gap: 12px; min-height: 108px; padding: 24px 28px 24px 20px; }
     .startup-value-icon { width: 32px; height: 32px; }
@@ -166,7 +181,6 @@ const benefits = [
     .startup-value-cta { gap: 12px; }
   }
   @media (prefers-reduced-motion: reduce), (forced-colors: active) {
-    .startup-outcome-word { transform: none !important; will-change: auto !important; }
     .startup-value-toggle, .startup-value-cta-icon svg { transition: none; }
     .startup-value-cta:hover .startup-value-cta-icon svg, .startup-value-cta:focus-visible .startup-value-cta-icon svg { transform: none; }
   }
@@ -180,8 +194,8 @@ const benefits = [
   }
   @media print {
     .startup-outcomes, .startup-value { padding-block: 24px; background: #fff; color: #111; }
-    .startup-outcome-heading { font-size: var(--type-section); }
-    .startup-outcome-word { transform: none !important; }
+    .startup-outcome-heading { font-size: var(--type-title); }
+    .startup-outcome-word { color: inherit; }
     .startup-value-layout { display: block; }
     .startup-value-photo { display: none; }
     .startup-value-item::details-content { content-visibility: visible; }
