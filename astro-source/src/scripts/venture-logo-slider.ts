@@ -8,6 +8,12 @@ document.querySelectorAll<HTMLElement>('[data-venture-logo-slider]').forEach(sec
   const instructions = section.querySelector<HTMLElement>('[data-vc-logo-instructions]');
   if (!viewport || !instructions) return;
 
+  // The production style policy rejects inline style attributes. Apply only the
+  // optional transparent-margin correction, including on the looping copies.
+  section.querySelectorAll<HTMLElement>('[data-vc-fit]').forEach(artwork => {
+    artwork.style.setProperty('--vc-mobile-fit', artwork.dataset.vcFit!);
+  });
+
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const staticInstructions = instructions.textContent?.trim() ?? '';
   let stopped = false;
