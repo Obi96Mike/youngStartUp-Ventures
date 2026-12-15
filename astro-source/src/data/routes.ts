@@ -12,10 +12,16 @@ export function getCanonicalRouteAliases(_now?: Date): Record<string, string> {
   return { '/events/vsw27/apply/': '/events/vsw27/startups/#apply-to-present' };
 }
 
+// These alternate layouts stay reachable at their existing URLs without a redirect.
+export const alternateLayouts: Record<string, string> = {
+  '/media/': '/events/vsw27/press/',
+  '/startups/venture-nurturing/': '/events/vsw27/venture-nurturing/',
+};
+
 /** Only canonical pages enter the sitemap. Account and layout previews stay unindexed. */
 export function getIndexableRoutes(now?: Date) {
   const aliases = getCanonicalRouteAliases(now);
-  return publicRoutes.filter(route => route !== '/signup/' && route !== '/homepage-preview/' && !Object.hasOwn(aliases, route));
+  return publicRoutes.filter(route => route !== '/signup/' && route !== '/homepage-preview/' && !Object.hasOwn(aliases, route) && !Object.hasOwn(alternateLayouts, route));
 }
 
 /** Build-time snapshots used by the exporter and route audit. */

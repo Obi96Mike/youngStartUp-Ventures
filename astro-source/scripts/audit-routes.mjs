@@ -16,6 +16,7 @@ import { DatabaseSync } from 'node:sqlite';
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const entry = join(root, 'dist/server/entry.mjs');
 const auditOrigin = 'http://localhost:4321';
+const live = process.argv.includes('--live');
 const failures = [];
 const counts = { pages: 0, internalLinks: 0, anchors: 0, assets: 0, forms: 0, missingRoutes: 0, posts: 0, legacySiteLinks: 0, footerSocialLinks: 0 };
 const responses = new Map();
@@ -132,7 +133,8 @@ function checkHeaders(response, context) {
   check(header('x-frame-options').toUpperCase() === 'DENY', `${context}: missing frame-denial header`);
   check(header('referrer-policy').length > 0, `${context}: missing referrer policy`);
   check(header('permissions-policy').includes('camera=()'), `${context}: missing restrictive permissions policy`);
-  check(/noindex/iu.test(header('x-robots-tag')), `${context}: preview response is not marked noindex`);
+  const shouldBlock = !live || response.path.startsWith('/api/') || response.status >= 400;
+  check(/noindex/iu.test(header('x-robots-tag')) === shouldBlock, `${context}: unexpected X-Robots-Tag`);
 }
 
 function localReference(value, source) {
@@ -145,16 +147,31 @@ function localReference(value, source) {
 }
 
 async function run() {
-  const { publicRoutes, indexableRoutes, canonicalRouteAliases } = await import(pathToFileURL(join(root, 'src/data/routes.ts')).href);
+  const { publicRoutes, indexableRoutes, canonicalRouteAliases, alternateLayouts } = await import(pathToFileURL(join(root, 'src/data/routes.ts')).href);
   const { brand, summits, isUpcoming } = await import(pathToFileURL(join(root, 'src/data/site.ts')).href);
-  check(publicRoutes.length === 41, `Expected 41 declared public routes, including the homepage layout preview; found ${publicRoutes.length}. Update the audit intentionally when scope changes.`);
+  const { getPastSummitEditions, getArchiveStartupShowcase } = await import('../src/data/summit-archive.ts');
+  const { registrationCategories } = await import('../src/data/registration-pricing.ts');
+  const { default: programme } = await import('../src/data/nyvs26-programme.json', { with: { type: 'json' } });
+  const checkout = registrationCategories.map(item => item.checkoutUrl);
+  // Only explicitly published archive, support and purchase handoffs may leave the rebuild.
+  const handoffs = new Map([
+    ['/summits/', getPastSummitEditions().map(item => item.href)],
+    ['/events/vsw27/agenda/', [programme.source]],
+    ['/events/vsw27/registration/', [...checkout, 'https://youngstartup.com/contact-us']],
+    ['/events/vsw27/startups/', checkout],
+    ['/events/nyvs26/startups/', [getArchiveStartupShowcase('nyvs26').href]],
+  ]);
+  check(publicRoutes.length === 46, `Expected 46 declared public routes, including the homepage layout preview; found ${publicRoutes.length}. Update the audit intentionally when scope changes.`);
   check(new Set(publicRoutes).size === publicRoutes.length, 'Declared route list contains duplicates');
-  for (const [alias, canonical] of Object.entries(canonicalRouteAliases)) {
+  for (const [alias, target] of Object.entries({ ...canonicalRouteAliases, ...alternateLayouts })) {
+    const { pathname: canonical, hash } = new URL(target, brand.site);
+    if (hash) check(identifiers((await get(canonical)).text).includes(hash.slice(1)), `${alias}: missing target ${hash}`);
     check(publicRoutes.includes(alias) && publicRoutes.includes(canonical), `Canonical alias ${alias}: both routes must be declared`);
     check(alias !== canonical && !Object.hasOwn(canonicalRouteAliases, canonical), `Canonical alias ${alias}: must resolve directly to one canonical page`);
     check(!indexableRoutes.includes(alias) && indexableRoutes.includes(canonical), `Canonical alias ${alias}: sitemap must contain only its canonical destination`);
   }
   const titleOwners = new Map();
+  const descriptionOwners = new Map();
   const linkReferences = [];
   const assetPaths = new Set();
   const anchorReferences = [];
@@ -162,6 +179,10 @@ async function run() {
   for (const path of publicRoutes) {
     const response = await get(path);
     counts.pages++;
+    if (Object.hasOwn(canonicalRouteAliases, path)) {
+      check(response.status === 301 && response.headers.get('location') === canonicalRouteAliases[path], `${path}: incorrect permanent redirect`);
+      continue;
+    }
     check(response.status === 200, `${path}: expected 200, received ${response.status}`);
     if (response.status !== 200) continue;
     check(/text\/html/iu.test(response.headers.get('content-type') ?? ''), `${path}: not served as HTML`);
@@ -170,14 +191,33 @@ async function run() {
     const titles = [...html.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/giu)];
     check(titles.length === 1 && plain(titles[0]?.[1] ?? '').length > 0, `${path}: expected one nonempty title`);
     const title = plain(titles[0]?.[1] ?? '');
-    if (titleOwners.has(title)) failures.push(`${path}: title duplicates ${titleOwners.get(title)}`); else titleOwners.set(title, path);
+    if (indexableRoutes.includes(path)) {
+      check(!titleOwners.has(title), `${path}: title duplicates ${titleOwners.get(title)}`);
+      titleOwners.set(title, path);
+      const description = meta(html, 'description')[0];
+      check(!descriptionOwners.has(description), `${path}: description duplicates ${descriptionOwners.get(description)}`);
+      descriptionOwners.set(description, path);
+    }
     check((html.match(/<h1\b/giu) ?? []).length === 1, `${path}: expected exactly one H1`);
     check(meta(html, 'description').length === 1 && meta(html, 'description')[0]?.trim().length > 0, `${path}: expected one nonempty meta description`);
     check(meta(html, 'viewport').some(value => value.includes('width=device-width')), `${path}: missing responsive viewport`);
-    check(meta(html, 'robots').some(value => /noindex/iu.test(value)), `${path}: preview meta robots does not include noindex`);
+    const shouldIndex = live && !['/signup/', '/homepage-preview/'].includes(path);
+    const robotsMeta = meta(html, 'robots');
+    check(robotsMeta.length === 1 && robotsMeta[0].startsWith(shouldIndex ? 'index,' : 'noindex,'), `${path}: incorrect indexing directive`);
     check(/<html\b[^>]*\blang=["']en["']/iu.test(html), `${path}: missing English document language`);
     const canonicals = tags(html, 'link').filter(item => item.rel === 'canonical');
-    check(canonicals.length === 1 && canonicals[0]?.href === new URL(canonicalRouteAliases[path] ?? path, brand.site).href, `${path}: canonical URL does not match the declared route or explicit campaign alias`);
+    check(canonicals.length === 1 && canonicals[0]?.href === new URL(alternateLayouts[path] ?? path, brand.site).href, `${path}: canonical URL does not match the declared route or explicit campaign alias`);
+    const canonical = canonicals[0]?.href;
+    check(meta(html, 'og:url')[0] === canonical, `${path}: Open Graph URL differs from canonical`);
+    check(meta(html, 'og:image')[0] === meta(html, 'twitter:image')[0], `${path}: inconsistent social image`);
+    if (path.endsWith('/faq/')) {
+      const questions = tags(html, 'details').filter(item => item.itemprop === 'mainEntity');
+      const answers = tags(html, 'div').filter(item => item.itemprop === 'acceptedAnswer');
+      check(html.includes('itemtype="https://schema.org/FAQPage"') && questions.length > 0
+        && questions.length === answers.length && questions.length === (html.match(/itemprop="text"/gu) ?? []).length,
+        `${path}: missing visible structured FAQ answers`);
+      counts.questions = (counts.questions ?? 0) + questions.length;
+    }
     for (const name of ['og:title', 'og:description', 'og:url', 'og:image', 'twitter:card']) check(meta(html, name).length === 1 && meta(html, name)[0], `${path}: missing ${name}`);
     for (const source of meta(html, 'og:image')) {
       try { const url = new URL(source); if (url.origin === new URL(brand.site).origin) assetPaths.add(url.pathname); } catch { failures.push(`${path}: malformed Open Graph image URL`); }
@@ -186,10 +226,29 @@ async function run() {
     check(csp.includes("default-src 'self'") && csp.includes("object-src 'none'"), `${path}: expected a restrictive content security policy`);
     const ids = identifiers(html);
     check(ids.length === new Set(ids).size, `${path}: duplicate HTML IDs`);
+    const entities = [];
     for (const script of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/giu)) {
       if (attributes(script[1]).type === 'application/ld+json') {
-        try { JSON.parse(script[2]); } catch { failures.push(`${path}: invalid JSON-LD`); }
+        try { entities.push(...[JSON.parse(script[2])].flat()); } catch { failures.push(`${path}: invalid JSON-LD`); }
       }
+    }
+    const page = entities.find(item => item['@id'] === canonical);
+    const organization = entities.find(item => item['@type'] === 'Organization');
+    const website = entities.find(item => item['@type'] === 'WebSite');
+    check(page && website && organization && page.isPartOf?.['@id'] === website['@id']
+      && website.publisher?.['@id'] === organization['@id'], `${path}: broken publisher or website reference`);
+    const main = entities.find(item => item['@id'] === page?.mainEntity?.['@id']);
+    if (/^\/resources\/[^/]+\/$/u.test(path)) {
+      check(main?.['@type'] === 'Article' && main.mainEntityOfPage?.['@id'] === canonical
+        && meta(html, 'og:type')[0] === 'article', `${path}: missing article metadata`);
+    }
+    const summit = summits.find(item => path === `/events/${item.id}/`);
+    if (summit) {
+      check(main?.['@type'] === 'Event' && main.location?.name === summit.venue
+        && main.startDate === summit.startDate && main.endDate === summit.endDate
+        && main.organizer?.['@id'] === organization?.['@id'] && main.image === meta(html, 'og:image')[0]
+        && (main.eventStatus === 'https://schema.org/EventScheduled') === isUpcoming(summit),
+        `${path}: event metadata does not match the edition`);
     }
     for (const form of tags(html, 'form')) {
       if (!Object.hasOwn(form, 'data-lead-form')) continue;
@@ -202,7 +261,7 @@ async function run() {
         const url = new URL(link.href, auditOrigin);
         if (/^https?:$/u.test(url.protocol) && (url.hostname === 'youngstartup.com' || url.hostname.endsWith('.youngstartup.com'))) {
           counts.legacySiteLinks++;
-          failures.push(`${path}: navigation leaves the rebuilt UI for the old website: ${link.href}`);
+          check(handoffs.get(path)?.includes(link.href), `${path}: unexpected legacy link ${link.href}`);
         }
       } catch { /* The ordinary destination audit records malformed links below. */ }
       const target = localReference(link.href, path);
@@ -297,7 +356,11 @@ async function run() {
 
   const robots = await get('/robots.txt');
   check(robots.status === 200 && /text\/plain/iu.test(robots.headers.get('content-type') ?? ''), '/robots.txt: invalid response');
-  check(/^Disallow:\s*\/\s*$/mu.test(robots.text) && !/^Allow:/mu.test(robots.text), '/robots.txt: preview must disallow all crawling');
+  if (live) {
+    check(robots.text.includes('Allow: /\n') && robots.text.includes('Disallow: /api/\n')
+      && robots.text.includes(`Sitemap: ${brand.site}/sitemap.xml`) && !/^Disallow:\s*\/\s*$/mu.test(robots.text),
+      '/robots.txt: missing production crawl rules');
+  } else check(/^Disallow:\s*\/\s*$/mu.test(robots.text) && !/^Allow:/mu.test(robots.text), '/robots.txt: preview must disallow all crawling');
   checkHeaders(robots, '/robots.txt');
   const sitemap = await get('/sitemap.xml');
   check(sitemap.status === 200 && /xml/iu.test(sitemap.headers.get('content-type') ?? ''), '/sitemap.xml: invalid response');
@@ -315,16 +378,18 @@ async function run() {
     check(tags(signupForm[2], 'input').every(input => !input.name), '/signup/: preview input must not be serializable by native submission');
     check(tags(signupForm[2], 'button').some(button => button.type === 'submit' && Object.hasOwn(button, 'disabled')), '/signup/: submission must start disabled');
   }
-  check(tags(signup, 'a').some(link => link.href === '/contact-us/#contact-support'), '/signup/: missing local account support');
-  const westApplication = (await get('/events/vsw27/apply/')).text;
-  check(tags(westApplication, 'a').some(link => link.href === '/signup/'), '/events/vsw27/apply/: missing local account setup');
-  check(tags(westApplication, 'a').some(link => link.href === '/contact-us/#contact-support'), '/events/vsw27/apply/: missing local existing-account support');
+  check(tags(signup, 'a').some(link => link.href === 'mailto:topinnovators@youngstartup.com'), '/signup/: missing account support');
+  const application = (await get('/startups/apply/')).text;
+  check(tags(application, 'a').some(link => link.href === '/signup/'), '/startups/apply/: missing local account setup');
+  check(tags(application, 'a').some(link => link.href === '/contact-us/#contact-support'), '/startups/apply/: missing local account support');
   const westProgramme = (await get('/events/vsw27/agenda/')).text;
-  check(identifiers(westProgramme).includes('programme-event-information'), '/events/vsw27/agenda/: missing on-page event information');
-  check(/Computer History Museum/u.test(westProgramme) && /Pacific Time/u.test(westProgramme), '/events/vsw27/agenda/: missing venue or timezone');
+  check(identifiers(westProgramme).includes('schedule') && westProgramme.includes(programme.edition)
+    && westProgramme.includes('All times Eastern'), '/events/vsw27/agenda/: missing sample edition or timezone');
   const westPasses = (await get('/events/vsw27/registration/')).text;
-  check(tags(westPasses, 'input').filter(input => Object.hasOwn(input, 'data-pass-choice')).length === 3, '/events/vsw27/registration/: expected three local pass choices');
-  check(identifiers(westPasses).includes('pass-selection'), '/events/vsw27/registration/: missing local pass review');
+  for (const category of registrationCategories) {
+    check(identifiers(westPasses).includes('tickets-' + category.id)
+      && tags(westPasses, 'a').some(item => item.href === category.checkoutUrl), 'Missing pass choices or checkout for ' + category.id);
+  }
   check(/applications are closed|application cycle has ended/iu.test((await get('/events/nyvs26/apply/')).text), '/events/nyvs26/apply/: historical applications must be closed');
 
   for (const event of summits) {

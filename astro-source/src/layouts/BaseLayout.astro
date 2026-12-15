@@ -8,16 +8,31 @@ import Consent from '../components/Consent.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getBreadcrumbs } from '../data/breadcrumbs';
 import { brand, isSiteLive } from '../data/site';
+import { alternateLayouts } from '../data/routes';
+import { organization, website } from '../lib/search';
 interface Props { title: string; description: string; image?: string; noindex?: boolean; schema?: Record<string, unknown> | Record<string, unknown>[]; canonicalPath?: string; hideBreadcrumbs?: boolean; wideHomepage?: boolean; }
 const { title, description, image = '/og-image.png', noindex = false, schema, canonicalPath, hideBreadcrumbs = false, wideHomepage = false } = Astro.props;
 const fullTitle = title.includes('youngStartup') ? title : `${title} | youngStartup Ventures`;
-const canonical = new URL(canonicalPath ?? Astro.url.pathname, brand.site).href;
+const canonical = new URL(canonicalPath ?? alternateLayouts[Astro.url.pathname] ?? Astro.url.pathname, brand.site).href;
 const imageUrl = new URL(image, brand.site).href;
-const baseSchema = { '@context': 'https://schema.org', '@type': 'Organization', name: brand.name, url: brand.site, logo: `${brand.site}/images/ysv-wordmark.webp` };
+const pageSchemas = Array.isArray(schema) ? schema : schema ? [schema] : [];
+const article = pageSchemas.find(item => item['@type'] === 'Article');
+const page = {
+  '@context': 'https://schema.org',
+  '@type': Astro.url.pathname === '/about-us/' ? 'AboutPage' : Astro.url.pathname === '/contact-us/' ? 'ContactPage' : 'WebPage',
+  '@id': canonical,
+  url: canonical,
+  name: fullTitle,
+  description,
+  inLanguage: 'en',
+  isPartOf: { '@id': website['@id'] },
+  publisher: { '@id': organization['@id'] },
+  mainEntity: pageSchemas[0]?.['@id'] ? { '@id': pageSchemas[0]['@id'] } : undefined,
+};
 const breadcrumbs = hideBreadcrumbs ? [] : getBreadcrumbs(Astro.url.pathname);
 const breadcrumbSchema = breadcrumbs.length > 1 ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.label, item: new URL(item.href, brand.site).href })) } : undefined;
-const schemas = [baseSchema, ...(Array.isArray(schema) ? schema : schema ? [schema] : []), ...(breadcrumbSchema ? [breadcrumbSchema] : [])];
-const jsonLd = JSON.stringify(schemas.length === 1 ? schemas[0] : schemas).replace(/</g, '\\u003c');
+const schemas = [organization, website, page, ...pageSchemas, ...(breadcrumbSchema ? [breadcrumbSchema] : [])];
+const jsonLd = JSON.stringify(schemas).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en">
@@ -29,17 +44,23 @@ const jsonLd = JSON.stringify(schemas.length === 1 ? schemas[0] : schemas).repla
     <meta name="theme-color" content="#111312" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content={noindex || !isSiteLive ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="robots" content={noindex || !isSiteLive ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? "article" : "website"} />
     <meta property="og:site_name" content={brand.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {image === '/og-image.png' && <>
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+    </>}
+    {article && <meta property="article:published_time" content={String(article.datePublished)} />}
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={jsonLd} />
     {Astro.url.pathname.startsWith('/events/vsw27/') && <WestEventRouter />}

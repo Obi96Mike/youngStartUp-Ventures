@@ -9,7 +9,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   response.headers.set('Referrer-Policy','strict-origin-when-cross-origin');
   response.headers.set('X-Frame-Options','DENY');
   response.headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=()');
-  if (!isSiteLive) response.headers.set('X-Robots-Tag','noindex, nofollow');
+  if (!isSiteLive || context.url.pathname.startsWith('/api/') || response.status >= 400) response.headers.set('X-Robots-Tag','noindex, nofollow');
   if (context.url.pathname.startsWith('/api/')) response.headers.set('Cache-Control','no-store');
   return response;
 });

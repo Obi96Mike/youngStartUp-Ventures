@@ -1,8 +1,9 @@
 ---
+import { organization } from '../../lib/search';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { resources, getResourceBySlug, resourceReadingMinutes } from '../../data/resources';
-import { getTicketAction } from '../../data/site';
+import { brand, getTicketAction } from '../../data/site';
 
 const resource = getResourceBySlug(Astro.params.slug);
 const ticketAction = getTicketAction();
@@ -14,15 +15,17 @@ if (!resource) Astro.response.status = 404;
 const publishedLabel = resource
   ? new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${resource.publishedAt}T12:00:00Z`))
   : '';
+const canonicalUrl = resource && new URL('/resources/' + resource.slug + '/', brand.site).href;
 const articleSchema = resource ? {
   '@context': 'https://schema.org',
   '@type': 'Article',
+  '@id': canonicalUrl + '#article',
   headline: resource.title,
   description: resource.description,
   datePublished: resource.publishedAt,
-  author: { '@type': 'Organization', name: resource.publisher },
-  publisher: { '@type': 'Organization', name: resource.publisher, url: 'https://youngstartup.com/' },
-  mainEntityOfPage: `https://youngstartup.com/resources/${resource.slug}/`,
+  author: { '@id': organization['@id'] },
+  publisher: { '@id': organization['@id'] },
+  mainEntityOfPage: { '@id': canonicalUrl },
 } : undefined;
 ---
 

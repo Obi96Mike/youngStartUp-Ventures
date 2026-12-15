@@ -10,7 +10,7 @@ const { topics, label } = Astro.props;
     {topics.map(({ id, label }) => <a href={'#' + id} data-topic={id}>{label}</a>)}
     <a href="/contact-us/#enquiry" class="contact">Contact the Team</a>
   </nav>
-  <div class="faq-directory-content"><slot /></div>
+  <div class="faq-directory-content" itemscope itemtype="https://schema.org/FAQPage" itemid={new URL(Astro.url.pathname, Astro.site).href}><slot /></div>
 </div>
 
 <script>

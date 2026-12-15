@@ -1,5 +1,13 @@
 ---
-interface Props { items: { question: string; answer: string; link?: { href: string; label: string } }[]; }
-const { items } = Astro.props;
+interface Props { directory?: boolean; items: { question: string; answer: string; link?: { href: string; label: string } }[]; }
+const { items, directory = false } = Astro.props;
+const page = directory ? { itemscope: true, itemtype: 'https://schema.org/FAQPage', itemid: new URL(Astro.url.pathname, Astro.site).href } : {};
+const question = directory ? { itemprop: 'mainEntity', itemscope: true, itemtype: 'https://schema.org/Question' } : {};
+const answer = directory ? { itemprop: 'acceptedAnswer', itemscope: true, itemtype: 'https://schema.org/Answer' } : {};
 ---
-<div class="faq-list">{items.map(item => <details><summary>{item.question}<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>{item.answer}{item.link && <> <a href={item.link.href}>{item.link.label}</a></>}</p></div></details>)}</div>
+<div class="faq-list" {...page}>
+  {items.map(item => <details {...question}>
+    <summary itemprop={directory ? 'name' : undefined}>{item.question}<span class="faq-symbol" aria-hidden="true"></span></summary>
+    <div class="faq-answer" {...answer}><p itemprop={directory ? 'text' : undefined}>{item.answer}{item.link && <> <a href={item.link.href}>{item.link.label}</a></>}</p></div>
+  </details>)}
+</div>

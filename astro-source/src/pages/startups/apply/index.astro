@@ -5,6 +5,7 @@ import LeadForm from '../../../components/LeadForm.astro';
 import Testimonials from '../../../components/Testimonials.astro';
 import { getFeaturedSummit, getTicketAction } from '../../../data/site';
 
+import { summitLinks } from '../../../data/navigation';
 const featuredSummit = getFeaturedSummit();
 const ticketAction = getTicketAction();
 ---
@@ -16,7 +17,7 @@ const ticketAction = getTicketAction();
     <div class="container split">
       <div>
         <h2 id="application-event">{featuredSummit?.name ?? 'Find Your Next Presentation Opportunity'}</h2>
-        {featuredSummit ? <><p>{featuredSummit.dates} · {featuredSummit.city}</p><p>{featuredSummit.venue}</p><p><a class="button button-secondary" href={`/events/${featuredSummit.id}/apply/`}>Review This Summit’s Application Steps</a></p><p><a class="text-link" href={`/events/${featuredSummit.id}/`}>Explore this summit</a></p></> : <p>Explore upcoming summits or request presentation updates below.</p>}
+        {featuredSummit ? <><p>{featuredSummit.dates} · {featuredSummit.city}</p><p>{featuredSummit.venue}</p><p><a class="button button-secondary" href={summitLinks(featuredSummit).apply}>Review This Summit’s Application Steps</a></p><p><a class="text-link" href={`/events/${featuredSummit.id}/`}>Explore this summit</a></p></> : <p>Explore upcoming summits or request presentation updates below.</p>}
       </div>
       <div class="prose">
         <p>Your youngStartup account lists available event applications and their submission terms. Select the summit you intend to participate in before submitting your company.</p>

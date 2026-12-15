@@ -18,6 +18,15 @@ export const audienceFaqs: FaqAudience[] = [
     "intro": "Understand the experience, choose a summit and plan your visit.",
     "questions": [
       {
+        "id": "what-is-youngstartup",
+        "question": "What is youngStartup Ventures?",
+        "answer": "youngStartup Ventures organizes Venture Summits where startup founders present their companies, hear from investors and meet potential partners. Its events include Venture Summit West and the New York Venture Summit.",
+        "link": {
+          "label": "Explore upcoming and past summits",
+          "href": "/summits/"
+        }
+      },
+      {
         "id": "who-attends",
         "question": "Who should attend Venture Summits?",
         "answer": "Venture Summits bring together startup founders, investors, corporate teams and organisations supporting emerging businesses. Explore the participation route that fits your role and the conversations you want to have.",

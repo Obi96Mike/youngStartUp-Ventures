@@ -28,7 +28,7 @@ const topics = {
 ---
 <WestHero titleId="west-faq-title" title="FAQs"
   photo="faq"
-  intro="Please see our comprehensive list of FAQs below">
+  intro={event.name + " takes place " + event.dates + " at the " + event.venue + " in " + event.city + "."}>
   <a class="button" data-ticket-action href={links.tickets}>Get Your Ticket</a>
 </WestHero>
 <EventNav event={event} />

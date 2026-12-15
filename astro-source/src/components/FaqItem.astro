@@ -2,9 +2,11 @@
 interface Props { question: string; id?: string }
 const { question, id } = Astro.props;
 ---
-<details id={id} name="directory-faq">
-  <summary>{question}<span aria-hidden="true"></span></summary>
-  <div class="answer"><slot /></div>
+<details id={id} name="directory-faq" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+  <summary itemprop="name">{question}<span aria-hidden="true"></span></summary>
+  <div class="answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+    <div itemprop="text"><slot /></div>
+  </div>
 </details>
 
 <style>

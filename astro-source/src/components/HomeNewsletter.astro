@@ -12,7 +12,7 @@ const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
 <section class="home-newsletter" id={sectionId} aria-labelledby={`${id}-heading`}>
   {id === 'home-newsletter' && <>
     <span class="newsletter-anchor" id="updates" aria-hidden="true"></span>
-    <span class="newsletter-anchor" id="take-part" aria-hidden="true"></span>
+    {Astro.url.pathname !== '/about-us/' && <span class="newsletter-anchor" id="take-part" aria-hidden="true"></span>}
   </>}
   <div class="newsletter-container">
     <div class="newsletter-intro">

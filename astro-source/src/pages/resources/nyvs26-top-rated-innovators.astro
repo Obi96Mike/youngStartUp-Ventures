@@ -1,4 +1,5 @@
 ---
+import { organization } from '../../lib/search';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleSharing from '../../components/ArticleSharing.astro';
 import { brand, getSummit } from '../../data/site';
@@ -41,15 +42,13 @@ const publishedLabel = new Intl.DateTimeFormat('en-US', {
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
+  '@id': canonicalUrl + '#article',
   headline: article.title,
   description: article.description,
   datePublished: article.publishedAt,
-  author: { '@type': 'Organization', name: article.publisher, url: brand.site },
-  publisher: {
-    '@type': 'Organization', name: article.publisher, url: brand.site,
-    logo: { '@type': 'ImageObject', url: new URL('/images/ysv-wordmark.webp', brand.site).href },
-  },
-  mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+  author: { '@id': organization['@id'] },
+  publisher: { '@id': organization['@id'] },
+  mainEntityOfPage: { '@id': canonicalUrl },
   articleSection: article.tracks.map(track => track.title),
   image: article.cover ? {
     '@type': 'ImageObject', url: new URL(article.cover.src, brand.site).href,
@@ -58,7 +57,7 @@ const articleSchema = {
 };
 ---
 
-<BaseLayout title={`${article.title} | youngStartup Ventures`} description={article.description} image={article.cover?.src} canonicalPath={articlePath} schema={articleSchema} hideBreadcrumbs wideHomepage>
+<BaseLayout title="21 Top-Rated Innovators at New York Venture Summit 2026" description={article.description} image={article.cover?.src} canonicalPath={articlePath} schema={articleSchema} hideBreadcrumbs wideHomepage>
   <article class="innovators-article" aria-labelledby="innovators-article-title">
     <header class="innovators-article-header">
       <div class="innovators-article-shell">

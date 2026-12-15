@@ -33,6 +33,7 @@ export interface Summit {
   wordmark?: { lineOne: string; lineTwo: string; region: string };
   venue: string;
   address?: string;
+  postalAddress: { streetAddress?: string; addressLocality: string; addressRegion: string; addressCountry: string };
   status: 'upcoming' | 'past' | 'postponed' | 'cancelled';
   priority: number;
   source: string;
@@ -48,6 +49,7 @@ export const summits: Summit[] = [
     // Planning estimate supplied by the organiser; not a confirmed agenda start time.
     countdownStart: '2027-05-18T16:00:00-07:00',
     city: 'Mountain View, California', navigationLocation: 'Silicon Valley, CA', venue: 'Computer History Museum', address: '1401 N Shoreline Blvd, Mountain View, CA',
+    postalAddress: { streetAddress: '1401 N Shoreline Blvd', addressLocality: 'Mountain View', addressRegion: 'CA', addressCountry: 'US' },
     wordmark: { lineOne: 'Venture', lineTwo: 'Summit', region: 'West' },
     heroLogo: { src: '/images/vsw27-hero-logo.webp', width: 1036, height: 348 },
     status: 'upcoming', priority: 100, source: 'https://youngstartup.com/events/vsw27/', image: '/images/who-we-are.4f4e329cc967608320c1.webp',
@@ -57,6 +59,7 @@ export const summits: Summit[] = [
   {
     id: 'nyvs26', name: 'New York Venture Summit 2026', shortName: 'New York Venture Summit', year: 2026,
     dates: 'November 18–19, 2026', startDate: '2026-11-18', endDate: '2026-11-19', timezone: 'America/New_York',
+    postalAddress: { addressLocality: 'New York', addressRegion: 'NY', addressCountry: 'US' },
     city: 'New York, New York', venue: 'Javits Center', status: 'past', priority: 0, source: 'https://youngstartup.com/events/nyvs26/',
     image: '/images/startups-banner-desktop-B1huye5A.webp', intro: 'Revisit the New York edition: startup presentations, investor perspectives and conversations across the venture community.',
     sectors: [],
@@ -85,7 +88,9 @@ export function getApplicationAction(now = new Date()) {
   return { href: event?.id === 'vsw27' ? westStartupApplicationPath : event ? `/events/${event.id}/apply/` : '/startups/apply/', label: event ? 'Apply to Present' : 'Explore Presentation Opportunities' };
 }
 export const getSummit = (id: string | undefined) => summits.find(event => event.id === id);
-export const isSiteLive = import.meta.env?.PUBLIC_SITE_LIVE === 'true';
+// A shared live flag must never turn on indexing in a Vercel preview.
+export const isSiteLive = import.meta.env?.SSR && import.meta.env.PUBLIC_SITE_LIVE === 'true'
+  && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production');
 
 export const generalFaqs = [
   { question: 'Who should attend Venture Summits?', answer: 'Venture Summits bring together startup founders, venture capital investors, corporate venture teams, angels, family offices, corporate leaders and firms serving the startup community. Explore the participation route that fits your role and the summit you want to attend.' },

@@ -15,7 +15,11 @@ const { kind } = Astro.props;
 const event = getSummit('vsw27')!;
 const page = copy[kind];
 const slug = kind === 'nurturing' ? 'venture-nurturing' : kind;
-const path = '/events/vsw27/' + slug + '/';
+const descriptions = {
+  press: 'Find media access information and apply to cover ' + event.name + ' at the ' + event.venue + ' in ' + event.city + '.',
+  nurturing: 'Check eligibility and apply for a free Startup Silver Ticket through the Venture Nurturing program at ' + event.name + '.',
+  volunteer: 'Explore volunteer roles at ' + event.name + ' in ' + event.city + ' and apply to help the summit team.',
+};
 const isEventPage = Astro.url.pathname.startsWith('/events/');
 const showDetailsLink = isEventPage && kind !== 'nurturing';
 const photo = {
@@ -24,7 +28,7 @@ const photo = {
   press: '/images/conference-gallery/vsw26-1-201.webp',
 }[kind];
 ---
-<BaseLayout title={page.title + ' | ' + event.name} description={page.tagline} image={isEventPage ? '/images/west-heroes/' + slug + '-1800.webp' : photo} canonicalPath={path} hideBreadcrumbs wideHomepage>
+<BaseLayout title={page.title + ' | ' + event.name} description={descriptions[kind]} image={isEventPage ? '/images/west-heroes/' + slug + '-1800.webp' : photo} hideBreadcrumbs wideHomepage>
   {isEventPage ? (
     <WestHero titleId="opportunity-title" title={page.title} intro={page.tagline} photo={slug}
       scrollLabel={showDetailsLink ? page.heading : undefined}>
