@@ -17,6 +17,34 @@
   font-family: var(--font);
 }
 
+/* Short introductions paired with Anton headings. Keep longer copy at body weight. */
+#main-content :is(
+  .lead,
+  .section-hero .hero-content > p,
+  .resource-hub-hero p,
+  .summit-hero-intro,
+  .edition-hero-intro,
+  .west-hero-intro,
+  .impact-description,
+  .featured-speakers-context,
+  .faq-group-intro,
+  .audience-faq-intro,
+  .audience-path-intro,
+  .home-audience-intro,
+  .directory-intro,
+  .innovators-article-intro > p:first-child,
+  :is(.section-head, .about-section-heading, .about-centered-intro, .testimonials-intro,
+      .faq-intro, .newsletter-intro, .video-intro, .invitation-copy, .become-sponsor-intro,
+      .programme-introduction, .speaker-intro, .partnership-intro) > p:first-of-type
+) {
+  font-family: var(--font);
+  font-size: var(--type-description);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.page-hero .lead { text-wrap: balance; }
+
 #main-content :is(h1, h2, .impact-stat dd) {
   font-family: 'Anton', Impact, sans-serif;
   font-weight: 400;
