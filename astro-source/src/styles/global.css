@@ -373,3 +373,34 @@ html:has(.site-header-event){--site-header-offset:96px}
   :is(.button, .stage-link, button) {
   text-transform: uppercase;
 }
+
+.site-header::before,
+.faq-directory .questions details[open]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/images/summit-contours.svg") right center / min(100%, 480px) auto no-repeat;
+}
+.site-header {
+  isolation: isolate;
+}
+.site-header::before {
+  opacity: .65;
+  background-position: right 28%;
+  mask-image: linear-gradient(to left, black, transparent min(42%, 420px));
+}
+.faq-directory .questions details[open] {
+  position: relative;
+  isolation: isolate;
+}
+.faq-directory .questions details[open]::before {
+  background-position: right bottom;
+  mask-image: radial-gradient(ellipse 340px 215px at right bottom, black, transparent);
+}
+@media (max-width: 600px) {
+  .faq-directory .questions details[open]::before {
+    mask-image: radial-gradient(ellipse 190px 150px at right bottom, black, transparent);
+  }
+}
