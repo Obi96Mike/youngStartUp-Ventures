@@ -1,0 +1,55 @@
+/* Only the homepage imports this stylesheet. */
+@font-face {
+  font-family: 'Anton';
+  src: url('../assets/fonts/anton.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+body.home-page-wide {
+  --font: 'Inter', Arial, sans-serif;
+  font-family: var(--font);
+}
+
+.home-page-wide :is(button, input, select, textarea, nav) {
+  font-family: var(--font);
+}
+
+.home-page-wide main :is(h1, h2, .impact-stat dd, .impact-years) {
+  font-family: 'Anton', Impact, sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+.home-page-wide main :is(h1, h2, .impact-stat dd) span {
+  font-family: inherit;
+  font-weight: inherit;
+}
+
+/* Keep the angled uppercase treatment exclusive to the homepage headline. */
+.home-page-wide #hero-title {
+  font-size: clamp(72px, min(6.75vw, 14svh), 146px);
+  line-height: .975;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  transform: skew(-7deg);
+  margin-left: .032em;
+}
+
+@media (max-width: 1050px) {
+  .home-page-wide #hero-title { font-size: 9.8vw; }
+}
+
+@media (max-width: 760px) {
+  .home-page-wide #hero-title {
+    font-size: clamp(43px, 15.5vw, 92px);
+    margin-left: .05em;
+  }
+}
