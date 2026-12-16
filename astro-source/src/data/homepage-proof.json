@@ -20,12 +20,12 @@
         "height": 1000,
         "sourceUrl": "https://foundersfund.com/wp-content/uploads/2014/03/Peter.jpg",
         "sourcePageUrl": "https://foundersfund.com/team/peter-thiel/",
-        "position": "50% 50%",
+        "position": "50% 31%",
         "bytes": 181711,
         "sha256": "8707520dc54a9f349ac351fd766868f1d6dcf8ca128a3656eda3f3bd5aa21ce0",
         "usageNote": "Authentic profile photograph, downloaded unchanged. Not labelled as an event photograph or a current-summit appearance.",
-        "scale": 1,
-        "origin": "50% 50%"
+        "scale": 1.14,
+        "origin": "50% 40%"
       },
       "logo": {
         "src": "/images/homepage-proof/peter-thiel-company-logo.webp",
@@ -64,12 +64,12 @@
         "height": 630,
         "sourceUrl": "https://urilevine.com/wp-content/uploads/2022/11/uri-thumbnail-1200x630-1.jpg",
         "sourcePageUrl": "https://urilevine.com/",
-        "position": "50% 50%",
+        "position": "50% 0%",
         "bytes": 333078,
         "sha256": "6cc4c65e375445df97dfee0c9d1a783f616538009600a0a0b7616606faee0a0c",
         "usageNote": "Authentic profile photograph, downloaded unchanged. Not labelled as an event photograph or a current-summit appearance.",
-        "scale": 1,
-        "origin": "50% 50%"
+        "scale": 1.08,
+        "origin": "50% 0%"
       },
       "logo": {
         "src": "/images/homepage-proof/uri-levine-company-logo.webp",
@@ -108,13 +108,13 @@
         "height": 800,
         "sourceUrl": "https://www.uspto.gov/sites/default/files/Metcalfe_MetcalfeBlue%20%282%29.jpg",
         "sourcePageUrl": "https://www.uspto.gov/learning-and-resources/journeys-innovation/audio-stories/defying-doubters",
-        "position": "50% 50%",
+        "position": "50% 24%",
         "bytes": 122798,
         "sha256": "daca4323063901a9f33a26f0d8e517f0c2fb475c90e236f80bc1e3d7acb8deaf",
         "usageNote": "Authentic published photograph. Source-served bytes downloaded unchanged and hosted locally; framing is set in CSS. This is not evidence of a current-summit appearance.",
         "credit": "USPTO credits the cover photo and portrait at the top of the article as courtesy of Bob Metcalfe.",
         "scale": 1,
-        "origin": "50% 50%"
+        "origin": "50% 0%"
       },
       "logo": {
         "src": "/images/homepage-proof/bob-metcalfe-company-logo.webp",
@@ -154,15 +154,15 @@
         "height": 1920,
         "sourceUrl": "https://irp.cdn-website.com/c248ce74/dms3rep/multi/opt/Untitled-82-1920w.png",
         "sourcePageUrl": "https://www.jeffhoffman.com/about",
-        "position": "50% 0%",
+        "position": "55% 0%",
         "bytes": 361842,
         "sha256": "03244673cac89e4a2be384245eeea882048a4114d61a338aced04adae412e3ee",
         "usageNote": "Authentic published photograph. Source-served bytes downloaded unchanged and hosted locally; framing is set in CSS. This is not evidence of a current-summit appearance.",
         "sourcePublishedImgSrc": "https://irp.cdn-website.com//c248ce74/dms3rep/multi/opt/Untitled-82-458w.png",
         "sourceOriginalUrl": "https://irp-cdn.multiscreensite.com/c248ce74/dms3rep/multi/Untitled-82.png",
         "sourceVariantNote": "1280w and 1920w variants inferred from published 458w URL. Official CDN returned this optimized WebP at the full original 1920px dimensions. Source page has no srcset for this image.",
-        "scale": 1.75,
-        "origin": "60% 0%"
+        "scale": 1.65,
+        "origin": "58% 0%"
       },
       "logo": {
         "src": "/images/homepage-proof/jeff-hoffman-company-logo.webp",
@@ -208,12 +208,12 @@
         "height": 2048,
         "sourceUrl": "https://images.prismic.io/sherpalo/Zs_Q4EaF0TcGJfpr_RamShriram.jpg?auto=format,compress",
         "sourcePageUrl": "https://www.sherpalo.com/meet-ram-shriram/",
-        "position": "50% 0%",
+        "position": "45% 13%",
         "bytes": 311215,
         "sha256": "27b4019c725433e2e12829400100e4ef43d204c573f0a5276b7544cc1ce70d8a",
         "usageNote": "Authentic profile photograph, downloaded unchanged. Not labelled as an event photograph or a current-summit appearance.",
-        "scale": 1,
-        "origin": "50% 50%"
+        "scale": 1.21,
+        "origin": "50% 0%"
       },
       "logo": {
         "src": "/images/homepage-proof/google-wordmark-current-official.png",
@@ -247,14 +247,14 @@
         "height": 200,
         "sourceUrl": "https://media.licdn.com/dms/image/v2/C5603AQFt3k3QNk2HZw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1529977911990?e=2147483647&v=beta&t=JPEcphd6wsU8bLDgom1DuINscsUzuxciFuzyeUqwHYM",
         "sourcePageUrl": "https://www.linkedin.com/in/ericly",
-        "position": "50% 50%",
+        "position": "46% 13%",
         "bytes": 14933,
         "sha256": "6de783e98e851ec9a2e6aba2b68c55e4fda746af73fce0235ba1bf13b4f061af",
         "usageNote": "User-selected public LinkedIn profile photo, downloaded unchanged and hosted locally. Different photograph from the retired Commons image. This source record does not assert copyright-free status or independently verify image rights. Historical keynote identity remains sourced to YSV; this image is not evidence of a current-summit appearance.",
         "qualityNote": "Public profile HTML exposes only this 200x200 file. No higher-resolution URL was inferred, no source query was changed, and no upscaling was performed.",
         "checkedOn": "2026-12-09",
         "scale": 1,
-        "origin": "50% 50%"
+        "origin": "50% 0%"
       },
       "logo": {
         "src": "/images/homepage-proof/eric-ly-company-logo.webp",
@@ -286,14 +286,14 @@
         "height": 750,
         "sourceUrl": "https://www.plu.edu/resolute/spring-2016/wp-content/uploads/sites/14/2016/05/nick-sears-header.jpg",
         "sourcePageUrl": "https://www.plu.edu/resolute/spring-2016/nick-sears/",
-        "position": "84% 50%",
+        "position": "83% 0%",
         "bytes": 139408,
         "sha256": "2910a249e6ca04b29f951951728bf047cecbb1f0cefa928ea579ebd9e379bf15",
         "usageNote": "Authentic published photograph. Source-served bytes downloaded unchanged and hosted locally; framing is set in CSS. This is not evidence of a current-summit appearance.",
         "credit": "Pacific Lutheran University, Resolute Online: Spring 2016",
         "attributionNote": "Official university publication identifies the speaker. No permissive image licence was stated in the retrieved page; retain provenance, do not label as Creative Commons.",
-        "scale": 1,
-        "origin": "50% 50%"
+        "scale": 1.32,
+        "origin": "65% 0%"
       },
       "logo": {
         "src": "/images/homepage-proof/nick-sears-company-logo.png",
