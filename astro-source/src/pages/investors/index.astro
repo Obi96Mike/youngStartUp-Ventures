@@ -3,6 +3,7 @@ import SectionHero from '../../components/SectionHero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AboutSummitVideo from '../../components/AboutSummitVideo.astro';
 import SpeakerApplication from '../../components/SpeakerApplication.astro';
+import TestimonialBand from '../../components/TestimonialBand.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import { conferenceGalleryPhotos } from '../../data/conference-gallery';
 import audiences from '../../data/investor-audiences.json';
@@ -64,7 +65,10 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
     </div>
   </section>
 
-  <Testimonials placement="investors" limit={8} carousel continuousMotion visibleCards={4} requireMedia id="investor-testimonials" title="What Our Investors Say" intro="" />
+  <TestimonialBand mode="form">
+    <Testimonials id="investor-testimonials" placement="investors" limit={8} requireMedia
+      layout="deck" carousel cardsOnly title="What Our Investors Say" />
+  </TestimonialBand>
   <SpeakerApplication eventId={summit?.id || 'general'} />
 </BaseLayout>
 

@@ -197,6 +197,23 @@ test('selection respects placement, source collection, publication state and lim
   assert.ok(selectTestimonials(unpublished, { placement: 'home' }).every(record => !['stephen-mckay', 'scott-larson'].includes(record.personId)));
 });
 
+test('the investor carousel requires a verified investor even when another story is tagged for investors', () => {
+  const mixed = structuredClone(feed);
+  for (const record of mixed.records) {
+    if (['cora-leibig', 'jack-liu', 'youngstartup-ventures'].includes(record.personId)) {
+      record.allowedPlacements.push('investors');
+      record.featuredPriority = 1;
+    }
+  }
+  const stories = selectTestimonials(mixed, { placement: 'investors' });
+  assert.deepEqual(stories.map(story => story.displayName), [
+    'Dave Kirkpatrick', 'Chenoa Farnsworth', 'Mary Lincoln Campbell', 'Peter Longo',
+    'Dan Burstein', 'Nicole Shimer', 'Daniel Ellis',
+  ]);
+  assert.ok(stories.every(story => story.media.portrait && !story.sampleProfile));
+  assert.ok(selectTestimonials(mixed, { placement: 'startups' }).some(story => story.personId === 'cora-leibig'));
+});
+
 test('filters combine search, editorial audience, topic and published collection', () => {
   const index = publishedTestimonials(feed).map(record => testimonialSearchEntry(record, feed.sourceCollections));
   const filters = { query: 'BLUE CHÉNOA', audience: 'investors', theme: 'capital-connections', collection: 'vsw27' };

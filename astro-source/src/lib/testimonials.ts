@@ -346,12 +346,27 @@ export function publishedTestimonials(feed: TestimonialFeed): Testimonial[] {
     .sort((a, b) => a.featuredPriority - b.featuredPriority || a.displayName.localeCompare(b.displayName));
 }
 
+// Audience and placement tags describe where a story fits. Verify the speaker's
+// own investment role separately before adding them to "What Our Investors Say".
+const investorSources = {
+  'dave-kirkpatrick': 'https://sjfventures.com/sjf/',
+  'chenoa-farnsworth': 'https://www.bluestartups.com/about/',
+  'mary-lincoln-campbell': 'https://zli.umich.edu/people/mary-lincoln-campbell/',
+  'peter-longo': 'https://ctinnovations.com/member/peter-longo/',
+  'dan-burstein': 'https://mtvlp.com/2024/12/31/daniel-burstein/',
+  'nicole-shimer': 'https://www.insightpartners.com/team/nicole-shimer/',
+  'daniel-ellis': 'https://wellfound.com/p/danclayellis',
+};
+
 export function selectTestimonials(
   feed: TestimonialFeed,
   options: { placement: TestimonialPlacement; collection?: string; limit?: number },
 ): Testimonial[] {
   const items = publishedTestimonials(feed).filter(item =>
     item.allowedPlacements.includes(options.placement) &&
+    (options.placement !== 'investors' || (
+      Object.hasOwn(investorSources, item.personId) && !item.sampleProfile && item.contentType !== 'event-video'
+    )) &&
     (!options.collection || item.sourcePageEventId === options.collection));
   return options.limit === undefined ? items : items.slice(0, Math.max(0, Math.floor(options.limit)));
 }

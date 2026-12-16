@@ -7,7 +7,7 @@ interface Props { id: string }
 const { id } = Astro.props;
 ---
 
-<TestimonialBand mode="newsletter">
+<TestimonialBand mode="form">
   <Testimonials id={id} feed={founderTestimonials} placement="startups"
     limit={founderTestimonials.records.length} layout="deck" carousel cardsOnly
     title="Founders In Their Own Words" />

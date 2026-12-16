@@ -1,5 +1,5 @@
 ---
-interface Props { mode: 'summits' | 'newsletter' | 'preview' }
+interface Props { mode: 'summits' | 'form' | 'preview' }
 const { mode } = Astro.props;
 ---
 
@@ -39,15 +39,15 @@ const { mode } = Astro.props;
       rgb(0 0 0 / 8%) calc(100% - var(--blend) * .16),
       transparent);
   }
-  /* End on white at the signup card instead of overlapping the next section. */
-  #who-attends[data-next="newsletter"] { background: #fff; --page-shell-max: none; --page-gutter: clamp(1.5rem, 4vw, 6rem); }
+  /* Keep the gradient inside the band when a form follows the stories. */
+  #who-attends[data-next="form"] { background: #fff; --page-shell-max: none; --page-gutter: clamp(1.5rem, 4vw, 6rem); }
   @media (max-width: 600px) {
-    #who-attends[data-next="newsletter"] { --page-gutter: 1.25rem; }
+    #who-attends[data-next="form"] { --page-gutter: 1.25rem; }
   }
-  #who-attends[data-next="newsletter"] :global(.testimonials-section) {
+  #who-attends[data-next="form"] :global(.testimonials-section) {
     padding-bottom: clamp(44px, 4vw, 72px);
   }
-  #who-attends[data-next="newsletter"] :global(.testimonials-section)::before {
+  #who-attends[data-next="form"] :global(.testimonials-section)::before {
     inset-block-end: 0;
     mask-image: linear-gradient(black calc(100% - var(--fade) * 1.5), transparent);
   }
