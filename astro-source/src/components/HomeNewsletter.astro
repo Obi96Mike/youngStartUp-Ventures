@@ -134,11 +134,11 @@ const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
     position: relative;
     isolation: isolate;
     overflow: clip;
-    max-width: none;
-    /* Keep the columns together on wide screens while the artwork spans the card. */
+    /* Cap the artwork and its inner spacing together on wide screens. */
+    max-width: 1728px;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: clamp(36px, 3.25vw, 80px);
-    padding: clamp(36px, 3.25vw, 60px) max(4vw, (100% - 1660px) / 2);
+    gap: clamp(36px, 3.25vw, 64px);
+    padding: clamp(36px, 3.25vw, 60px) min(4vw, 76px);
     border-radius: clamp(20px, 2.3vw, 42px);
     background: linear-gradient(115deg, var(--mail-azure) 45%, var(--mail-cyan) 84%, var(--mail-sky));
   }
@@ -149,21 +149,22 @@ const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
     pointer-events: none;
   }
   .newsletter-layers {
+    --layer-offset: min(15vw, 282px);
     z-index: -1;
-    top: calc(-15vw - 2%);
+    top: calc(-2% - var(--layer-offset));
     width: 96.5%;
-    height: calc(103% + 15vw);
+    height: calc(103% + var(--layer-offset));
     transform: skewY(9deg);
     transform-origin: top left;
     background: linear-gradient(115deg, var(--mail-ocean), var(--mail-azure) 60%, var(--mail-azure) 80%, #1866a9);
   }
   .newsletter-layers::before, .newsletter-layers::after { content: ''; bottom: 0; }
   .newsletter-layers::before {
-    top: calc(15vw - 2%); width: 77%;
+    top: calc(var(--layer-offset) - 2%); width: 77%;
     background: linear-gradient(115deg, var(--mail-ocean) 9%, #174979 65%, var(--mail-azure));
   }
   .newsletter-layers::after {
-    top: calc(15vw + 23%); width: 50%;
+    top: calc(var(--layer-offset) + 23%); width: 50%;
     background: linear-gradient(139deg, var(--mail-navy) 4%, var(--mail-ocean));
   }
   [data-newsletter-card] .newsletter-intro h2 { font-size: clamp(40px, 4.1vw, 76px); }
