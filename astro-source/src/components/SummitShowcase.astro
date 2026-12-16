@@ -12,10 +12,10 @@ const upcoming = summits.filter(summit => isUpcoming(summit, now)).sort((a, b) =
 
 // Keep the order and anchor IDs in sync with the Summits directory.
 const previous = getPastSummitEditions(now).slice(0, 3);
-const sanJoseDay = { src: '/images/summit-locations/san-jose-day.webp', width: 1160, height: 725 };
-const sanJoseNight = { src: '/images/summit-locations/san-jose-night.webp', width: 1040, height: 709 };
-const hasWest = upcoming.some(summit => archiveLocation(summit.navigationLocation ?? summit.city) === 'Silicon Valley');
-const hasPastWest = previous.some(edition => edition.location === 'Silicon Valley');
+// San José views from Pexels (https://www.pexels.com/license/).
+// https://www.pexels.com/photo/6654862/ and https://www.pexels.com/photo/17727331/
+const sanJoseSunset = { src: '/images/summit-locations/san-jose-sunset.webp', width: 2000, height: 1125 };
+const sanJoseHills = { src: '/images/summit-locations/san-jose-hills.webp', width: 970, height: 1455 };
 ---
 
 <section class="summit-showcase" id="next-summit" aria-labelledby="next-summit-heading" data-summit-showcase>
@@ -34,7 +34,7 @@ const hasPastWest = previous.some(edition => edition.location === 'Silicon Valle
       {upcoming.map((summit, index) => {
         const links = summitLinks(summit);
         const city = archiveLocation(summit.navigationLocation ?? summit.city);
-        const photo = city === 'Silicon Valley' ? sanJoseDay : archivePhoto(city);
+        const photo = city === 'Silicon Valley' ? sanJoseSunset : archivePhoto(city);
         const mark = summit.wordmark;
         return (
           <article class="featured" aria-labelledby={`home-summit-${summit.id}`}
@@ -61,7 +61,7 @@ const hasPastWest = previous.some(edition => edition.location === 'Silicon Valle
 
       {previous.length > 0 && <ul class="previous" role="list" aria-label="Past summits">
         {previous.map(edition => {
-          const photo = edition.location === 'Silicon Valley' ? sanJoseNight : edition.photo;
+          const photo = edition.location === 'Silicon Valley' ? sanJoseHills : edition.photo;
           const [month, ...dateRange] = edition.dates.split(' ');
           return (
             <li data-summit-id={edition.id} data-summit-kind="past">
@@ -82,13 +82,6 @@ const hasPastWest = previous.some(edition => edition.location === 'Silicon Valle
         })}
       </ul>}
     </div>
-
-    {(hasWest || hasPastWest) && <details class="photo-credits">
-      <summary>Photo credits</summary>
-      {hasWest && <p><a href="https://commons.wikimedia.org/wiki/File:San_Jose_California_(128805221).jpeg">San Jose California</a> by Terry Lucas · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>}
-      {hasPastWest && <p><a href="https://commons.wikimedia.org/wiki/File:Downtown_SJ_at_Night_cropped1.jpg">Downtown SJ at Night</a> by Ben Loomis · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p>}
-      <p>Photos cropped and resized for the summit cards.</p>
-    </details>}
   </div>
 </section>
 
@@ -131,11 +124,9 @@ const hasPastWest = previous.some(edition => edition.location === 'Silicon Valle
   .landscape, .skyline { position: absolute; inset: 0; overflow: hidden; z-index: -1; }
   .landscape { left: 12%; mask-image: linear-gradient(90deg, transparent, black 4%); }
   .landscape img, .skyline img { width: 100%; height: 100%; object-fit: cover; }
-  /* Keep the photograph's thin print border outside the frame even at rest. */
-  .landscape img {
-    position: absolute; inset: -2.7%;
-    width: 105.4%; height: 105.4%; max-width: none;
-    object-position: 50% 48%; transform-origin: 60% 52%;
+  .landscape img { object-position: 50% 52%; transform-origin: 60% 52%; }
+  @media (min-width: 611px) {
+    .featured[data-summit-id="vsw27"] img { position: absolute; width: 128%; max-width: none; left: -6%; }
   }
   .landscape::before, .landscape::after, .skyline::after { content: ''; position: absolute; inset: 0; z-index: 1; }
   .landscape::before {
@@ -179,12 +170,9 @@ const hasPastWest = previous.some(edition => edition.location === 'Silicon Valle
   .city h3 { margin: 0; font-size: clamp(1.5625rem, 4vw, 3.0625rem); line-height: 1.12; }
   .date { font-size: clamp(.75rem, 1.62vw, 1rem); font-weight: 550; line-height: 1.32; letter-spacing: -.016em; text-wrap: balance; }
   [data-summit-id="nyvs26"] img { object-position: 55% 64%; }
-  [data-summit-id="vsw26"] img { object-position: 50% 62%; }
+  [data-summit-id="vsw26"] img { object-position: 50% 9%; }
   [data-summit-id="nevs25"] img { object-position: 74% 31%; }
   .skyline::after { background: linear-gradient(0deg, #050a11f7, #080e17ba 30%, #090f1a10 58%, #0a12210a 64%, #070e1ad9); }
-  .photo-credits { margin-top: 6px; text-align: right; color: #c5c9cb; font-size: .8125rem; }
-  .photo-credits summary { width: fit-content; margin-left: auto; padding-block: 9px; cursor: pointer; }
-  .photo-credits p { margin: 0 0 4px; }
   .summit-showcase :focus-visible { outline-color: #ffdc8d; }
   .city:focus-visible, .overview:focus-visible::after { outline: 3px solid #ffdc8d; outline-offset: -4px; }
   .overview:focus-visible { outline: none; }
@@ -228,7 +216,7 @@ const hasPastWest = previous.some(edition => edition.location === 'Silicon Valle
     .city .summit-state { letter-spacing: .045em; font-size: clamp(.625rem, 2.2vw, .75rem); gap: 5px; }
     .city .arrow { font-size: .75rem; }
     [data-summit-id="nyvs26"] img { object-position: 53% 48%; }
-    [data-summit-id="vsw26"] img { object-position: 42% 55%; }
+    [data-summit-id="vsw26"] img { object-position: 52% 0; }
     [data-summit-id="nevs25"] img { object-position: 94% 46%; }
     .skyline { bottom: 12%; }
     .skyline::after { background: linear-gradient(0deg, #08101a, #08101add 12%, #08101a22 38%, transparent 70%, #070e1ae6); }
