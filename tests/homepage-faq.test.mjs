@@ -30,10 +30,10 @@ test('homepage pitch prices follow the available West packages', () => {
   }
 });
 
-test('each answer and both help links reach a published page and section', () => {
+test('the homepage FAQ keeps only the four answer actions and their working destinations', () => {
   const links = [...block.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(match => match[1]);
-  assert.equal(links.length, 6);
-  assert.ok(links.includes('/faq/') && links.includes('/contact-us/'));
+  assert.equal(links.length, 4);
+  assert.doesNotMatch(block, /Explore All FAQs|Contact the Team/);
   for (const href of links) {
     const [path, anchor] = href.split('#');
     assert.equal(pages[path]?.status, 200, path);
