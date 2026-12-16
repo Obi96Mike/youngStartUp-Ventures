@@ -90,7 +90,8 @@
         "video": null
       },
       "allowedPlacements": [
-        "home"
+        "home",
+        "startups"
       ],
       "featuredPriority": 7
     }

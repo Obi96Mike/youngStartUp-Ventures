@@ -95,7 +95,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
           data-carousel-name={canCarousel ? record.sampleProfile?.name ?? record.displayName : undefined}
           data-testimonials-item={directory ? record.id : undefined}
         >
-          <TestimonialReel record={record} source={source} gradient={directory} storyId={canOpenTestimonial(record) ? `${id}-story-${record.id}` : undefined} />
+          <TestimonialReel record={record} source={source} gradient={directory} storyId={canOpenTestimonial(record) && !(deck && record.media.external?.kind === 'social') ? `${id}-story-${record.id}` : undefined} />
         </li>;
       })}
     </ul>
