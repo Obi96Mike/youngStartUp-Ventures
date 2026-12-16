@@ -5,9 +5,17 @@ const total = pastKeynoteSpeakers.length;
 ---
 
 <section class="past-keynote-section" id="past-keynote-speakers" aria-labelledby="past-keynote-heading" data-past-keynote-section>
+  <svg class="keynote-ripple" viewBox="0 0 900 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    {Array.from({ length: 13 }, (_, i) => (
+      <path
+        d={`M-12 ${135 + i * 6} C155 ${-14 + i * 15} 300 ${12 + i * 16} 465 ${94 + i * 2} S740 ${210 - i * 20} 920 ${-40 + i * 10}`}
+        pathLength="72" stroke-dasharray="0 1" stroke-linecap="round" stroke-width={i % 3 === 0 ? 4 : 3}
+      />
+    ))}
+  </svg>
   <div class="past-keynote-container">
     <h2 id="past-keynote-heading">Past Keynote Speakers</h2>
-    <p class="sr-only" id="keynote-help">Swipe or use the left and right arrow keys to browse all {total} speakers.</p>
+    <p class="sr-only" id="keynote-help">Swipe or use the left and right arrow keys to browse all {total} speakers. Automatic scrolling pauses while the gallery has keyboard focus.</p>
     <div class="past-keynote-scroller" id="keynote-gallery" role="group" tabindex="0"
       aria-labelledby="past-keynote-heading" aria-describedby="keynote-help">
       <ul class="past-keynote-grid" role="list">
@@ -62,6 +70,7 @@ const total = pastKeynoteSpeakers.length;
     const marker = controls.querySelector<HTMLElement>('.position')!;
     const status = controls.querySelector<HTMLElement>('[role="status"]')!;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const hover = matchMedia('(hover: hover)');
     const speed = () => reduced.matches ? 0 : 380;
     const gallery = new Swiper(frame, {
       wrapperClass: 'past-keynote-grid',
@@ -80,7 +89,7 @@ const total = pastKeynoteSpeakers.length;
     });
 
     // Swiper moves list items while looping. Index the original speaker order.
-    function sync() {
+    const sync = () => {
       const first = gallery.realIndex;
       const visible = Number(gallery.params.slidesPerView);
       slides.forEach((slide, index) => {
@@ -88,8 +97,10 @@ const total = pastKeynoteSpeakers.length;
       });
       marker.style.transform = `translateX(${first * 100}%)`;
       number.textContent = String(first + 1).padStart(2, '0');
-      status.textContent = `${first + 1} of ${slides.length}. ${slides[first].querySelector('h3')?.textContent}`;
-    }
+      if (section.querySelector(':focus-visible')) {
+        status.textContent = `${first + 1} of ${slides.length}. ${slides[first].querySelector('h3')?.textContent}`;
+      }
+    };
 
     marker.style.width = `${100 / slides.length}%`;
     sync();
@@ -109,19 +120,83 @@ const total = pastKeynoteSpeakers.length;
       }
       event.preventDefault();
     }, { signal });
-    reduced.addEventListener('change', () => { gallery.params.speed = speed(); }, { signal });
-    signal.addEventListener('abort', () => gallery.destroy(), { once: true });
+
+    // Start a fresh reading interval whenever the gallery returns to view or interaction ends.
+    let visible = false;
+    let touching = false;
+    let timer: number | undefined;
+    const syncRotation = () => {
+      window.clearInterval(timer);
+      if (signal.aborted || !visible || document.hidden || reduced.matches || touching
+        || section.querySelector(':focus-visible')
+        || (hover.matches && (frame.matches(':hover') || controls.matches(':hover')))) return;
+      timer = window.setInterval(() => gallery.slideNext(650), 5000);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .4;
+      syncRotation();
+    }, { threshold: .4 });
+    observer.observe(frame);
+    for (const area of [frame, controls]) {
+      area.addEventListener('mouseenter', syncRotation, { signal });
+      area.addEventListener('mouseleave', syncRotation, { signal });
+    }
+    const endTouch = () => { touching = false; syncRotation(); };
+    gallery.on('touchStart', () => { touching = true; syncRotation(); });
+    gallery.on('touchEnd', endTouch);
+    // Native vertical scrolling can cancel a swipe before Swiper emits touchEnd.
+    frame.addEventListener('pointercancel', endTouch, { signal });
+    section.addEventListener('focusin', syncRotation, { signal });
+    section.addEventListener('focusout', () => queueMicrotask(syncRotation), { signal });
+    section.addEventListener('keydown', syncRotation, { signal });
+    document.addEventListener('visibilitychange', syncRotation, { signal });
+    reduced.addEventListener('change', () => {
+      gallery.params.speed = speed();
+      syncRotation();
+    }, { signal });
+    signal.addEventListener('abort', () => {
+      window.clearInterval(timer);
+      observer.disconnect();
+      gallery.destroy();
+    }, { once: true });
   });
 </script>
 
 <style>
   .past-keynote-section {
     --focus: var(--brand-red);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
     color: #101215;
     color-scheme: light;
     background: var(--brand-light-gradient);
     padding-block: var(--home-section-space, 112px);
     scroll-margin-top: var(--site-header-offset);
+  }
+  .keynote-ripple {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto auto;
+    width: min(61%, 1100px);
+    height: min(19vw, 230px);
+    fill: none;
+    stroke: #6383a9;
+    opacity: .28;
+    mask-image: linear-gradient(to right, transparent, #000 36%),
+                linear-gradient(transparent, #000 16% 76%, transparent);
+    mask-composite: intersect;
+    pointer-events: none;
+  }
+  @media (max-width: 991px) {
+    .keynote-ripple { height: 115px; width: 58%; top: -16px; }
+  }
+  @media (max-width: 699px) {
+    .keynote-ripple { width: 90%; height: 86px; top: -8px; }
+    .keynote-ripple path { stroke-width: 4.25; }
+  }
+  @media (max-width: 499px) {
+    .keynote-ripple { width: 95%; height: 64px; }
   }
   .past-keynote-container {
     width: 100%;
@@ -185,7 +260,7 @@ const total = pastKeynoteSpeakers.length;
     object-fit: cover;
     transform-origin: 50% 0;
     transform: scale(var(--portrait-scale));
-    filter: brightness(var(--brightness, 1)) grayscale(1);
+    filter: brightness(var(--brightness, 1));
     transition: filter .35s, transform .4s;
   }
   /* Keep these gallery crops in the stylesheet so they also work before hydration. */
@@ -202,9 +277,9 @@ const total = pastKeynoteSpeakers.length;
   [data-keynote-id="eric-ly"] img { object-position: 46% 13%; }
   [data-keynote-id="nick-sears"] img { --portrait-scale: 1.32; object-position: 83% 0; transform-origin: 65% 0; }
   @media (hover: hover) {
-    article:hover img { filter: brightness(var(--brightness, 1)); transform: scale(calc(var(--portrait-scale) * 1.035)); }
+    article:hover img { filter: brightness(var(--brightness, 1)) grayscale(1); transform: scale(calc(var(--portrait-scale) * 1.035)); }
   }
-  article:active img { filter: brightness(var(--brightness, 1)); }
+  article:active img { filter: brightness(var(--brightness, 1)) grayscale(1); }
   .identity {
     position: relative;
     width: 100%;
@@ -273,6 +348,7 @@ const total = pastKeynoteSpeakers.length;
     article:hover img { transform: scale(var(--portrait-scale)); }
   }
   @media (prefers-contrast: more), (forced-colors: active) {
+    .keynote-ripple { display: none; }
     .identity { background: #08090c; padding-top: 6.5cqi; }
   }
   @media (forced-colors: active) {

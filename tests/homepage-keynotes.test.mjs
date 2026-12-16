@@ -13,6 +13,15 @@ test('portrait crops and progress sizing work under the production style policy'
   }
 });
 
+test('the keynote ripple is decorative and the gallery explains keyboard navigation and pausing', () => {
+  const ripple = gallery.match(/<svg\b[^>]*class="keynote-ripple"[^>]*>/)?.[0];
+  assert.ok(ripple);
+  assert.match(ripple, /aria-hidden="true"/);
+  assert.match(ripple, /focusable="false"/);
+  assert.match(gallery, /id="keynote-help"[^>]*>[^<]*arrow keys[^<]*pauses[^<]*keyboard focus/);
+  assert.match(gallery, /id="keynote-gallery"[^>]*tabindex="0"[^>]*aria-describedby="keynote-help"/);
+});
+
 test('past keynotes stand apart from the upcoming investor roster', () => {
   assert.match(gallery, /<h2\b[^>]*>Past Keynote Speakers<\/h2>/);
   assert.doesNotMatch(gallery, /<a\b|A selection of speakers|Featured Speakers/);
