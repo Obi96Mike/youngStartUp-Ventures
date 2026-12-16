@@ -68,9 +68,11 @@ const total = pastKeynoteSpeakers.length;
       slidesPerView: 1,
       spaceBetween: 12,
       breakpoints: {
-        500: { slidesPerView: 2 },
-        700: { slidesPerView: 3 },
-        992: { slidesPerView: 3, spaceBetween: 20 },
+        500: { slidesPerView: 2, spaceBetween: 12 },
+        700: { slidesPerView: 3, spaceBetween: 12 },
+        900: { slidesPerView: 4, spaceBetween: 12 },
+        1024: { slidesPerView: 5, spaceBetween: 12 },
+        1280: { slidesPerView: 5, spaceBetween: 16 },
       },
       loop: true,
       lazyPreloadPrevNext: 1,
@@ -118,15 +120,16 @@ const total = pastKeynoteSpeakers.length;
     color: #101215;
     color-scheme: light;
     background: var(--brand-light-gradient);
-    padding-block: clamp(3.25rem, 6vw, 6.5rem);
+    padding-block: var(--home-section-space, 112px);
     scroll-margin-top: var(--site-header-offset);
   }
   .past-keynote-container {
-    max-width: 1760px;
+    width: 100%;
+    max-width: var(--page-shell-max, 1440px);
     margin-inline: auto;
     padding-inline: var(--page-gutter, 4vw);
   }
-  h2 { margin: 0 0 clamp(22px, 2.7vw, 40px); font-size: min(var(--type-section), 8.8vw); }
+  h2 { margin: 0 0 clamp(19px, 3.3vw, 38px); font-size: min(var(--type-section), 8.8vw); }
   .past-keynote-grid { display: flex; list-style: none; margin: 0; padding: 0; transition-property: transform; }
   .swiper-slide { flex: none; display: flex; width: 100%; min-width: 0; }
   .past-keynote-scroller { overflow: clip; touch-action: pan-y pinch-zoom; }
@@ -144,9 +147,15 @@ const total = pastKeynoteSpeakers.length;
   @media (min-width: 700px) {
     .past-keynote-scroller:not(.swiper-initialized) li { width: calc((100% - 24px) / 3); }
   }
-  @media (min-width: 992px) {
-    .past-keynote-scroller:not(.swiper-initialized) .past-keynote-grid { gap: 20px; }
-    .past-keynote-scroller:not(.swiper-initialized) li { width: calc((100% - 40px) / 3); }
+  @media (min-width: 900px) {
+    .past-keynote-scroller:not(.swiper-initialized) li { width: calc((100% - 36px) / 4); }
+  }
+  @media (min-width: 1024px) {
+    .past-keynote-scroller:not(.swiper-initialized) li { width: calc((100% - 48px) / 5); }
+  }
+  @media (min-width: 1280px) {
+    .past-keynote-scroller:not(.swiper-initialized) .past-keynote-grid { gap: 16px; }
+    .past-keynote-scroller:not(.swiper-initialized) li { width: calc((100% - 64px) / 5); }
   }
   article {
     container-type: inline-size;
@@ -254,6 +263,8 @@ const total = pastKeynoteSpeakers.length;
   button:active { background: var(--brand-red); border-color: transparent; color: white; }
   :is(button, .past-keynote-scroller):focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
   @media (max-width: 499px) {
+    .past-keynote-section { padding-block: 3.25rem; }
+    h2 { margin-bottom: 22px; }
     .portrait { aspect-ratio: 1 / 1.02; }
     .identity p { min-height: auto; }
   }
