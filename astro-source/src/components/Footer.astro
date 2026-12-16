@@ -6,7 +6,15 @@ import SocialIcon from './SocialIcon.astro';
 
 const featured = getFeaturedSummit();
 const upcoming = featured && summitLinks(featured);
+const present = upcoming?.apply ?? '/startups/apply/';
 const groups = [
+  { title: 'Pitch', links: [
+    ['Present as a Startup', present],
+    ['Attend as a Startup', upcoming?.startupAttendance ?? '/startups/'],
+    ...(upcoming ? [['Featured Sectors', upcoming.startups + '#sectors']] : []),
+    ['Startup Alumni', '/alumni/'],
+    ['Venture Nurturing', '/startups/venture-nurturing/'],
+  ] },
   { title: 'Attend', links: [
     ['Upcoming Summits', '/summits/#upcoming'],
     ...(upcoming ? [
@@ -16,13 +24,6 @@ const groups = [
       ['Venue & Travel', upcoming.venue],
       [featured?.id === 'vsw27' ? 'VSW 2027 FAQs' : 'Summit FAQs', upcoming.faq],
     ] : []),
-  ] },
-  { title: 'Pitch', links: [
-    ['Attend as a Startup', upcoming?.startupAttendance ?? '/startups/'],
-    ['Present as a Startup', upcoming?.apply ?? '/startups/apply/'],
-    ...(upcoming ? [['Featured Sectors', upcoming.startups + '#sectors']] : []),
-    ['Startup Alumni', '/alumni/'],
-    ['Venture Nurturing', '/startups/venture-nurturing/'],
   ] },
   { title: 'Connect', links: [
     ['For Investors', '/investors/'],
@@ -43,6 +44,11 @@ const groups = [
 ---
 <footer class="site-footer" id="site-footer">
   <div class="container footer-grid">
+    <svg class="contours" viewBox="0 0 500 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      {Array.from({ length: 18 }, (_, n) => (
+        <path d={`M-50 ${69+n*9} C72 ${157+n*9} 126 ${-64+n*11} 229 ${59+n*10} S416 ${123+n*5} 543 ${77+n*9}`} />
+      ))}
+    </svg>
     <div class="identity">
       <a href="/">
         <img src="/images/ysv-wordmark.webp" alt={brand.name} width="190" height="51" loading="lazy" />
@@ -54,12 +60,16 @@ const groups = [
     </div>
     {groups.map(({ title, links }) => (
       <nav class="footer-group" aria-label={title}>
-        <h2>
-          <span>{title}</span>
-          <button type="button" aria-expanded="true" aria-controls={'footer-' + title.toLowerCase()} hidden>{title}<i aria-hidden="true"></i></button>
-        </h2>
+        <h2>{title}</h2>
         <ul role="list" id={'footer-' + title.toLowerCase()}>
-          {links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+          {links.map(([label, href]) => (
+            <li>
+              <a href={href} class:list={{ present: href === present }}>
+                {label}
+                {href === present && <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12h20m-7-7 7 7-7 7"/></svg>}
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
     ))}
@@ -73,73 +83,71 @@ const groups = [
     </nav>
   </div>
 </footer>
-<script>
-  import { onPage } from '../scripts/page-lifecycle';
-  onPage(signal => {
-    const mobile = matchMedia('(max-width: 700px)');
-    const groups = Array.from(document.querySelectorAll<HTMLElement>('#site-footer .footer-group'), nav => ({
-      title: nav.querySelector('h2 span')!,
-      toggle: nav.querySelector('button')!,
-      list: nav.querySelector('ul')!,
-    }));
-    function expand(active?: HTMLButtonElement) {
-      for (const { toggle, list } of groups) {
-        list.hidden = mobile.matches && toggle !== active;
-        toggle.setAttribute('aria-expanded', String(!list.hidden));
-      }
-    }
-    function layout() {
-      for (const { title, toggle } of groups) {
-        title.toggleAttribute('hidden', mobile.matches);
-        toggle.hidden = !mobile.matches;
-      }
-      expand();
-    }
-    layout();
-    mobile.addEventListener('change', layout, { signal });
-    for (const { toggle, list } of groups) {
-      toggle.addEventListener('click', () => expand(list.hidden ? toggle : undefined), { signal });
-    }
-  });
-</script>
 <style>
-.site-footer { --page-shell-max:none; --page-gutter:clamp(1.5rem,4vw,6rem); background:#000; color:#fff; padding:0; border:0; }
-.site-footer [hidden] { display:none; }
+.site-footer {
+  --page-gutter:clamp(1.5rem,4vw,6rem);
+  --page-shell-max:calc(1800px + 2 * var(--page-gutter));
+  --rule:#41536a;
+  background:
+    linear-gradient(90deg,#1c4267,#5ca2de 22%,#183654 65%,#0c1b2b) top / 100% 2px no-repeat,
+    radial-gradient(ellipse 74% 117% at 0 85%,#102841,transparent 94%),
+    linear-gradient(110deg,#0c1b2d,#070f19 92%);
+  color:#fff;
+  padding:0;
+  border:0;
+  overflow:clip;
+}
+.contours {
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:42%;
+  height:46%;
+  fill:none;
+  stroke:#75bbfc;
+  stroke-width:1.05;
+  opacity:.27;
+  mask-image:linear-gradient(90deg,#000 12%,transparent 77%);
+  pointer-events:none;
+  z-index:-1;
+}
 .site-footer :is(a,button) { color:inherit; text-decoration:none; }
 .site-footer button { background:none; border:0; padding:0; font:inherit; cursor:pointer; }
 .site-footer :is(a,button):is(:hover,:focus-visible) { color:var(--brand-red-on-dark); text-decoration:none; }
-.footer-grid { display:grid; grid-template-columns:1.32fr 1.1fr 1.05fr 1fr .78fr; gap:clamp(16px,2vw,36px); align-items:start; padding-block:clamp(36px,4.5vw,68px); }
+.footer-grid { position:relative; isolation:isolate; display:grid; grid-template-columns:1.38fr 1.24fr 1.1fr 1fr .78fr; gap:clamp(16px,2vw,36px); align-items:start; padding-block:clamp(36px,4.5vw,68px); }
 .identity { display:grid; justify-items:start; align-content:start; }
 .identity img { display:block; max-width:100%; height:auto; }
-.identity p { margin:14px 0 6px; font-size:15px; line-height:1.5; color:#ddd; }
+.identity p { margin:14px 0 6px; font-size:15px; line-height:1.5; color:#d3dfed; }
 .footer-social { display:flex; flex-wrap:wrap; margin-left:-10px; }
 .footer-social a { display:grid; place-items:center; width:44px; height:44px; }
 .footer-social :global(svg) { width:22px; height:22px; }
-.footer-group h2 { font-size:21px; color:white; margin:0 0 12px; line-height:1.3; letter-spacing:-.02em; font-weight:700; }
+.footer-group h2 { font:400 clamp(1.4rem,2vw,1.875rem)/1.25 'Anton',Impact,sans-serif; margin:0 0 12px; letter-spacing:.025em; }
 .footer-group ul,.footer-group li { margin:0; padding:0; list-style:none; }
-.footer-group a { display:flex; align-items:center; min-height:39px; padding:7px 0; line-height:1.4; font-size:16px; color:#dadada; }
-.fine-print { display:flex; align-items:center; justify-content:space-between; gap:6px 24px; flex-wrap:wrap; border-top:1px solid #333; padding-block:18px; color:#c5c5c5; font-size:14px; }
+.footer-group a { display:flex; align-items:center; gap:6px; min-height:39px; padding:7px 0; line-height:1.4; font-size:1rem; color:#d3dfed; }
+.footer-group .present { font-weight:600; color:white; }
+.present svg { flex:none; color:var(--brand-red-on-dark); }
+.fine-print { position:relative; display:flex; align-items:center; justify-content:space-between; gap:6px 24px; flex-wrap:wrap; padding-block:18px; color:#b2c5d8; font-size:14px; }
+.fine-print::before { content:''; position:absolute; top:0; inset-inline:var(--page-gutter); border-top:1px solid var(--rule); }
 .fine-print p { margin:0; font-size:inherit; color:inherit; }
 .fine-print nav { display:flex; gap:0 20px; align-items:center; flex-wrap:wrap; }
 .fine-print :is(a,button) { display:flex; align-items:center; min-height:44px; }
-@media(max-width:1080px) {
-  .footer-grid { grid-template-columns:1.12fr 1.1fr 1fr .8fr; gap:24px 14px; }
+@media(max-width:1119px) {
+  .footer-grid { grid-template-columns:1.24fr 1.1fr 1fr .8fr; gap:24px 14px; }
   .identity { grid-column:1/-1; }
+  .contours { left:auto; top:0; right:16%; width:52%; height:126px; transform:rotate(180deg); opacity:.18; }
 }
-@media(min-width:701px) and (max-width:1080px) {
+@media(min-width:701px) and (max-width:1119px) {
   .identity { grid-template-columns:1fr auto; align-items:center; gap:8px 28px; }
   .identity p { grid-column:1; grid-row:2; margin:0; }
   .footer-social { grid-column:2; grid-row:1/3; }
 }
 @media(max-width:700px) {
-  .footer-grid { grid-template-columns:1fr; gap:0; padding-block:32px 18px; }
-  .identity { margin-bottom:16px; }
-  .footer-group h2 { margin:0; font-size:19px; }
-  .footer-group button { width:100%; display:flex; align-items:center; justify-content:space-between; min-height:52px; }
-  .footer-group i { position:relative; width:16px; height:2px; margin-right:6px; background:currentColor; }
-  .footer-group i::after { content:''; position:absolute; inset:0; background:currentColor; transform:rotate(90deg); }
-  .footer-group [aria-expanded="true"] i::after { transform:rotate(0); }
-  .footer-group a { min-height:44px; }
+  .footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 16px; padding-block:32px 18px; }
+  .contours { right:0; width:58%; height:160px; opacity:.27; }
+  .footer-group { border-top:1px solid var(--rule); padding-top:18px; }
+  .footer-group h2 { margin-bottom:6px; }
+  .footer-group a { min-height:44px; padding-block:4px; font-size:clamp(.875rem,3.7vw,1rem); overflow-wrap:anywhere; }
+  .present svg { width:1em; }
   .fine-print nav { column-gap:16px; }
   .fine-print p span { display:inline-block; }
 }
@@ -150,7 +158,9 @@ const groups = [
   .fine-print button { grid-column:span 2; justify-self:start; }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .footer-group i::after { transition:transform .2s ease; }
   .site-footer :is(a,button) { transition:color .18s ease; }
+  .present svg { transition:transform .2s ease; }
+  .present:is(:hover,:focus-visible) svg { transform:translateX(3px); }
 }
+@media(prefers-contrast:more), (forced-colors:active) { .contours { display:none; } }
 </style>

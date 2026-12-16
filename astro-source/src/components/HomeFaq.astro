@@ -49,15 +49,19 @@ const faqs = [
 ---
 
 <section class="brand-faq" id="questions" aria-labelledby="home-faq-heading">
-  <svg class="summit-peaks" viewBox="0 0 640 320" aria-hidden="true" focusable="false">
-    <path fill="#409bea" d="M-28 320 292 0l320 320h-62L292 62 34 320Z" />
-    <path fill="#105697" d="M88 320 292 116l204 204h-62L292 178 150 320Z" />
-    <path fill="#409bea" d="M204 320 292 232l88 88Z" />
-  </svg>
   <div class="faq-layout">
-    <div class="faq-intro" data-home-enter>
-      <h2 id="home-faq-heading">Before You <span>Join Us</span></h2>
-      <p>A few practical answers to help you choose how to take part.</p>
+    <div class="faq-heading">
+      <div class="faq-intro" data-home-enter>
+        <h2 id="home-faq-heading">Before You <span>Join Us</span></h2>
+        <p>A few practical answers to help you choose how to take part.</p>
+      </div>
+      <div class="peak-space" aria-hidden="true">
+        <svg class="summit-peaks" viewBox="-28 0 640 320" preserveAspectRatio="xMidYMin meet" focusable="false">
+          <path fill="#409bea" d="M-28 320 292 0l320 320h-62L292 62 34 320Z" />
+          <path fill="#105697" d="M88 320 292 116l204 204h-62L292 178 150 320Z" />
+          <path fill="#409bea" d="M204 320 292 232l88 88Z" />
+        </svg>
+      </div>
     </div>
     <div class="questions">
       {faqs.map((item, index) => (
@@ -89,33 +93,35 @@ const faqs = [
       linear-gradient(transparent 62%, white),
       radial-gradient(ellipse 70% 90% at 2% 74%, #cde8ff, transparent),
       linear-gradient(115deg, #f7fbff, #eaf3ff);
-    padding: var(--home-section-space) var(--page-gutter);
+    padding: clamp(56px, 5vw, 80px) var(--page-gutter);
   }
+  /* Use the space below the intro without making the panel taller. */
+  .faq-heading { display: flex; flex-direction: column; }
+  .peak-space { position: relative; flex: 1; margin-top: 32px; }
   .summit-peaks {
     position: absolute;
     z-index: -1;
-    left: -5%;
-    bottom: 0;
-    width: min(49%, 880px);
-    max-height: 45%;
-    opacity: .18;
-    mask-image: linear-gradient(black, transparent 96%);
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: calc(100% + 48px);
+    opacity: .23;
+    mask-image: linear-gradient(black 12%, transparent 98%);
     pointer-events: none;
   }
   .faq-layout {
     display: grid;
-    grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr);
-    column-gap: var(--home-column-gap);
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--home-card-gap);
   }
   .faq-intro h2 {
-    margin: 0 0 var(--home-copy-gap);
+    margin: 0 0 16px;
     font-size: var(--type-section);
     color: var(--ink);
     text-wrap: balance;
   }
-  .faq-intro h2 span { display: block; color: #105697; }
-  .faq-intro p { margin: 0; max-width: 32ch; text-wrap: pretty; color: #344c63; }
+  .faq-intro h2 span { color: #105697; white-space: nowrap; }
+  .faq-intro p { margin: 0; text-wrap: balance; color: #344c63; }
   .action {
     display: inline-flex;
     align-items: center;
@@ -129,10 +135,10 @@ const faqs = [
   }
   .action svg { width: 1.3em; height: 1.3em; flex: none; color: var(--brand-red); }
   .questions {
-    --row-inset: clamp(22px, 3vw, 58px);
+    --row-inset: var(--home-card-inset);
     overflow: clip;
     background: white;
-    border-radius: clamp(20px, 2.3vw, 42px);
+    border-radius: clamp(14px, 1.5vw, 24px);
     box-shadow: 0 0 0 1px #c3d6e9, 0 12px 48px #1c42670d;
   }
   details + details { border-top: 1px solid #879fb8; }
@@ -143,9 +149,9 @@ const faqs = [
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: clamp(20px, 2vw, 36px) var(--row-inset);
-    font-size: clamp(1.1875rem, 1.74vw, 1.75rem);
-    line-height: 1.3;
+    padding: clamp(18px, 1.45vw, 26px) var(--row-inset);
+    font-size: clamp(1.1875rem, 1.8vw, 1.75rem);
+    line-height: 1.25;
     letter-spacing: -.025em;
     font-weight: 600;
     list-style: none;
@@ -157,8 +163,8 @@ const faqs = [
     display: grid;
     flex: none;
     place-items: center;
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     color: #105697;
     background: #edf6ff;
@@ -209,16 +215,20 @@ const faqs = [
     .brand-faq { padding-block: clamp(48px, 9vw, 72px); }
     .faq-layout { grid-template-columns: minmax(0, 1fr); }
     .faq-intro h2 { margin-bottom: 14px; }
-    .faq-intro h2 span { display: inline; }
     .faq-intro p { max-width: 44ch; }
-    .questions { margin-top: 26px; --row-inset: clamp(16px, 4vw, 28px); }
+    .questions { margin-top: 26px; }
+    .peak-space { position: static; margin: 0; }
     .summit-peaks {
       inset: 8px -18% auto auto;
       width: min(72%, 420px);
+      height: auto;
       opacity: .12;
     }
-    summary { gap: 10px; font-size: 1.125rem; }
-    .toggle { width: 30px; height: 30px; }
+    summary { gap: 10px; }
+  }
+  @media (max-width: 560px) {
+    summary { font-size: 1.125rem; }
+    .toggle { width: 28px; height: 28px; }
   }
   @media (prefers-contrast: more), (forced-colors: active) {
     .brand-faq { background: white; }

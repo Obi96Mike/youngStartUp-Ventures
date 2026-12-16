@@ -248,7 +248,7 @@ const audiences = [
     color: #e9eaf3;
     text-wrap: pretty;
   }
-  .why-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 3.4vw, 64px); }
+  .why-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--home-card-gap); }
   figure {
     position: relative;
     overflow: hidden;
@@ -267,7 +267,7 @@ const audiences = [
   figure img[aria-hidden=false] { z-index: 1; }
   [data-goal="innovative-technologies"] { object-position: 76% 42%; }
   .goals {
-    --inset: clamp(18px, 2vw, 36px);
+    --inset: var(--home-card-inset);
     --focus: var(--brand-red);
     display: grid;
     gap: 10px;
@@ -368,7 +368,6 @@ const audiences = [
     .audiences { width: 100%; }
     .audiences button { flex: 1; padding-inline: 4px; font-size: clamp(.875rem, 3.8vw, 1rem); }
     .why-intro { font-size: 1rem; margin: 14px 0 18px; }
-    .goals { --inset: 16px; }
     summary { gap: 8px; font-size: 1.125rem; }
     .toggle { width: 28px; height: 28px; }
   }

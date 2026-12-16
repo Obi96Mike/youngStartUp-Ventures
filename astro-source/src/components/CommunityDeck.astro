@@ -1,8 +1,10 @@
 ---
+import { TESTIMONIAL_ROTATION_DELAY } from '../scripts/testimonial-carousel';
+
 interface Props { id: string; total: number }
 const { id, total } = Astro.props;
 ---
-<p class="sr-only" id={`${id}-instructions`}>Stories advance every 10 seconds unless you prefer reduced motion. Hover or focus to pause. Use the counter to stop or resume rotation. Click, swipe or use the arrow keys to browse stories. Home and End move to the first and last stories.</p>
+<p class="sr-only" id={`${id}-instructions`}>Stories advance every {TESTIMONIAL_ROTATION_DELAY / 1000} seconds unless you prefer reduced motion. Hover or focus to pause. Use the counter to stop or resume rotation. Click, swipe or use the arrow keys to browse stories. Home and End move to the first and last stories.</p>
 <div class="deck-navigation" hidden>
   <button type="button" class="deck-position" data-deck-rotation aria-controls={`${id}-list`}
     title="Pause automatic rotation" aria-label="Pause automatic rotation">

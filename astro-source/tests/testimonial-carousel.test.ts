@@ -148,7 +148,7 @@ test('automatic rotation advances one actual card and loops only after the end o
   assert.equal(getCarouselAutomaticTarget({ ...row, width: 1600, scrollWidth: 1600 }), 0);
 });
 
-test('homepage stories get ten full seconds after entering view and after manual navigation', () => {
+test('homepage stories get five full seconds after entering view and after manual navigation', () => {
   const clock = fakeClock();
   let index = 0;
   const rotation = createCarouselRotation(() => index++, clock.schedule);
@@ -156,16 +156,18 @@ test('homepage stories get ten full seconds after entering view and after manual
   clock.advance(30_000);
   assert.equal(index, 0);
   rotation.setBlocked('offscreen', false);
-  clock.advance(9_999);
+  clock.advance(4_999);
   assert.equal(index, 0);
   clock.advance(1);
   assert.equal(index, 1);
   clock.advance(4_000);
   rotation.restart();
-  clock.advance(9_999);
+  clock.advance(4_999);
   assert.equal(index, 1);
   clock.advance(1);
   assert.equal(index, 2);
+  clock.advance(5_000);
+  assert.equal(index, 3);
   rotation.dispose();
 });
 
@@ -184,8 +186,8 @@ test('automatic rotation waits a full reading interval and keeps only one future
   assert.equal(clock.pending, 1);
 });
 
-test('hover, hidden-tab, offscreen, and dialog blockers each suspend and restart a full interval', () => {
-  for (const reason of ['hover', 'document', 'offscreen', 'dialog']) {
+test('reading, gestures, reduced motion and visibility blockers each restart a full interval', () => {
+  for (const reason of ['hover', 'focus', 'pointer', 'motion', 'media', 'document', 'offscreen', 'dialog']) {
     const clock = fakeClock();
     let advances = 0;
     const rotation = createCarouselRotation(() => advances++, clock.schedule);
