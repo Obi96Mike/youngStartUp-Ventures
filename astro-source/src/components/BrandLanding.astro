@@ -71,6 +71,12 @@ const { event, proofPreview = false } = Astro.props;
   .brand-photo { margin: 0; }
   .brand-photo img { display: block; width: 100%; object-fit: cover; }
 
+  @media (min-width: 1001px) {
+    .brand-landing:not([data-homepage-preview]) > :global(:is(#questions, [data-newsletter-card])) {
+      padding-block-end: clamp(52px, 4.2vw, 72px);
+    }
+  }
+
   .brand-testimonials { background: var(--brand-light-gradient); color: #111312; }
   .brand-testimonials :global(.testimonials-section) { border-color: #c5d2e6; padding-block: var(--home-section-space, 88px); }
   .brand-testimonials :global(.container) { max-width: var(--page-shell-max, 1440px); padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }

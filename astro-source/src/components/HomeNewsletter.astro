@@ -135,9 +135,10 @@ const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
     isolation: isolate;
     overflow: clip;
     max-width: none;
-    grid-template-columns: minmax(0, .96fr) minmax(0, 1fr);
-    gap: clamp(36px, 5.2vw, 104px);
-    padding: clamp(44px, 4.8vw, 88px) clamp(50px, 5.4vw, 116px);
+    /* Keep the columns together on wide screens while the artwork spans the card. */
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(36px, 3.25vw, 80px);
+    padding: clamp(36px, 3.25vw, 60px) max(4vw, (100% - 1660px) / 2);
     border-radius: clamp(20px, 2.3vw, 42px);
     background: linear-gradient(115deg, var(--mail-azure) 45%, var(--mail-cyan) 84%, var(--mail-sky));
   }
@@ -168,6 +169,7 @@ const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
   [data-newsletter-card] .newsletter-intro h2 { font-size: clamp(40px, 4.1vw, 76px); }
   [data-newsletter-card] .newsletter-intro h2 span { color: var(--mail-sky); }
   [data-newsletter-card] .newsletter-intro > p { max-width: 34ch; color: #eef8ff; text-wrap: pretty; }
+  [data-newsletter-card] .newsletter-form { max-width: none; }
   [data-newsletter-card] .newsletter-fields { gap: 16px; }
   [data-newsletter-card] .newsletter-field { gap: 6px; }
   [data-newsletter-card] .newsletter-field :is(input,select) {
