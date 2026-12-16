@@ -27,22 +27,24 @@ const faqs = [
   <VisualAbout />
   <VentureLogoSlider />
 
-  <div class="brand-testimonials" id="who-attends" data-quote-only={proofPreview ? undefined : ''}>
-    <Testimonials
-      feed={proofPreview ? undefined : homeTestimonials}
-      placement="home"
-      limit={proofPreview ? 24 : homeTestimonials.records.length}
-      carousel={true}
-      layout={proofPreview ? 'split' : 'deck'}
-      id="testimonials"
-      cardsOnly={!proofPreview}
-      title={proofPreview ? 'Meet Your' : 'Venture Summit stories'}
-      accentTitle="Venture Community"
-      intro="Connect with founders, investors and corporate teams at youngStartup Venture Summits."
-    />
-  </div>
+  <div class:list={{ 'story-summits': !proofPreview }}>
+    <div class="brand-testimonials" id="who-attends" data-quote-only={proofPreview ? undefined : ''}>
+      <Testimonials
+        feed={proofPreview ? undefined : homeTestimonials}
+        placement="home"
+        limit={proofPreview ? 24 : homeTestimonials.records.length}
+        carousel={true}
+        layout={proofPreview ? 'split' : 'deck'}
+        id="testimonials"
+        cardsOnly={!proofPreview}
+        title={proofPreview ? 'Meet Your' : 'Venture Summit stories'}
+        accentTitle="Venture Community"
+        intro="Connect with founders, investors and corporate teams at youngStartup Venture Summits."
+      />
+    </div>
 
-  <SummitShowcase event={event} />
+    <SummitShowcase event={event} />
+  </div>
   <PastKeynoteSpeakers />
 
   <HomeWhyAttend event={event} />
@@ -92,14 +94,51 @@ const faqs = [
   .brand-testimonials :global(.testimonials-section) { border-color: #c5d2e6; padding-block: var(--home-section-space, 88px); }
   .brand-testimonials :global(.container) { max-width: var(--page-shell-max, 1440px); padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
 
-  /* Extend the active story's gradient to both edges, with the fade below the controls. */
+  /* One continuous backdrop for the testimonial fade and the summit grid.
+     Read the active deck tone only, not the tones on its individual slides. */
+  @property --ysv-summit-left { syntax: "<color>"; inherits: false; initial-value: #1c4267; }
+  @property --ysv-summit-right { syntax: "<color>"; inherits: false; initial-value: #102841; }
+  .story-summits {
+    /* Sky is also the fallback before the deck initializes. */
+    --ysv-summit-left: #1c4267;
+    --ysv-summit-right: #102841;
+    background: linear-gradient(115deg, var(--ysv-summit-left), var(--ysv-summit-right));
+  }
+  .story-summits:has(> #who-attends > :global([data-tone="periwinkle"])) {
+    --ysv-summit-left: #353d80;
+    --ysv-summit-right: #1a214c;
+  }
+  .story-summits:has(> #who-attends > :global([data-tone="azure"])) {
+    --ysv-summit-left: #105697;
+    --ysv-summit-right: #0b2d5f;
+  }
+  .story-summits:has(> #who-attends > :global([data-tone="cyan"])) {
+    --ysv-summit-left: #075c70;
+    --ysv-summit-right: #0a344e;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .story-summits { transition: --ysv-summit-left .5s ease, --ysv-summit-right .5s ease; }
+  }
+  .story-summits > .brand-testimonials,
+  .story-summits > :global(.summit-showcase) { background: transparent; }
+
+  /* Fade just the paper below the controls, leaving all text and photos intact. */
   #who-attends[data-quote-only] :global(.testimonials-section) {
     --fade: clamp(74px, 6.5vw, 104px);
     border: 0;
-    background:
-      linear-gradient(transparent calc(100% - var(--fade)), rgb(28 32 36 / 10%) calc(100% - var(--fade) * .8), rgb(28 32 36 / 90%) calc(100% - var(--fade) * .2), #1c2024 calc(100% - 3px)),
-      var(--deck-paper, var(--brand-light-gradient));
+    position: relative;
+    isolation: isolate;
+    background: transparent;
     padding-block: clamp(64px, 5.6vw, 90px) var(--fade);
+  }
+  #who-attends[data-quote-only] :global(.testimonials-section)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--deck-paper, var(--brand-light-gradient));
+    mask-image: linear-gradient(black calc(100% - var(--fade)), #000e calc(100% - var(--fade) * .8), #0002 calc(100% - var(--fade) * .2), transparent calc(100% - 2px));
   }
   #who-attends[data-quote-only] + :global(.summit-showcase) { padding-top: clamp(24px, 2.4vw, 38px); }
   #who-attends[data-quote-only] :global([data-deck-ready] .testimonials-content) {
