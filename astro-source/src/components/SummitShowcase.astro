@@ -160,6 +160,7 @@ const hasPastWest = previous.some(edition => edition.location === 'Silicon Valle
     position: relative;
     display: inline-flex; align-items: center; gap: .75em;
     min-height: clamp(44px, 5.4vw, 56px);
+    text-transform: uppercase;
     font-size: clamp(.75rem, 1.6vw, 1.0625rem); line-height: 1.2; font-weight: 650;
   }
   .actions .button { gap: clamp(13px, 2.6vw, 27px); padding: .85em 1.06em; background: var(--brand-red); border-color: var(--brand-red); border-radius: 2px; }
@@ -242,7 +243,7 @@ const hasPastWest = previous.some(edition => edition.location === 'Silicon Valle
   @media (max-width: 355px) {
     .showcase-container { padding-inline: 10px; }
     .featured { padding: 15px; }
-    .actions .button { gap: 8px; padding: .84em; }
+    .actions .button { gap: 6px; padding: .84em .6em; }
     .actions .tickets { gap: 4px; }
     .showcase-all-link .arrow { display: none; }
     .city { padding: 7px; }
