@@ -74,10 +74,9 @@ const total = pastKeynoteSpeakers.length;
     const speed = () => reduced.matches ? 0 : 380;
     const gallery = new Swiper(frame, {
       wrapperClass: 'past-keynote-grid',
-      slidesPerView: 1,
-      spaceBetween: 12,
+      slidesPerView: 3,
+      spaceBetween: 8,
       breakpoints: {
-        500: { slidesPerView: 2, spaceBetween: 12 },
         700: { slidesPerView: 3, spaceBetween: 12 },
         900: { slidesPerView: 4, spaceBetween: 12 },
         1024: { slidesPerView: 5, spaceBetween: 12 },
@@ -214,12 +213,13 @@ const total = pastKeynoteSpeakers.length;
     scroll-snap-type: x mandatory;
     touch-action: auto;
   }
-  .past-keynote-scroller:not(.swiper-initialized) .past-keynote-grid { gap: 12px; }
-  .past-keynote-scroller:not(.swiper-initialized) li { scroll-snap-align: start; }
-  @media (min-width: 500px) {
-    .past-keynote-scroller:not(.swiper-initialized) li { width: calc((100% - 12px) / 2); }
+  .past-keynote-scroller:not(.swiper-initialized) .past-keynote-grid { gap: 8px; }
+  .past-keynote-scroller:not(.swiper-initialized) li {
+    scroll-snap-align: start;
+    width: calc((100% - 16px) / 3);
   }
   @media (min-width: 700px) {
+    .past-keynote-scroller:not(.swiper-initialized) .past-keynote-grid { gap: 12px; }
     .past-keynote-scroller:not(.swiper-initialized) li { width: calc((100% - 24px) / 3); }
   }
   @media (min-width: 900px) {
@@ -337,11 +337,27 @@ const total = pastKeynoteSpeakers.length;
   }
   button:active { background: var(--brand-red); border-color: transparent; color: white; }
   :is(button, .past-keynote-scroller):focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+  /* Reserve a portrait above the caption so longer roles never obscure a face. */
+  @media (max-width: 699px) {
+    .portrait {
+      aspect-ratio: auto;
+      align-items: stretch;
+      padding-top: 80cqi;
+      background: #08090c;
+    }
+    .portrait img { height: 110cqi; }
+    .identity {
+      padding: 30cqi 5cqi 10cqi;
+      background: linear-gradient(transparent, #08090c 30cqi);
+    }
+    h3 { font-size: clamp(.875rem, 15.3cqi, 1.45rem); }
+    .identity p { font-size: clamp(.75rem, 9cqi, .8125rem); line-height: 1.3; min-height: auto; }
+    .company { height: clamp(34px, 32cqi, 50px); }
+    .company svg { width: 70%; }
+  }
   @media (max-width: 499px) {
     .past-keynote-section { padding-block: 3.25rem; }
     h2 { margin-bottom: 22px; }
-    .portrait { aspect-ratio: 1 / 1.02; }
-    .identity p { min-height: auto; }
   }
   @media (prefers-reduced-motion: reduce) {
     .portrait img, .position, button { transition: none; }
