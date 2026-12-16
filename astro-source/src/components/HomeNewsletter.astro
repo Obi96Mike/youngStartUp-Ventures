@@ -137,7 +137,7 @@ const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
     isolation: isolate;
     overflow: clip;
     /* Cap the artwork and its inner spacing together on wide screens. */
-    max-width: 1728px;
+    max-width: 1800px;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     gap: clamp(36px, 3.25vw, 64px);
     /* Center both columns within the dark panel, excluding the sky-blue strip. */
@@ -153,7 +153,7 @@ const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
     pointer-events: none;
   }
   .newsletter-layers {
-    --layer-offset: min(15vw, 282px);
+    --layer-offset: min(15vw, 294px);
     z-index: -1;
     top: calc(-2% - var(--layer-offset));
     width: calc(100% - var(--mail-edge));
