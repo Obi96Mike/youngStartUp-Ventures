@@ -115,7 +115,7 @@ const audiences = [
           <figure>
             {audience.goals.map(({ image, id }, i) => (
               <img data-goal={id} src={image.src} srcset={image.srcSet} sizes="(max-width: 800px) 94vw, 44vw"
-                alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" hidden={i !== 0} />
+                alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" aria-hidden={i !== 0} />
             ))}
           </figure>
           <div class="goals">
@@ -126,7 +126,7 @@ const audiences = [
                   <p>{goal.copy}</p>
                   <a class="goal-action" href={goal.href}>
                     {goal.action}
-                    <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M6 5h13v13" /></svg></span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h20m-8-8 8 8-8 8" /></svg>
                   </a>
                 </div>
               </details>
@@ -159,7 +159,7 @@ const audiences = [
       group.querySelectorAll('details').forEach(goal => {
         goal.addEventListener('toggle', () => {
           if (!goal.open) return;
-          photos.forEach(photo => { photo.hidden = photo.dataset.goal !== goal.id; });
+          photos.forEach(photo => { photo.ariaHidden = String(photo.dataset.goal !== goal.id); });
         }, { signal });
       });
     });
@@ -263,6 +263,8 @@ const audiences = [
     height: 100%;
     object-fit: cover;
   }
+  figure img[aria-hidden=true] { opacity: 0; }
+  figure img[aria-hidden=false] { z-index: 1; }
   [data-goal="innovative-technologies"] { object-position: 76% 42%; }
   .goals {
     --inset: clamp(18px, 2vw, 36px);
@@ -273,8 +275,8 @@ const audiences = [
     color: #111622;
     color-scheme: light;
   }
-  details { border-radius: 12px; background: #eff3fc; }
-  details[open] { background: #fff; }
+  details { border-radius: 12px; background: #eff3fc; color: #30394b; }
+  details[open] { background: #fff; color: #111622; }
   summary {
     display: flex;
     align-items: center;
@@ -283,57 +285,73 @@ const audiences = [
     padding: clamp(15px, 1.35vw, 25px) var(--inset);
     font-size: clamp(1.1875rem, 1.8vw, 1.75rem);
     line-height: 1.25;
-    letter-spacing: -.03em;
-    font-weight: 650;
+    letter-spacing: -.025em;
+    font-weight: 600;
     list-style: none;
     cursor: pointer;
     border-radius: inherit;
   }
   summary::-webkit-details-marker { display: none; }
-  summary:focus-visible { outline-offset: -4px; }
+  /* Keep keyboard focus on the disclosure icon, away from the heading. */
+  summary:focus-visible { outline: none; }
+  summary:focus-visible .toggle { outline: 2px solid #344f73; outline-offset: 3px; }
   .toggle {
     display: grid;
     flex: none;
     place-items: center;
     width: 32px;
     height: 32px;
-    border: 1px solid #bcc5d6;
+    color: #485870;
+    border: 1px solid #c4cfdd;
     border-radius: 50%;
   }
-  .toggle::before, .toggle::after { content: ''; grid-area: 1 / 1; width: 13px; border-top: 2px solid; }
+  .toggle::before, .toggle::after { content: ''; grid-area: 1 / 1; width: 13px; height: 1.5px; background: currentColor; }
   .toggle::after { rotate: 90deg; }
-  details[open] .toggle { rotate: 45deg; background: #141a29; border-color: #141a29; color: white; }
-  .answer { padding: 0 var(--inset) calc(var(--inset) * .78); }
+  details[open] .toggle { background: #edf2f9; border-color: transparent; }
+  details[open] .toggle::after { rotate: 0deg; }
+  .answer { min-height: 0; overflow: clip; padding-inline: var(--inset); }
   .answer p { font-size: clamp(1rem, 1.31vw, 1.25rem); line-height: 1.5; color: #393e4e; text-wrap: pretty; margin: 0 0 16px; }
   .goal-action {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    gap: 12px;
+    gap: .75em;
+    margin-bottom: calc(var(--inset) * .78);
     text-decoration: none;
     color: #121621;
-    font-weight: 700;
-    font-size: clamp(.875rem, 1.05vw, 1rem);
-    letter-spacing: .045em;
-    line-height: 1.35;
+    font-weight: 650;
+    font-size: clamp(.875rem, 1.25vw, 1.0625rem);
+    line-height: 1.25;
     text-transform: uppercase;
   }
-  .goal-action span { display: grid; flex: none; place-items: center; width: 36px; height: 36px; color: white; border-radius: 50%; background: var(--brand-red); }
-  .goal-action svg { width: 19px; }
+  .goal-action svg { flex: none; width: 1.35em; height: 1.35em; color: var(--brand-red); }
   @media (hover: hover) {
     .audiences button[aria-pressed=false]:hover { background: #ffffff1f; }
     details:hover { background: white; }
-    details:not([open]) summary:hover .toggle { border-color: #13182a; }
-    .goal-action:hover span { background: var(--brand-red-hover); }
+    summary:hover .toggle { background: #e5edf8; border-color: #b6c5d9; }
+    .goal-action:hover { color: var(--brand-red-hover); }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .audiences button, details, .toggle { transition: background-color .22s, color .22s, rotate .25s; }
-    .goal-action svg { transition: transform .22s; }
-    .goal-action:is(:hover, :active, :focus-visible) svg { transform: translate(2px, -2px); }
-    figure img { animation: focus-photo .48s ease-out; }
-    .answer { animation: reveal-answer .26s ease-out; }
-    @keyframes focus-photo { from { opacity: .55; scale: 1.04; } }
-    @keyframes reveal-answer { from { opacity: .45; translate: 0 5px; } }
+    .audiences button, details, .toggle { transition: background-color .3s, color .3s, border-color .3s; }
+    .toggle::after { transition: rotate .32s ease-in-out; }
+    .goal-action { transition: color .22s; }
+    .goal-action svg { transition: transform .28s ease; }
+    .goal-action:is(:hover, :active, :focus-visible) svg { transform: translateX(3px); }
+    /* Hold the old photo behind the incoming one through the dissolve. */
+    figure img[aria-hidden=true] { transition: opacity 0s .45s; }
+    figure img[aria-hidden=false] { transition: opacity .45s ease-in-out; }
+    details::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows .42s cubic-bezier(.4, 0, .2, 1),
+                  content-visibility .42s allow-discrete, opacity .2s ease;
+    }
+    details[open]::details-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition-delay: 0s, 0s, .1s;
+    }
   }
   @media (max-width: 800px) {
     .why-attend-section { padding-block: clamp(52px, 9vw, 72px); }
@@ -358,5 +376,6 @@ const audiences = [
     .why-attend-section::before { display: none; }
     .audiences button[aria-pressed=true] { outline: 2px solid Highlight; }
     details { border: 1px solid; }
+    .toggle::before, .toggle::after { background: ButtonText; forced-color-adjust: none; }
   }
 </style>
