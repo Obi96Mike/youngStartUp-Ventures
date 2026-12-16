@@ -407,12 +407,14 @@ html:has(.site-header-event){--site-header-offset:96px}
   isolation: isolate;
 }
 .site-header::before {
-  opacity: .26;
+  opacity: .16;
   background-size: 60px 60px;
-  mask-image: linear-gradient(to left, black, transparent min(55%, 460px));
+  mask-image: linear-gradient(to left, black, transparent min(55%, 460px)),
+              linear-gradient(transparent, black 48%);
+  mask-composite: intersect;
 }
 .site-header .menu-toggle:not(:hover) {
-  background-color: var(--bg);
+  background-color: rgb(17 19 18 / .55);
 }
 .faq-directory .questions details[open] {
   position: relative;
