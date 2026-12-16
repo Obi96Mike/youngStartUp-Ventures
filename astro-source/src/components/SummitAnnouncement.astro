@@ -112,19 +112,11 @@ if (event.id === 'vsw27') {
 
 <style>
   .summit-announcement {
-    --left-glow: 30%;
-    --right-glow: 34%;
-    --plum: #291924;
-    /* Keep a solid, dark center behind the rotating summit details. */
+    /* Offset the two glows to keep a dark center under the summit details. */
     background:
-      radial-gradient(ellipse 14% 125% at 7% 110%, #ff766645, transparent),
-      linear-gradient(90deg, #cf6a93, #c55f69 7%, #a85466 20%, #8c4b69 33%,
-        #683f62 50%, #73436b 57%, #663d60 67%, #4d2f47 80%, #301e2e 90%, var(--plum))
-        left / var(--left-glow) 100% no-repeat,
-      linear-gradient(270deg, #d96f8e, #d96568 6% 56%, #c46073 65%, #8d4960 71%,
-        #79476d 76%, #523049 88%, #301d2d 94%, var(--plum))
-        right / var(--right-glow) 100% no-repeat,
-      var(--plum);
+      radial-gradient(28% 490% at 0% 160%, #fd684c, #883b6b 40%, transparent 91%),
+      radial-gradient(24% 480% at 96% 0%, #eb6663, #8a386d 60%, transparent),
+      #2d1a29;
     border-bottom: 1px solid transparent;
     color: #fff;
   }
@@ -185,9 +177,6 @@ if (event.id === 'vsw27') {
   .announcement-inner button[data-step="-1"]::before { transform: rotate(-135deg); }
   .announcement-inner button:hover::before { border-width: 3px 3px 0 0; }
   .announcement-inner :focus-visible { outline-offset: -3px; }
-  @media (max-width: 960px) {
-    .summit-announcement { --left-glow: 22%; --right-glow: 16%; }
-  }
   @media (max-width: 800px) {
     .announcement-inner button { display: none; }
     .announcement-inner { padding-inline: 12px; }
