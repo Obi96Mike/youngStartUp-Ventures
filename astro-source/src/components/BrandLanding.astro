@@ -43,7 +43,7 @@ const { event, proofPreview = false } = Astro.props;
   <HomeWhyAttend event={event} />
 
   <HomeFaq event={event} />
-  <HomeNewsletter card={!proofPreview} />
+  <HomeNewsletter />
 </div>
 
 <script>
@@ -79,8 +79,10 @@ const { event, proofPreview = false } = Astro.props;
   .brand-photo { margin: 0; }
   .brand-photo img { display: block; width: 100%; object-fit: cover; }
 
+  /* The FAQ already provides the white space above the signup card. */
+  .brand-landing > :global([data-newsletter-card]) { padding-block-start: 0; }
   @media (min-width: 1001px) {
-    .brand-landing:not([data-homepage-preview]) > :global(:is(#questions, [data-newsletter-card])) {
+    .brand-landing:not([data-homepage-preview]) > :global(#questions) {
       padding-block-end: clamp(52px, 4.2vw, 72px);
     }
   }
