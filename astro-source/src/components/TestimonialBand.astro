@@ -1,0 +1,95 @@
+---
+interface Props { mode: 'summits' | 'newsletter' | 'preview' }
+const { mode } = Astro.props;
+---
+
+<div class="brand-testimonials" id="who-attends" data-quote-only={mode === 'preview' ? undefined : ''} data-next={mode}>
+  <slot />
+</div>
+
+<style>
+  .brand-testimonials { color: #111312; }
+  .brand-testimonials:not([data-quote-only]) { background: var(--brand-light-gradient); }
+  .brand-testimonials :global(.testimonials-section) { border-color: #c5d2e6; padding-block: var(--home-section-space, 88px); }
+  .brand-testimonials :global(.container) { max-width: var(--page-shell-max, 1440px); padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
+
+  /* Carry the light gradient past the section edge. Only the background
+     fades, keeping the controls and the summit heading at full contrast. */
+  #who-attends[data-quote-only] :global(.testimonials-section) {
+    --fade: clamp(86px, 7.5vw, 124px);
+    --blend: calc(var(--fade) * 3);
+    border: 0;
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    padding-block: clamp(64px, 5.6vw, 90px) var(--fade);
+  }
+  #who-attends[data-quote-only] :global(.testimonials-section)::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 calc(-1 * var(--fade));
+    z-index: -1;
+    pointer-events: none;
+    background: var(--deck-paper, var(--brand-light-gradient, #e6f3ff));
+    mask-image: linear-gradient(black calc(100% - var(--blend)),
+      rgb(0 0 0 / 96%) calc(100% - var(--blend) * .84),
+      rgb(0 0 0 / 82%) calc(100% - var(--blend) * .67),
+      rgb(0 0 0 / 58%) calc(100% - var(--blend) * .5),
+      rgb(0 0 0 / 31%) calc(100% - var(--blend) * .33),
+      rgb(0 0 0 / 8%) calc(100% - var(--blend) * .16),
+      transparent);
+  }
+  /* End on white at the signup card instead of overlapping the next section. */
+  #who-attends[data-next="newsletter"] { background: #fff; --page-shell-max: none; --page-gutter: clamp(1.5rem, 4vw, 6rem); }
+  @media (max-width: 600px) {
+    #who-attends[data-next="newsletter"] { --page-gutter: 1.25rem; }
+  }
+  #who-attends[data-next="newsletter"] :global(.testimonials-section) {
+    padding-bottom: clamp(44px, 4vw, 72px);
+  }
+  #who-attends[data-next="newsletter"] :global(.testimonials-section)::before {
+    inset-block-end: 0;
+    mask-image: linear-gradient(black calc(100% - var(--fade) * 1.5), transparent);
+  }
+  #who-attends[data-next="summits"] + :global(.summit-showcase) {
+    position: relative;
+    padding-top: clamp(30px, 2.8vw, 44px);
+  }
+  #who-attends[data-quote-only] :global([data-deck-ready] .testimonials-content) {
+    --edge: 0px;
+    --inset: clamp(4px, 2.5vw, 40px);
+    --bottom: clamp(28px, 2.5vw, 40px);
+    --portrait: clamp(68px, 8vw, 88px);
+    border-radius: 0;
+  }
+  #who-attends[data-quote-only] :global(.testimonials-content::before),
+  #who-attends[data-quote-only] :global(.testimonials-content::after) { content: none; }
+  #who-attends[data-quote-only] :global([data-deck-ready] .testimonials-horizontal > li) { background: transparent; box-shadow: none; }
+  #who-attends[data-quote-only] :global([data-deck-ready] .story-reel) { min-height: 0; }
+  #who-attends[data-quote-only] :global([data-deck-ready] .story-reel-copy) { padding-bottom: clamp(26px, 2.5vw, 38px); }
+  #who-attends[data-quote-only] :global([data-deck-ready] .story-reel-media) { flex-basis: 260px; min-height: 260px; margin-bottom: 16px; }
+  #who-attends[data-quote-only] :global([data-deck-ready] .story-quote-mark) { width: clamp(36px, 4vw, 58px); margin-bottom: 20px; }
+  #who-attends[data-quote-only] :global([data-deck-ready] .story-profile-picture) {
+    width: var(--portrait);
+    height: var(--portrait);
+    flex-basis: var(--portrait);
+    font-size: clamp(20px, 2vw, 26px);
+  }
+  #who-attends[data-quote-only] :global([data-deck-ready] .story-profile-text h3) { font-size: clamp(19px, 2vw, 24px); }
+  #who-attends[data-quote-only] :global([data-deck-ready] .story-company) { font-size: clamp(15px, 1.5vw, 18px); }
+  @media (min-width: 721px) {
+    #who-attends[data-quote-only] :global([data-deck-ready] .deck-navigation) { bottom: calc(var(--bottom) + (var(--portrait) - 52px) / 2); }
+  }
+  @media (min-width: 901px) {
+    #who-attends[data-quote-only] :global(.testimonials-layout) { padding-block: 24px; }
+  }
+  #who-attends[data-quote-only] :global([data-deck-ready] [data-quote-size="regular"] .story-reel-quote p) { font-size: clamp(24px, 3.6vw, 56px); line-height: 1.1; }
+  @media (max-width: 900px) {
+    #who-attends[data-quote-only] :global([data-deck-ready] [data-quote-size="regular"] .story-reel-quote p) { font-size: clamp(22px, 6.4vw, 34px); }
+  }
+  @media (max-width: 720px) {
+    #who-attends[data-quote-only] :global([data-deck-ready] .testimonials-content) { --bottom: 16px; }
+    #who-attends[data-quote-only] :global([data-deck-ready] .story-reel-attribution) { margin-bottom: 100px; }
+    #who-attends[data-quote-only] :global([data-deck-ready] .deck-navigation) { bottom: 28px; }
+  }
+</style>

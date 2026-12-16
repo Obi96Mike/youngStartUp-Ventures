@@ -2,9 +2,8 @@
 import WestHero from './WestHero.astro';
 import EventNav from './EventNav.astro';
 import HomeNewsletter from './HomeNewsletter.astro';
-import Testimonials from './Testimonials.astro';
+import FounderStories from './FounderStories.astro';
 import WestStartupSectors from './WestStartupSectors.astro';
-import feed from '../data/testimonials.json';
 import StartupPresentation from './StartupPresentation.astro';
 import { availablePackages } from '../data/presentation-pricing';
 import StartupPricingFilter from './StartupPricingFilter.astro';
@@ -13,8 +12,6 @@ import WestStartupPricing from './WestStartupPricing.astro';
 import type { Summit } from '../data/site';
 interface Props { event: Summit }
 const { event } = Astro.props;
-const participants = ['Dave Gwozdz','Cora Leibig','Daniel Ellis','Samantha Scott','Igal Ladabaum','Daniel J. Schultz','Mo Hamzian'];
-const stories = { ...feed, records: feed.records.filter(person => participants.includes(person.displayName)).map(person => ({ ...person, featuredPriority: participants.indexOf(person.displayName) })) };
 ---
 <WestHero titleId="startup-title" title={'Get Noticed\nGet Funded\nGrow Faster'}
   photo="startups">
@@ -29,7 +26,7 @@ const stories = { ...feed, records: feed.records.filter(person => participants.i
   <RegistrationPassDialog event={event} />
   <div id="startup-present-content"><StartupPresentation /></div>
 </div>
-<Testimonials feed={stories} placement="startups" limit={7} carousel continuousMotion visibleCards={4} id="founder-stories" title="In Their Own Words" intro="" />
+<FounderStories id="founder-stories" />
 <HomeNewsletter id="startup-newsletter" fixedAudience="Startup" />
 <script>
   import { onPage } from '../scripts/page-lifecycle';

@@ -71,7 +71,7 @@ export function mountDeck(section: HTMLElement, signal: AbortSignal) {
   const syncReading = () => {
     rotation.setBlocked('document', document.hidden);
     rotation.setBlocked('motion', reduced.matches);
-    rotation.setBlocked('hover', frame.matches(':hover') && matchMedia('(hover: hover)').matches);
+    rotation.setBlocked('hover', section.hasAttribute('data-pause-on-hover') && frame.matches(':hover') && matchMedia('(hover: hover)').matches);
     rotation.setBlocked('focus', Boolean(frame.querySelector(':focus-visible')));
     rotation.setBlocked('media', Boolean(frame.querySelector('dialog[open], [data-inline-video]:not([hidden]), [data-story-linkedin]:not([hidden])')));
     rotationButton.disabled = reduced.matches;

@@ -61,6 +61,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
   data-testimonials-directory={directory ? '' : undefined}
   data-testimonial-carousel={canCarousel && !deck ? '' : undefined}
   data-community-deck={deck ? '' : undefined}
+  data-pause-on-hover={deck && placement !== 'startups' ? '' : undefined}
   data-carousel-autoplay={canCarousel && continuousMotion ? 'continuous' : undefined}
   data-carousel-visible-cards={canCarousel && visibleCards === 4 ? '4' : undefined}
 >
@@ -81,7 +82,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
       class:list={['testimonials-list', { 'testimonials-directory-list': directory, 'testimonials-horizontal': canCarousel }]}
       role="list"
       tabindex={canCarousel ? '0' : undefined}
-      aria-label={deck ? 'Venture Summit stories' : canCarousel ? 'Community testimonials and videos' : undefined}
+      aria-label={deck ? title : canCarousel ? 'Community testimonials and videos' : undefined}
       aria-describedby={canCarousel ? `${id}-instructions` : undefined}
       data-carousel-list={canCarousel ? '' : undefined}
     >
@@ -103,7 +104,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-GB', { dateStyl
       return <TestimonialStoryDialog record={record} source={source} dialogId={`${id}-story-${record.id}`} />;
     })}
 
-    {deck && <CommunityDeck id={id} total={records.length} />}
+    {deck && <CommunityDeck id={id} total={records.length} pauseOnHover={placement !== 'startups'} />}
     {canCarousel && !deck && <p class="sr-only" data-carousel-announcement role="status" aria-live="polite" aria-atomic="true"></p>}
     {directory && !cardsOnly && <div class="testimonials-foot">
       <p class="proof-note">Community accounts and media published by YSV or shared by participants; affiliations are as published. These stories do not confirm participation in an upcoming summit. Individual experiences do not guarantee investment outcomes.</p>

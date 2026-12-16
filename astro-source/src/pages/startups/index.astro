@@ -2,26 +2,13 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StartupInnovators from '../../components/StartupInnovators.astro';
 import StartupBenefits from '../../components/StartupBenefits.astro';
-import Testimonials from '../../components/Testimonials.astro';
+import FounderStories from '../../components/FounderStories.astro';
 import HomeNewsletter from '../../components/HomeNewsletter.astro';
 import { getFeaturedSummit, getTicketAction, getApplicationAction } from '../../data/site';
-import testimonialFeed from '../../data/testimonials.json';
 
 const featuredSummit = getFeaturedSummit();
 const { href: ticketHref, label: ticketLabel } = getTicketAction();
 const applicationAction = getApplicationAction();
-// Keep all requested accounts in the scrolling collection, showing at most four
-// cards at once on larger screens. Other testimonial placements are unchanged.
-const startupTestimonialIds = [
-  'ysv-t-dave-gwozdz-01', 'ysv-t-cora-leibig-01', 'ysv-t-daniel-ellis-01',
-  'ysv-t-samantha-scott-01', 'ysv-t-igal-ladabaum-01',
-  'ysv-t-daniel-j-schultz-01', 'ysv-t-mo-hamzian-01', 'ysv-t-scott-larson-01',
-];
-const startupTestimonials = {
-  ...testimonialFeed,
-  records: testimonialFeed.records.filter(record => startupTestimonialIds.includes(record.id))
-    .map(record => ({ ...record, featuredPriority: startupTestimonialIds.indexOf(record.id) })),
-};
 ---
 
 <BaseLayout title="Attend or Present at a Venture Summit | youngStartup Ventures" description="Explore startup attendance passes, Top Innovator presentation opportunities, featured sectors and experiences from founders at a youngStartup Venture Summit." hideBreadcrumbs wideHomepage>
@@ -29,7 +16,7 @@ const startupTestimonials = {
 
   <StartupBenefits event={featuredSummit} applicationHref={applicationAction.href} applicationLabel={applicationAction.label} ticketHref={ticketHref} ticketLabel={ticketLabel} />
 
-  <Testimonials feed={startupTestimonials} placement="startups" limit={8} carousel={true} continuousMotion={true} visibleCards={4} id="founder-testimonials" title="Founders" accentTitle="In Their Own Words" intro="" />
+  <FounderStories id="founder-testimonials" />
 
   <HomeNewsletter id="startup-newsletter" fixedAudience="Startup" />
 </BaseLayout>

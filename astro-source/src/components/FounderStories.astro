@@ -1,0 +1,14 @@
+---
+import TestimonialBand from './TestimonialBand.astro';
+import Testimonials from './Testimonials.astro';
+import { founderTestimonials } from '../data/founder-testimonials';
+
+interface Props { id: string }
+const { id } = Astro.props;
+---
+
+<TestimonialBand mode="newsletter">
+  <Testimonials id={id} feed={founderTestimonials} placement="startups"
+    limit={founderTestimonials.records.length} layout="deck" carousel cardsOnly
+    title="Founders In Their Own Words" />
+</TestimonialBand>
