@@ -1,5 +1,6 @@
 import Swiper from 'swiper';
 import { EffectCreative } from 'swiper/modules';
+import { createCarouselRotation } from './testimonial-carousel';
 
 export function mountDeck(section: HTMLElement, signal: AbortSignal) {
   const frame = section.querySelector<HTMLElement>('.testimonials-content')!;
@@ -7,11 +8,13 @@ export function mountDeck(section: HTMLElement, signal: AbortSignal) {
   const slides = Array.from(list.querySelectorAll<HTMLElement>('[data-carousel-slide]'));
   const controls = frame.querySelector<HTMLElement>('.deck-navigation')!;
   const number = controls.querySelector<HTMLElement>('[data-deck-number]')!;
+  const rotationButton = controls.querySelector<HTMLButtonElement>('[data-deck-rotation]')!;
   const status = frame.querySelector<HTMLElement>('[data-deck-status]')!;
   const cursor = frame.querySelector<HTMLElement>('.deck-cursor')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const speed = () => reduced.matches ? 0 : 500;
   let current = 0;
+  let automatic = false;
 
   // Swiper reorders nodes when it loops. Keep the gradient with its story.
   const tones = ['sky', 'periwinkle', 'azure', 'cyan'];
@@ -41,7 +44,9 @@ export function mountDeck(section: HTMLElement, signal: AbortSignal) {
       if (outgoing.contains(document.activeElement)) list.focus({ preventScroll: true });
       outgoing.dispatchEvent(new CustomEvent('testimonial:visibilitychange', { bubbles: true, detail: { visible: false } }));
       current = next;
-      status.textContent = `${current + 1} of ${slides.length}. ${slides[current].dataset.carouselName}`;
+      // Only announce changes requested by the reader.
+      if (!automatic) status.textContent = `${current + 1} of ${slides.length}. ${slides[current].dataset.carouselName}`;
+      rotation.restart();
     }
     slides.forEach((slide, index) => {
       slide.inert = index !== current;
@@ -49,6 +54,53 @@ export function mountDeck(section: HTMLElement, signal: AbortSignal) {
     section.dataset.tone = slides[current].dataset.tone;
     number.textContent = String(current + 1).padStart(2, '0');
   }
+  const rotation = createCarouselRotation(() => {
+    automatic = true;
+    try { deck.slideNext(); } finally { automatic = false; }
+  }, (callback, delay) => {
+    const timer = window.setTimeout(callback, delay);
+    return () => window.clearTimeout(timer);
+  });
+
+  // Don't spend the first story's reading time while the visitor is at the hero.
+  rotation.setBlocked('offscreen', true);
+  const observer = new IntersectionObserver(([entry]) => {
+    rotation.setBlocked('offscreen', entry.intersectionRatio < .5);
+  }, { threshold: .5 });
+  observer.observe(frame);
+  const syncReading = () => {
+    rotation.setBlocked('document', document.hidden);
+    rotation.setBlocked('motion', reduced.matches);
+    rotation.setBlocked('hover', frame.matches(':hover') && matchMedia('(hover: hover)').matches);
+    rotation.setBlocked('focus', Boolean(frame.querySelector(':focus-visible')));
+    rotation.setBlocked('media', Boolean(frame.querySelector('dialog[open], [data-inline-video]:not([hidden]), [data-story-linkedin]:not([hidden])')));
+    rotationButton.disabled = reduced.matches;
+  };
+  syncReading();
+  for (const event of ['mouseenter', 'mouseleave', 'focusin', 'keydown', 'video:change', 'linkedin:change']) {
+    frame.addEventListener(event, syncReading, { signal });
+  }
+  frame.addEventListener('focusout', () => queueMicrotask(syncReading), { signal });
+  frame.addEventListener('toggle', syncReading, { capture: true, signal });
+  // A second tap may land on the controls or outside the slide during a swipe.
+  // Release the hold even when Swiper doesn't receive the end of the gesture.
+  frame.addEventListener('pointerdown', () => rotation.setBlocked('pointer', true), { signal });
+  const releasePointer = () => rotation.setBlocked('pointer', false);
+  window.addEventListener('pointerup', releasePointer, { capture: true, signal });
+  window.addEventListener('pointercancel', releasePointer, { capture: true, signal });
+  window.addEventListener('blur', releasePointer, { signal });
+  document.addEventListener('visibilitychange', () => {
+    releasePointer();
+    syncReading();
+  }, { signal });
+  rotationButton.addEventListener('click', () => {
+    syncReading();
+    rotation.setEnabled(!rotation.enabled);
+    const label = rotation.enabled ? 'Pause automatic rotation' : 'Resume automatic rotation';
+    rotationButton.setAttribute('aria-label', label);
+    rotationButton.title = label;
+    rotationButton.toggleAttribute('data-paused', !rotation.enabled);
+  }, { signal });
   sync();
   deck.on('realIndexChange', sync);
   controls.hidden = false;
@@ -93,6 +145,11 @@ export function mountDeck(section: HTMLElement, signal: AbortSignal) {
   reduced.addEventListener('change', () => {
     hideCursor();
     deck.params.speed = deck.originalParams.speed = speed();
+    syncReading();
   }, { signal });
-  signal.addEventListener('abort', () => deck.destroy(), { once: true });
+  signal.addEventListener('abort', () => {
+    rotation.dispose();
+    observer.disconnect();
+    deck.destroy();
+  }, { once: true });
 }
