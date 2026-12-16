@@ -16,8 +16,7 @@ const total = pastKeynoteSpeakers.length;
             <article aria-labelledby={`keynote-${person.id}`} data-keynote-id={person.id}>
               <div class="portrait">
                 <img src={person.portrait.src} alt={`Portrait of ${person.name}`} width={person.portrait.width}
-                  height={person.portrait.height} loading="lazy" decoding="async" draggable="false"
-                  style={{ objectPosition: person.portrait.position, transformOrigin: person.portrait.origin, '--portrait-scale': person.portrait.scale }} />
+                  height={person.portrait.height} loading="lazy" decoding="async" draggable="false" />
                 <div class="identity">
                   <h3 id={`keynote-${person.id}`}>{person.name}</h3>
                   <p>{person.role}, {person.companyLabel}</p>
@@ -37,7 +36,7 @@ const total = pastKeynoteSpeakers.length;
 
     <div class="keynote-controls" hidden>
       <span aria-hidden="true"><span data-keynote-number>01</span> / {String(total).padStart(2, '0')}</span>
-      <div class="track" aria-hidden="true"><div class="position" style={{width: `${100 / total}%`}}></div></div>
+      <div class="track" aria-hidden="true"><div class="position"></div></div>
       <button type="button" aria-label="Previous speaker" aria-controls="keynote-gallery" data-previous>
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
       </button>
@@ -74,6 +73,7 @@ const total = pastKeynoteSpeakers.length;
         992: { slidesPerView: 3, spaceBetween: 20 },
       },
       loop: true,
+      lazyPreloadPrevNext: 1,
       speed: speed(),
     });
 
@@ -89,6 +89,7 @@ const total = pastKeynoteSpeakers.length;
       status.textContent = `${first + 1} of ${slides.length}. ${slides[first].querySelector('h3')?.textContent}`;
     }
 
+    marker.style.width = `${100 / slides.length}%`;
     sync();
     gallery.on('realIndexChange', sync);
     gallery.on('resize', sync);
@@ -167,16 +168,30 @@ const total = pastKeynoteSpeakers.length;
     color: white;
   }
   .portrait img {
+    --portrait-scale: 1;
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transform-origin: 50% 0;
     transform: scale(var(--portrait-scale));
     filter: brightness(var(--brightness, 1)) grayscale(1);
     transition: filter .35s, transform .4s;
   }
-  [data-keynote-id="peter-thiel"] { --brightness: 1.44; }
+  /* Keep these gallery crops in the stylesheet so they also work before hydration. */
+  [data-keynote-id="peter-thiel"] img {
+    --brightness: 1.44;
+    --portrait-scale: 1.14;
+    object-position: 50% 31%;
+    transform-origin: 50% 40%;
+  }
+  [data-keynote-id="uri-levine"] img { --portrait-scale: 1.08; object-position: 50% 0; }
+  [data-keynote-id="bob-metcalfe"] img { object-position: 50% 24%; }
+  [data-keynote-id="jeff-hoffman"] img { --portrait-scale: 1.65; object-position: 55% 0; transform-origin: 58% 0; }
+  [data-keynote-id="ram-shriram"] img { --portrait-scale: 1.21; object-position: 45% 13%; }
+  [data-keynote-id="eric-ly"] img { object-position: 46% 13%; }
+  [data-keynote-id="nick-sears"] img { --portrait-scale: 1.32; object-position: 83% 0; transform-origin: 65% 0; }
   @media (hover: hover) {
     article:hover img { filter: brightness(var(--brightness, 1)); transform: scale(calc(var(--portrait-scale) * 1.035)); }
   }
@@ -217,7 +232,7 @@ const total = pastKeynoteSpeakers.length;
     font-size: clamp(.875rem, 1.2vw, 1.0625rem);
     font-variant-numeric: tabular-nums;
   }
-  .track { flex: 1; height: 2px; background: #14253724; margin-right: 8px; }
+  .track { flex: 1; overflow: hidden; height: 2px; background: #14253724; margin-right: 8px; }
   .position { height: 100%; background: var(--brand-red); transition: transform .32s; }
   button {
     display: grid;

@@ -5,6 +5,14 @@ import proof from '../astro-source/src/data/homepage-proof.json' with { type: 'j
 
 const gallery = pages['/'].body.match(/<section\b[^>]*data-past-keynote-section[^>]*>([\s\S]*?)<\/section>/)?.[1];
 
+test('portrait crops and progress sizing work under the production style policy', () => {
+  for (const path of ['/', '/homepage-preview/']) {
+    const section = pages[path].body.match(/<section\b[^>]*data-past-keynote-section[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(section);
+    assert.doesNotMatch(section, /\sstyle\s*=/i);
+  }
+});
+
 test('past keynotes stand apart from the upcoming investor roster', () => {
   assert.match(gallery, /<h2\b[^>]*>Past Keynote Speakers<\/h2>/);
   assert.doesNotMatch(gallery, /<a\b|A selection of speakers|Featured Speakers/);
