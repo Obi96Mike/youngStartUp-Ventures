@@ -194,16 +194,41 @@ const audiences = [
 </script>
 
 <style>
+  @property --benefit-base { syntax: '<color>'; inherits: false; initial-value: #103fb6; }
+  @property --benefit-edge { syntax: '<color>'; inherits: false; initial-value: #192b83; }
+  @property --benefit-glow { syntax: '<color>'; inherits: false; initial-value: #39e2f4; }
+  @property --benefit-mid { syntax: '<color>'; inherits: false; initial-value: #117efa; }
   .why-attend-section {
-    --focus: #ffb9c3;
+    --focus: #fff;
+    --benefit-base: #103fb6;
+    --benefit-edge: #192b83;
+    --benefit-glow: #39e2f4;
+    --benefit-mid: #117efa;
+    --benefit-highlight: 49% 74% at 105% 8%;
     isolation: isolate;
     position: relative;
     overflow: clip;
     color: #fff;
     padding-block: var(--home-section-space, 96px);
+    /* Concentrate the highlights at the edges and below the white copy. */
     background:
-      radial-gradient(ellipse 86% 135% at -8% 96%, #9b3347 0%, #592838 40%, transparent 80%),
-      linear-gradient(119deg, #442835, #202237 58%, #101d32);
+      radial-gradient(ellipse 54% 65% at 4% 110%, var(--benefit-glow), transparent 88%),
+      radial-gradient(ellipse 70% 94% at 39% 98%, var(--benefit-mid) 12%, transparent 78%),
+      radial-gradient(ellipse var(--benefit-highlight), var(--benefit-mid), transparent 87%),
+      radial-gradient(ellipse 46% 50% at 89% 110%, var(--benefit-base), transparent),
+      linear-gradient(115deg, var(--benefit-base) 4%, var(--benefit-edge) 89%);
+  }
+  .why-attend-section:has([aria-controls="why-investors"][aria-pressed="true"]) {
+    --benefit-base: #4237b8;
+    --benefit-edge: #192d82;
+    --benefit-glow: #a696ff;
+    --benefit-mid: #526bff;
+  }
+  .why-attend-section:has([aria-controls="why-partners"][aria-pressed="true"]) {
+    --benefit-base: #00636f;
+    --benefit-edge: #10367d;
+    --benefit-glow: #53f4cf;
+    --benefit-mid: #049cb6;
   }
   .why-attend-section::before {
     content: '';
@@ -213,7 +238,7 @@ const audiences = [
     right: -12px;
     width: min(39vw, 620px);
     height: 74%;
-    background: radial-gradient(circle, #dceaff55 1.6px, transparent 2px) 0 0 / 18px 18px;
+    background: radial-gradient(circle, #c5e3ff4d 1.6px, transparent 2px) 0 0 / 18px 18px;
     mask-image: radial-gradient(ellipse at top right, black, transparent 70%);
     pointer-events: none;
   }
@@ -222,8 +247,8 @@ const audiences = [
   h2 span { display: block; }
   .audiences {
     display: inline-flex;
-    border: 1px solid #ffffff47;
-    background: #14162899;
+    border: 1px solid #c5e3ff66;
+    background: #0b2039b8;
     border-radius: 100px;
     padding: 4px;
   }
@@ -235,9 +260,9 @@ const audiences = [
     line-height: 1.3;
     font-size: clamp(.9375rem, 1.25vw, 1.125rem);
     font-weight: 600;
-    color: #e7edfa;
+    color: #fff;
   }
-  .audiences button[aria-pressed=true] { background: #fff; color: #13182a; }
+  .audiences button[aria-pressed=true] { background: #fff; color: #102841; }
   .audiences button:focus-visible { outline-offset: 1px; }
   .audience h3:not(.sr-only) { margin-top: 36px; }
   .why-intro {
@@ -245,7 +270,7 @@ const audiences = [
     line-height: 1.5;
     margin: 16px 0 clamp(30px, 3.3vw, 54px);
     max-width: 60ch;
-    color: #e9eaf3;
+    color: #fff;
     text-wrap: pretty;
   }
   .why-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--home-card-gap); }
@@ -254,7 +279,7 @@ const audiences = [
     overflow: hidden;
     border-radius: 14px;
     min-height: min(31vw, 540px);
-    background: #181927;
+    background: #102841;
   }
   figure img {
     position: absolute;
@@ -275,8 +300,8 @@ const audiences = [
     color: #111622;
     color-scheme: light;
   }
-  details { border-radius: 12px; background: #eff3fc; color: #30394b; }
-  details[open] { background: #fff; color: #111622; }
+  details { border-radius: 12px; background: #e4f1ff; color: #1c4267; }
+  details[open] { background: #fff; color: #102841; }
   summary {
     display: flex;
     align-items: center;
@@ -301,13 +326,13 @@ const audiences = [
     place-items: center;
     width: 32px;
     height: 32px;
-    color: #485870;
-    border: 1px solid #c4cfdd;
+    color: #105697;
+    border: 1px solid #92b8da;
     border-radius: 50%;
   }
   .toggle::before, .toggle::after { content: ''; grid-area: 1 / 1; width: 13px; height: 1.5px; background: currentColor; }
   .toggle::after { rotate: 90deg; }
-  details[open] .toggle { background: #edf2f9; border-color: transparent; }
+  details[open] .toggle { color: white; background: #102841; border-color: transparent; }
   details[open] .toggle::after { rotate: 0deg; }
   .answer { min-height: 0; overflow: clip; padding-inline: var(--inset); }
   .answer p { font-size: clamp(1rem, 1.31vw, 1.25rem); line-height: 1.5; color: #393e4e; text-wrap: pretty; margin: 0 0 16px; }
@@ -318,7 +343,7 @@ const audiences = [
     gap: .75em;
     margin-bottom: calc(var(--inset) * .78);
     text-decoration: none;
-    color: #121621;
+    color: #102841;
     font-weight: 650;
     font-size: clamp(.875rem, 1.25vw, 1.0625rem);
     line-height: 1.25;
@@ -328,10 +353,13 @@ const audiences = [
   @media (hover: hover) {
     .audiences button[aria-pressed=false]:hover { background: #ffffff1f; }
     details:hover { background: white; }
-    summary:hover .toggle { background: #e5edf8; border-color: #b6c5d9; }
+    details:not([open]) summary:hover .toggle { background: #e4f1ff; border-color: #105697; }
     .goal-action:hover { color: var(--brand-red-hover); }
   }
   @media (prefers-reduced-motion: no-preference) {
+    .why-attend-section {
+      transition: --benefit-base .5s, --benefit-edge .5s, --benefit-mid .5s, --benefit-glow .5s;
+    }
     .audiences button, details, .toggle { transition: background-color .3s, color .3s, border-color .3s; }
     .toggle::after { transition: rotate .32s ease-in-out; }
     .goal-action { transition: color .22s; }
@@ -352,6 +380,11 @@ const audiences = [
       opacity: 1;
       transition-delay: 0s, 0s, .1s;
     }
+  }
+  @media (max-width: 1000px) {
+    /* On narrow screens the introduction wraps into the right side. */
+    .why-attend-section { --benefit-highlight: 42% 55% at 106% 57%; }
+    .why-attend-section::before { opacity: .62; }
   }
   @media (max-width: 800px) {
     .why-attend-section { padding-block: clamp(52px, 9vw, 72px); }
