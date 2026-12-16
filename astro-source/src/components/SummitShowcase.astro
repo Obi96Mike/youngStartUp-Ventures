@@ -1,4 +1,5 @@
 ---
+import HomeActionLink from './HomeActionLink.astro';
 import { isUpcoming, summits, type Summit } from '../data/site';
 import { summitLinks } from '../data/navigation';
 import { archiveLocation, archivePhoto, getPastSummitEditions } from '../data/summit-archive';
@@ -22,12 +23,12 @@ const sanJoseHills = { src: '/images/summit-locations/san-jose-hills.webp', widt
   <div class="showcase-container">
     <div class="showcase-heading">
       <h2 id="next-summit-heading">Explore Our Venture Summits</h2>
-      <a class="showcase-all-link" href="/summits/">View all summits <span class="arrow" aria-hidden="true"></span></a>
+      <HomeActionLink class="showcase-all-link" href="/summits/">View all summits</HomeActionLink>
     </div>
 
     {!upcoming.length && <div class="showcase-updates">
       <p>Be first to hear when the next Venture Summit is announced.</p>
-      <a class="showcase-all-link" href="/#newsletter">Get summit updates</a>
+      <a class="showcase-updates-link" href="/#newsletter">Get summit updates</a>
     </div>}
 
     <div class="summit-grid" data-summit-grid>
@@ -97,8 +98,8 @@ const sanJoseHills = { src: '/images/summit-locations/san-jose-hills.webp', widt
   .showcase-container { max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, 4vw); }
   .showcase-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: clamp(19px, 3.3vw, 38px); }
   .showcase-heading h2 { margin: 0; font-size: clamp(1.5625rem, 4.25vw, 3rem); color: #f9f8f4; }
-  .showcase-all-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; white-space: nowrap; font-size: clamp(.75rem, 1.65vw, 1.0625rem); font-weight: 550; }
-  .showcase-all-link:hover { text-decoration-thickness: 2px; }
+  .showcase-updates-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; white-space: nowrap; font-size: clamp(.75rem, 1.65vw, 1.0625rem); font-weight: 550; }
+  .showcase-updates-link:hover { text-decoration-thickness: 2px; }
   .showcase-updates { margin-bottom: 24px; }
   .showcase-updates p { margin: 0; }
   .arrow { width: 1.35em; height: 1.35em; flex-shrink: 0; display: grid; align-items: center; justify-items: end; }
@@ -199,7 +200,8 @@ const sanJoseHills = { src: '/images/summit-locations/san-jose-hills.webp', widt
     .showcase-container { padding-inline: 4vw; }
     .showcase-heading { gap: 8px; }
     .showcase-heading h2 { font-size: clamp(1.375rem, 6.4vw, 2rem); }
-    .showcase-all-link { font-size: .6875rem; gap: 5px; }
+    .showcase-all-link { font-size: .75rem; gap: 5px; }
+    .showcase-updates-link { font-size: .6875rem; gap: 5px; }
     .featured { min-height: clamp(315px, 78vw, 392px); padding: clamp(17px, 5vw, 27px); gap: 12px; }
     .featured h3 { font-size: clamp(2.3125rem, 10.7vw, 3.25rem); margin-bottom: .32em; }
     .event-details { font-size: clamp(.75rem, 3.3vw, 1rem); }
@@ -233,7 +235,6 @@ const sanJoseHills = { src: '/images/summit-locations/san-jose-hills.webp', widt
     .featured { padding: 15px; }
     .actions .button { gap: 6px; padding: .84em .6em; }
     .actions .tickets { gap: 4px; }
-    .showcase-all-link .arrow { display: none; }
     .city { padding: 7px; }
   }
 </style>
