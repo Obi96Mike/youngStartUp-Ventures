@@ -1,138 +1,361 @@
 ---
-import type { Summit } from '../data/site';
+import { conferenceGalleryPhotos } from '../data/conference-gallery';
 import { summitLinks } from '../data/navigation';
+import type { Summit } from '../data/site';
 
-interface Props { event?: Summit; }
+interface Props { event?: Summit }
 const { event } = Astro.props;
 const links = event ? summitLinks(event) : undefined;
+const programme = links?.agenda ?? '/summits/';
+const tickets = links?.tickets ?? '/summits/';
+const matchmaking = event?.id === 'vsw27'
+  ? 'At Venture Summit West, Gold and Platinum passes include the Matchmaking & Scheduling app.'
+  : 'Check your summit pass for access to the Matchmaking & Scheduling app.';
 
-// The four benefits follow the published VSW27 overview. Keep edition-specific
-// ticket access explicit while the photography represents the YSV community.
-const benefits = [
+function photo(id: string) {
+  const image = conferenceGalleryPhotos.find(item => item.id === id);
+  if (!image) throw new Error(`Missing Venture Summit photograph: ${id}`);
+  return image;
+}
+
+// The New York and West overviews share four benefits. Lead with what each
+// audience can do, then explain the relevant format and any access conditions.
+const audiences = [
   {
-    id: 'exclusive-networking',
-    title: 'Exclusive Networking',
-    paragraphs: [
-      'Make connections through the matchmaking platform or in the networking area.',
-      'Meet active investors, C-level executives, corporate development professionals, press and entrepreneurs, and become part of the growing Venture Summit community.',
+    id: 'startups', label: 'Startups',
+    intro: 'Meet active investors, find strategic partners and get your startup noticed.',
+    goals: [
+      {
+        id: 'innovative-technologies', title: 'Pitch Your Startup to Investors', image: photo('presentation'),
+        copy: 'Selected Top Innovators showcase their technology on stage in front of venture capitalists, corporate VCs and angel investors.',
+        action: 'Apply to Present', href: links?.apply ?? '/startups/apply/',
+      },
+      {
+        id: 'meetings', title: 'Meet Investors 1-on-1', image: photo('nyvs26-0176'),
+        copy: `${matchmaking} Review suggested matches and request time with investors. Meetings depend on acceptance and availability.`,
+        action: 'Compare Startup Passes', href: links?.startupAttendance ?? '/summits/',
+      },
+      {
+        id: 'exclusive-networking', title: 'Find Strategic Partners', image: photo('attendee-conversation'),
+        copy: 'Meet corporate development teams, executives and fellow founders in the networking area. Find out who’s looking for technology like yours.',
+        action: 'Get Tickets', href: tickets,
+      },
+      {
+        id: 'insightful-content', title: 'Learn What VCs Look For', image: photo('nyvs26-0519'),
+        copy: 'Hear VCs and angel investors debate what’s next for technology, which markets they’re watching and the challenges facing startup CEOs.',
+        action: 'Explore the Programme', href: programme,
+      },
     ],
-    image: '/images/conference-gallery/networking-floor.webp',
-    alt: 'Founders and investors talking together in a busy Venture Summit networking area',
-    width: 1280, height: 720,
-    action: 'Get Tickets', href: links?.tickets ?? '/summits/',
   },
   {
-    id: 'meetings',
-    title: 'Matchmaking & 1-on-1 Meetings',
-    paragraphs: [
-      event?.id === 'vsw27'
-        ? 'Gold and Platinum ticket holders at Venture Summit West receive access to the exclusive Matchmaking & Scheduling app to make networking more efficient.'
-        : 'Find relevant connections through the summit’s Matchmaking & Scheduling app. Check your chosen event and ticket for access.',
-      'Upload your profile, explore suggested matches and schedule in-person or virtual meetings with relevant investors, potential strategic partners and fellow founders.',
+    id: 'investors', label: 'Investors',
+    intro: 'Discover emerging technologies and meet the founders behind them.',
+    goals: [
+      {
+        id: 'discover-startups', title: 'Discover Vetted Startups', image: photo('nyvs26-0465'),
+        copy: 'Every presenting company is vetted by youngStartup. Hear Top Innovators pitch and build a shortlist of companies in the sectors you invest in.',
+        action: 'Explore the Programme', href: programme,
+      },
+      {
+        id: 'meet-founders', title: 'Meet Founders 1-on-1', image: photo('window-conversation'),
+        copy: `${matchmaking} Request time with founders to discuss traction and the next round. Meetings depend on acceptance and availability.`,
+        action: 'View Investor Passes', href: event?.id === 'vsw27' ? `${tickets}#tickets-investors` : tickets,
+      },
+      {
+        id: 'meet-investors', title: 'Find Co-Investors', image: photo('nyvs26-0112'),
+        copy: 'Meet venture capitalists, corporate VCs and angels in the networking area. Compare the sectors you follow, the stages you back and where you might invest together.',
+        action: 'Explore Investor Participation', href: '/investors/',
+      },
+      {
+        id: 'investor-panels', title: 'Share Your Perspective on Stage', image: photo('panel-discussion'),
+        copy: 'Apply to join an investor panel or lead a workshop. Share how you evaluate new technologies and what you want founders to know before they approach your fund.',
+        action: 'Apply to Speak', href: '/investors/#apply-to-speak',
+      },
     ],
-    image: '/images/matchmaking-D3nMfirn.webp',
-    alt: 'Venture Summit participants having a conversation beside a window',
-    width: 1716, height: 1144,
-    action: 'Get Tickets', href: links?.tickets ?? '/summits/',
-    note: 'Meetings depend on acceptance and availability.',
   },
   {
-    id: 'innovative-technologies',
-    title: 'Innovative Technologies',
-    paragraphs: [
-      'Discover new technology, innovation and products from an exclusive group of selected startups.',
-      'Every presenting company is pre-vetted before showcasing its business to the venture community.',
+    id: 'partners', label: 'Partners',
+    intro: 'Introduce your business to founders, investors and corporate executives.',
+    goals: [
+      {
+        id: 'summit-partnerships', title: 'Reach Founders and Investors', image: photo('nyvs26-0167'),
+        copy: 'Tell us which startups and investors you want to reach. Our team can walk you through the partnership opportunities available at your chosen summit.',
+        action: 'Become a Partner', href: '/partners/#partnership-enquiry',
+      },
+      {
+        id: 'partner-networking', title: 'Meet Potential Clients', image: photo('nyvs26-0084'),
+        copy: 'Join founders and senior executives in the networking area. Ask what’s changing as their companies grow and where they need outside expertise.',
+        action: 'Get Tickets', href: tickets,
+      },
+      {
+        id: 'partner-insights', title: 'Hear What Startup CEOs Need', image: photo('nyvs26-0276'),
+        copy: 'Listen to investors and entrepreneurs discuss the challenges facing venture-backed companies, from raising capital to bringing new technologies to market.',
+        action: 'Explore the Programme', href: programme,
+      },
     ],
-    image: '/images/who-we-are.4f4e329cc967608320c1.webp',
-    alt: 'A speaker presenting to a seated audience at a youngStartup event',
-    width: 972, height: 589,
-    action: 'Apply to Present', href: links?.apply ?? '/startups/apply/',
-  },
-  {
-    id: 'insightful-content',
-    title: 'Insightful Content',
-    paragraphs: [
-      'Get perspectives from venture capitalists, corporate VCs and angel investors.',
-      'Explore the challenges facing investors and startup CEOs, debate what’s next for technology, hear updated analysis and learn from their experience across a broad range of subjects.',
-    ],
-    image: '/images/conference-gallery/panel-discussion.webp',
-    alt: 'Investors discussing technology and startup growth on a Venture Summit panel',
-    width: 1280, height: 720,
-    action: 'Explore the Programme', href: links?.agenda ?? '/summits/',
   },
 ];
 ---
 
 <section class="why-attend-section" id="why-attend" aria-labelledby="why-attend-heading">
-  <div class="why-attend-container">
-    <h2 id="why-attend-heading">Why Attend a Venture Summit?</h2>
-    <div class="why-benefits">
-      {benefits.map((benefit, index) => <article
-        id={benefit.id}
-        class:list={['why-benefit', { 'why-benefit-reverse': index % 2 === 1 }]}
-        aria-labelledby={`benefit-${benefit.id}-heading`}
-        data-feature-row
-      >
-        <figure class="why-benefit-media" data-feature-photo={index % 2 ? "right" : "left"}>
-          <img src={benefit.image} alt={benefit.alt} width={benefit.width} height={benefit.height} loading="lazy" decoding="async" />
-        </figure>
-        <div class="why-benefit-copy" data-feature-copy>
-          <h3 id={`benefit-${benefit.id}-heading`}>{benefit.id === 'meetings' ? <>Matchmaking & <span class="why-no-wrap">1-on-1</span> Meetings</> : benefit.title}</h3>
-          {benefit.paragraphs.map(paragraph => <p>{paragraph}</p>)}
-          <a class="button" data-ticket-action={benefit.action === "Get Tickets" ? "" : undefined} href={benefit.href}>{benefit.action}</a>
-          {benefit.note && <p class="why-benefit-note">{benefit.note}</p>}
-        </div>
-      </article>)}
+  <div class="container">
+    <div class="why-heading">
+      <h2 id="why-attend-heading">Why Attend a Venture Summit?</h2>
+      <div class="audiences" role="group" aria-label="Choose your role" hidden>
+        {audiences.map((audience, i) => (
+          <button type="button" aria-controls={`why-${audience.id}`} aria-pressed={i === 0}>{audience.label}</button>
+        ))}
+      </div>
     </div>
+    {audiences.map(audience => (
+      <div class="audience" id={`why-${audience.id}`} role="group" aria-labelledby={`why-${audience.id}-label`}>
+        <h3 id={`why-${audience.id}-label`}>For {audience.label}</h3>
+        <p class="why-intro">{audience.intro}</p>
+        <div class="why-layout">
+          <figure>
+            {audience.goals.map(({ image, id }, i) => (
+              <img data-goal={id} src={image.src} srcset={image.srcSet} sizes="(max-width: 800px) 94vw, 44vw"
+                alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" hidden={i !== 0} />
+            ))}
+          </figure>
+          <div class="goals">
+            {audience.goals.map((goal, i) => (
+              <details name={`goals-${audience.id}`} id={goal.id} open={i === 0}>
+                <summary>{goal.title}<span class="toggle" aria-hidden="true"></span></summary>
+                <div class="answer">
+                  <p>{goal.copy}</p>
+                  <a class="goal-action" href={goal.href}>
+                    {goal.action}
+                    <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M6 5h13v13" /></svg></span>
+                  </a>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    ))}
   </div>
 </section>
 
 <script>
-  import '../scripts/benefit-motion';
+  import { onPage } from '../scripts/page-lifecycle';
+
+  onPage(signal => {
+    const section = document.querySelector<HTMLElement>('#why-attend');
+    if (!section) return;
+    const controls = section.querySelector<HTMLElement>('.audiences')!;
+    const buttons = section.querySelectorAll<HTMLButtonElement>('button[aria-controls]');
+    const groups = section.querySelectorAll<HTMLElement>('.audience');
+
+    const select = (id: string) => {
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.getAttribute('aria-controls') === id)));
+      groups.forEach(group => { group.hidden = group.id !== id; });
+    };
+    buttons.forEach(button => button.addEventListener('click', () => select(button.getAttribute('aria-controls')!), { signal }));
+    groups.forEach(group => {
+      group.querySelector('h3')!.classList.add('sr-only');
+      const photos = group.querySelectorAll<HTMLImageElement>('img[data-goal]');
+      group.querySelectorAll('details').forEach(goal => {
+        goal.addEventListener('toggle', () => {
+          if (!goal.open) return;
+          photos.forEach(photo => { photo.hidden = photo.dataset.goal !== goal.id; });
+        }, { signal });
+      });
+    });
+
+    // Keep existing links to the individual benefits working after a role change.
+    const followGoal = () => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (signal.aborted || !target || !section.contains(target)) return;
+      const group = target.closest<HTMLElement>('.audience');
+      if (group) select(group.id);
+      if (target instanceof HTMLDetailsElement) target.open = true;
+      const anchor = target === section ? section.querySelector('.why-heading')! : target;
+      anchor.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+    select(groups[0].id);
+    controls.hidden = false;
+    // Above-the-fold media and the carousels change the initial scroll offset.
+    // Position a direct link after layout, including tabs first opened offscreen.
+    if (location.hash && section.contains(document.getElementById(location.hash.slice(1)))) {
+      const positionGoal = () => {
+        if (!window.innerWidth) {
+          window.addEventListener('resize', positionGoal, { once: true, signal });
+          return;
+        }
+        void document.fonts.ready.then(() => requestAnimationFrame(followGoal));
+      };
+      if (document.readyState === 'complete') positionGoal();
+      else window.addEventListener('load', positionGoal, { once: true, signal });
+    }
+    window.addEventListener('hashchange', followGoal, { signal });
+  });
 </script>
 
 <style>
-  .why-attend-section { --text: #f3f1ec; --soft: #c5c9cb; --focus: var(--brand-red); color-scheme: dark; color: var(--text); padding-block: var(--home-section-space, 96px); background: radial-gradient(ellipse at 100% 35%, rgb(215 0 38 / .055), transparent 50%), #101113; border-block: 1px solid #292c30; }
-  .why-attend-container { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, 36px); }
-  .why-attend-container > h2 { max-width: 900px; margin: 0 0 64px; font-size: var(--type-section); font-weight: 600; line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
-  .why-benefits { overflow-x: clip; display: grid; gap: 64px; }
-  .why-benefit { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); align-items: center; gap: clamp(32px, 4vw, 64px); padding: 0 40px 32px 0; }
-  .why-benefit::before { content: ''; position: absolute; z-index: -1; inset: 28px 0 0 24px; border: 1px solid #363439; border-radius: 8px; background: radial-gradient(ellipse at 100% 0, rgb(215 0 38 / .11), transparent 60%), #1b1d21; }
-  .why-benefit-media { translate: var(--photo-slide, 0px); min-width: 0; margin: 0; overflow: hidden; border-radius: 6px; align-self: start; }
-  .why-benefit-media img { display: block; width: 100%; max-height: 480px; aspect-ratio: 1.55; object-fit: cover; object-position: 50% 50%; }
-  #innovative-technologies .why-benefit-media img { object-position: 25% 50%; }
-  #insightful-content .why-benefit-media img { object-position: 65% 50%; }
-  .why-benefit-copy { min-width: 0; padding-top: 60px; padding-bottom: 8px; }
-  .why-benefit-copy h3 { max-width: 24ch; margin: 0 0 24px; font-size: var(--type-card-title); font-weight: 600; line-height: 1.25; letter-spacing: -.025em; }
-  .why-no-wrap { white-space: nowrap; }
-  .why-benefit-copy p { max-width: 55ch; margin: 0 0 20px; color: var(--soft); font-size: var(--type-body); line-height: 1.65; }
-  .why-benefit-copy .button { margin-top: 8px; background: var(--brand-red); border-color: var(--brand-red); color: #fff; }
-  @media (hover: hover) { .why-benefit-copy .button:hover { background: var(--brand-red-hover); border-color: var(--brand-red-hover); } }
-  .why-benefit-copy .why-benefit-note { margin: 16px 0 0; font-size: var(--type-label); line-height: 1.6; }
-  .why-benefit-reverse { grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); padding: 0 0 32px 40px; }
-  .why-benefit-reverse::before { inset: 28px 24px 0 0; background: radial-gradient(ellipse at 0 100%, rgb(215 0 38 / .11), transparent 60%), #1b1d21; }
-  .why-benefit-reverse .why-benefit-media { grid-column: 2; grid-row: 1; }
-  .why-benefit-reverse .why-benefit-copy { grid-column: 1; grid-row: 1; }
-  @media (max-width: 1100px) {
-    .why-benefit { gap: 32px; padding-right: 28px; }
-    .why-benefit-reverse { padding-left: 28px; padding-right: 0; }
-    .why-benefit-media img { aspect-ratio: 1.15; }
-    .why-benefit-copy { padding-top: 52px; }
+  .why-attend-section {
+    --focus: #ffb9c3;
+    isolation: isolate;
+    position: relative;
+    overflow: clip;
+    color: #fff;
+    padding-block: var(--home-section-space, 96px);
+    background:
+      radial-gradient(ellipse 86% 135% at -8% 96%, #9b3347 0%, #592838 40%, transparent 80%),
+      linear-gradient(119deg, #442835, #202237 58%, #101d32);
+  }
+  .why-attend-section::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -12px;
+    right: -12px;
+    width: min(39vw, 620px);
+    height: 74%;
+    background: radial-gradient(circle, #dceaff55 1.6px, transparent 2px) 0 0 / 18px 18px;
+    mask-image: radial-gradient(ellipse at top right, black, transparent 70%);
+    pointer-events: none;
+  }
+  .why-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; scroll-margin-top: 24px; }
+  h2 { margin: 0; font-size: var(--type-section); }
+  .audiences {
+    display: inline-flex;
+    border: 1px solid #ffffff47;
+    background: #14162899;
+    border-radius: 100px;
+    padding: 4px;
+  }
+  .audiences button {
+    border: none;
+    border-radius: 100px;
+    padding: 10px clamp(16px, 1.65vw, 32px);
+    min-height: 44px;
+    line-height: 1.3;
+    font-size: clamp(.9375rem, 1.25vw, 1.125rem);
+    font-weight: 600;
+    color: #e7edfa;
+  }
+  .audiences button[aria-pressed=true] { background: #fff; color: #13182a; }
+  .audiences button:focus-visible { outline-offset: 1px; }
+  .audience h3:not(.sr-only) { margin-top: 36px; }
+  .why-intro {
+    font-size: clamp(1.0625rem, 1.55vw, 1.375rem);
+    line-height: 1.5;
+    margin: 16px 0 clamp(30px, 3.3vw, 54px);
+    max-width: 60ch;
+    color: #e9eaf3;
+    text-wrap: pretty;
+  }
+  .why-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 3.4vw, 64px); }
+  figure {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    min-height: min(31vw, 540px);
+    background: #181927;
+  }
+  figure img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  [data-goal="innovative-technologies"] { object-position: 76% 42%; }
+  .goals {
+    --inset: clamp(18px, 2vw, 36px);
+    --focus: var(--brand-red);
+    display: grid;
+    gap: 10px;
+    align-content: center;
+    color: #111622;
+    color-scheme: light;
+  }
+  details { border-radius: 12px; background: #eff3fc; }
+  details[open] { background: #fff; }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: clamp(15px, 1.35vw, 25px) var(--inset);
+    font-size: clamp(1.1875rem, 1.8vw, 1.75rem);
+    line-height: 1.25;
+    letter-spacing: -.03em;
+    font-weight: 650;
+    list-style: none;
+    cursor: pointer;
+    border-radius: inherit;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline-offset: -4px; }
+  .toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #bcc5d6;
+    border-radius: 50%;
+  }
+  .toggle::before, .toggle::after { content: ''; grid-area: 1 / 1; width: 13px; border-top: 2px solid; }
+  .toggle::after { rotate: 90deg; }
+  details[open] .toggle { rotate: 45deg; background: #141a29; border-color: #141a29; color: white; }
+  .answer { padding: 0 var(--inset) calc(var(--inset) * .78); }
+  .answer p { font-size: clamp(1rem, 1.31vw, 1.25rem); line-height: 1.5; color: #393e4e; text-wrap: pretty; margin: 0 0 16px; }
+  .goal-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 12px;
+    text-decoration: none;
+    color: #121621;
+    font-weight: 700;
+    font-size: clamp(.875rem, 1.05vw, 1rem);
+    letter-spacing: .045em;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+  .goal-action span { display: grid; flex: none; place-items: center; width: 36px; height: 36px; color: white; border-radius: 50%; background: var(--brand-red); }
+  .goal-action svg { width: 19px; }
+  @media (hover: hover) {
+    .audiences button[aria-pressed=false]:hover { background: #ffffff1f; }
+    details:hover { background: white; }
+    details:not([open]) summary:hover .toggle { border-color: #13182a; }
+    .goal-action:hover span { background: var(--brand-red-hover); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .audiences button, details, .toggle { transition: background-color .22s, color .22s, rotate .25s; }
+    .goal-action svg { transition: transform .22s; }
+    .goal-action:is(:hover, :active, :focus-visible) svg { transform: translate(2px, -2px); }
+    figure img { animation: focus-photo .48s ease-out; }
+    .answer { animation: reveal-answer .26s ease-out; }
+    @keyframes focus-photo { from { opacity: .55; scale: 1.04; } }
+    @keyframes reveal-answer { from { opacity: .45; translate: 0 5px; } }
   }
   @media (max-width: 800px) {
-    .why-attend-container > h2 { margin-bottom: 40px; }
-    .why-benefits { gap: 40px; }
-    .why-benefit, .why-benefit-reverse { grid-template-columns: minmax(0, 1fr); padding: 0 0 28px; gap: 28px; }
-    .why-benefit::before, .why-benefit-reverse::before { inset: 28px 0 0; }
-    .why-benefit-reverse .why-benefit-media, .why-benefit-reverse .why-benefit-copy { grid-column: auto; grid-row: auto; }
-    .why-benefit-media img { aspect-ratio: 1.65; max-height: 400px; }
-    .why-benefit-copy { padding: 0 28px; }
-    .why-benefit-copy h3 { max-width: none; margin-bottom: 20px; }
+    .why-attend-section { padding-block: clamp(52px, 9vw, 72px); }
+    .why-heading { gap: 18px; }
+    .why-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    figure { aspect-ratio: 1.85; min-height: auto; border-radius: 10px; }
+    .why-intro { margin: 16px 0 24px; }
+    .goals { gap: 8px; }
+    details { border-radius: 10px; }
   }
-  @media (max-width: 420px) {
-    .why-benefit-copy { padding-inline: 22px; }
-    .why-benefit-media img { aspect-ratio: 1.45; }
+  @media (max-width: 560px) {
+    .why-attend-section::before { width: 48%; height: 240px; }
+    h2 { font-size: min(var(--type-section), 6.9vw); }
+    .audiences { width: 100%; }
+    .audiences button { flex: 1; padding-inline: 4px; font-size: clamp(.875rem, 3.8vw, 1rem); }
+    .why-intro { font-size: 1rem; margin: 14px 0 18px; }
+    .goals { --inset: 16px; }
+    summary { gap: 8px; font-size: 1.125rem; }
+    .toggle { width: 28px; height: 28px; }
   }
-  @media (prefers-contrast: more) { .why-attend-section, .why-benefit::before { background-image: none; } .why-benefit::before { border-color: #777; } }
-  @media (forced-colors: active) { .why-attend-section, .why-benefit::before { background: Canvas; color: CanvasText; } .why-benefit::before { border-color: CanvasText; } .why-benefit-copy p { color: CanvasText; } }
+  @media (forced-colors: active) {
+    .why-attend-section::before { display: none; }
+    .audiences button[aria-pressed=true] { outline: 2px solid Highlight; }
+    details { border: 1px solid; }
+  }
 </style>
