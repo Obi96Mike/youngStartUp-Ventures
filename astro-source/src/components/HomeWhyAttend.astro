@@ -100,7 +100,7 @@ const audiences = [
 <section class="why-attend-section" id="why-attend" aria-labelledby="why-attend-heading">
   <div class="container">
     <div class="why-heading">
-      <h2 id="why-attend-heading">Why Attend a Venture Summit?</h2>
+      <h2 id="why-attend-heading">How We Help You <span>Meet the Right People</span></h2>
       <div class="audiences" role="group" aria-label="Choose your role" hidden>
         {audiences.map((audience, i) => (
           <button type="button" aria-controls={`why-${audience.id}`} aria-pressed={i === 0}>{audience.label}</button>
@@ -219,6 +219,7 @@ const audiences = [
   }
   .why-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; scroll-margin-top: 24px; }
   h2 { margin: 0; font-size: var(--type-section); }
+  h2 span { display: block; }
   .audiences {
     display: inline-flex;
     border: 1px solid #ffffff47;
@@ -345,7 +346,7 @@ const audiences = [
   }
   @media (max-width: 560px) {
     .why-attend-section::before { width: 48%; height: 240px; }
-    h2 { font-size: min(var(--type-section), 6.9vw); }
+    h2 { font-size: min(var(--type-section), 9vw); }
     .audiences { width: 100%; }
     .audiences button { flex: 1; padding-inline: 4px; font-size: clamp(.875rem, 3.8vw, 1rem); }
     .why-intro { font-size: 1rem; margin: 14px 0 18px; }

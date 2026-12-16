@@ -4,7 +4,9 @@ import pages from '../preview/pages.json' with { type: 'json' };
 
 const benefits = pages['/'].body.match(/<section\b[^>]*id="why-attend"[^>]*>([\s\S]*?)<\/section>/)?.[1];
 
-test('Why Attend leads with startups and exposes each audience without scripting', () => {
+test('summit benefits lead with startups and expose each audience without scripting', () => {
+  const heading = benefits.match(/<h2\b[^>]*>(.*?)<\/h2>/)?.[1];
+  assert.equal(heading?.replace(/<[^>]+>/g, ''), 'How We Help You Meet the Right People');
   assert.match(benefits, /aria-controls="why-startups" aria-pressed="true"/);
   for (const role of ['startups', 'investors', 'partners']) {
     const panel = benefits.match(new RegExp('<div[^>]*id="why-' + role + '"[^>]*>'))?.[0];
