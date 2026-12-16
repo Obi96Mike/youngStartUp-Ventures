@@ -42,21 +42,42 @@ const { id, total } = Astro.props;
     position: relative;
     isolation: isolate;
   }
+  /* Animate the three paper colors with the shared summit background. */
+  @property --ysv-paper-start { syntax: "<color>"; inherits: false; initial-value: #e6f3ff; }
+  @property --ysv-paper-middle { syntax: "<color>"; inherits: false; initial-value: #c5e3ff; }
+  @property --ysv-paper-end { syntax: "<color>"; inherits: false; initial-value: #89bdff; }
+  #who-attends [data-deck-ready][data-tone],
+  #who-attends [data-deck-ready] [data-tone] {
+    --deck-paper: linear-gradient(115deg, var(--ysv-paper-start), var(--ysv-paper-middle) 53%, var(--ysv-paper-end));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #who-attends[data-quote-only] [data-deck-ready] {
+      transition: --ysv-paper-start .5s ease, --ysv-paper-middle .5s ease, --ysv-paper-end .5s ease;
+    }
+  }
   #who-attends [data-deck-ready][data-tone="sky"],
   #who-attends [data-deck-ready] [data-tone="sky"] {
-    --deck-paper: linear-gradient(115deg, #e6f3ff 0%, #c5e3ff 53%, #89bdff 100%);
+    --ysv-paper-start: #e6f3ff;
+    --ysv-paper-middle: #c5e3ff;
+    --ysv-paper-end: #89bdff;
   }
   #who-attends [data-deck-ready][data-tone="periwinkle"],
   #who-attends [data-deck-ready] [data-tone="periwinkle"] {
-    --deck-paper: linear-gradient(115deg, #d9e5ff, #b1c4ff 53%, #8198ff);
+    --ysv-paper-start: #d9e5ff;
+    --ysv-paper-middle: #b1c4ff;
+    --ysv-paper-end: #8198ff;
   }
   #who-attends [data-deck-ready][data-tone="azure"],
   #who-attends [data-deck-ready] [data-tone="azure"] {
-    --deck-paper: linear-gradient(115deg, #c2e4ff, #89c8ff 53%, #4d9aff);
+    --ysv-paper-start: #c2e4ff;
+    --ysv-paper-middle: #89c8ff;
+    --ysv-paper-end: #4d9aff;
   }
   #who-attends [data-deck-ready][data-tone="cyan"],
   #who-attends [data-deck-ready] [data-tone="cyan"] {
-    --deck-paper: linear-gradient(115deg, #c5f3ff, #74dcff 53%, #43b0fa);
+    --ysv-paper-start: #c5f3ff;
+    --ysv-paper-middle: #74dcff;
+    --ysv-paper-end: #43b0fa;
   }
   #who-attends [data-deck-ready] .testimonials-content {
     padding-right: calc(2 * var(--edge));

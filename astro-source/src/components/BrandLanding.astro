@@ -122,9 +122,11 @@ const faqs = [
   .story-summits > .brand-testimonials,
   .story-summits > :global(.summit-showcase) { background: transparent; }
 
-  /* Fade just the paper below the controls, leaving all text and photos intact. */
+  /* Carry the light gradient past the section edge. Only the background
+     fades, keeping the controls and the summit heading at full contrast. */
   #who-attends[data-quote-only] :global(.testimonials-section) {
-    --fade: clamp(74px, 6.5vw, 104px);
+    --fade: clamp(86px, 7.5vw, 124px);
+    --blend: calc(var(--fade) * 3);
     border: 0;
     position: relative;
     isolation: isolate;
@@ -134,13 +136,22 @@ const faqs = [
   #who-attends[data-quote-only] :global(.testimonials-section)::before {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: 0 0 calc(-1 * var(--fade));
     z-index: -1;
     pointer-events: none;
     background: var(--deck-paper, var(--brand-light-gradient));
-    mask-image: linear-gradient(black calc(100% - var(--fade)), #000e calc(100% - var(--fade) * .8), #0002 calc(100% - var(--fade) * .2), transparent calc(100% - 2px));
+    mask-image: linear-gradient(black calc(100% - var(--blend)),
+      rgb(0 0 0 / 96%) calc(100% - var(--blend) * .84),
+      rgb(0 0 0 / 82%) calc(100% - var(--blend) * .67),
+      rgb(0 0 0 / 58%) calc(100% - var(--blend) * .5),
+      rgb(0 0 0 / 31%) calc(100% - var(--blend) * .33),
+      rgb(0 0 0 / 8%) calc(100% - var(--blend) * .16),
+      transparent);
   }
-  #who-attends[data-quote-only] + :global(.summit-showcase) { padding-top: clamp(24px, 2.4vw, 38px); }
+  #who-attends[data-quote-only] + :global(.summit-showcase) {
+    position: relative;
+    padding-top: clamp(30px, 2.8vw, 44px);
+  }
   #who-attends[data-quote-only] :global([data-deck-ready] .testimonials-content) {
     --edge: 0px;
     --inset: clamp(4px, 2.5vw, 40px);
