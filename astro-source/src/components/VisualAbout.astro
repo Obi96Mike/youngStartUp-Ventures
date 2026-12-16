@@ -1,4 +1,5 @@
 ---
+import HomeActionLink from './HomeActionLink.astro';
 import OrganisationImpactStats from './OrganisationImpactStats.astro';
 import ConferencePhotoSlider from './ConferencePhotoSlider.astro';
 import { conferenceGalleryPhotos } from '../data/conference-gallery';
@@ -20,10 +21,7 @@ import { organisationImpactEvidence } from '../data/organisation-impact';
 
     <p class="impact-description" data-home-enter>youngStartup Ventures connects founders with venture capitalists, corporate investors and strategic partners via startup presentations, insights and networking.</p>
 
-    <a class="impact-about-link" href="/about-us/">
-      <span>About us</span>
-      <span class="impact-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
-    </a>
+    <HomeActionLink class="impact-about-link" href="/about-us/">About us</HomeActionLink>
   </div>
 </section>
 
@@ -43,11 +41,8 @@ import { organisationImpactEvidence } from '../data/organisation-impact';
   .impact-description { grid-area: description; min-width: 0; max-width: 42ch; margin: 0; justify-self: end; color: var(--impact-muted); font-size: var(--type-body); line-height: 1.65; }
   .impact-metrics { grid-area: metrics; min-width: 0; margin-top: clamp(48px, 5vw, 80px); }
   .impact-container > :global(.conference-gallery) { grid-area: gallery; }
-  .impact-about-link { grid-area: about; justify-self: end; display: inline-flex; align-items: center; gap: 20px; min-height: 56px; margin-top: 18px; color: var(--impact-ink); font-size: var(--type-body); font-weight: 600; text-decoration: none; }
-  .impact-about-link > span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-  .impact-link-icon { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid #89918c; border-radius: 50%; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease; }
-  .impact-about-link:focus-visible { outline-color: var(--focus); }
-  .impact-about-link:hover .impact-link-icon { color: #fff; background-color: var(--brand-red); border-color: var(--brand-red); }
+  .impact-about-link { grid-area: about; justify-self: end; margin-top: 18px; }
+  .impact-about-link:hover { color: var(--brand-red-hover); }
   @media (min-width: 1440px) {
     .impact-container { column-gap: 64px; }
     .impact-years { font-size: 10rem; }
@@ -67,8 +62,5 @@ import { organisationImpactEvidence } from '../data/organisation-impact';
   @media (max-width: 600px) {
     .impact-container { padding-inline: var(--page-gutter, 20px); }
     .impact-metrics { margin-top: 36px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .impact-link-icon { transition: none; }
   }
 </style>
