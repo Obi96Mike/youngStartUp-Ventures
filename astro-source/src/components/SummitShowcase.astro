@@ -10,7 +10,7 @@ const now = new Date();
 const upcoming = summits.filter(summit => isUpcoming(summit, now)).sort((a, b) =>
   Number(b.id === event?.id) - Number(a.id === event?.id) || b.priority - a.priority || a.startDate.localeCompare(b.startDate));
 
-// Keep the order and anchor IDs in sync with the Summits directory.
+// Show the same three most recent editions as the Summits directory.
 const previous = getPastSummitEditions(now).slice(0, 3);
 // San José views from Pexels (https://www.pexels.com/license/).
 // https://www.pexels.com/photo/6654862/ and https://www.pexels.com/photo/17727331/
@@ -65,7 +65,7 @@ const sanJoseHills = { src: '/images/summit-locations/san-jose-hills.webp', widt
           const [month, ...dateRange] = edition.dates.split(' ');
           return (
             <li data-summit-id={edition.id} data-summit-kind="past">
-              <a class="city" href={`/summits/#summit-${edition.id}`}>
+              <a class="city" href="/summits/">
                 <div class="skyline" aria-hidden="true">
                   <img src={photo.src} alt="" width={photo.width} height={photo.height} loading="lazy" decoding="async" />
                 </div>

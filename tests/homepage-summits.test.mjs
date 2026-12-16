@@ -14,15 +14,16 @@ test('the next summit separates startup applications from general ticket registr
   assert.equal(pages['/events/vsw27/registration/'].status, 200);
 });
 
-test('each past city is one labeled link to its own entry in the Summits directory', () => {
+test('each past city card links to the top of the Summits directory', () => {
   const cards = [...showcase.matchAll(/<li\b[^>]*data-summit-id="([^"]+)"[^>]*data-summit-kind="past"[^>]*>([\s\S]*?)<\/li>/g)];
   const directory = pages['/summits/'].body;
   const ids = [...directory.matchAll(/<li id="summit-([^"]+)"/g)].slice(0, 3).map(match => match[1]);
   assert.equal(cards.length, 3);
   assert.deepEqual(cards.map(match => match[1]), ids);
-  for (const [, id, card] of cards) {
+  assert.equal(pages['/summits/'].status, 200);
+  for (const [, , card] of cards) {
     assert.equal(card.match(/<a\b/g)?.length, 1);
-    assert.ok(card.includes(`href="/summits/#summit-${id}"`));
+    assert.ok(card.includes('href="/summits/"'));
     assert.match(card, /<a\b[^>]*>[\s\S]*Past summit[\s\S]*<time\b[\s\S]*<h3\b[\s\S]*<\/a>/);
     assert.doesNotMatch(card, /View edition|View in archive|target="_blank"/i);
   }
