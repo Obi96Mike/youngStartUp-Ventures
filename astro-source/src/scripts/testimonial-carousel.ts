@@ -8,7 +8,7 @@ export interface CarouselGeometry {
 }
 
 const SCROLL_TOLERANCE = 1;
-export const TESTIMONIAL_ROTATION_DELAY = 12_000;
+export const TESTIMONIAL_ROTATION_DELAY = 10_000;
 
 /** Physical scroll limits and visible cards, including partially visible cards. */
 export function getCarouselState(geometry: CarouselGeometry) {

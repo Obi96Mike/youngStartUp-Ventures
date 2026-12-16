@@ -2,9 +2,12 @@
 interface Props { id: string; total: number }
 const { id, total } = Astro.props;
 ---
-<p class="sr-only" id={`${id}-instructions`}>Click, swipe or use the arrow keys to browse stories. Home and End move to the first and last stories.</p>
+<p class="sr-only" id={`${id}-instructions`}>Stories advance every 10 seconds unless you prefer reduced motion. Hover or focus to pause. Use the counter to stop or resume rotation. Click, swipe or use the arrow keys to browse stories. Home and End move to the first and last stories.</p>
 <div class="deck-navigation" hidden>
-  <span class="deck-position" aria-hidden="true"><span data-deck-number>01</span> / {total}</span>
+  <button type="button" class="deck-position" data-deck-rotation aria-controls={`${id}-list`}
+    title="Pause automatic rotation" aria-label="Pause automatic rotation">
+    <span data-deck-number>01</span> / {total}
+  </button>
   {['Previous', 'Next'].map((label, i) => (
     <button type="button" aria-label={label + ' story'} aria-controls={`${id}-list`} data-deck-step={i ? 1 : -1}>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -221,9 +224,14 @@ const { id, total } = Astro.props;
     align-items: center;
     color: var(--deck-ink);
   }
-  #who-attends [data-deck-ready] .deck-position { font-size: 15px; font-weight: 550; margin-right: 10px; font-variant-numeric: tabular-nums; }
+  #who-attends [data-deck-ready] .deck-position {
+    min-height: 44px; min-width: 44px; padding: 0; background: transparent; border: 0;
+    color: inherit; font-size: 15px; font-weight: 550; margin-right: 10px; font-variant-numeric: tabular-nums;
+  }
+  #who-attends [data-deck-ready] .deck-position[data-paused]::before { content: '▶'; font-size: 11px; margin-right: 6px; }
+  #who-attends [data-deck-ready] .deck-position:disabled { cursor: default; }
   #who-attends [data-deck-ready] [data-deck-number] { font-weight: 750; }
-  #who-attends [data-deck-ready] .deck-navigation button {
+  #who-attends [data-deck-ready] .deck-navigation [data-deck-step] {
     display: grid;
     place-items: center;
     width: 52px;
@@ -235,7 +243,7 @@ const { id, total } = Astro.props;
     background: transparent;
   }
   #who-attends [data-deck-ready] .deck-navigation button::after { content: none; }
-  #who-attends [data-deck-ready] .deck-navigation button:is(:hover,:focus-visible) { color: white; background: var(--deck-ink); border-color: var(--deck-ink); }
+  #who-attends [data-deck-ready] .deck-navigation [data-deck-step]:is(:hover,:focus-visible) { color: white; background: var(--deck-ink); border-color: var(--deck-ink); }
   #who-attends [data-deck-ready] .deck-navigation button:focus-visible { outline: 2px solid var(--deck-ink); outline-offset: 4px; }
 
   @media (max-width: 720px) {
@@ -252,7 +260,7 @@ const { id, total } = Astro.props;
     #who-attends [data-deck-ready] .story-company, #who-attends [data-deck-ready] .story-profile-note { font-size: 14px; }
     #who-attends [data-deck-ready] .deck-navigation { left: var(--inset); bottom: 22px; }
     #who-attends [data-deck-ready] .deck-position { margin-right: auto; }
-    #who-attends [data-deck-ready] .deck-navigation button { width: 44px; height: 44px; }
+    #who-attends [data-deck-ready] .deck-navigation [data-deck-step] { width: 44px; height: 44px; }
   }
   @media (forced-colors: active) {
     #who-attends [data-deck-ready] .testimonials-horizontal > li { background: Canvas; border: 1px solid CanvasText; }
