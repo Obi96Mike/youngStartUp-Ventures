@@ -44,9 +44,13 @@ const groups = [
 ---
 <footer class="site-footer" id="site-footer">
   <div class="container footer-grid">
-    <svg class="contours" viewBox="0 0 500 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <svg class="contours" viewBox="0 0 1250 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       {Array.from({ length: 18 }, (_, n) => (
-        <path d={`M-50 ${69+n*9} C72 ${157+n*9} 126 ${-64+n*11} 229 ${59+n*10} S416 ${123+n*5} 543 ${77+n*9}`} />
+        <path d={`M-50 ${69+n*9} C72 ${157+n*9} 126 ${-64+n*11} 229 ${59+n*10}
+          S416 ${123+n*5} 543 ${77+n*9}
+          C632 ${45+n*12} 702 ${55+n*8} 800 ${94+n*7}
+          S954 ${126+n*6} 1040 ${74+n*8}
+          S1180 ${-22+n*12} 1290 ${87+n*9}`} />
       ))}
     </svg>
     <div class="identity">
@@ -86,7 +90,8 @@ const groups = [
 <style>
 .site-footer {
   --page-gutter:clamp(1.5rem,4vw,6rem);
-  --page-shell-max:calc(1800px + 2 * var(--page-gutter));
+  --footer-content:1800px;
+  --page-shell-max:calc(var(--footer-content) + 2 * var(--page-gutter));
   --rule:#41536a;
   background:
     linear-gradient(90deg,#1c4267,#5ca2de 22%,#183654 65%,#0c1b2b) top / 100% 2px no-repeat,
@@ -101,13 +106,13 @@ const groups = [
   position:absolute;
   left:0;
   bottom:0;
-  width:42%;
+  width:100%;
   height:46%;
   fill:none;
   stroke:#75bbfc;
   stroke-width:1.05;
-  opacity:.27;
-  mask-image:linear-gradient(90deg,#000 12%,transparent 77%);
+  opacity:.24;
+  mask-image:linear-gradient(90deg,#000 4%,#0006 27%,#0005 68%,#0008 86%,#000);
   pointer-events:none;
   z-index:-1;
 }
@@ -115,6 +120,11 @@ const groups = [
 .site-footer button { background:none; border:0; padding:0; font:inherit; cursor:pointer; }
 .site-footer :is(a,button):is(:hover,:focus-visible) { color:var(--brand-red-on-dark); text-decoration:none; }
 .footer-grid { position:relative; isolation:isolate; display:grid; grid-template-columns:1.38fr 1.24fr 1.1fr 1fr .78fr; gap:clamp(16px,2vw,36px); align-items:start; padding-block:clamp(36px,4.5vw,68px); }
+/* Let the wave reach both edges while the links follow the signup card. */
+@media(min-width:701px) {
+  .footer-grid { max-width:none; padding-inline:max(var(--page-gutter), (100% - var(--footer-content)) / 2); }
+  .contours path { vector-effect:non-scaling-stroke; stroke-width:.85; }
+}
 .identity { display:grid; justify-items:start; align-content:start; }
 .identity img { display:block; max-width:100%; height:auto; }
 .identity p { margin:14px 0 6px; font-size:15px; line-height:1.5; color:#d3dfed; }
@@ -134,7 +144,7 @@ const groups = [
 @media(max-width:1119px) {
   .footer-grid { grid-template-columns:1.24fr 1.1fr 1fr .8fr; gap:24px 14px; }
   .identity { grid-column:1/-1; }
-  .contours { left:auto; top:0; right:16%; width:52%; height:126px; transform:rotate(180deg); opacity:.18; }
+  .contours { height:28%; }
 }
 @media(min-width:701px) and (max-width:1119px) {
   .identity { grid-template-columns:1fr auto; align-items:center; gap:8px 28px; }
@@ -143,7 +153,16 @@ const groups = [
 }
 @media(max-width:700px) {
   .footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 16px; padding-block:32px 18px; }
-  .contours { right:0; width:58%; height:160px; opacity:.27; }
+  .contours {
+    inset:0 0 auto auto;
+    width:58%;
+    height:160px;
+    transform:rotate(180deg);
+    opacity:.27;
+    mask-image:linear-gradient(90deg,#000 12%,transparent 77%);
+  }
+  /* Retain the original 500-unit crop on phones. */
+  .contours path { transform:scaleX(2.5); }
   .footer-group { border-top:1px solid var(--rule); padding-top:18px; }
   .footer-group h2 { margin-bottom:6px; }
   .footer-group a { min-height:44px; padding-block:4px; font-size:clamp(.875rem,3.7vw,1rem); overflow-wrap:anywhere; }
