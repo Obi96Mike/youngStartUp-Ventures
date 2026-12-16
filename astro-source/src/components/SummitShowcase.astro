@@ -202,6 +202,10 @@ const hasPastWest = previous.some(edition => edition.location === 'Silicon Valle
     a:is(:hover, :focus-visible, :active) .arrow { transform: translateX(3px); }
   }
 
+  @media (min-width: 992px) {
+    .featured[data-current-summit] { min-height: clamp(440px, 38.5vw, 520px); }
+  }
+
   @media (max-width: 610px) {
     .showcase-container { padding-inline: 4vw; }
     .showcase-heading { gap: 8px; }
