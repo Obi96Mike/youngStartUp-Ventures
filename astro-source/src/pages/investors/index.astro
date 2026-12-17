@@ -60,7 +60,7 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
                 <path d={initials[initial]} clip-rule="evenodd" transform="scale(.001)" />
               </clipPath>
             </svg>
-            <div class="audience-photo" data-initial={initial} style={{ clipPath: 'url(#audience-' + initial + ')' }}>
+            <div class="audience-photo" data-initial={initial}>
               <img src={photo.src} srcset={photo.srcSet} sizes="(max-width: 760px) 80vw, (max-width: 1536px) 40vw, 640px"
                 width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
             </div>
@@ -142,6 +142,11 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
     height: 100%;
     object-fit: cover;
   }
+  /* Production permits local stylesheets and blocks inline styles. */
+  [data-initial="V"] { clip-path: url(#audience-V); }
+  [data-initial="A"] { clip-path: url(#audience-A); }
+  [data-initial="C"] { clip-path: url(#audience-C); }
+  [data-initial="G"] { clip-path: url(#audience-G); }
   /* Frame the faces within the strokes of each letter. */
   [data-initial="V"] img { object-position: 68% center; }
   [data-initial="A"] img { object-position: 10% center; }

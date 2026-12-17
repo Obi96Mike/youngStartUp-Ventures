@@ -32,6 +32,8 @@ test('all four investor profiles are readable without opening a card and the her
     const { title, benefits } = audiences[index];
     assert.ok(card.includes(title.replaceAll('&', '&amp;')));
     assert.ok(card.includes('id="audience-' + title[0] + '"'));
+    assert.ok(card.includes('data-initial="' + title[0] + '"'));
+    assert.doesNotMatch(card, /\sstyle\s*=/i);
     assert.match(card, /<img\b[^>]*srcset=/);
     assert.deepEqual(Array.from(card.matchAll(/<li\b[^>]*>(.*?)<\/li>/gs), m => m[1].replaceAll('&amp;', '&')), benefits);
   }
