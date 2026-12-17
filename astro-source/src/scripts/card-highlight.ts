@@ -4,11 +4,13 @@ import { dominantCardIndex } from './card-visibility';
 onPage(signal => {
   const grid = document.querySelector<HTMLElement>('[data-card-grid]');
   if (!grid) return;
+  grid.setAttribute('data-tracking', '');
   const cards = Array.from(grid.querySelectorAll<HTMLElement>(':scope > article'));
   const header = document.querySelector<HTMLElement>('.site-header');
-  const mobile = matchMedia('(max-width: 760px), (hover: none), (pointer: coarse)');
   let active = -1;
   let frame = 0;
+  let scrolled = false;
+  let pointerX: number | undefined;
 
   function select(index: number) {
     if (active === index) return;
@@ -17,39 +19,53 @@ onPage(signal => {
     cards[index]?.setAttribute('data-highlighted', '');
   }
 
-  function measure() {
+  const measure = () => {
     frame = 0;
-    if (!mobile.matches) return select(-1);
     const viewport = window.visualViewport;
     const offset = viewport?.offsetTop ?? 0;
     const top = Math.max(offset, header?.getBoundingClientRect().bottom ?? 0);
     const bottom = offset + (viewport?.height ?? window.innerHeight);
-    const bounds = grid!.getBoundingClientRect();
-    if (bounds.bottom <= top || bounds.top >= bottom) return;
-    const next = dominantCardIndex(cards.map(card => card.getBoundingClientRect()), top, bottom, active);
-    if (next >= 0) select(next);
-  }
+    const bounds = grid.getBoundingClientRect();
+    const middle = (top + bottom) / 2;
+    if (bounds.top > middle || bounds.bottom < middle) return select(-1);
+    const column = pointerX ?? (bounds.left + bounds.right) / 2;
+    select(dominantCardIndex(cards.map(card => card.getBoundingClientRect()), top, bottom, column));
+  };
 
   function schedule() {
-    if (!frame && mobile.matches) frame = requestAnimationFrame(measure);
+    if (scrolled && !frame) frame = requestAnimationFrame(measure);
   }
 
-  // A tap can select a partly visible card. Touch swipes stay native and
-  // resume tracking the reading position without leaving a sticky hover.
+  function followScroll() {
+    scrolled = true;
+    schedule();
+  }
+
+  // Moving the pointer or tapping takes priority until the next scroll.
+  // Touch drags never trigger hover or intercept native scrolling.
   cards.forEach((card, index) => {
-    card.addEventListener('click', () => {
-      if (mobile.matches) select(index);
-    }, { signal });
-    card.addEventListener('pointerenter', event => {
-      if (mobile.matches && event.pointerType !== 'touch') select(index);
+    function point(event: MouseEvent) {
+      pointerX = event.clientX;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      select(index);
+    }
+    card.addEventListener('click', point, { signal });
+    card.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'touch') point(event);
     }, { signal });
   });
+  grid.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'touch') return;
+    pointerX = undefined;
+    if (scrolled) schedule();
+    else select(-1);
+  }, { signal });
 
   const passive = { signal, passive: true };
-  window.addEventListener('scroll', schedule, passive);
+  window.addEventListener('scroll', followScroll, passive);
+  window.visualViewport?.addEventListener('scroll', followScroll, passive);
   window.visualViewport?.addEventListener('resize', schedule, passive);
-  window.visualViewport?.addEventListener('scroll', schedule, passive);
-  mobile.addEventListener('change', () => mobile.matches ? schedule() : select(-1), { signal });
   const sizes = new ResizeObserver(schedule);
   sizes.observe(grid);
   if (header) sizes.observe(header);
@@ -57,5 +73,4 @@ onPage(signal => {
     cancelAnimationFrame(frame);
     sizes.disconnect();
   }, { once: true });
-  schedule();
 });

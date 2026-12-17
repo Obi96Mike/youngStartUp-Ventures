@@ -1,19 +1,16 @@
-// Compare visible pixels, not percentages. A short card shouldn't take over
-// while its taller neighbor still occupies most of the reading area.
+// Pick the row crossing the reading line, so a tall card can't crowd out a
+// shorter one. Share the 1px divider rather than blinking between rows.
 export function dominantCardIndex(
-  cards: readonly Pick<DOMRect, 'top' | 'bottom'>[],
-  top: number, bottom: number, current = -1,
+  cards: readonly Pick<DOMRect, 'top' | 'bottom' | 'left' | 'right'>[],
+  top: number, bottom: number, column: number,
 ) {
+  const middle = (top + bottom) / 2;
   let selected = -1;
-  let mostVisible = 0;
   let closest = Infinity;
   cards.forEach((card, index) => {
-    const visible = Math.min(card.bottom, bottom) - Math.max(card.top, top);
-    if (visible <= 0) return;
-    const distance = Math.abs(card.top + card.bottom - top - bottom);
-    if (visible > mostVisible || (visible === mostVisible &&
-      (distance < closest || (distance === closest && index === current)))) {
-      mostVisible = visible;
+    if (card.top - .5 > middle || card.bottom + .5 < middle) return;
+    const distance = Math.abs((card.left + card.right) / 2 - column);
+    if (distance < closest) {
       closest = distance;
       selected = index;
     }

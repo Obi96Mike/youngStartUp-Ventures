@@ -148,9 +148,8 @@ const sectors = [
   .seed p { margin-bottom: 14px; }
   .seed ul { columns: 2; column-gap: 8px; }
 
-  /* The reading position takes precedence over emulated touch hover. */
-  :where(.sector-grid:not(:has([data-highlighted], .sector-card:hover))) .sector-card:first-child,
-  :where(.sector-grid:not(:has([data-highlighted]))) .sector-card:hover,
+  /* Native hover also works before the scroll handler loads. */
+  :where(.sector-grid:not([data-tracking])) .sector-card:hover,
   .sector-card[data-highlighted] {
     --detail: #f4faff;
     --rule: #ffffff66;
