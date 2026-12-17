@@ -1,6 +1,7 @@
 ---
 import SectionHero from '../../components/SectionHero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FormCard from '../../components/FormCard.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import conferenceGallery from '../../data/conference-gallery-additions.json';
 
@@ -14,43 +15,27 @@ const photo = conferenceGallery.find(item => item.id === 'window-conversation')!
     target="enquiry" scrollLabel="Contact the youngStartup team" surface="contact" />
 
   <section class="contact-main" id="enquiry" aria-label="Contact the youngStartup team">
-    <div class="contact-layout">
-      <div class="contact-photo" aria-hidden="true">
-        <img src={photo.src} srcset={photo.srcSet} sizes="(min-width: 1400px) 1280px, 100vw" alt="" width={photo.width} height={photo.height} fetchpriority="high" decoding="async" />
-      </div>
-      <div class="contact-form-pane" id="contact-support">
-        <LeadForm kind="contact" variant="contact" heading="Send Us a Message" />
-      </div>
-    </div>
+    <FormCard id="contact-support" headingId="contact-message-title">
+      <Fragment slot="heading">Send Us a <span>Message</span></Fragment>
+      <Fragment slot="description">Fields marked <span aria-hidden="true">*</span> are required.</Fragment>
+      <LeadForm kind="contact" variant="contact" labelledBy="contact-message-title" />
+    </FormCard>
   </section>
 </BaseLayout>
 
 <style>
-  /* Mirror the Resources hero while retaining the light-blue form surroundings. */
-  .contact-main { color-scheme: light; color: #17232f; background: #eef6fb; padding: 24px var(--page-gutter, 36px) 72px; }
-  .contact-layout { position: relative; isolation: isolate; max-width: 1280px; margin-inline: auto; border: 1px solid rgb(181 48 65 / .55); border-radius: 4px; overflow: hidden; background: #090a0c; color-scheme: dark; }
-  .contact-photo { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-  .contact-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-  .contact-photo::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 88% 100%, rgb(215 0 38 / .2), transparent 60%), linear-gradient(90deg, rgb(5 6 8 / .5), rgb(5 6 8 / .8) 35%, rgb(5 6 8 / .88) 50%, rgb(5 6 8 / .8) 65%, rgb(5 6 8 / .5)), linear-gradient(180deg, transparent 40%, rgb(5 6 8 / .35)); }
-  .contact-form-pane { position: relative; z-index: 1; width: 100%; max-width: 528px; min-width: 0; margin-inline: auto; padding: 56px 44px; }
+  .contact-main {
+    --form-column-min: min(30rem, 48vw);
+    background: #eef6fb;
+    color: #fff;
+    color-scheme: dark;
+    padding: 24px var(--page-gutter, 36px) clamp(52px, 4.2vw, 72px);
+  }
   @media (max-width: 700px) {
-    .contact-main { padding: 16px 20px 48px; }
-    .contact-form-pane { padding: 36px 24px; }
-    .contact-photo::after { background: radial-gradient(ellipse at 100% 100%, rgb(215 0 38 / .18), transparent 60%), linear-gradient(180deg, rgb(5 6 8 / .76), rgb(5 6 8 / .88)); }
+    .contact-main { padding-block: 16px 48px; }
   }
-  @media (max-width: 380px) {
-    .contact-main { padding-inline: 12px; }
-    .contact-form-pane { padding-inline: 16px; }
-  }
-  @media (forced-colors: active) {
+  @media (max-width: 380px) { .contact-main { padding-inline: 12px; } }
+  @media (forced-colors: active), print {
     .contact-main { background: Canvas; color: CanvasText; }
-    .contact-layout { border-color: CanvasText; background: Canvas; }
-    .contact-photo { display: none; }
-  }
-  @media print {
-    .contact-main { padding-block: 24px; background: #fff; color: #111; }
-    .contact-layout { display: block; border: 0; background: #fff; }
-    .contact-photo { display: none; }
-    .contact-form-pane { padding: 0; }
   }
 </style>

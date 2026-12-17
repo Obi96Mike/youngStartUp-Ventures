@@ -1,4 +1,6 @@
 ---
+import FormCard from './FormCard.astro';
+
 const audiences = ['Startup', 'Investor', 'Student', 'Corporate', 'Consultancy'] as const;
 interface Props {
   id?: string;
@@ -14,12 +16,9 @@ const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
     <span class="newsletter-anchor" id="updates" aria-hidden="true"></span>
     <span class="newsletter-anchor" id="take-part" aria-hidden="true"></span>
   </>}
-  <div class="newsletter-container">
-    <div class="newsletter-layers" aria-hidden="true"></div>
-    <div class="newsletter-intro">
-      <h2 id={`${id}-heading`}>{eventUpdates ? <>Be the First to Get Announcements, Updates, and <span>Special Promotions!</span></> : <>Join Over <span>300K</span><br />Investors and Innovators</>}</h2>
-      <p>{eventUpdates ? 'Subscribe to our newsletter' : 'Sign up now to stay up to date with all our events, news, deals and more!'}</p>
-    </div>
+  <FormCard headingId={`${id}-heading`}>
+    <Fragment slot="heading">{eventUpdates ? <>Be the First to Get Announcements, Updates, and <span>Special Promotions!</span></> : <>Join Over <span>300K</span><br />Investors and Innovators</>}</Fragment>
+    <Fragment slot="description">{eventUpdates ? 'Subscribe to our newsletter' : 'Sign up now to stay up to date with all our events, news, deals and more!'}</Fragment>
 
     <form class="newsletter-form" method="post" data-newsletter-design data-fixed-audience={fixedAudience} aria-labelledby={`${id}-heading`}>
       <fieldset class="newsletter-fieldset">
@@ -67,7 +66,7 @@ const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
       </fieldset>
       <div class="newsletter-sr-only" data-form-status role="status" aria-live="polite" aria-atomic="true"></div>
     </form>
-  </div>
+  </FormCard>
 </section>
 
 <script>
@@ -75,10 +74,6 @@ const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
 </script>
 
 <style>
-  .newsletter-intro { align-self: center; min-width: 0; }
-  .newsletter-intro h2 { max-width: 24ch; margin: 0; font-size: clamp(40px, 4.1vw, 76px); font-weight: 600; line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
-  .newsletter-intro h2 span { color: var(--mail-sky); }
-  .newsletter-intro > p { max-width: 34ch; margin: 24px 0 0; font-size: var(--type-lead); line-height: 1.5; color: #eef8ff; text-wrap: pretty; }
   .newsletter-form { width: 100%; min-width: 0; margin: 0; }
   .newsletter-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   .newsletter-fieldset:disabled { opacity: .65; }
@@ -116,79 +111,16 @@ const sectionId = id === 'home-newsletter' ? 'newsletter' : id;
     position: relative;
     color-scheme: dark;
     color: #fff;
-    --mail-navy: #102841;
-    --mail-ocean: #1c4267;
-    --mail-azure: #105697;
-    --mail-cyan: #43b0fa;
-    --mail-sky: #c5e3ff;
     background: #fff;
     /* Event pages do not inherit the wide homepage layout variables. */
     padding: clamp(52px, 4.2vw, 72px) var(--page-gutter, clamp(1.5rem, 4vw, 6rem));
   }
-  .newsletter-container {
-    display: grid;
-    align-items: start;
-    width: 100%;
-    margin-inline: auto;
-    --mail-edge: min(3.5%, 60px);
-    --mail-inset: min(4vw, 76px);
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-    /* Cap the artwork and its inner spacing together on wide screens. */
-    max-width: 1800px;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: clamp(36px, 3.25vw, 64px);
-    /* Center both columns within the dark panel, excluding the sky-blue strip. */
-    padding-block: clamp(36px, 3.25vw, 60px);
-    padding-inline: calc(var(--mail-inset) - var(--mail-edge) / 2) calc(var(--mail-inset) + var(--mail-edge) / 2);
-    border-radius: clamp(20px, 2.3vw, 42px);
-    background: linear-gradient(115deg, var(--mail-azure) 45%, var(--mail-cyan) 84%, var(--mail-sky));
-  }
-  .newsletter-layers, .newsletter-layers::before, .newsletter-layers::after {
-    position: absolute;
-    left: 0;
-    border-top-right-radius: clamp(56px, 7vw, 128px);
-    pointer-events: none;
-  }
-  .newsletter-layers {
-    --layer-offset: min(15vw, 294px);
-    z-index: -1;
-    top: calc(-2% - var(--layer-offset));
-    width: calc(100% - var(--mail-edge));
-    height: calc(103% + var(--layer-offset));
-    transform: skewY(9deg);
-    transform-origin: top left;
-    background: linear-gradient(115deg, var(--mail-ocean), var(--mail-azure) 60%, var(--mail-azure) 80%, #1866a9);
-  }
-  .newsletter-layers::before, .newsletter-layers::after { content: ''; bottom: 0; }
-  .newsletter-layers::before {
-    top: calc(var(--layer-offset) - 2%); width: 77%;
-    background: linear-gradient(115deg, var(--mail-ocean) 9%, #174979 65%, var(--mail-azure));
-  }
-  .newsletter-layers::after {
-    top: calc(var(--layer-offset) + 23%); width: 50%;
-    background: linear-gradient(139deg, var(--mail-navy) 4%, var(--mail-ocean));
-  }
   @media (max-width: 1000px) {
     .home-newsletter { padding-bottom: var(--home-section-space, 5rem); }
-    .newsletter-container { grid-template-columns: 1fr; gap: 32px; padding: clamp(34px, 6vw, 60px); }
-    .newsletter-intro h2 { max-width: none; font-size: clamp(36px, 6vw, 52px); }
-    .newsletter-intro > p { max-width: 44ch; margin-top: 16px; }
   }
   @media (max-width: 600px) {
     .home-newsletter { padding-inline: 1.25rem; padding-block-start: 32px; }
     .newsletter-fields { grid-template-columns: minmax(0, 1fr); }
-    .newsletter-intro > p { font-size: var(--type-body); }
-    .newsletter-container { padding: 30px clamp(18px, 5.6vw, 30px); gap: 26px; }
-    .newsletter-intro h2 { font-size: clamp(29px, 8.7vw, 40px); text-wrap: initial; }
-    .newsletter-layers { width: 97%; }
-    .newsletter-layers::before { width: 87%; top: calc(15vw + 4%); }
-    .newsletter-layers::after { width: 69%; top: calc(15vw + 18%); }
   }
-  @media (prefers-contrast: more), (forced-colors: active) {
-    .newsletter-container { background: var(--mail-navy); }
-    .newsletter-layers { display: none; }
-  }
-  @media (forced-colors: active) { .home-newsletter { background: Canvas; color: CanvasText; } .newsletter-intro h2 span { color: CanvasText; } .newsletter-select-wrap::after { border-color: CanvasText; } .newsletter-submit { border-color: ButtonText; } }
+  @media (forced-colors: active) { .home-newsletter { background: Canvas; color: CanvasText; } .newsletter-select-wrap::after { border-color: CanvasText; } .newsletter-submit { border-color: ButtonText; } }
 </style>
