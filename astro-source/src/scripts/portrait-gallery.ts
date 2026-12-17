@@ -19,6 +19,9 @@ onPage(signal => {
   if (marker) marker.style.width = 100 / items.length + '%';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const count = items.length;
+  // Show both sides of the full lineup. For an even count the opposite
+  // portrait has no unique side, so keep it behind the track as it wraps.
+  const sideCount = Math.floor((count - 1) / 2);
   const profileLabels = buttons.map(button => button.getAttribute('aria-label')!);
   let current = 0;
 
@@ -48,7 +51,7 @@ onPage(signal => {
       item.dataset.distance = String(distance);
       item.style.setProperty('--side', String(Math.sign(distance)));
       item.style.setProperty('--depth', String(Math.abs(distance)));
-      item.toggleAttribute('data-far', Math.abs(distance) > 3);
+      item.toggleAttribute('data-far', Math.abs(distance) > sideCount);
       item.toggleAttribute('data-selected', i === current);
       // Keynotes have no detail dialog. Only their side cards need a selection button.
       if (!profiles) {

@@ -44,9 +44,9 @@ const features = [
 ];
 const eventContent = getEventContent(event);
 const confirmed = eventContent ? getConfirmedParticipants(eventContent, event) : [];
-const featuredInvestors = (confirmed.length
+const featuredInvestors = confirmed.length
   ? confirmed.map(person => toEventPersonProfile(person, event))
-  : recentWestInvestorProfiles.filter(person => person.image && person.companyLogo)).slice(0, 8);
+  : recentWestInvestorProfiles.filter(person => person.image && person.companyLogo);
 const questions = [
   ...westAttendanceFaqs,
   { question: 'When and where is Venture Summit West?', answer: event.dates + ' at the ' + event.venue + ', ' + event.address + '.' },

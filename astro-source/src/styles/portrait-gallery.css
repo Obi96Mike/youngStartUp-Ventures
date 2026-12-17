@@ -4,6 +4,7 @@
   --card-height: calc(var(--card) * 1.49);
   --angle: 60deg;
   --gap: .55;
+  --step: .405;
   position: relative;
   display: block;
   height: calc(var(--card-height) * 1.15 + clamp(64px,9.5cqi,120px));
@@ -15,7 +16,7 @@
   touch-action: pan-y pinch-zoom;
 }
 [data-gallery-ready] .portrait-stage > li {
-  --offset: calc(var(--side) * (var(--gap) + var(--depth) * .405) * var(--card));
+  --offset: calc(var(--side) * (var(--gap) + var(--depth) * var(--step)) * var(--card));
   position: absolute;
   top: 50%;
   left: 50%;

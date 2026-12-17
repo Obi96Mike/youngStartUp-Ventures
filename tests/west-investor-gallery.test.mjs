@@ -5,9 +5,11 @@ import { recentWestInvestorProfiles } from '../astro-source/src/data/investor-pr
 
 const gallery = pages['/events/vsw27/'].body.split('id="community-investors"')[1].split('id="explore-summit"')[0];
 
-test('West gallery preserves each portrait, investor, firm, logo and profile', () => {
+test('West gallery includes every recent investor with a portrait and logo, in directory order', () => {
   const cards = [...gallery.matchAll(/<li\b[^>]+data-investor="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
-  const people = recentWestInvestorProfiles.filter(p => p.image && p.companyLogo).slice(0, 8);
+  const people = recentWestInvestorProfiles.filter(p => p.image && p.companyLogo);
+  assert.ok(people.length >= 20);
+  assert.match(gallery, /The 2027 lineup will appear here as investors are confirmed/);
   assert.deepEqual(cards.map(match => match[1]), people.map(p => p.id));
   for (const [i, person] of people.entries()) {
     const [poster, details] = cards[i][2].split('<details');
