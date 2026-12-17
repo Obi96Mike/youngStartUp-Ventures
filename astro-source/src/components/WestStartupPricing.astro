@@ -28,7 +28,6 @@ const current = activeRegistrationStage(localEventDate(event), event.endDate);
             )}
             <span class="track" aria-hidden="true"></span>
             <span class="stage">{stage.label}</span>
-            {stage === current && <span class="current">Current rate</span>}
             {stage.endDate ? (
               <time datetime={stage.endDate}>
                 <span>Through</span> <strong>{stage.displayDate.replace(/^Through /, '')}</strong>
@@ -119,18 +118,6 @@ const current = activeRegistrationStage(localEventDate(event), event.endDate);
   li:first-child .track::before { left: 0; }
   [aria-current] .track::before { box-shadow: 0 0 0 5px rgb(124 211 255 / .28); background: #55c7ff; }
   .stage { margin-top: 31px; font-size: clamp(1rem, 1.45vw, 1.25rem); font-weight: 650; letter-spacing: -.02em; }
-  .current {
-    position: absolute;
-    top: 19px;
-    left: calc(var(--inset) + 28px);
-    padding: 3px 10px;
-    background: #c5e8ff;
-    border-radius: 6px;
-    color: #102e50;
-    font-size: .8125rem;
-    font-weight: 650;
-    line-height: 18px;
-  }
   time, .standard {
     margin-top: 7px;
     font: 400 clamp(1.625rem, 2.6vw, 2.375rem)/1.18 'Anton', Impact, sans-serif;
@@ -153,7 +140,7 @@ const current = activeRegistrationStage(localEventDate(event), event.endDate);
       grid-template-columns: 1fr auto;
       align-items: center;
       padding: 14px 20px 14px calc(var(--inset) + 24px);
-      gap: 2px 10px;
+      column-gap: 10px;
     }
     .schedule li + li:not([aria-current]) { box-shadow: inset 0 1px #dce8f4; }
     .schedule .track, .schedule li:last-child .track { inset: 0 auto 0 var(--inset); width: 2px; height: auto; }
@@ -162,17 +149,15 @@ const current = activeRegistrationStage(localEventDate(event), event.endDate);
     .schedule li .track::before { top: calc(50% - 6px); left: -5px; }
     .schedule li:first-child .track::before { top: -6px; }
     .schedule li:last-child .track::before { top: calc(100% - 6px); }
-    .stage { margin: 0; grid-column: 1; align-self: end; }
-    .current { grid-column: 1; align-self: start; position: static; background: none; color: #d5efff; padding: 0; }
-    time, .standard { grid-column: 2; grid-row: 1 / 3; text-align: right; margin: 0; font-size: 1.45rem; }
+    .stage { margin: 0; }
+    time, .standard { text-align: right; margin: 0; font-size: 1.45rem; }
     time span { display: block; font-size: .8125rem; }
-    li:not([aria-current]) .stage { grid-row: 1 / 3; align-self: center; }
     .schedule li[aria-current] { background: linear-gradient(112deg, #102e50, #105697 76%, #115389); }
     .peaks { width: 156px; right: 5%; bottom: -17px; opacity: .11; }
   }
   @media (max-width: 380px) {
     .schedule { --inset: 16px; }
-    .schedule li { padding-inline: 34px 12px; gap: 2px 5px; }
+    .schedule li { padding-inline: 34px 12px; column-gap: 5px; }
     .stage { font-size: .9375rem; }
     time, .standard { font-size: 1.25rem; }
   }

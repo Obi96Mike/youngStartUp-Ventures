@@ -9,6 +9,7 @@ test('West startup visitors see the full schedule before choosing a ticket', () 
   assert.match(intro, /id="registration-dates"/);
   assert.doesNotMatch(attend, /<summary[^>]*>Registration Dates/);
   assert.doesNotMatch(intro, /<details|<summary/);
+  assert.doesNotMatch(intro, /current rate/i);
   assert.deepEqual([...intro.matchAll(/<time datetime="([^"]+)"/g)].map(([,date]) => date),
     ['2027-03-25', '2027-04-15', '2027-05-06']);
   assert.match(intro, /Full Price[\s\S]*Standard rate/);
