@@ -124,13 +124,14 @@ const sectors = westTracks ?? [
     mask-size: 100% 200%;
     mask-position: top;
   }
+  #featured-sectors { --sector-dash: var(--brand-red); }
   .sector-title::before {
     content: '';
     display: block;
     width: 15cqi;
     height: 4px;
     margin-block: 9cqi 15cqi;
-    background: currentColor;
+    background: var(--sector-dash, currentColor);
   }
   .sector-title :is(h3, h4) {
     margin: 0;
@@ -174,6 +175,7 @@ const sectors = westTracks ?? [
   /* Native hover also works before the scroll handler loads. */
   :where(.sector-grid:not([data-tracking])) .sector-card:hover,
   .sector-card[data-highlighted] {
+    --sector-dash: currentColor;
     --detail: #f4faff;
     --rule: #ffffff66;
     --dot: #88d6ff;
@@ -187,7 +189,7 @@ const sectors = westTracks ?? [
   }
   @media (prefers-reduced-motion: no-preference) {
     .sector-mark { transition: transform .62s cubic-bezier(.2, .8, .25, 1), mask-position .37s; }
-    .sector-card, .specialties, .sector-card li::before {
+    .sector-card, .specialties, .sector-card li::before, .sector-title::before {
       transition: color .24s, background-color .24s, border-color .24s;
     }
   }
