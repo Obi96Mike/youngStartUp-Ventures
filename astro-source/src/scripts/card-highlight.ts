@@ -6,7 +6,9 @@ onPage(signal => {
   if (!grid) return;
   grid.setAttribute('data-tracking', '');
   const cards = Array.from(grid.querySelectorAll<HTMLElement>(':scope > article'));
-  const header = document.querySelector<HTMLElement>('.site-header');
+  // The event menu stays pinned above the West grid.
+  const header = document.querySelector<HTMLElement>('.event-nav')
+    ?? document.querySelector<HTMLElement>('.site-header');
   let active = -1;
   let frame = 0;
   let scrolled = false;
@@ -23,7 +25,8 @@ onPage(signal => {
     frame = 0;
     const viewport = window.visualViewport;
     const offset = viewport?.offsetTop ?? 0;
-    const top = Math.max(offset, header?.getBoundingClientRect().bottom ?? 0);
+    const nav = header?.getBoundingClientRect();
+    const top = nav && nav.top <= offset ? Math.max(offset, nav.bottom) : offset;
     const bottom = offset + (viewport?.height ?? window.innerHeight);
     const bounds = grid.getBoundingClientRect();
     const middle = (top + bottom) / 2;

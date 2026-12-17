@@ -1,40 +1,32 @@
 ---
+import FeaturedSectors from './FeaturedSectors.astro';
 import sectors from '../data/nyvs26-featured-sectors.json';
 import badge from '../assets/top-innovators/badge-2026.svg?raw';
-const icons = import.meta.glob<string>('../assets/top-innovators/*.svg', { eager: true, query: '?raw', import: 'default' });
-const svgUrl = (source: string) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source);
+
+// Keep the event's own names, order and topics. Only the artwork is shared.
+const artwork: Record<string, string> = {
+  AI: 'Software & AI',
+  cleantech: 'Climate & Clean Tech',
+  fintech: 'Fintech & InsurTech',
+  robotics: 'Hardware & Deep Tech',
+  seed: 'Seed Stage',
+};
+const westTracks = sectors.map(({ icon, name, topics }) => ({
+  name, items: topics, artwork: artwork[icon] ?? name, seed: icon === 'seed',
+}));
 ---
-<section id="sectors" class="innovator-tracks" aria-labelledby="innovator-call">
-  <div class="tracks-inner">
-    <img class="badge" src={svgUrl(badge)} width="228" height="180" loading="lazy" alt="Venture Summit Top Innovator 2026 badge" />
-    <h2 id="innovator-call">Call for Top Innovators</h2>
-    <p class="intro">A select group of more than 100 Top Innovators from the following sectors will be chosen to showcase their breakthrough investment opportunities to an exclusive audience of Venture Capitalists, Corporate Investors, Private Investors, Investment Bankers, and Strategic Partners.</p>
-    <h3>Featured Sectors</h3>
-    <div class="tracks-grid">
-      {sectors.map(sector => <article class="track" id={sector.icon === 'seed' ? 'seed-stage' : undefined}>
-        <img src={svgUrl(icons['../assets/top-innovators/' + sector.icon + '.svg'])} width="64" height="64" loading="lazy" alt="" />
-        <h4>{sector.name}</h4>
-        <ul role="list">{sector.topics.map(topic => <li>{topic}</li>)}</ul>
-      </article>)}
-    </div>
-  </div>
-</section>
+
+<FeaturedSectors westTracks={westTracks}>
+  <img slot="badge" class="badge" src={'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(badge)}
+    width="228" height="180" loading="lazy" alt="Venture Summit Top Innovator 2026 badge" />
+</FeaturedSectors>
+
 <style>
-.innovator-tracks { position:relative; isolation:isolate; overflow:hidden; padding:clamp(40px,5vw,80px) 0; color:#fff; background:linear-gradient(165deg,#1d467b,#101c2d 85%); text-align:center; }
-.innovator-tracks::before { content:''; position:absolute; z-index:-1; inset:0; background:linear-gradient(135deg,transparent 47%,#88b7e216 47%,#88b7e216 57%,transparent 57%),linear-gradient(45deg,transparent 73%,#88b7e212 73%,#88b7e212 81%,transparent 81%); }
-.tracks-inner { width:min(96%,1760px); margin:auto; }
-.badge { display:block; width:clamp(142px,13vw,214px); height:auto; margin:0 auto 16px; }
-.tracks-inner h2 { margin:0; color:white; font-size:var(--type-section); }
-.tracks-inner .intro { max-width:76ch; margin:14px auto 28px; line-height:1.5; color:#f2f7fc; }
-.tracks-inner h3 { margin:0 0 26px; font-size:var(--type-title); color:#7fe1ff; }
-.tracks-grid { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:clamp(8px,1vw,18px); }
-.track { min-width:0; padding:clamp(20px,1.75vw,32px) clamp(10px,1vw,18px); color:white; background:#111a28; border-radius:clamp(20px,2.2vw,40px); }
-.track img { width:clamp(46px,4.2vw,70px); height:clamp(46px,4.2vw,70px); margin:0 auto; object-fit:contain; }
-.track h4 { display:grid; align-items:center; min-height:3.75em; margin:12px 0; font-size:clamp(1rem,1.1vw,1.2rem); line-height:1.25; color:white; }
-.track ul { padding:0; margin:0; list-style:none; }
-.track li { margin:0 0 .8em; color:#edf4fa; font-size:clamp(.84rem,.84vw,.96rem); line-height:1.4; overflow-wrap:break-word; }
-.track li:last-child { margin-bottom:0; }
-@media(max-width:1199px){.tracks-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:720px){.tracks-inner{width:92%}.tracks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.track h4{min-height:2.6em}}
-@media(max-width:340px){.tracks-grid{grid-template-columns:1fr}}
+  .badge {
+    grid-column: 2; grid-row: 1 / 3; align-self: center;
+    width: clamp(152px, 15vw, 228px); height: auto;
+  }
+  @media (max-width: 700px) {
+    .badge { grid-row: 1; width: clamp(88px, 24vw, 130px); }
+  }
 </style>

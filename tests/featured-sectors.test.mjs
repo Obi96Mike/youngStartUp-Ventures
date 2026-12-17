@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import sectors from '../astro-source/src/data/vsw27-published-sectors.json' with { type: 'json' };
+import westSectors from '../astro-source/src/data/nyvs26-featured-sectors.json' with { type: 'json' };
 import pages from '../preview/pages.json' with { type: 'json' };
 
 const page = pages['/startups/'].body;
@@ -46,5 +47,25 @@ test('the hero leads to the full sector list with the selection figure emphasize
   assert.doesNotMatch(gallery, /View the Startup Programme|href="\/events\/vsw27\/startups\/"/i);
   assert.equal(plain(gallery.match(/<strong\b[^>]*>[\s\S]*?<\/strong>/)[0]), 'more than 100 Top Innovators');
   assert.match(gallery, /Investment Bankers, and Strategic Partners\./);
-  assert.doesNotMatch(pages['/events/vsw27/startups/'].body, /class="sector-grid"/);
+  assert.doesNotMatch(gallery, /id="innovator-call"|class="badge"/);
+});
+
+test('Venture Summit West uses the shared grid with its own badge, sector list and anchors', () => {
+  const eventPage = pages['/events/vsw27/startups/'].body;
+  const west = eventPage.match(/<section\b[^>]*id="sectors"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(west);
+  assert.match(west, /id="innovator-call"/);
+  assert.match(west, /class="badge"[^>]*src="data:image\/svg\+xml[^"]+"/);
+  assert.match(west, /id="seed-stage"/);
+  assert.match(west, /class="sector-grid" data-card-grid/);
+  assert.doesNotMatch(west, /<(?:summary|details|button)\b|aria-expanded/);
+  assert.equal(plain(west.match(/<p\b[^>]*>.*?<\/p>/s)[0]), plain(gallery.match(/<p\b[^>]*>.*?<\/p>/s)[0]));
+  const cards = west.match(/<article\b[^>]*>[\s\S]*?<\/article>/g) ?? [];
+  assert.equal(cards.length, westSectors.length);
+  for (const [i, card] of cards.entries()) {
+    assert.equal(plain(card.match(/<h4\b[^>]*>.*?<\/h4>/s)[0]), westSectors[i].name);
+    assert.deepEqual(card.match(/<li\b[^>]*>.*?<\/li>/gs).map(plain), westSectors[i].topics);
+    assert.match(card, /<svg\b[^>]*class="illustration"/);
+    assert.match(card, /<image\b[^>]*href="\/images\/conference-gallery\//);
+  }
 });

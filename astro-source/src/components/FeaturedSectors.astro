@@ -2,27 +2,37 @@
 import SectorIllustration from './SectorIllustration.astro';
 import data from '../data/vsw27-published-sectors.json';
 
-const sectors = [
-  ...data.categories.map(category => ({ name: category.name, items: category.subsectors, seed: false })),
-  { name: data.seedStage.name, items: data.seedStage.focusAreas, seed: true },
+interface Props {
+  westTracks?: { name: string; items: string[]; artwork: string; seed: boolean }[];
+}
+const { westTracks } = Astro.props;
+const CardTitle = westTracks ? 'h4' : 'h3';
+const sectors = westTracks ?? [
+  ...data.categories.map(category => ({ name: category.name, artwork: category.name, items: category.subsectors, seed: false })),
+  { name: data.seedStage.name, artwork: data.seedStage.name, items: data.seedStage.focusAreas, seed: true },
 ];
 ---
 
-<section class="sectors" id="featured-sectors" aria-labelledby="featured-sectors-title">
+<section class:list={['sectors', { 'west-sectors': !!westTracks }]} id={westTracks ? 'sectors' : 'featured-sectors'}
+  aria-labelledby={westTracks ? 'innovator-call' : 'featured-sectors-title'}>
   <div class="sector-heading">
-    <h2 id="featured-sectors-title">Featured <span>Sectors</span></h2>
+    {westTracks
+      ? <h2 id="innovator-call">Call for <span>Top Innovators</span></h2>
+      : <h2 id="featured-sectors-title">Featured <span>Sectors</span></h2>}
+    <slot name="badge" />
     <p>A select group of <strong>more than <span>100 Top Innovators</span></strong> from the following sectors will be chosen to showcase their breakthrough investment opportunities to an exclusive audience of Venture Capitalists, Corporate Investors, Private Investors, Investment Bankers, and Strategic Partners.</p>
   </div>
 
+  {westTracks && <h3 id="featured-sectors-title">Featured <span>Sectors</span></h3>}
   <div class="sector-grid" data-card-grid>
-    {sectors.map(({ name, items, seed }, index) => (
-      <article class:list={['sector-card', { seed }]} id={`startup-sector-${index}`} aria-labelledby={`sector-title-${index}`}>
+    {sectors.map(({ name, items, seed, artwork }, index) => (
+      <article class:list={['sector-card', { seed }]} id={westTracks && seed ? 'seed-stage' : `startup-sector-${index}`} aria-labelledby={`sector-title-${index}`}>
         <div class="sector-title">
-          <h3 id={`sector-title-${index}`}>{name}</h3>
-          <div class="sector-mark"><SectorIllustration name={name} /></div>
+          <CardTitle id={`sector-title-${index}`}>{name}</CardTitle>
+          <div class="sector-mark"><SectorIllustration name={artwork} /></div>
         </div>
         <div class="specialties">
-          {seed && <p>Seed-stage companies across these areas and more.</p>}
+          {seed && !westTracks && <p>Seed-stage companies across these areas and more.</p>}
           <ul role="list">{items.map(item => <li>{item}</li>)}</ul>
         </div>
       </article>
@@ -51,7 +61,20 @@ const sectors = [
     margin-bottom: clamp(28px, 3vw, 48px);
   }
   .sector-heading h2 { font-size: var(--type-section); margin: 0; }
-  .sector-heading h2 span { color: var(--blue); }
+  .sector-heading h2 span, .west-sectors > h3 span { color: var(--blue); }
+  .west-sectors {
+    padding: clamp(40px, 5vw, 80px) clamp(1.25rem, 4vw, 6rem);
+    background: linear-gradient(145deg, #f7fbff 0%, #e5f2ff 48%, #edf4fb 90%);
+  }
+  .west-sectors .sector-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: clamp(24px, 4vw, 68px);
+  }
+  .west-sectors > h3 {
+    margin: 0 0 clamp(20px, 2vw, 32px);
+    font: 400 var(--type-title)/1.16 'Anton', Impact, sans-serif;
+    letter-spacing: .005em;
+  }
   .sector-heading p {
     max-width: 114ch;
     color: #344c63;
@@ -109,7 +132,7 @@ const sectors = [
     margin-block: 9cqi 15cqi;
     background: currentColor;
   }
-  .sector-card h3 {
+  .sector-title :is(h3, h4) {
     margin: 0;
     min-height: 2.04em;
     font: 750 clamp(1.8rem, 15.9cqi, 3.8rem)/1.02 var(--font);
@@ -183,8 +206,14 @@ const sectors = [
     .sectors { --pad: 20px; padding-block: 84px 42px; }
     .sector-heading { gap: 12px; margin-bottom: 22px; }
     .sector-heading p { text-wrap: pretty; }
+    .west-sectors { padding-top: 40px; }
+    .west-sectors .sector-heading { column-gap: 12px; }
+    .west-sectors .sector-heading h2 { align-self: center; font-size: clamp(1.85rem, 8.9vw, 2.25rem); }
+    .west-sectors .sector-heading h2 span { display: block; }
+    .west-sectors .sector-heading p { grid-column: 1 / -1; }
+    .west-sectors > h3 { font-size: 1.875rem; }
     .sector-grid { grid-template-columns: minmax(0, 1fr); }
-    .sector-card h3 { min-height: auto; font-size: clamp(1.9rem, 12.6cqi, 3.2rem); }
+    .sector-title :is(h3, h4) { min-height: auto; font-size: clamp(1.9rem, 12.6cqi, 3.2rem); }
     .sector-card li, .sector-card p { font-size: 1rem; }
     .sector-card li:not(:last-child) { margin-bottom: .29em; }
   }
