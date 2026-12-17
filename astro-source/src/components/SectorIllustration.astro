@@ -95,8 +95,10 @@ const pins = [22, 34, 46, 58];
     filter: grayscale(1);
     mix-blend-mode: luminosity;
   }
-  @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  @media (prefers-reduced-motion:no-preference) {
     image { transition: opacity .4s; }
+  }
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) {
     .bar, .leaf, .sprout, .cross, .heart, .helix, .contacts, .core {
       transform-origin: center;
       transform-box: fill-box;

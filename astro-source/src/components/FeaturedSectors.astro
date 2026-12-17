@@ -14,7 +14,7 @@ const sectors = [
     <p>A select group of <strong>more than <span>100 Top Innovators</span></strong> from the following sectors will be chosen to showcase their breakthrough investment opportunities to an exclusive audience of Venture Capitalists, Corporate Investors, Private Investors, Investment Bankers, and Strategic Partners.</p>
   </div>
 
-  <div class="sector-grid">
+  <div class="sector-grid" data-card-grid>
     {sectors.map(({ name, items, seed }, index) => (
       <article class:list={['sector-card', { seed }]} id={`startup-sector-${index}`} aria-labelledby={`sector-title-${index}`}>
         <div class="sector-title">
@@ -29,6 +29,8 @@ const sectors = [
     ))}
   </div>
 </section>
+
+<script src="../scripts/card-highlight.ts"></script>
 
 <style>
   .sectors {
@@ -146,9 +148,10 @@ const sectors = [
   .seed p { margin-bottom: 14px; }
   .seed ul { columns: 2; column-gap: 8px; }
 
-  /* A single spotlight follows the pointer. No list depends on hover. */
-  :where(.sector-grid:not(:has(.sector-card:hover))) .sector-card:first-child,
-  .sector-card:hover {
+  /* The reading position takes precedence over emulated touch hover. */
+  :where(.sector-grid:not(:has([data-highlighted], .sector-card:hover))) .sector-card:first-child,
+  :where(.sector-grid:not(:has([data-highlighted]))) .sector-card:hover,
+  .sector-card[data-highlighted] {
     --detail: #f4faff;
     --rule: #ffffff66;
     --dot: #88d6ff;
@@ -160,7 +163,7 @@ const sectors = [
       mask-position: bottom;
     }
   }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) {
     .sector-mark { transition: transform .62s cubic-bezier(.2, .8, .25, 1), mask-position .37s; }
     .sector-card, .specialties, .sector-card li::before {
       transition: color .24s, background-color .24s, border-color .24s;

@@ -52,7 +52,7 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
   <section class="editorial audience-section" aria-labelledby="audience-title">
     <div class="editorial-shell">
       <h2 id="audience-title">Who Is It For?</h2>
-      <div class="audience-grid">
+      <div class="audience-grid" data-card-grid>
         {audienceProfiles.map(({ title, benefits, photo, initial }) => (
           <article class="audience-card">
             <svg class="initial-mask" width="0" height="0" aria-hidden="true">
@@ -78,6 +78,8 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
   </TestimonialBand>
   <SpeakerApplication eventId={summit?.id || 'general'} />
 </BaseLayout>
+
+<script src="../../scripts/card-highlight.ts"></script>
 
 <style>
   .editorial { padding-block: clamp(3rem, 6vw, 6rem); }
@@ -195,10 +197,10 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
     border-top: 1px solid var(--line);
     padding-block: clamp(.8rem, 2.6cqi, 1.25rem);
   }
-  /* The first panel shows the effect before any interaction. All content is
-     always visible, including on touchscreens and with reduced motion. */
-  .audience-grid:not(:has(.audience-card:hover)) .audience-card:first-child,
-  .audience-card:hover {
+  /* The reading position takes precedence over emulated touch hover. */
+  :where(.audience-grid:not(:has([data-highlighted], .audience-card:hover))) .audience-card:first-child,
+  :where(.audience-grid:not(:has([data-highlighted]))) .audience-card:hover,
+  .audience-card[data-highlighted] {
     background: #0b0d11;
     color: white;
     --rule: white;
@@ -208,7 +210,7 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
     & .audience-photo::after { opacity: 1; }
     & img { filter: grayscale(1) contrast(1.05); opacity: .9; }
   }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) {
     .audience-card, .audience-card ul, .audience-card li, .audience-card h3::before {
       transition: color .25s, border-color .25s, background-color .25s;
     }
