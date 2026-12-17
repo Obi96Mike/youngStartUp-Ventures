@@ -1,0 +1,129 @@
+---
+import { conferenceGalleryPhotos } from '../data/conference-gallery';
+
+interface Props { name: string }
+// Conference photos appear only as texture within the sector marks.
+const scenes: Record<string, string> = {
+  'Software & AI': 'nyvs26-0402',
+  'Fintech & InsurTech': 'nyvs26-0366',
+  'Climate & Clean Tech': 'nyvs26-0537',
+  'Medtech': 'nyvs26-0167',
+  'Digital Health': 'nyvs26-0357',
+  'Life Sciences & BioTech': 'nyvs26-0001',
+  'Hardware & Deep Tech': 'nyvs26-0294',
+  'Seed Stage': 'nyvs26-0555',
+};
+const { name } = Astro.props;
+const photo = conferenceGalleryPhotos.find(item => item.id === scenes[name]);
+if (!photo) throw new Error(`Sector illustration missing for ${name}`);
+const shapeId = `sector-shape-${photo.id}`;
+const maskId = `sector-cutout-${photo.id}`;
+const pins = [22, 34, 46, 58];
+---
+
+<svg class="illustration" viewBox="0 0 80 80" aria-hidden="true" focusable="false"
+  fill="currentColor">
+  <g id={shapeId}>
+    {name === 'Software & AI' && <>
+      <path class="base" d="M3 51 40 70 77 51V61L40 80 3 61Z" />
+      <path d="M3 35 40 54 77 35V45L40 64 3 45Z" />
+      <g class="lift">
+        <path class="light" d="M40 2 78 25 40 48 2 25Z"/>
+        <path d="M40 2 78 25H40L21 36.5 2 25Z" />
+        <path fill="white" d="M40 9Q42 23 59 25Q42 27 40 41Q38 27 21 25Q38 23 40 9Z" />
+      </g>
+    </>}
+    {name === 'Fintech & InsurTech' && <>
+      <path class="light bar" d="M5 61 22 48V75H5Z"/>
+      <path class="light bar" d="M30 50 47 37V75H30Z"/>
+      <path class="light bar" d="M55 42 72 29V75H55Z"/>
+      <path class="trend" d="M4 43 27 20H41L52 9H40V0H76V25H66V14L48 32H33L4 58Z"/>
+    </>}
+    {name === 'Climate & Clean Tech' && <>
+      <path class="light leaf" d="M16 63C-3 39 11 10 46 9L74 6 56 24H35Z" />
+      <path d="M74 12 46 40H59L26 69C55 78 73 59 73 31Z" />
+      <path d="M4 72 41 29H52L32 49H42L11 78Z"/>
+    </>}
+    {name === 'Medtech' && <g class="cross">
+      {[0, 90, 180, 270].map((angle, i) => (
+        <path class:list={{ light: i % 2 === 1 }} transform={`rotate(${angle} 40 40)`}
+          d="M27 4H53V26L43 36 27 20Z"/>
+      ))}
+    </g>}
+    {name === 'Digital Health' && <g class="heart">
+      <path d="M2 21 18 5H30L40 15 50 5H62L78 21V32L72 38H55L45 21 34 46 29 34H6L2 30Z"/>
+      <path class="light" d="M9 41H24L34 62 46 36 51 45H70L40 75Z"/>
+    </g>}
+    {name === 'Life Sciences & BioTech' && <g transform="rotate(40 40 40)">
+      <g class="helix">
+        <path class="light" d="M17 -3H28C28 19 37 24 48 30L37 37C24 28 17 20 17 -3ZM43 43C56 52 63 60 63 83H52C52 61 43 56 32 50Z"/>
+        <path d="M52 -3H63C63 52 28 34 28 83H17C17 28 52 46 52 -3Z"/>
+        <path class="light" d="M32 3H48L47 9H33ZM34 14H46L43 20H37ZM33 71H47L48 77H32ZM37 60H43L46 66H34Z"/>
+      </g>
+    </g>}
+    {name === 'Hardware & Deep Tech' && <>
+      <g class="light contacts" stroke="currentColor" stroke-width="6">
+        {pins.map(p => <path d={`M${p} 2V17 M${p} 63V78 M2 ${p}H17 M63 ${p}H78`}/>)}
+      </g>
+      <path fill-rule="evenodd" d="M11 11H59L69 21V69H11ZM22 22V58H58V22Z" />
+      <path class="light core" d="M27 27H44L53 36V53H27Z" />
+    </>}
+    {name === 'Seed Stage' && <>
+      <path d="M4 17H12Q37 17 37 42V45H29Q4 45 4 21Z"/>
+      <path class="light sprout" d="M43 39V30Q43 5 68 5H76V13Q76 39 51 39Z"/>
+      <path d="M4 76 40 48 76 76H57L40 63 23 76Z"/>
+    </>}
+  </g>
+  <mask id={maskId}>
+    <use href={'#' + shapeId} />
+  </mask>
+  <image href={photo.variants[0].src} width="80" height="80"
+    preserveAspectRatio={name === 'Software & AI' ? 'xMinYMid slice' : 'xMidYMid slice'}
+    mask={`url(#${maskId})`} />
+</svg>
+
+<style>
+  .illustration {
+    width: 100%;
+    color: var(--sapphire);
+    overflow: visible;
+  }
+  .light { color: var(--sky); }
+  mask { mask-type: alpha; }
+  image {
+    opacity: var(--photo-strength, 0);
+    filter: grayscale(1);
+    mix-blend-mode: luminosity;
+  }
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    image { transition: opacity .4s; }
+    .bar, .leaf, .sprout, .cross, .heart, .helix, .contacts, .core {
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    .bar { transform-origin: bottom; }
+    .leaf, .sprout { transform-origin: left bottom; }
+    :global(.sector-card:hover) .illustration {
+      .lift, .trend { animation: lift .78s ease-in-out; }
+      .base { animation: separate .78s ease-in-out; }
+      .bar { animation: grow .62s ease-in-out; }
+      .bar:nth-child(2) { animation-delay: .09s; }
+      .bar:nth-child(3) { animation-delay: .18s; }
+      .leaf, .sprout { animation: unfold .85s ease-in-out; }
+      .cross { animation: turn .96s cubic-bezier(.35, 0, .15, 1); }
+      .heart { animation: beat .86s ease-in-out; }
+      .helix { animation: twist 1.35s ease-in-out; }
+      .contacts { animation: contact .8s ease-in-out; }
+      .core { animation: twist .8s ease-in-out; }
+    }
+    @keyframes lift { 45% { transform: translateY(-5px); } }
+    @keyframes separate { 45% { transform: translateY(4px); } }
+    @keyframes grow { 40% { transform: scaleY(.7); } }
+    @keyframes unfold { 40% { transform: rotate(-9deg); } }
+    @keyframes turn { to { transform: rotate(180deg); } }
+    @keyframes beat { 20%, 55% { transform: scale(1.1); } 35%, 75% { transform: scale(1); } }
+    @keyframes twist { to { transform: rotateY(360deg); } }
+    @keyframes contact { 42% { transform: scale(1.12); } }
+  }
+  @media (forced-colors: active), print { .illustration { display: none; } }
+</style>
