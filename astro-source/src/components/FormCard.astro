@@ -11,6 +11,7 @@ const { id, headingId } = Astro.props;
   <div class="newsletter-intro">
     <h2 id={headingId}><slot name="heading" /></h2>
     <p><slot name="description" /></p>
+    <slot name="details" />
   </div>
   <slot />
 </div>
