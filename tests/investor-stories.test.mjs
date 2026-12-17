@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import pages from '../preview/pages.json' with { type: 'json' };
+import audiences from '../astro-source/src/data/investor-audiences.json' with { type: 'json' };
 
 test('the Investors page uses the quote-only carousel with seven investor portraits', () => {
   const html = pages['/investors/'].body;
@@ -18,4 +19,23 @@ test('the Investors page uses the quote-only carousel with seven investor portra
   ]);
   assert.equal((section.match(/<img src="\/images\/testimonials\//g) ?? []).length, 7);
   assert.ok(html.indexOf('id="apply-to-speak"') > html.indexOf(section));
+});
+
+test('all four investor profiles are readable without opening a card and the hero links directly to the form', () => {
+  const html = pages['/investors/'].body;
+  const gallery = html.match(/<section\b[^>]*aria-labelledby="audience-title"[^>]*>.*?<\/section>/s)?.[0];
+  assert.ok(gallery);
+  assert.doesNotMatch(gallery, /<(?:button|details|summary)\b|aria-expanded/);
+  const profiles = gallery.match(/<article\b[^>]*>.*?<\/article>/gs) ?? [];
+  assert.equal(profiles.length, 4);
+  for (const [index, card] of profiles.entries()) {
+    const { title, benefits } = audiences[index];
+    assert.ok(card.includes(title.replaceAll('&', '&amp;')));
+    assert.ok(card.includes('id="audience-' + title[0] + '"'));
+    assert.match(card, /<img\b[^>]*srcset=/);
+    assert.deepEqual(Array.from(card.matchAll(/<li\b[^>]*>(.*?)<\/li>/gs), m => m[1].replaceAll('&amp;', '&')), benefits);
+  }
+  assert.doesNotMatch(html, /speaking-invitation|Bring your experience to the stage/);
+  assert.equal(html.match(/href="#apply-to-speak"/g)?.length, 1);
+  assert.equal(html.match(/id="apply-to-speak"/g)?.length, 1);
 });

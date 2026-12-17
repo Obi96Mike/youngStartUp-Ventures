@@ -15,9 +15,17 @@ function photo(id: string) {
   if (!image) throw new Error(`Investor page gallery image missing: ${id}`);
   return image;
 }
-const audienceProfiles = audiences.map(audience => ({ ...audience, photo: photo(audience.photoId) }));
+// Wide initial silhouettes keep the original summit photographs legible.
+const initials: Record<string, string> = {
+  V: 'M0 0H308L502 688 699 0H1000L658 1000H341Z',
+  A: 'M0 1000L337 0H665L1000 1000H706L656 821H338L286 1000ZM398 608H598L499 255Z',
+  C: 'M995 373H710C695 268 632 222 522 222C378 222 300 320 300 500S378 778 522 778C620 778 694 729 713 620H1000C968 860 802 1000 515 1000C194 1000 0 808 0 500S194 0 515 0C802 0 968 143 995 373Z',
+  G: 'M982 340H701C675 256 609 219 510 219C372 219 292 324 292 498S371 789 520 789C636 789 707 731 721 640H507V448H1000V561C1000 835 822 1000 514 1000C199 1000 0 805 0 500S198 0 510 0C781 0 940 123 982 340Z',
+};
+const audienceProfiles = audiences.map(audience => ({
+  ...audience, photo: photo(audience.photoId), initial: audience.title[0],
+}));
 const heroPhoto = photo('nyvs26-0537');
-const speakingPhoto = photo('panel-discussion');
 const summit = getFeaturedSummit();
 const links = summit ? summitLinks(summit) : undefined;
 const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketAction().href;
@@ -45,23 +53,22 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
     <div class="editorial-shell">
       <h2 id="audience-title">Who Is It For?</h2>
       <div class="audience-grid">
-        {audienceProfiles.map(({ title, benefits, photo }) => (
-          <article>
-            <img src={photo.src} srcset={photo.srcSet} sizes="(max-width: 640px) 100vw, (max-width: 1536px) 47vw, 720px" width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
+        {audienceProfiles.map(({ title, benefits, photo, initial }) => (
+          <article class="audience-card">
+            <svg class="initial-mask" width="0" height="0" aria-hidden="true">
+              <clipPath id={'audience-' + initial} clipPathUnits="objectBoundingBox">
+                <path d={initials[initial]} clip-rule="evenodd" transform="scale(.001)" />
+              </clipPath>
+            </svg>
+            <div class="audience-photo" data-initial={initial} style={{ clipPath: 'url(#audience-' + initial + ')' }}>
+              <img src={photo.src} srcset={photo.srcSet} sizes="(max-width: 760px) 80vw, (max-width: 1536px) 40vw, 640px"
+                width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
+            </div>
             <h3>{title}</h3>
-            <ul>{benefits.map(benefit => <li>{benefit}</li>)}</ul>
+            <ul role="list">{benefits.map(benefit => <li>{benefit}</li>)}</ul>
           </article>
         ))}
       </div>
-    </div>
-  </section>
-
-  <section class="speaking-invitation" data-feature-row aria-labelledby="speaking-title">
-    <img data-feature-photo="left" src={speakingPhoto.src} srcset={speakingPhoto.srcSet} sizes="(max-width: 700px) 100vw, 52vw" width={speakingPhoto.width} height={speakingPhoto.height} alt={speakingPhoto.alt} loading="lazy" decoding="async" />
-    <div class="invitation-copy" data-feature-copy>
-      <h2 id="speaking-title">Apply to Speak</h2>
-      <p>Bring your experience to the stage. Join an investor panel or host a workshop for founders and fellow investors at a Venture Summit.</p>
-      <a class="button" href="#apply-to-speak">Apply to Speak</a>
     </div>
   </section>
 
@@ -72,36 +79,7 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
   <SpeakerApplication eventId={summit?.id || 'general'} />
 </BaseLayout>
 
-<script src="../../scripts/benefit-motion.ts"></script>
-
 <style>
-  .speaking-invitation {
-    overflow-x: clip;
-    display: grid;
-    grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
-    background: #141517;
-    color: #fff;
-  }
-  .invitation-copy {
-    align-self: center;
-    padding: clamp(3rem, 6vw, 7rem) clamp(1.5rem, 4.5vw, 6rem);
-  }
-  .invitation-copy p {
-    max-width: 37ch;
-    margin: 1.4rem 0 1.75rem;
-    color: #e1e3e6;
-    font-size: var(--type-lead);
-    line-height: 1.5;
-  }
-  .speaking-invitation > img {
-    translate: var(--photo-slide, 0px);
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    max-height: 42rem;
-    object-fit: cover;
-  }
   .editorial { padding-block: clamp(3rem, 6vw, 6rem); }
   .editorial-shell {
     max-width: 96rem;
@@ -113,7 +91,7 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
     margin: 0 auto clamp(1.75rem, 3vw, 3rem);
     text-align: center;
   }
-  .editorial h2, .invitation-copy h2 {
+  .editorial h2 {
     margin: 0;
     font-size: var(--type-section);
     letter-spacing: -.04em;
@@ -127,65 +105,118 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
     line-height: 1.55;
     color: #37414b;
   }
-  .audience-section { color: #181a1d; background: #fff; }
+  .audience-section { color: #101113; background: #fff; }
   .audience-section h2 { text-align: center; }
   .audience-grid {
     margin-top: clamp(2rem, 3.75vw, 4rem);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: auto;
-    gap: 1.25rem;
+    border: 1px solid #181a1d;
+    gap: 1px;
+    background: #181a1d;
   }
-  .audience-grid article {
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-    row-gap: 0;
-    overflow: hidden;
-    background: #fff;
-    border: 1px solid #cdd3d9;
-    border-radius: .625rem;
-  }
-  .audience-grid img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-  .audience-grid h3 {
-    display: grid;
-    align-content: center;
-    margin: 0;
-    padding: 1rem 1.2rem;
-    color: white;
-    background: #202328;
-    border-top: .22rem solid var(--brand-red);
-    font-size: clamp(1.3rem, 1.7vw, 1.85rem);
-    line-height: 1.16;
-    letter-spacing: -.025em;
-  }
-  .audience-grid ul { list-style: none; margin: 0; padding: .4rem 1.2rem; }
-  .audience-grid li {
+  .audience-card {
+    container-type: inline-size;
     position: relative;
-    padding: .9rem 0 .9rem 1.65rem;
-    color: #252a30;
-    font-size: 1rem;
-    line-height: 1.5;
+    overflow: hidden;
+    isolation: isolate;
+    background: #fff;
+    color: #101113;
+    --pad: clamp(1.25rem, 6cqi, 3rem);
+    --rule: var(--brand-red);
+    --copy: #26303a;
+    --line: #ced4da;
   }
-  .audience-grid li + li { border-top: 1px solid #e2e5e8; }
-  .audience-grid li::before {
+  .initial-mask { position: absolute; }
+  .audience-photo {
+    position: absolute;
+    z-index: -1;
+    width: 29%;
+    aspect-ratio: 1;
+    right: var(--pad);
+    top: var(--pad);
+    transform-origin: 100% 0;
+  }
+  .audience-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Frame the faces within the strokes of each letter. */
+  [data-initial="V"] img { object-position: 68% center; }
+  [data-initial="A"] img { object-position: 10% center; }
+  [data-initial="C"] img { object-position: 26% center; }
+  [data-initial="G"] img { object-position: 90% center; }
+  .audience-photo::after {
     content: '';
     position: absolute;
-    left: .22rem;
-    top: 1.12rem;
-    width: .43rem;
-    height: .8rem;
-    border: solid var(--brand-red);
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
+    inset: 0;
+    opacity: 0;
+    background:
+      linear-gradient(90deg, #0b0d11a8, #0b0d1194 48%, transparent 74%),
+      linear-gradient(180deg, #5a9feb38, #0b0d1108 23%, #0b0d11b8 46%, #0b0d11cf);
   }
-  @media (max-width: 640px) {
-    .audience-grid { grid-template-columns: 1fr; }
+  .audience-card h3 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+    min-height: 41cqi;
+    padding: var(--pad) 36% var(--pad) var(--pad);
+    font-family: var(--font);
+    font-size: clamp(1.65rem, 8.9cqi, 4.1rem);
+    font-weight: 750;
+    letter-spacing: -.055em;
+    line-height: 1.02;
+    text-wrap: balance;
   }
-  .speaking-invitation { grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); }
-  @media (max-width: 700px) {
-    .speaking-invitation { grid-template-columns: 1fr; }
-    .invitation-copy { padding: 2.5rem var(--page-gutter, 1.25rem); }
-    .speaking-invitation > img { height: auto; aspect-ratio: 2 / 1; }
+  .audience-card h3::before {
+    content: '';
+    width: 10cqi;
+    height: 4px;
+    margin-bottom: 3cqi;
+    background: var(--rule);
+  }
+  .audience-card ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 var(--pad) calc(var(--pad) - .85rem);
+    color: var(--copy);
+    font-size: clamp(1rem, 2.8cqi, 1.125rem);
+    line-height: 1.5;
+  }
+  .audience-card li {
+    margin: 0;
+    border-top: 1px solid var(--line);
+    padding-block: clamp(.8rem, 2.6cqi, 1.25rem);
+  }
+  /* The first panel shows the effect before any interaction. All content is
+     always visible, including on touchscreens and with reduced motion. */
+  .audience-grid:not(:has(.audience-card:hover)) .audience-card:first-child,
+  .audience-card:hover {
+    background: #0b0d11;
+    color: white;
+    --rule: white;
+    --copy: #fff;
+    --line: rgb(255 255 255 / .32);
+    & .audience-photo { transform: scale(2.9); }
+    & .audience-photo::after { opacity: 1; }
+    & img { filter: grayscale(1) contrast(1.05); opacity: .9; }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .audience-card, .audience-card ul, .audience-card li, .audience-card h3::before {
+      transition: color .25s, border-color .25s, background-color .25s;
+    }
+    .audience-photo { transition: transform .6s cubic-bezier(.2, .8, .25, 1); }
+    .audience-photo img, .audience-photo::after { transition: filter .4s, opacity .4s; }
+  }
+  @media (max-width: 760px) {
+    .audience-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (forced-colors: active), print {
+    .audience-card { border: 1px solid currentColor; }
+    .audience-photo { display: none; }
+    .audience-card h3 { min-height: 0; padding-right: var(--pad); }
+    .audience-card li { border-color: currentColor; }
   }
 </style>
