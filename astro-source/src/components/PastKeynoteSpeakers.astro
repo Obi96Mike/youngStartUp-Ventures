@@ -22,17 +22,15 @@ const total = pastKeynoteSpeakers.length;
         {pastKeynoteSpeakers.map(person => (
           <li class="swiper-slide">
             <article aria-labelledby={`keynote-${person.id}`} data-keynote-id={person.id}>
+              <h3 id={`keynote-${person.id}`}>{person.name}</h3>
               <div class="portrait">
                 <img src={person.portrait.src} alt={`Portrait of ${person.name}`} width={person.portrait.width}
                   height={person.portrait.height} loading="lazy" decoding="async" draggable="false" />
-                <div class="identity">
-                  <h3 id={`keynote-${person.id}`}>{person.name}</h3>
-                  <p>{person.role}, {person.companyLabel}</p>
-                </div>
               </div>
+              <p class="identity">{person.role}, {person.companyLabel}</p>
               <div class="company" aria-hidden="true">
                 <svg viewBox={person.logo.viewport.join(' ')} width={person.logo.viewport[2]} height={person.logo.viewport[3]}
-                  preserveAspectRatio="xMidYMid meet" focusable="false">
+                  preserveAspectRatio="xMinYMid meet" focusable="false">
                   <image href={person.logo.src} width={person.logo.width} height={person.logo.height} />
                 </svg>
               </div>
@@ -232,29 +230,45 @@ const total = pastKeynoteSpeakers.length;
     .past-keynote-scroller:not(.swiper-initialized) .past-keynote-grid { gap: 16px; }
     .past-keynote-scroller:not(.swiper-initialized) li { width: calc((100% - 64px) / 5); }
   }
+  /* Use the West gallery's diagonal portrait and name treatment, kept flat
+     so all five desktop / three mobile speakers can be read side by side. */
   article {
     container-type: inline-size;
     width: 100%;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
-    border-radius: 6px;
-    background: #101215;
+    color: #161e43;
+    background: #fff;
+    border: 1px solid #d5dfed;
+  }
+  h3 {
+    width: min-content;
+    margin: 5.5cqi 5.5cqi 3.25cqi;
+    color: #233d78;
+    font: 520 13.5cqi/.98 var(--font);
+    letter-spacing: -.06em;
+    transition: color .35s;
   }
   .portrait {
     position: relative;
-    isolation: isolate;
-    flex: 1 0 auto;
-    display: flex;
-    align-items: end;
+    flex: none;
+    margin: 0 5.5cqi;
+    aspect-ratio: 1;
     overflow: hidden;
-    aspect-ratio: 1 / 1.1;
-    color: white;
+    clip-path: polygon(0 19%,100% 0,100% 81%,0 100%);
+    background: #dce4f4;
+  }
+  .portrait::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(165deg,#d0dbff12 10%,transparent 45%,#2a389346);
+    pointer-events: none;
   }
   .portrait img {
     --portrait-scale: 1;
     position: absolute;
-    inset: 0;
+    inset: var(--headroom, 0) 0 auto;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -266,47 +280,44 @@ const total = pastKeynoteSpeakers.length;
   /* Keep these gallery crops in the stylesheet so they also work before hydration. */
   [data-keynote-id="peter-thiel"] img {
     --brightness: 1.44;
-    --portrait-scale: 1.14;
+    --portrait-scale: 1.1;
     object-position: 50% 31%;
     transform-origin: 50% 40%;
   }
-  [data-keynote-id="uri-levine"] img { --portrait-scale: 1.08; object-position: 50% 0; }
+  [data-keynote-id="peter-thiel"] .portrait { --headroom: 6%; background: #222; }
+  [data-keynote-id="uri-levine"] .portrait { --headroom: 11%; background: #0e0e0c; }
+  [data-keynote-id="uri-levine"] img { --portrait-scale: 1.13; object-position: 50% 0; }
   [data-keynote-id="bob-metcalfe"] img { object-position: 50% 24%; }
-  [data-keynote-id="jeff-hoffman"] img { --portrait-scale: 1.65; object-position: 55% 0; transform-origin: 58% 0; }
+  [data-keynote-id="jeff-hoffman"] .portrait { --headroom: 9%; background: linear-gradient(115deg, #5dcbd4 63%, #649eaf); }
+  [data-keynote-id="jeff-hoffman"] img { --portrait-scale: 1.6; object-position: 55% 0; transform-origin: 58% 0; }
   [data-keynote-id="ram-shriram"] img { --portrait-scale: 1.21; object-position: 45% 13%; }
+  [data-keynote-id="eric-ly"] .portrait { --headroom: 7%; background: #335ea6; }
   [data-keynote-id="eric-ly"] img { object-position: 46% 13%; }
+  [data-keynote-id="nick-sears"] .portrait { --headroom: 7%; background: #121247; }
   [data-keynote-id="nick-sears"] img { --portrait-scale: 1.32; object-position: 83% 0; transform-origin: 65% 0; }
+  article:not([data-keynote-id="bob-metcalfe"], [data-keynote-id="ram-shriram"]) img {
+    mask-image: linear-gradient(transparent, black 3%);
+  }
   @media (hover: hover) {
+    article:hover h3 { color: #5844cd; }
     article:hover img { filter: brightness(var(--brightness, 1)) grayscale(1); transform: scale(calc(var(--portrait-scale) * 1.035)); }
   }
   article:active img { filter: brightness(var(--brightness, 1)) grayscale(1); }
   .identity {
-    position: relative;
-    width: 100%;
-    padding: clamp(72px, 36cqi, 184px) 6.5cqi 6.5cqi;
-    background: linear-gradient(transparent, rgb(8 9 12 / .85) 55%, #08090c);
-  }
-  h3 {
-    margin: 0 0 .22em;
-    font: 400 clamp(1.45rem, 11.5cqi, 3.25rem)/1.13 'Anton', Impact, sans-serif;
-    letter-spacing: 0;
+    color: #273350;
+    font: 520 clamp(.8125rem, 6.1cqi, 1.1rem)/1.25 var(--font);
+    letter-spacing: -.025em;
+    margin: 6cqi 5.5cqi 0;
+    text-wrap: balance;
     overflow-wrap: anywhere;
   }
-  .identity p {
-    font-size: clamp(.8125rem, 4.7cqi, 1.1875rem);
-    line-height: 1.35;
-    color: #f0f2f5;
-    margin: 0;
-    min-height: 2.7em;
-    text-wrap: balance;
-  }
   .company {
-    background: #fff;
-    display: grid;
-    place-items: center;
-    height: clamp(50px, 20cqi, 84px);
+    display: flex;
+    align-items: center;
+    margin: auto 5.5cqi 0;
+    padding-block: 8cqi 6cqi;
   }
-  .company svg { width: 50%; height: 56%; max-width: 170px; }
+  .company svg { width: 48cqi; height: 13.5cqi; }
   .keynote-controls:not([hidden]) {
     display: flex;
     align-items: center;
@@ -337,39 +348,27 @@ const total = pastKeynoteSpeakers.length;
   }
   button:active { background: var(--brand-red); border-color: transparent; color: white; }
   :is(button, .past-keynote-scroller):focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-  /* Reserve a portrait above the caption so longer roles never obscure a face. */
-  @media (max-width: 699px) {
-    .portrait {
-      aspect-ratio: auto;
-      align-items: stretch;
-      padding-top: 80cqi;
-      background: #08090c;
-    }
-    .portrait img { height: 110cqi; }
-    .identity {
-      padding: 30cqi 5cqi 10cqi;
-      background: linear-gradient(transparent, #08090c 30cqi);
-    }
-    h3 { font-size: clamp(.875rem, 15.3cqi, 1.45rem); }
-    .identity p { font-size: clamp(.75rem, 9cqi, .8125rem); line-height: 1.3; min-height: auto; }
-    .company { height: clamp(34px, 32cqi, 50px); }
-    .company svg { width: 70%; }
+  @container (max-width: 165px) {
+    h3 { font-size: max(.9rem, 16cqi); margin-block: 8cqi 6cqi; }
+    .identity { font-size: clamp(.75rem, 9cqi, .8125rem); line-height: 1.25; margin-top: 8cqi; text-wrap: pretty; }
+    .company { padding-block: 12cqi 9cqi; }
+    .company svg { width: 75cqi; height: 21cqi; }
   }
   @media (max-width: 499px) {
     .past-keynote-section { padding-block: 3.25rem; }
     h2 { margin-bottom: 22px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .portrait img, .position, button { transition: none; }
+    h3, .portrait img, .position, button { transition: none; }
     article:hover img { transform: scale(var(--portrait-scale)); }
   }
   @media (prefers-contrast: more), (forced-colors: active) {
     .keynote-ripple { display: none; }
-    .identity { background: #08090c; padding-top: 6.5cqi; }
+    .identity, h3 { color: #08090c; }
   }
   @media (forced-colors: active) {
     article, button { border: 1px solid CanvasText; }
-    .identity { background: Canvas; color: CanvasText; }
+    .identity, h3 { color: CanvasText; }
     .company { forced-color-adjust: none; }
     .track { background: GrayText; }
     .position { background: Highlight; }
