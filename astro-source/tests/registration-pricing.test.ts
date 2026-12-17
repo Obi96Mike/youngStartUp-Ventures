@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { registrationCategories } from '../src/data/registration-pricing.ts';
+import { getSummit, localEventDate } from '../src/data/site.ts';
+import { activeRegistrationStage, registrationCategories } from '../src/data/registration-pricing.ts';
 
 // Commercial-content regression fixtures preserve the distinct audience prices
 // verified in the official rendered registration pages on 10 December 2026.
@@ -36,4 +37,16 @@ test('each audience hands off to its verified official category without fabricat
     assert.equal(checkout.hash, '');
     assert.equal(category.sourceUrl, category.checkoutUrl);
   }
+});
+
+test('West deadlines run through the final Pacific day and stop highlighting after the summit', () => {
+  const event = getSummit('vsw27')!;
+  const stageAt = (utc: string) => activeRegistrationStage(localEventDate(event, new Date(utc)), event.endDate)?.id;
+  assert.equal(stageAt('2027-03-26T06:59:59Z'), 'super-early-bird');
+  assert.equal(stageAt('2027-03-26T07:00:00Z'), 'early-bird');
+  assert.equal(stageAt('2027-04-16T06:59:59Z'), 'early-bird');
+  assert.equal(stageAt('2027-04-16T07:00:00Z'), 'final-savings');
+  assert.equal(stageAt('2027-05-07T06:59:59Z'), 'final-savings');
+  assert.equal(stageAt('2027-05-07T07:00:00Z'), 'full-price');
+  assert.equal(stageAt('2027-05-20T07:00:00Z'), undefined);
 });

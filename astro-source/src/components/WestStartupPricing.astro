@@ -1,25 +1,183 @@
 ---
 import AttendanceSteps from './AttendanceSteps.astro';
 import RegistrationPassCard from './RegistrationPassCard.astro';
-import { registrationCategories, registrationSchedule } from '../data/registration-pricing';
-const startup = registrationCategories.find(c=>c.id==='startups')!;
+import { activeRegistrationStage, registrationCategories, registrationSchedule } from '../data/registration-pricing';
+import { localEventDate, type Summit } from '../data/site';
 
+interface Props { event: Summit }
+const { event } = Astro.props;
+const startup = registrationCategories.find(category => category.id === 'startups')!;
+const current = activeRegistrationStage(localEventDate(event), event.endDate);
 ---
-<section class="section startup-prices" aria-labelledby="startup-attendance-title"><div class="container">
-  <h2 id="startup-attendance-title">Attend as a Startup</h2>
-  <p>Super Early Bird prices apply through March 25, 2027. Additional fees apply.</p>
-  <div class="pass-grid">{startup.passes.map(pass => <RegistrationPassCard pass={pass} category={startup} />)}</div>
-  <AttendanceSteps />
-  <details class="dates"><summary>Registration Dates</summary><ul>{registrationSchedule.map(stage=><li>{stage.label} · {stage.displayDate}</li>)}</ul></details>
-  <a class="text-link" href="/events/vsw27/registration/#tickets-startups">Compare Startup Passes and Register</a>
-</div></section>
+
+<section class="section startup-prices" aria-labelledby="startup-attendance-title">
+  <div class="container">
+    <h2 id="startup-attendance-title">Attend as a Startup</h2>
+    <section id="registration-dates" aria-labelledby="dates-title">
+      <div class="dates-heading">
+        <h3 id="dates-title">Registration Dates <span>{event.year}</span></h3>
+        <p>Additional fees apply.</p>
+      </div>
+      <ol class="schedule" role="list">
+        {registrationSchedule.map(stage => (
+          <li aria-current={stage === current ? 'step' : undefined}>
+            {stage === current && (
+              <svg class="peaks" viewBox="0 0 168 96" aria-hidden="true">
+                <path d="M4 92 84 12l80 80M36 92l48-48 48 48M68 92l16-16 16 16"/>
+              </svg>
+            )}
+            <span class="track" aria-hidden="true"></span>
+            <span class="stage">{stage.label}</span>
+            {stage === current && <span class="current">Current rate</span>}
+            {stage.endDate ? (
+              <time datetime={stage.endDate}>
+                <span>Through</span> <strong>{stage.displayDate.replace(/^Through /, '')}</strong>
+              </time>
+            ) : <span class="standard">{stage.displayDate}</span>}
+          </li>
+        ))}
+      </ol>
+    </section>
+    <div class="pass-grid">
+      {startup.passes.map(pass => <RegistrationPassCard pass={pass} category={startup} />)}
+    </div>
+    <AttendanceSteps />
+    <a class="text-link" href="/events/vsw27/registration/#tickets-startups">Compare Startup Passes and Register</a>
+  </div>
+</section>
+
 <style>
-.startup-prices { --ticket-surface:#edf4fb; --text:#19232c; --muted:#425462; --focus:#b60023; color-scheme:light; background:var(--ticket-surface); color:var(--text); }
-.startup-prices [id] { scroll-margin-top:8rem; }
-.startup-prices #startup-attendance-title { font-size:var(--type-title); margin:0 0 10px; }
-.pass-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-items:stretch; }
-.startup-prices summary { min-height:44px; cursor:pointer; padding-block:10px; font-weight:600; }
-.dates { margin-top:16px; }
-.startup-prices .text-link { display:inline-block; color:#a10829; margin-top:12px; }
-@media(max-width:850px){.pass-grid{grid-template-columns:1fr}}
+  .startup-prices {
+    --ticket-surface: #edf4fb;
+    --text: #19232c;
+    --muted: #425462;
+    --focus: #b60023;
+    padding-top: clamp(16px, 2.5vw, 40px);
+    color-scheme: light;
+    background: var(--ticket-surface);
+    color: var(--text);
+  }
+  .startup-prices [id] { scroll-margin-top: 8rem; }
+  #startup-attendance-title { font-size: var(--type-title); margin: 0 0 24px; }
+  .dates-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-bottom: 14px; }
+  .dates-heading h3 { margin: 0; font-size: clamp(1.125rem, 1.7vw, 1.375rem); font-weight: 650; }
+  .dates-heading h3 span { margin-left: .2em; color: #35618c; font-weight: 500; }
+  .dates-heading p { margin: 0; color: var(--muted); font-size: var(--type-meta); }
+  .schedule {
+    --inset: clamp(18px, 2vw, 32px);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0 0 clamp(24px, 3vw, 44px);
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+    border-radius: 14px;
+    color: #102841;
+    background: linear-gradient(110deg, #e3f2ff, white 68%);
+    box-shadow: 0 1px 0 #d2e0ee, 0 8px 24px rgb(24 69 107 / .04);
+  }
+  .schedule li {
+    --rail: #b1cee7;
+    --dot: #3572a5;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: start;
+    margin: 0;
+    padding: 22px var(--inset) 24px;
+    line-height: 1.3;
+    overflow: hidden;
+  }
+  .schedule li[aria-current] {
+    --rail: #80cdff;
+    --dot: #fff;
+    color: white;
+    background: linear-gradient(112deg, #102e50 4%, #105697 76%, #117cbc);
+  }
+  .peaks { position: absolute; z-index: -1; bottom: -9%; right: -14%; width: 72%; fill: none; stroke: #7ed5ff; stroke-width: 10; opacity: .17; }
+  .track {
+    position: absolute;
+    inset: 30px 0 auto;
+    height: 2px;
+    background: var(--rail);
+  }
+  li:first-child .track { left: var(--inset); }
+  li:last-child .track { width: calc(var(--inset) + 6px); }
+  .track::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: var(--inset);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 3px solid var(--dot);
+    box-sizing: border-box;
+    background: #fff;
+  }
+  li:first-child .track::before { left: 0; }
+  [aria-current] .track::before { box-shadow: 0 0 0 5px rgb(124 211 255 / .28); background: #55c7ff; }
+  .stage { margin-top: 31px; font-size: clamp(1rem, 1.45vw, 1.25rem); font-weight: 650; letter-spacing: -.02em; }
+  .current {
+    position: absolute;
+    top: 19px;
+    left: calc(var(--inset) + 28px);
+    padding: 3px 10px;
+    background: #c5e8ff;
+    border-radius: 6px;
+    color: #102e50;
+    font-size: .8125rem;
+    font-weight: 650;
+    line-height: 18px;
+  }
+  time, .standard {
+    margin-top: 7px;
+    font: 400 clamp(1.625rem, 2.6vw, 2.375rem)/1.18 'Anton', Impact, sans-serif;
+    font-synthesis: none;
+  }
+  time span { font: 500 .9375rem/1.35 var(--font); color: var(--muted); }
+  time strong { font: inherit; white-space: nowrap; }
+  [aria-current] time span { color: #f1f9ff; }
+  .pass-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  .startup-prices .text-link { display: inline-block; color: #a10829; margin-top: 12px; }
+  @media (min-width: 851px) and (max-width: 960px) {
+    .schedule { --inset: 16px; }
+    time span { font-size: .8125rem; }
+    time, .standard { font-size: 1.5rem; }
+  }
+  @media (max-width: 850px) {
+    .pass-grid { grid-template-columns: 1fr; }
+    .schedule { grid-template-columns: 1fr; --inset: 22px; }
+    .schedule li {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      padding: 14px 20px 14px calc(var(--inset) + 24px);
+      gap: 2px 10px;
+    }
+    .schedule li + li:not([aria-current]) { box-shadow: inset 0 1px #dce8f4; }
+    .schedule .track, .schedule li:last-child .track { inset: 0 auto 0 var(--inset); width: 2px; height: auto; }
+    .schedule li:first-child .track { top: 50%; }
+    .schedule li:last-child .track { bottom: 50%; }
+    .schedule li .track::before { top: calc(50% - 6px); left: -5px; }
+    .schedule li:first-child .track::before { top: -6px; }
+    .schedule li:last-child .track::before { top: calc(100% - 6px); }
+    .stage { margin: 0; grid-column: 1; align-self: end; }
+    .current { grid-column: 1; align-self: start; position: static; background: none; color: #d5efff; padding: 0; }
+    time, .standard { grid-column: 2; grid-row: 1 / 3; text-align: right; margin: 0; font-size: 1.45rem; }
+    time span { display: block; font-size: .8125rem; }
+    li:not([aria-current]) .stage { grid-row: 1 / 3; align-self: center; }
+    .schedule li[aria-current] { background: linear-gradient(112deg, #102e50, #105697 76%, #115389); }
+    .peaks { width: 156px; right: 5%; bottom: -17px; opacity: .11; }
+  }
+  @media (max-width: 380px) {
+    .schedule { --inset: 16px; }
+    .schedule li { padding-inline: 34px 12px; gap: 2px 5px; }
+    .stage { font-size: .9375rem; }
+    time, .standard { font-size: 1.25rem; }
+  }
+  @media (forced-colors: active) {
+    .schedule li[aria-current] { outline: 2px solid Highlight; outline-offset: -2px; }
+    .track { background: CanvasText; }
+    .peaks { display: none; }
+  }
 </style>

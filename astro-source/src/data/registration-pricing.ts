@@ -155,6 +155,13 @@ export const registrationSchedule: readonly {
   { id: 'full-price', label: 'Full Price', endDate: null, displayDate: 'Standard rate' },
 ];
 
+// Highlight the inclusive deadline in the summit's local calendar. Ticket
+// amounts and the checkout URL remain independent of this display state.
+export function activeRegistrationStage(localDay: string, summitEnd: string) {
+  if (localDay > summitEnd) return undefined;
+  return registrationSchedule.find(stage => !stage.endDate || localDay <= stage.endDate);
+}
+
 export const registrationBenefitRows: readonly {
   id: string;
   label: string;

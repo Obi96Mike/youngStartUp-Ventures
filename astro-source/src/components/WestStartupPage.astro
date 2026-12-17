@@ -22,7 +22,7 @@ const { event } = Astro.props;
 <WestStartupSectors />
 <div id="startup-pricing" class="startup-pricing" data-west-startup-pricing data-pass-picker>
   <div class="container pricing-selector"><StartupPricingFilter attendanceHash="#startup-pricing" /></div>
-  <div id="startup-attend-content"><WestStartupPricing /></div>
+  <div id="startup-attend-content"><WestStartupPricing event={event} /></div>
   <RegistrationPassDialog event={event} />
   <div id="startup-present-content"><StartupPresentation /></div>
 </div>
