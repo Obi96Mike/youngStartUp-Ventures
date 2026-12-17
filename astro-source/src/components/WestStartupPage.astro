@@ -39,8 +39,17 @@ const { event } = Astro.props;
         const choice = picker.fromHash();
         picker.select(choice?.value === 'present');
         if (choice) root.scrollIntoView({ block: 'start' });
+        // Revealing the participation picker above the dates changes the
+        // initial anchor position, particularly on a narrow screen.
+        if (location.hash === '#registration-dates') {
+          void document.fonts.ready.then(() => {
+            if (!signal.aborted && location.hash === '#registration-dates') {
+              root.querySelector('#registration-dates')?.scrollIntoView({ behavior: 'instant' });
+            }
+          });
+        }
       };
-      if (picker.fromHash()) followHash();
+      if (picker.fromHash() || location.hash === '#registration-dates') followHash();
       window.addEventListener('hashchange', followHash, { signal });
     });
   });
