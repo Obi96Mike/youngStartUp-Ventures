@@ -35,7 +35,7 @@ const { titleId, title, intro, image, target, scrollLabel, surface = 'white' } =
     --space: 48px;
     display: flow-root;
     padding-bottom: var(--space);
-    background: linear-gradient(to top, var(--surface-color) calc(var(--space) + 24px), #111312 0);
+    background: linear-gradient(to top, var(--surface-color) calc(var(--space) + 24px), var(--bg) 0);
   }
   .hero-frame[data-surface="video"] { --surface-color: #e4f1fa; }
   .hero-frame[data-surface="contact"] { --surface-color: #eef6fb; --space: 64px; }
@@ -53,8 +53,7 @@ const { titleId, title, intro, image, target, scrollLabel, surface = 'white' } =
     margin: clamp(12px, 1.8vw, 28px) clamp(10px, 2vw, 32px) 0;
     padding-block: 72px 88px;
     border-radius: 22px;
-    color: #f3f1ec;
-    background: #101113;
+    background: var(--hero-base);
     text-align: center;
   }
   .backdrop, .section-hero::before {
@@ -68,20 +67,17 @@ const { titleId, title, intro, image, target, scrollLabel, surface = 'white' } =
   .section-hero::before {
     content: '';
     z-index: -1;
-    background: radial-gradient(ellipse at 18% 100%, rgb(215 0 38 / .15), transparent 62%),
-      radial-gradient(ellipse at center, rgb(16 17 19 / .91), rgb(16 17 19 / .5) 90%);
+    background: var(--hero-overlay);
   }
   .hero-content { width: 100%; max-width: 1440px; padding-inline: var(--page-gutter, 36px); text-wrap: balance; }
   h1 { margin: 0; font-size: var(--type-page); line-height: 1.1; color: inherit; }
-  p { max-width: 42ch; margin: 20px auto 0; color: #d2d3d6; font-size: var(--type-lead); line-height: 1.5; }
+  p { max-width: 42ch; margin: 20px auto 0; color: var(--soft); font-size: var(--type-lead); line-height: 1.5; }
   .hero-content:has(.hero-actions) p { max-width: 60ch; }
   .hero-actions { margin-top: 24px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
-  .hero-actions :global(.button-secondary) { color: inherit; background: rgb(17 19 18 / .55); border-color: #dadbe0; }
-  @media (hover: hover) { .hero-actions :global(.button-secondary:hover) { background: #24272c; border-color: #fff; } }
   .hero-scroll {
     display: grid; place-items: center; position: absolute; left: 50%; bottom: 0;
     transform: translate(-50%, 50%); width: 92px; height: 92px; border-radius: 50%;
-    background: #101113; color: inherit; border: 7px solid #fff;
+    background: var(--hero-base); color: inherit; border: 7px solid #fff;
   }
   .hero-scroll::before {
     content: ''; position: absolute; inset: 7px; border-radius: 50%;

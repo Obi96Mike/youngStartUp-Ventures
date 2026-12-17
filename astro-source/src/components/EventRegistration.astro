@@ -178,8 +178,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
     place-items: center;
     min-height: clamp(340px, 36vw, 580px);
     padding-block: 64px;
-    background: #101113;
-    color: #fff;
+    background: var(--hero-base);
     color-scheme: dark;
     text-align: center;
   }
@@ -193,8 +192,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   .registration-hero::before {
     content: '';
     z-index: -1;
-    background: radial-gradient(ellipse at 18% 100%, rgb(215 0 38 / .15), transparent 62%),
-      radial-gradient(ellipse at center, rgb(16 17 19 / .86), rgb(16 17 19 / .38) 92%);
+    background: var(--hero-overlay);
   }
   .registration-intro h1 { font-size: min(var(--type-page), 11vw); line-height: 1.08; margin: 0 auto; text-wrap: balance; }
   @media (forced-colors: active), print {

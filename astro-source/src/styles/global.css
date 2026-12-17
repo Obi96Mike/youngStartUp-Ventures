@@ -161,14 +161,47 @@ html:has(.site-header-event){--site-header-offset:96px}
   .event-nav-west { position: sticky; top: 0; }
 }
 
+/* Match the neutral backdrop and photo shade of the homepage video. */
+:is(.section-hero, .resource-hub-hero, .west-hero, .registration-hero, .page-hero, .west-stage, .edition-hero) {
+  --hero-base: #111312;
+  --hero-overlay: rgb(0 0 0 / 66%);
+  --text: #f3f1ec;
+  --soft: #d2d3d6;
+  --muted: #d2d3d6;
+  --accent: var(--brand-red-on-dark);
+  --focus: var(--brand-red-on-dark);
+  --surface: var(--hero-base);
+  color: var(--text);
+  & .button-secondary {
+    color: var(--text);
+    background: rgb(17 19 18 / .55);
+    border-color: #dadbe0;
+  }
+  @media (hover: hover) {
+    & .button-secondary:hover { background: #24272c; border-color: #fff; }
+  }
+}
+@media (max-width: 700px) {
+  /* Interior headlines start higher than the homepage headline, so extend
+     the first readable stop of its mobile gradient up to the top edge. */
+  :is(.section-hero, .resource-hub-hero, .west-hero, .registration-hero, .summit-photo-hero, .west-stage) {
+    --hero-overlay: linear-gradient(180deg, rgb(5 9 14 / 68%) 28%, rgb(5 9 14 / 88%) 62%, rgb(5 9 14 / 94%));
+  }
+}
+@media screen and (forced-colors: none) {
+  .page-hero:not(.page-hero-photo), .edition-hero { background: var(--hero-base); }
+}
+@media (forced-colors: active), print {
+  :is(.summit-photo-hero, .west-stage) > img, :is(.summit-photo-hero, .west-stage)::before { display: none; }
+}
+
 .summit-photo-hero {
   position: relative;
   isolation: isolate;
   display: grid;
   align-items: center;
   min-height: clamp(460px, 44vw, 640px);
-  background: #101113;
-  color: #fff;
+  background: var(--hero-base);
 }
 .summit-photo-hero > .summit-photo-backdrop, .summit-photo-hero::before {
   position: absolute;
@@ -180,14 +213,13 @@ html:has(.site-header-event){--site-header-offset:96px}
 .summit-photo-hero::before {
   content: '';
   z-index: -1;
-  background: linear-gradient(90deg, rgb(7 10 10 / .93), rgb(7 10 10 / .81) 36%, rgb(7 10 10 / .18) 80%);
+  background: var(--hero-overlay);
 }
 .summit-photo-hero .page-hero-inner { width: 100%; }
 .summit-photo-hero h1 { max-width: 17ch; }
-.summit-photo-hero .lead { max-width: 48ch; color: #f1f2f3; }
+.summit-photo-hero .lead { max-width: 48ch; }
 @media (max-width: 700px) {
   .summit-photo-hero { align-items: end; min-height: 540px; }
-  .summit-photo-hero::before { background: linear-gradient(0deg, rgb(7 10 10 / .97), rgb(7 10 10 / .77) 46%, rgb(7 10 10 / .07)); }
 }
 
 /* Wipe behind the label. Only the visible controls get a fill, not the

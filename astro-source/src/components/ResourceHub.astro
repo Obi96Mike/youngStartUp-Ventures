@@ -49,8 +49,7 @@ const backdrop = conferenceGalleryPhotos.find(photo => photo.id === 'nyvs26-0357
     margin: clamp(12px, 1.8vw, 28px) clamp(10px, 2vw, 32px) 0;
     padding-block: 72px 88px;
     border-radius: 22px;
-    color: #f3f1ec;
-    background: #101113;
+    background: var(--hero-base);
     text-align: center;
   }
   .resource-backdrop, .resource-hub-hero::before {
@@ -64,8 +63,7 @@ const backdrop = conferenceGalleryPhotos.find(photo => photo.id === 'nyvs26-0357
   .resource-hub-hero::before {
     content: '';
     z-index: -1;
-    background: radial-gradient(ellipse at 18% 100%, rgb(215 0 38 / .15), transparent 62%),
-      radial-gradient(ellipse at center, rgb(16 17 19 / .91), rgb(16 17 19 / .5) 90%);
+    background: var(--hero-overlay);
   }
   .resource-hub-hero svg, .resource-feature-action svg {
     fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
@@ -73,7 +71,7 @@ const backdrop = conferenceGalleryPhotos.find(photo => photo.id === 'nyvs26-0357
   .resource-scroll {
     display: grid; place-items: center; position: absolute; left: 50%; bottom: 0;
     transform: translate(-50%, 50%); width: 92px; height: 92px; border-radius: 50%;
-    background: #101113; color: inherit; border: 7px solid #fff;
+    background: var(--hero-base); color: inherit; border: 7px solid #fff;
   }
   .resource-scroll::before {
     content: ''; position: absolute; inset: 7px; border-radius: 50%;
@@ -81,7 +79,7 @@ const backdrop = conferenceGalleryPhotos.find(photo => photo.id === 'nyvs26-0357
   }
   .resource-scroll:focus-visible { outline: 3px solid var(--brand-red); outline-offset: 2px; }
   .resource-hub-hero h1 { margin: 0 0 20px; font-size: var(--type-page); line-height: 1.1; }
-  .resource-hub-hero p { max-width: 42ch; margin: 0 auto; color: #d2d3d6; font-size: var(--type-lead); line-height: 1.5; text-wrap: balance; }
+  .resource-hub-hero p { max-width: 42ch; margin: 0 auto; color: var(--soft); font-size: var(--type-lead); line-height: 1.5; text-wrap: balance; }
   .resource-feature-section { overflow-x: clip; --focus: var(--brand-red); color-scheme: light; color: #111312; padding-block: 128px 76px; border-bottom: 1px solid #dce1e9; background: linear-gradient(125deg, #fff 20%, #f1f5fd 100%); margin-top: -24px; }
   .resource-feature { margin: 0; }
   .resource-feature-link { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 4vw, 64px); text-decoration: none; }
