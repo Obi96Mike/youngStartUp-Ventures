@@ -117,10 +117,33 @@ html:has(.site-header-event){--site-header-offset:96px}
 @media(max-width:1100px){.event-nav-mobile[open] ul{max-height:min(55dvh,24rem);overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:8px;padding-inline:6px;margin-inline:-6px;scrollbar-gutter:stable}}
 @media(max-height:600px){.site-header,.event-nav,.article-aside{position:relative}}
 
-/* A shared, fluid outer grid for the homepage, including its header and footer. */
+/* One outer margin for homepage sections and full-width card collections.
+   Keep narrow reading measures, video players and form caps independent. */
+:root {
+  --layout-gutter: clamp(1.5rem, 4vw, 6rem);
+  --card-pair-gap: clamp(24px, 3.4vw, 64px);
+  --card-grid-gap: clamp(16px, 2vw, 28px);
+  --card-inset: clamp(18px, 2vw, 36px);
+  --card-radius: 14px;
+  --card-row-radius: 12px;
+  --card-heading: clamp(1.1875rem, 1.8vw, 1.75rem);
+  --card-copy: clamp(1rem, 1.31vw, 1.25rem);
+  --card-action: clamp(.875rem, 1.25vw, 1.0625rem);
+  --card-button-height: clamp(44px, 5.4vw, 56px);
+}
+@media (max-width: 600px) { :root { --layout-gutter: 1.25rem; } }
+@media (max-width: 560px) { :root { --card-inset: 16px; } }
+.card-shell {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+}
+
+/* The homepage carries the same margins into its header and footer. */
 .home-page-wide {
   --page-shell-max: none;
-  --page-gutter: clamp(1.5rem, 4vw, 6rem);
+  --page-gutter: var(--layout-gutter);
   --home-section-space: 7rem;
   --home-compact-space: 5rem;
   --home-heading-gap: 3rem;
@@ -144,7 +167,7 @@ html:has(.site-header-event){--site-header-offset:96px}
     --home-footer-divider-gap: 2.0625rem;
   }
 }
-@media (max-width: 600px) { .home-page-wide { --page-gutter: 1.25rem; --home-hero-inset: 3rem; } }
+@media (max-width: 600px) { .home-page-wide { --home-hero-inset: 3rem; } }
 
 .event-nav-west {
   --line: #cfdae1;

@@ -19,7 +19,7 @@ const backdrop = conferenceGalleryPhotos.find(photo => photo.id === 'nyvs26-0357
 </section>
 
 <section class="resource-feature-section" id="featured-article" aria-label="Featured article">
-  <div class="resource-hub-shell">
+  <div class="card-shell">
     <article class="resource-feature">
       <a class="resource-feature-link" data-feature-row href={featuredResource.href} aria-labelledby="resource-feature-title">
         <figure class="resource-feature-image" data-feature-photo="left">
@@ -82,15 +82,15 @@ const backdrop = conferenceGalleryPhotos.find(photo => photo.id === 'nyvs26-0357
   .resource-hub-hero p { max-width: 42ch; margin: 0 auto; color: var(--soft); font-size: var(--type-lead); line-height: 1.5; text-wrap: balance; }
   .resource-feature-section { overflow-x: clip; --focus: var(--brand-red); color-scheme: light; color: #111312; padding-block: 128px 76px; border-bottom: 1px solid #dce1e9; background: linear-gradient(125deg, #fff 20%, #f1f5fd 100%); margin-top: -24px; }
   .resource-feature { margin: 0; }
-  .resource-feature-link { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 4vw, 64px); text-decoration: none; }
-  .resource-feature-image { translate: var(--photo-slide, 0px); margin: 0; overflow: hidden; border-radius: 14px; background: #1b1d21; }
+  .resource-feature-link { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; gap: var(--card-pair-gap); text-decoration: none; }
+  .resource-feature-image { translate: var(--photo-slide, 0px); margin: 0; overflow: hidden; border-radius: var(--card-radius); background: #1b1d21; }
   .resource-feature-image img { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: contain; object-position: center; }
   .resource-feature-copy { min-width: 0; }
   .resource-feature-copy h2 { margin: 0 0 24px; font-size: var(--type-title); font-weight: 600; line-height: 1.2; letter-spacing: -.03em; text-wrap: initial; }
   .resource-feature-copy > p { margin: 0 0 20px; color: #50555a; font-size: var(--type-body); line-height: 1.6; }
   .resource-feature-publisher { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: var(--type-label); font-weight: 500; color: #62666d; }
   .resource-feature-publisher::before { content: ''; width: 30px; height: 2px; background: var(--brand-red); }
-  .resource-feature-action { width: fit-content; gap: 14px; border-radius: 999px; }
+  .resource-feature-action { width: fit-content; min-height: var(--card-button-height); font-size: var(--card-action); gap: 14px; border-radius: 999px; }
   @media (prefers-reduced-motion: no-preference) {
     .resource-feature-action svg, .resource-feature-image { transition: transform .25s ease; }
     .resource-feature-link:is(:hover,:focus-visible) .resource-feature-action svg { transform: translate(2px,-2px); }

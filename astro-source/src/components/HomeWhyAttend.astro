@@ -273,11 +273,11 @@ const audiences = [
     color: #fff;
     text-wrap: pretty;
   }
-  .why-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--home-card-gap); }
+  .why-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-pair-gap); }
   figure {
     position: relative;
     overflow: hidden;
-    border-radius: 14px;
+    border-radius: var(--card-radius);
     min-height: min(31vw, 540px);
     background: #102841;
   }
@@ -292,7 +292,7 @@ const audiences = [
   figure img[aria-hidden=false] { z-index: 1; }
   [data-goal="innovative-technologies"] { object-position: 76% 42%; }
   .goals {
-    --inset: var(--home-card-inset);
+    --inset: var(--card-inset);
     --focus: var(--brand-red);
     display: grid;
     gap: 10px;
@@ -300,7 +300,7 @@ const audiences = [
     color: #111622;
     color-scheme: light;
   }
-  details { border-radius: 12px; background: #e4f1ff; color: #1c4267; }
+  details { border-radius: var(--card-row-radius); background: #e4f1ff; color: #1c4267; }
   details[open] { background: #fff; color: #102841; }
   summary {
     display: flex;
@@ -308,7 +308,7 @@ const audiences = [
     justify-content: space-between;
     gap: 14px;
     padding: clamp(15px, 1.35vw, 25px) var(--inset);
-    font-size: clamp(1.1875rem, 1.8vw, 1.75rem);
+    font-size: var(--card-heading);
     line-height: 1.25;
     letter-spacing: -.025em;
     font-weight: 600;
@@ -335,7 +335,7 @@ const audiences = [
   details[open] .toggle { color: white; background: #102841; border-color: transparent; }
   details[open] .toggle::after { rotate: 0deg; }
   .answer { min-height: 0; overflow: clip; padding-inline: var(--inset); }
-  .answer p { font-size: clamp(1rem, 1.31vw, 1.25rem); line-height: 1.5; color: #393e4e; text-wrap: pretty; margin: 0 0 16px; }
+  .answer p { font-size: var(--card-copy); line-height: 1.5; color: #393e4e; text-wrap: pretty; margin: 0 0 16px; }
   .goal-action {
     display: inline-flex;
     align-items: center;
@@ -345,7 +345,7 @@ const audiences = [
     text-decoration: none;
     color: #102841;
     font-weight: 650;
-    font-size: clamp(.875rem, 1.25vw, 1.0625rem);
+    font-size: var(--card-action);
     line-height: 1.25;
     text-transform: uppercase;
   }

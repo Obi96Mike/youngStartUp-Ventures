@@ -9,7 +9,7 @@ const tiers = [...new Set(partners.map(partner => partner.tier))];
 ---
 
 {partners.length > 0 && <section class="section" aria-labelledby="edition-partners">
-  <div class="container">
+  <div class="card-shell">
     <div class="section-head"><h2 id="edition-partners">{isUpcoming(event) ? `Partners for ${event.name}` : `Published Partners for ${event.name}`}</h2><p>Explore the organizations supporting this edition and the products, services and expertise they bring to the startup and investment community.</p></div>
     {tiers.map((tier, index) => <section class="partner-tier" aria-labelledby={`partner-tier-${index}`}>
       <h3 id={`partner-tier-${index}`}>{tier}</h3>
@@ -26,7 +26,7 @@ const tiers = [...new Set(partners.map(partner => partner.tier))];
 <style>
   .partner-tier + .partner-tier { margin-top: 3.5rem; }
   .partner-tier > h3 { font-size: var(--type-card-title); margin-bottom: 1.5rem; }
-  .event-partner-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
+  .event-partner-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-pair-gap); }
   .event-partner-list > li { min-width: 0; border-top: 1px solid var(--line); padding-top: 1.5rem; }
   .event-partner-list img { max-width: min(100%, 240px); height: auto; max-height: 100px; object-fit: contain; object-position: left center; margin-bottom: 1.5rem; }
   .event-partner-list h4 { font-size: var(--type-subhead); margin-bottom: .75rem; }

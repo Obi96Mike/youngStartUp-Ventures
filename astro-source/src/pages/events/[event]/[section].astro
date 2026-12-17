@@ -149,11 +149,11 @@ const pastFaqs = [
             </ul>
           </div></section>}
           {content && <EventParticipants event={event} content={content} showEmpty={!isWest} />}
-          {isWest ? <section class="section featured-investors-section" aria-label="Featured Investor Profiles"><div class="container">
+          {isWest ? <section class="section featured-investors-section" aria-label="Featured Investor Profiles"><div class="card-shell">
             <h2 class="recent-investor-heading">Investors From Recent Summits</h2>
             <RecentWestInvestors featured showContext={false} />
           </div></section> : <section class="section historical-directory" aria-labelledby="historical-people">
-            <div class="container">
+            <div class="card-shell">
               <h2 id="historical-people">Listed for New York Venture Summit 2026</h2>
               <p class="prose">A selection from the published 2026 investor directory. Roles and firms are shown as listed for that edition. These are historical listings, not an attendance record or a future-event confirmation.</p>
               <PersonCards people={historicalInvestorProfiles} id={`people-${event.id}`} searchable />
@@ -167,7 +167,7 @@ const pastFaqs = [
         </>
       )}
 
-      {!unavailableState && westExperience && <section class="section west-experience"><div class="container">
+      {!unavailableState && westExperience && <section class="section west-experience"><div class="card-shell">
         <div class="split experience-first"><div><h2>From the Stage to the Networking Floor</h2><p>Start with a Top Innovator presentation in a sector you follow. Listen for the problem the founder is solving, who uses the product, and what the company wants to do next.</p><p>At the investor panels, hear how venture funds, corporate investors, and angels approach those same markets. Workshops offer another way to explore a topic in more depth.</p><a class="text-link" href={eventBase + 'agenda/'}>Explore the programme</a></div>
           <img src="/images/conference-gallery/panel-discussion.webp" alt="Investors in discussion on a Venture Summit panel" loading="lazy" /></div>
         <div class="grid-2 experience-details"><div><h2>Make Time for Meetings</h2><p>Use networking breaks to follow up with a presenter or introduce yourself to another attendee. With Gold or Platinum access, you can also build a profile in the matchmaking app, review suggested matches, and request meetings. Both participants must accept.</p><a class="text-link" href={eventBase + 'registration/'}>Compare meeting access</a></div>
@@ -255,17 +255,17 @@ const pastFaqs = [
   .west-experience { background: #f7fafc; color: #19232c; }
   .west-experience p { color: #42515d; }
   .west-experience .text-link { color: #a60928; }
+  .experience-first, .experience-details { gap: var(--card-pair-gap); }
   .experience-first { align-items: center; }
-  .experience-first img { width: 100%; border-radius: 14px; }
+  .experience-first img { width: 100%; border-radius: var(--card-radius); }
   .experience-details { padding-top: clamp(40px,6vw,82px); }
 
   .featured-investors-section { padding-top: 48px; background: radial-gradient(ellipse at 50% 100%, #d700260a, transparent 72%), #f5f7fa; }
   .recent-investor-heading { color: #19232c; }
-  .featured-investors-section > .container { max-width: 1440px; }
   .historical-directory .person-card img { width: min(100%, 220px); height: auto; aspect-ratio: 1; object-fit: contain; background: transparent; filter: none; }
   .historical-directory .person-card .text-link { margin-top: .8rem; font-size: var(--type-label); }
   .historical-directory .person-card p + p { margin-top: .25rem; }
-  .historical-directory > .container > .prose { margin-bottom: 2rem; }
+  .historical-directory > .card-shell > .prose { margin-bottom: 2rem; }
   .pass-card h3 { font-size: var(--type-card-title); }
   .offer-price { font-size: var(--type-title); letter-spacing: -.03em; line-height: 1.2; margin: .2rem 0 .75rem; color: var(--text); }
   .pass-card .offer-price { color: var(--text); }

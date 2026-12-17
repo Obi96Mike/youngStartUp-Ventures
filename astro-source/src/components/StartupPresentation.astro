@@ -5,7 +5,7 @@ const { embedded = false } = Astro.props;
 import RegistrationPassCard from './RegistrationPassCard.astro';
 ---
 <section class:list={['opportunities', embedded ? 'embedded' : 'section']} aria-labelledby="apply-to-present">
-  <div class:list={{ container: !embedded }}>
+  <div class:list={{ 'card-shell': !embedded }}>
     <header class="package-intro">
       <h2 id="apply-to-present">Pitch Your Startup to Investors</h2>
       <p>{availablePackages.length ? 'No cost to apply. Packages close when all presentation slots for that stage are filled.' : 'All presentation slots are filled.'}</p>
@@ -28,10 +28,9 @@ import RegistrationPassCard from './RegistrationPassCard.astro';
 .package-intro p { margin:8px 0 0; }
 .opportunities:not(.embedded) { --ticket-surface:#fff; }
 .opportunities.embedded { margin-top:36px; background:transparent; }
-.packages { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(26%,1fr)); }
-@media(min-width:1201px){.embedded .packages { gap:24px; }}
-@media(max-width:850px){.packages { grid-template-columns:1fr; gap:20px; }}
-.process { margin-top:24px; padding:clamp(20px,3vw,36px); background:#142a3a; color:white; border-radius:10px; }
+.packages { display:grid; gap:var(--card-grid-gap); grid-template-columns:repeat(auto-fit,minmax(26%,1fr)); }
+@media(max-width:850px){.packages { grid-template-columns:1fr; }}
+.process { margin-top:24px; padding:var(--card-inset); background:#142a3a; color:white; border-radius:var(--card-radius); }
 .process h3,.process h4 { color:inherit; margin:0 0 8px; }
 .steps { display:grid; gap:16px; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; margin:20px 0 0; padding:0; }
 .steps li { border-top:2px solid #75bdda; padding-top:12px; }

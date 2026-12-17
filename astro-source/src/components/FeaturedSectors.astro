@@ -46,10 +46,10 @@ const sectors = westTracks ?? [
   .sectors {
     --ink: #102841;
     --blue: #105697;
-    --pad: clamp(20px, 1.85vw, 36px);
+    --pad: var(--card-inset);
     color-scheme: light;
     color: var(--ink);
-    padding: clamp(92px, 7.5vw, 124px) var(--page-gutter, 4vw) clamp(52px, 5vw, 92px);
+    padding: clamp(92px, 7.5vw, 124px) var(--layout-gutter) clamp(52px, 5vw, 92px);
     background:
       linear-gradient(transparent 70%, white),
       radial-gradient(ellipse 70% 90% at 2% 74%, #cde8ff, transparent),
@@ -63,7 +63,7 @@ const sectors = westTracks ?? [
   .sector-heading h2 { font-size: var(--type-section); margin: 0; }
   .sector-heading h2 span, .west-sectors > h3 span { color: var(--blue); }
   .west-sectors {
-    padding: clamp(40px, 5vw, 80px) clamp(1.25rem, 4vw, 6rem);
+    padding: clamp(40px, 5vw, 80px) var(--layout-gutter);
     background: linear-gradient(145deg, #f7fbff 0%, #e5f2ff 48%, #edf4fb 90%);
   }
   .west-sectors .sector-heading {
@@ -202,10 +202,9 @@ const sectors = westTracks ?? [
   }
   @media (max-width: 1199px) {
     .sector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .sectors { --pad: clamp(22px, 2.8vw, 32px); }
   }
   @media (max-width: 700px) {
-    .sectors { --pad: 20px; padding-block: 84px 42px; }
+    .sectors { padding-block: 84px 42px; }
     .sector-heading { gap: 12px; margin-bottom: 22px; }
     .sector-heading p { text-wrap: pretty; }
     .west-sectors { padding-top: 40px; }

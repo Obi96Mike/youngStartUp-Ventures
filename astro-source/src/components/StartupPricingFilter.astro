@@ -28,16 +28,16 @@ const options = [
   .pricing-picker { min-width:0; margin:1.25rem 0 0; padding:0; border:0; color:#19232c; color-scheme:light; }
   .pricing-picker[hidden] { display:none; }
   legend { padding:0; margin-bottom:1rem; font-weight:650; font-size:var(--type-card-title); line-height:1.25; }
-  .pricing-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
-  .pricing-option { display:grid; grid-template-columns:1.25rem 1fr; gap:.875rem; align-items:start; margin:0; padding:clamp(1rem,2vw,1.5rem); border:2px solid #c4cdd4; border-radius:8px; background:white; cursor:pointer; }
+  .pricing-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--card-pair-gap); }
+  .pricing-option { display:grid; grid-template-columns:1.25rem 1fr; gap:.875rem; align-items:start; margin:0; padding:var(--card-inset); border:2px solid #c4cdd4; border-radius:var(--card-radius); background:white; cursor:pointer; }
   .pricing-option:has(:checked) { border-color:var(--participation-accent, var(--brand-red)); background:var(--participation-fill, #f1f6fa); }
   .pricing-option:has(:focus-visible) { outline:3px solid #18588a; outline-offset:3px; }
   .pricing-option input { appearance:auto; width:1.25rem; height:1.25rem; margin:.2rem 0 0; padding:0; accent-color:var(--participation-accent, var(--brand-red)); cursor:pointer; }
   .option-copy { min-width:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:.375rem .75rem; }
-  .option-title { font-weight:700; font-size:1.125rem; line-height:1.4; }
+  .option-title { font-weight:600; font-size:var(--card-heading); line-height:1.4; }
   .option-price { background:#e8edf1; color:#354552; border-radius:4px; font-size:.875rem; font-weight:600; line-height:1.5; padding:.1rem .5rem; }
   .pricing-option:has(:checked) .option-price { background:#e2ebf2; color:#1b3549; }
-  .option-description { flex-basis:100%; font-size:1rem; line-height:1.45; color:#41515e; }
-  @media(max-width:700px) { .pricing-options { grid-template-columns:1fr; gap:.65rem; } }
+  .option-description { flex-basis:100%; font-size:var(--card-copy); line-height:1.45; color:#41515e; }
+  @media(max-width:700px) { .pricing-options { grid-template-columns:1fr; gap:var(--card-grid-gap); } }
   @media(forced-colors:active) { .pricing-option:has(:checked) { border-color:Highlight; } }
 </style>

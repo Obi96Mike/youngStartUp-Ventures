@@ -41,13 +41,13 @@ const photo = {
   <div class="opportunity" id={showDetailsLink ? 'opportunity-details' : undefined}>
     {'benefits' in page ? <>
       <section class="paper band">
-        <div class="container pair">
+        <div class="card-shell pair">
           <div><h2>{page.heading}</h2><p>{page.intro}</p></div>
           <img class="team" src="/images/volunteer-info.webp" alt="" width="954" height="586" loading="lazy" />
         </div>
       </section>
       <section class="ink band">
-        <div class="container">
+        <div class="card-shell">
           <div class="invitation">
             <div><h2>{page.lead}<br /><span>{page.accent}</span></h2><p>{page.invitation}</p></div>
             <a class="button" href="#application">{page.cta}</a>
@@ -66,7 +66,7 @@ const photo = {
       </section>
     </> : <>
       <section class="paper band">
-        <div class="container pair">
+        <div class="card-shell pair">
           <div>
             <h2>{page.heading}</h2>
             {page.paragraphs.map(text => <p>{text}</p>)}
@@ -118,10 +118,10 @@ const photo = {
   .opportunity h2 { margin:0 0 22px; color:inherit; }
   .opportunity p { margin:0; line-height:1.55; }
   .opportunity p + p { margin-top:16px; }
-  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(32px,6vw,100px); align-items:center; }
+  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--card-pair-gap); align-items:center; }
   .pair > div:first-child { max-width:58ch; }
-  .team { width:100%; aspect-ratio:1.6; object-fit:cover; border-radius:10px; }
-  .qualifications { border-radius:12px; padding:clamp(22px,3vw,44px); }
+  .team { width:100%; aspect-ratio:1.6; object-fit:cover; border-radius:var(--card-radius); }
+  .qualifications { border-radius:var(--card-radius); padding:var(--card-inset); }
   .qualifications ul { list-style:none; padding:0; margin:20px 0; }
   .qualifications li { display:flex; align-items:flex-start; gap:14px; margin:0; padding:14px 0; border-top:1px solid #ccd9e3; font-size:var(--type-control); line-height:1.5; }
   .qualifications li:last-child { border-bottom:1px solid #ccd9e3; }
@@ -133,12 +133,12 @@ const photo = {
   .application strong { overflow-wrap:anywhere; }
   .invitation { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:36px; }
   .invitation span { color:var(--brand-red-on-dark); }
-  .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
-  .cards article { overflow:hidden; border-radius:10px; background:#1e2123; }
+  .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--card-grid-gap); }
+  .cards article { overflow:hidden; border-radius:var(--card-radius); background:#1e2123; }
   .cards img { width:100%; aspect-ratio:1.92; object-fit:cover; }
-  .cards article div { padding:clamp(22px,2.2vw,36px); }
-  .cards h3 { font-size:var(--type-card-title); }
-  .cards p { font-size:var(--type-control); color:#e2e6e9; }
+  .cards article div { padding:var(--card-inset); }
+  .cards h3 { font-size:var(--card-heading); }
+  .cards p { font-size:var(--card-copy); color:#e2e6e9; }
   .closed { text-align:center; }
   #application { scroll-margin-top:24px; }
   @media(max-width:1000px) {

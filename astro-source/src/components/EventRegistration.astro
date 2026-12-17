@@ -37,7 +37,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   <EventNav event={event} />
 
   <section class="registration-tickets" id="tickets" aria-label="Summit passes">
-    <div class="registration-shell">
+    <div class="card-shell">
       <div class="registration-controls" id="ticket-options">
         <details class="registration-schedule-details">
           <summary>View dates<span aria-hidden="true"></span></summary>
@@ -75,7 +75,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   <RegistrationTestimonials />
 
   <section class="registration-comparison" id="compare-passes" aria-labelledby="comparison-title">
-    <div class="registration-shell">
+    <div class="card-shell">
       <div class="registration-section-heading">
         <h2 id="comparison-title">Find the Pass That Fits Your Goals</h2>
         <a href="#ticket-options" class="registration-text-link">Choose your category</a>
@@ -134,7 +134,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   </section>
 
   <section hidden class="registration-next-steps" aria-label="More ways to participate">
-    <div class="registration-shell registration-next-grid">
+    <div class="card-shell registration-next-grid">
       <div class="registration-present">
         <h2>Want to Take<br />the Stage?</h2>
         <p>Put your company forward as a Top Innovator. Apply to present your startup to the venture community.</p>
@@ -250,7 +250,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   .registration-category-heading p { margin: 0; font-size: var(--type-body); color: var(--muted); }
   .registration-category + .registration-category { margin-top: 48px; }
   [data-registration-ready] .registration-category + .registration-category { margin-top: 0; }
-  .registration-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; align-items: stretch; }
+  .registration-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--card-grid-gap); align-items: stretch; }
   .registration-tier-gold { color: #d6b66b; }
   .registration-price-note { color: var(--muted); font-size: var(--type-label); margin: 24px auto 0; text-align: center; text-wrap: balance; }
   .registration-comparison {
@@ -348,7 +348,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
     .registration-table tfoot .button { padding-inline: 4px; }
   }
   .registration-next-steps { padding-block: 80px; background: #f3f3f3; }
-  .registration-next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .registration-next-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--card-pair-gap); }
   .registration-present, .registration-partner { padding: 48px; border-radius: 8px; }
   .registration-present { --focus: #fff; background: #151718; color: #fff; }
   .registration-partner { border: 1px solid #cfd1d3; background: #fff; }
@@ -374,9 +374,9 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
   .registration-questions details > div { padding: 0 32px 24px 0; }
   .registration-questions details p { margin: 0; color: var(--muted); font-size: var(--type-body); line-height: 1.65; }
   .registration-questions a { color: var(--text); font-weight: 500; }
-  @media (max-width: 1200px) { .registration-cards { gap: 16px; } .registration-table th, .registration-table td { padding-inline: 18px; } }
+  @media (max-width: 1200px) { .registration-table th, .registration-table td { padding-inline: 18px; } }
   @media (max-width: 1000px) { .registration-faq-grid { gap: 40px; } .registration-present, .registration-partner { padding: 32px; } }
-  @media (max-width: 850px) { .registration-cards { grid-template-columns: 1fr; gap: 20px; } .registration-faq-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 850px) { .registration-cards { grid-template-columns: 1fr; } .registration-faq-grid { grid-template-columns: 1fr; } }
   @media (max-width: 700px) { .registration-tickets { padding-bottom: 48px; } .registration-schedule { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-bottom: 28px; } .registration-schedule li { padding: 14px; } .registration-category-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; gap: 3px; } .registration-category-tabs a { font-size: var(--type-label); min-height: 54px; padding: 9px 8px; text-align: center; } .registration-category-heading { margin-block: 24px 20px; gap: 8px; } .registration-category-heading h3 { width: 100%; } .registration-comparison { padding-block: 48px; } .comparison-frame { min-width: 700px; --tier-width: 23%; } .registration-table { font-size: var(--type-label); } .registration-table th, .registration-table td { padding: 16px; } .registration-table thead th { font-size: var(--type-control); } .table-header-price { font-size: var(--type-label); } .registration-next-steps { padding-bottom: 48px; } .registration-next-grid { grid-template-columns: 1fr; } .registration-faq { padding-block: 48px 64px; } }
   @media (max-width: 480px) { .registration-shell { padding-inline: 20px; } .registration-present, .registration-partner { padding: 28px; } }
   @media (max-width: 700px) { .registration-hero { padding-block: 32px; } .registration-schedule { margin-bottom: 0; } }
@@ -452,7 +452,7 @@ const feeNote = 'Additional fees apply. Final pricing and terms are confirmed in
     .registration-comparison :is(button,select,.button) { scroll-margin-top: calc(var(--comparison-offset, 80px) + 100px); }
   }
   @media (max-width: 360px) {
-    .registration-comparison .registration-shell { padding-inline: 12px; }
+    .registration-comparison .card-shell { padding-inline: 12px; }
     .comparison-passes button, [data-compare-all] { font-size: .875rem; }
     .comparison-passes > button > span { font-size: .875rem; }
     .comparison-passes small { font-size: .75rem; }

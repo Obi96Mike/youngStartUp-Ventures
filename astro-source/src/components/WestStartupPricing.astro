@@ -11,7 +11,7 @@ const current = activeRegistrationStage(localEventDate(event), event.endDate);
 ---
 
 <section class="section startup-prices" aria-labelledby="startup-attendance-title">
-  <div class="container">
+  <div class="card-shell">
     <h2 id="startup-attendance-title">Attend as a Startup</h2>
     <section id="registration-dates" aria-labelledby="dates-title">
       <div class="dates-heading">
@@ -71,7 +71,7 @@ const current = activeRegistrationStage(localEventDate(event), event.endDate);
     padding: 0;
     overflow: hidden;
     list-style: none;
-    border-radius: 14px;
+    border-radius: var(--card-radius);
     color: #102841;
     background: linear-gradient(110deg, #e3f2ff, white 68%);
     box-shadow: 0 1px 0 #d2e0ee, 0 8px 24px rgb(24 69 107 / .04);
@@ -126,7 +126,7 @@ const current = activeRegistrationStage(localEventDate(event), event.endDate);
   time span { font: 500 .9375rem/1.35 var(--font); color: var(--muted); }
   time strong { font: inherit; white-space: nowrap; }
   [aria-current] time span { color: #f1f9ff; }
-  .pass-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  .pass-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-grid-gap); align-items: stretch; }
   .startup-prices .text-link { display: inline-block; color: #a10829; margin-top: 12px; }
   @media (min-width: 851px) and (max-width: 960px) {
     .schedule { --inset: 16px; }

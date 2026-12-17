@@ -177,14 +177,14 @@ const filters = [
 
 <style>
   .sponsors-directory { color-scheme: light; color: #17191d; background: #fff; }
-  .sponsors-directory-inner { width: 100%; max-width: 1440px; margin-inline: auto; padding: 0 var(--page-gutter, clamp(24px, 4vw, 64px)) 80px; }
+  .sponsors-directory-inner { width: 100%; margin-inline: auto; padding: 0 var(--layout-gutter) 80px; }
   .sponsor-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 44px; padding-block: 24px 0; border-bottom: 1px solid #d9dbdf; }
   .sponsor-filters[hidden] { display: none; }
   .sponsor-filters button { padding: 14px 0 18px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #555b65; font-size: var(--type-control); font-weight: 500; line-height: 1.4; text-align: center; }
   .sponsor-filters button[aria-pressed='true'] { border-bottom-color: #bd0022; color: #a9001e; font-weight: 600; }
   .sponsor-filters button:hover { color: #a9001e; }
   .sponsor-filters button:focus-visible { outline: 3px solid #bd0022; outline-offset: 5px; }
-  .sponsor-tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 48px; padding-top: 64px; }
+  .sponsor-tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-pair-gap); padding-top: 64px; }
   .sponsor-tier { min-width: 0; --partner-hover: #fcebef; }
   .sponsor-tier[data-sponsor-tier='platinum'] { --partner-hover: #e4f1fa; }
   .sponsor-tier[data-sponsor-tier='gold'] { --partner-hover: #fff4d9; }

@@ -40,34 +40,33 @@ const NameHeading = featured ? 'h2' : 'h3';
 </article>
 
 <style>
-  .person-profile-card { position: relative; display: flex; flex-direction: column; min-width: 0; height: 100%; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
+  .person-profile-card { position: relative; display: flex; flex-direction: column; min-width: 0; height: 100%; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); }
   .person-profile-card:has(.person-profile-trigger:focus-visible) { outline: 3px solid var(--focus); outline-offset: 5px; }
   .person-profile-card:has(.person-profile-trigger:hover) { border-color: #879080; }
-  .person-portrait { display: grid; place-items: center; min-height: 248px; padding: 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); border-radius: 4px 4px 0 0; }
+  .person-portrait { display: grid; place-items: center; min-height: 248px; padding: 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); border-radius: calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px) 0 0; }
   .person-portrait > img { width: min(100%, 220px); height: auto; max-height: 220px; object-fit: contain; }
   .person-portrait-placeholder { display: grid; place-items: center; width: 100%; min-height: 220px; color: #8a9387; }
-  .person-card-content { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 1.35rem; }
-  .person-card-content :is(h2,h3) { font-size: var(--type-subhead); line-height: 1.3; margin: 0 0 .5rem; letter-spacing: -.025em; overflow-wrap: anywhere; }
-  .person-card-role { font-size: var(--type-body); color: var(--soft); line-height: 1.5; margin: 0 0 1rem; }
+  .person-card-content { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: var(--card-inset); }
+  .person-card-content :is(h2,h3) { font-size: var(--card-heading); line-height: 1.3; margin: 0 0 .5rem; letter-spacing: -.025em; overflow-wrap: anywhere; }
+  .person-card-role { font-size: var(--card-copy); color: var(--soft); line-height: 1.5; margin: 0 0 1rem; }
   .person-card-company { display: flex; align-items: center; gap: .75rem; min-width: 0; margin: .4rem 0 1.2rem; }
   .person-logo-wrap { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .person-logo-wrap > img { max-width: 64px; max-height: 42px; width: auto; height: auto; object-fit: contain; }
-  .person-card-company p { color: var(--text); margin: 0; font-size: var(--type-body); line-height: 1.45; font-weight: 600; overflow-wrap: anywhere; }
+  .person-card-company p { color: var(--text); margin: 0; font-size: var(--card-copy); line-height: 1.45; font-weight: 600; overflow-wrap: anywhere; }
   .person-card-initials { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 40px; height: 40px; border: 1px solid #687166; border-radius: 3px; color: var(--soft); font-size: var(--type-label); font-weight: 600; letter-spacing: .02em; }
   .person-card-context { margin: auto 0 1rem; font-size: var(--type-label); line-height: 1.5; color: var(--muted); }
   .person-profile-trigger { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 44px; padding: .65rem 0 0; border: 0; border-top: 1px solid var(--line); text-align: left; font-size: var(--type-label); font-weight: 600; color: var(--text); }
-  .person-profile-trigger::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 5px; cursor: pointer; }
+  .person-profile-trigger::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--card-radius); cursor: pointer; }
   .person-profile-trigger:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
   .person-inline-profile { border-top: 1px solid var(--line); }
   .person-inline-profile summary { cursor: pointer; min-height: 44px; padding: .8rem 0; font-size: var(--type-label); line-height: 1.5; }
-  .person-profile-featured { overflow: clip; border: 1px solid #43464c; border-radius: 14px; background: linear-gradient(160deg, #2b2f35, #202328); color: #fff; box-shadow: 0 12px 30px #0002; transition: border-color .2s, box-shadow .2s; }
+  .person-profile-featured { overflow: clip; border: 1px solid #43464c; background: linear-gradient(160deg, #2b2f35, #202328); color: #fff; box-shadow: 0 12px 30px #0002; transition: border-color .2s, box-shadow .2s; }
   .person-profile-featured:has(.person-profile-trigger:hover) { border-color: #d70026; box-shadow: 0 14px 34px #0003; }
   .person-profile-featured .person-portrait { display: block; aspect-ratio: 1; min-height: 0; padding: 0; overflow: hidden; border: 0; border-radius: 0; background: #d7dce0; }
   .person-profile-featured .person-portrait > img { display: block; width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: center 30%; transition: transform .5s ease; }
   .person-profile-featured:has(.person-profile-trigger:hover) .person-portrait > img { transform: scale(1.035); }
-  .person-profile-featured .person-card-content { padding: 24px; }
-  .person-profile-featured .person-card-content > :is(h2,h3) { font-size: var(--type-subhead); color: #fff; margin-bottom: 8px; }
-  .person-featured-firm { color: #d8dbdf; font-size: var(--type-body); line-height: 1.4; margin: 0 0 24px; }
+  .person-profile-featured .person-card-content > :is(h2,h3) { color: #fff; margin-bottom: 8px; }
+  .person-featured-firm { color: #d8dbdf; font-size: var(--card-copy); line-height: 1.4; margin: 0 0 24px; }
   .person-featured-footer { margin: auto 0 0; padding-top: 20px; border-top: 1px solid #ffffff26; justify-content: space-between; gap: 16px; }
   .person-featured-footer .person-logo-wrap { width: min(164px, 100%); height: 60px; flex-shrink: 1; border-radius: 5px; background: #fff; padding: 10px 14px; }
   .person-featured-footer .person-logo-dark { background: #181b20; }
@@ -78,10 +77,6 @@ const NameHeading = featured ? 'h2' : 'h3';
   .person-featured-trigger::after { content: none; }
   .person-profile-featured .person-inline-profile { margin-top: 20px; }
   @media (prefers-reduced-motion: reduce) { .person-profile-featured,.person-profile-featured .person-portrait > img,.person-featured-trigger { transition: none; } .person-profile-featured:has(.person-profile-trigger:hover) .person-portrait > img { transform: none; } }
-  @media (max-width: 540px) {
-    .person-portrait { min-height: 248px; }
-    .person-card-content { padding: 1.25rem; }
-  }
 </style>
 
 <script src="../scripts/person-profiles.ts"></script>

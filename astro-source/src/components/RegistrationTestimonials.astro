@@ -38,7 +38,7 @@ const testimonials = volunteerQuotes?.map(quote => {
 ---
 
 <section class="registration-testimonials" id="registration-testimonials" aria-labelledby={volunteerQuotes ? undefined : "registration-testimonials-title"}>
-  <div class="registration-testimonials-shell">
+  <div class="card-shell">
     {!volunteerQuotes && <div class="registration-testimonials-heading">
       <h2 id="registration-testimonials-title">Conversations Worth Flying In For</h2>
       <a href="/testimonials/">Explore all testimonials</a>
@@ -129,17 +129,20 @@ const testimonials = volunteerQuotes?.map(quote => {
 
 <style>
   .registration-testimonials { padding-block: 72px; background: #fff; color: #111312; --focus: var(--brand-red); }
-  .registration-testimonials-shell { width: 100%; max-width: 1720px; margin-inline: auto; padding-inline: var(--page-gutter,36px); }
   .registration-testimonials-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px 40px; margin-bottom: 32px; }
   .registration-testimonials-heading h2 { margin: 0; font-size: var(--type-section); line-height: 1.14; }
   .registration-testimonials-heading > a { display: inline-flex; align-items: center; min-height: 44px; flex-shrink: 0; font-size: var(--type-control); font-weight: 600; text-underline-offset: 6px; }
   .registration-testimonials-heading > a:hover { color: var(--brand-red); }
-  .quote-carousel { position: relative; }
+  .quote-carousel {
+    position: relative;
+    /* Keep the 44px arrows and their focus rings inside the viewport. */
+    --caret-inset: max(0px, 28px - var(--layout-gutter));
+  }
   .registration-testimonials-grid {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: 46.5%;
-    gap: 24px;
+    gap: var(--card-grid-gap);
     overflow-x: auto;
     scrollbar-width: none;
     overscroll-behavior-inline: contain;
@@ -162,8 +165,8 @@ const testimonials = volunteerQuotes?.map(quote => {
     background: white;
     box-shadow: 0 3px 12px rgb(17 19 18 / .14);
   }
-  .quote-caret.previous { left: 0; transform: translate(-50%, -50%); }
-  .quote-caret.next { right: 0; transform: translate(50%, -50%); }
+  .quote-caret.previous { left: var(--caret-inset); transform: translate(-50%, -50%); }
+  .quote-caret.next { right: var(--caret-inset); transform: translate(50%, -50%); }
   .quote-caret svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .quote-caret:disabled { cursor: default; color: #8a919b; opacity: 1; }
   .quote-caret:enabled:hover { color: var(--brand-red); }
@@ -173,7 +176,7 @@ const testimonials = volunteerQuotes?.map(quote => {
   .quote-dots button[aria-current="true"]::before { width: 11px; height: 11px; background: var(--brand-red); }
   .quote-dots button:hover::before { background: var(--brand-red); }
   @media (prefers-reduced-motion: reduce) { .registration-testimonials-grid { scroll-behavior: auto; } }
-  .registration-quote-card { scroll-snap-align: start; position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 204px; padding: 32px 32px 32px 164px; margin: 0; background: #1c1e20; color: #fff; border-radius: 8px; }
+  .registration-quote-card { scroll-snap-align: start; position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 204px; padding: 32px 32px 32px 164px; margin: 0; background: #1c1e20; color: #fff; border-radius: var(--card-radius); }
   .registration-quote-card blockquote { margin: 0 0 20px; }
   .registration-quote-card blockquote p { margin: 0; color: #fff; font-size: 1.375rem; line-height: 1.5; font-weight: 500; }
   .registration-quote-person { color: #fff; }
@@ -183,11 +186,10 @@ const testimonials = volunteerQuotes?.map(quote => {
   .registration-quote-attribution > span { color: #c9ced2; font-size: var(--type-label); line-height: 1.5; }
   @media (max-width: 1100px) { .registration-quote-card { padding: 28px 28px 28px 132px; } .registration-quote-person img { width: 80px; height: 80px; top: 28px; left: 28px; } }
   @media (max-width: 1000px) {
-    .registration-testimonials-grid { grid-auto-columns: 100%; gap: 16px; }
-    .registration-testimonials-shell { padding-inline: max(28px, var(--page-gutter,36px)); }
+    .registration-testimonials-grid { grid-auto-columns: 100%; }
   }
   @media (max-width: 900px) { .registration-testimonials-heading { align-items: start; flex-direction: column; gap: 16px; } .registration-quote-card { padding: 28px; } .registration-quote-person { display: flex; align-items: center; gap: 16px; } .registration-quote-person img { position: static; width: 64px; height: 64px; flex: 0 0 64px; } }
-  @media (max-width: 700px) { .registration-testimonials { padding-block: 48px; } .registration-quote-card blockquote p { font-size: 1.25rem; } .registration-testimonials-heading { margin-bottom: 24px; } .registration-quote-card { padding: 28px; min-height: 0; } }
+  @media (max-width: 700px) { .registration-testimonials { padding-block: 48px; } .registration-quote-card blockquote p { font-size: 1.25rem; } .registration-testimonials-heading { margin-bottom: 24px; } .registration-quote-card { padding: 28px calc(28px + var(--caret-inset)); min-height: 0; } }
   @media (max-width: 420px) {
     .registration-quote-person { gap: 12px; }
     .registration-quote-person img { width: 48px; height: 48px; flex-basis: 48px; }

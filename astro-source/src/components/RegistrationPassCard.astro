@@ -180,7 +180,8 @@ const benefitGroups = pass && previousTier ? [
   .registration-card {
     --ticket-edge: 1px;
     --ticket-outline: #cfd4dc;
-    --ticket-inset: 29px;
+    /* Reserve enough space for the perforation even on small phones. */
+    --ticket-inset: max(25px, var(--card-inset));
     position: relative;
     padding: calc(var(--ticket-inset) - var(--ticket-edge));
     border: var(--ticket-edge) solid var(--ticket-outline);
@@ -245,7 +246,7 @@ const benefitGroups = pass && previousTier ? [
   .registration-tier-silver { color: #687079; }
   .registration-tier-gold { color: #ffda82; }
   .registration-tier-platinum { color: #4e6372; }
-  .registration-card-description { font-size: var(--type-body); line-height: 1.5; color: var(--muted); min-height: 4.5em; margin: 0 0 20px; }
+  .registration-card-description { font-size: var(--card-copy); line-height: 1.5; color: var(--muted); min-height: 4.5em; margin: 0 0 20px; }
   [data-registration-card] .registration-card-description { display: grid; }
   .registration-card-description span { grid-area: 1 / 1; }
   .registration-card-description [aria-hidden="true"] { visibility: hidden; }
@@ -269,7 +270,9 @@ const benefitGroups = pass && previousTier ? [
     width: fit-content;
     max-width: 100%;
     touch-action: manipulation;
-    font-size: 22px;
+    min-height: var(--card-button-height);
+    font-size: var(--card-action);
+    padding: .8em 1.35em;
     border-radius: 6px;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), inset 0 -3px 0 rgb(25 34 43 / .25);
   }
@@ -347,7 +350,7 @@ const benefitGroups = pass && previousTier ? [
   }
   .registration-inclusion-title { font-size: var(--type-label); font-weight: 650; margin: 0 0 18px; }
   .registration-card-benefits ul { list-style: none; margin: 0; padding: 0; }
-  .registration-card-benefits li { display: flex; align-items: start; gap: 12px; font-size: var(--type-body); line-height: 1.5; margin: 0; padding: 10px 0; }
+  .registration-card-benefits li { display: flex; align-items: start; gap: 12px; font-size: var(--card-copy); line-height: 1.5; margin: 0; padding: 10px 0; }
   .registration-card-benefits li + li { border-top: 1px solid var(--benefit-divider); }
   :is(.registration-card-featured, .presentation-card) .registration-card-benefits { --benefit-divider: rgb(255 255 255 / .18); }
   .registration-card-benefits li svg { width: 20px; height: 20px; color: var(--brand-red); fill: none; stroke: currentColor; stroke-width: 1.8; flex: 0 0 20px; margin-top: 5px; }
@@ -378,12 +381,10 @@ const benefitGroups = pass && previousTier ? [
     }
   }
   @media (max-width: 1200px) {
-    .registration-card { --ticket-inset: 25px; }
     .registration-card h4 { font-size: var(--type-card-title); }
     .registration-card-description { min-height: 6em; }
   }
   @media (max-width: 850px) {
-    .registration-card { --ticket-inset: 29px; }
     .registration-card-description { min-height: 0; max-width: 55ch; }
     .registration-card h4 { font-size: var(--type-title); }
     .registration-card-topline { margin-bottom: 8px; }
@@ -394,7 +395,6 @@ const benefitGroups = pass && previousTier ? [
     .registration-card-benefits li:nth-child(2) { border-top: 0; }
   }
   @media (max-width: 480px) {
-    .registration-card { --ticket-inset: 25px; }
     .registration-card-topline { font-size: var(--type-label); gap: 6px; }
     .registration-card-benefits ul { grid-template-columns: 1fr; }
     .registration-card h4 { font-size: var(--type-title); }

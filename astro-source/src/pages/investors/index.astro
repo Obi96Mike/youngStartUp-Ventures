@@ -50,7 +50,7 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
   </section>
 
   <section class="editorial audience-section" aria-labelledby="audience-title">
-    <div class="editorial-shell">
+    <div class="card-shell">
       <h2 id="audience-title">Who Is It For?</h2>
       <div class="audience-grid" data-card-grid>
         {audienceProfiles.map(({ title, benefits, photo, initial }) => (
@@ -124,7 +124,7 @@ const ticketHref = links ? links.tickets + '#tickets-investors' : getTicketActio
     isolation: isolate;
     background: #fff;
     color: #101113;
-    --pad: clamp(1.25rem, 6cqi, 3rem);
+    --pad: var(--card-inset);
     --rule: var(--brand-red);
     --copy: #26303a;
     --line: #ced4da;

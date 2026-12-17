@@ -30,9 +30,9 @@ const editions = getPastSummitEditions();
   .summit-archive { background: #111312; color: #f3f1ec; scroll-margin-top: 24px; }
   .archive-heading h2 { max-width: none; }
   .archive-anchor { display: block; scroll-margin-top: 24px; }
-  .archive-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 20px; list-style: none; margin: 0; padding: 0; }
+  .archive-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--card-grid-gap); list-style: none; margin: 0; padding: 0; }
   .archive-grid li { min-width: 0; margin: 0; padding: 0; scroll-margin-top: 24px; }
-  .archive-card { position: relative; isolation: isolate; display: grid; align-items: end; aspect-ratio: 4 / 5; min-height: 260px; overflow: hidden; border: 1px solid #5b6064; border-radius: 3px; background: #252a30; color: #fff; text-decoration: none; transition: border-color 180ms ease; }
+  .archive-card { position: relative; isolation: isolate; display: grid; align-items: end; aspect-ratio: 4 / 5; min-height: 260px; overflow: hidden; border: 1px solid #5b6064; border-radius: var(--card-radius); background: #252a30; color: #fff; text-decoration: none; transition: border-color 180ms ease; }
   .archive-card > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 350ms ease; }
   .archive-card-copy { position: relative; isolation: isolate; width: 100%; padding: 24px 14px 20px; text-align: center; }
   .archive-card-copy::before { content: ''; position: absolute; z-index: -1; inset: -40px 0 0; background: linear-gradient(180deg, rgb(7 9 12 / 0), rgb(7 9 12 / .78) 40px, rgb(7 9 12 / .95) 100%); }

@@ -14,7 +14,7 @@ const { people, href, summit, intro } = Astro.props;
 ---
 
 <section id="community-investors" aria-labelledby="investor-title" class="west-gallery" data-portrait-gallery="investor">
-  <div class="gallery-shell">
+  <div class="gallery-shell card-shell">
     <h2 id="investor-title">Investors at {summit}</h2>
     <div class="gallery-intro">
       <p>{intro}</p>
@@ -91,12 +91,13 @@ const { people, href, summit, intro } = Astro.props;
     padding-block: clamp(46px, 6vw, 88px);
     background: linear-gradient(125deg, #fff 40%, #f4f8ff);
   }
-  .gallery-shell { width: min(100%,1440px); padding-inline: clamp(20px,5vw,76px); margin-inline: auto; container-type: inline-size; }
+  .gallery-shell { container-type: inline-size; }
   h2 { margin: 0 0 16px; }
   .gallery-intro, .gallery-actions, .gallery-nav { display: flex; align-items: center; }
   .gallery-intro { justify-content: space-between; gap: 20px 32px; margin-bottom: clamp(24px,3cqw,42px); }
   .gallery-intro p { max-width: 68ch; color: #40536a; margin: 0; text-wrap: pretty; }
   .gallery-actions { gap: clamp(16px,2.1cqw,32px); flex-shrink: 0; justify-content: space-between; }
+  .gallery-actions .button { min-height: var(--card-button-height); font-size: var(--card-action); }
   .gallery-nav { gap: 8px; }
   .gallery-nav button {
     width: 44px;

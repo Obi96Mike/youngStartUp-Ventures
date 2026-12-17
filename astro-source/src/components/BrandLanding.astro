@@ -52,14 +52,6 @@ const { event, proofPreview = false } = Astro.props;
 </script>
 
 <style>
-  /* Line up the FAQ text with the photo and benefit cards directly above. */
-  .brand-landing {
-    --home-card-gap: clamp(24px, 3.4vw, 64px);
-    --home-card-inset: clamp(18px, 2vw, 36px);
-  }
-  @media (max-width: 560px) {
-    .brand-landing { --home-card-inset: 16px; }
-  }
   .brand-landing { --brand-muted: #c5c9cb; --brand-line: #3c4247; --brand-charcoal: #1c2024; --brand-graphite: #282d33; --brand-light-gradient: linear-gradient(135deg, #fff 0%, #f5f8ff 32%, #e7efff 68%, #e9f7ff 100%); background: #111312; }
   .brand-container { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
   .brand-section { padding-block: var(--home-section-space, clamp(68px, 7.3vw, 112px)); }

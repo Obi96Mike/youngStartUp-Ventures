@@ -151,7 +151,7 @@ const sanJoseHills = { src: '/images/summit-locations/san-jose-hills.webp', widt
   .actions a {
     position: relative;
     display: inline-flex; align-items: center; gap: .75em;
-    min-height: clamp(44px, 5.4vw, 56px);
+    min-height: var(--card-button-height);
     text-transform: uppercase;
     font-size: clamp(.75rem, 1.6vw, 1.0625rem); line-height: 1.2; font-weight: 650;
   }
@@ -197,7 +197,6 @@ const sanJoseHills = { src: '/images/summit-locations/san-jose-hills.webp', widt
   }
 
   @media (max-width: 610px) {
-    .showcase-container { padding-inline: 4vw; }
     .showcase-heading { gap: 8px; }
     .showcase-heading h2 { font-size: clamp(1.375rem, 6.4vw, 2rem); }
     .showcase-all-link { font-size: .75rem; gap: 5px; }
@@ -231,7 +230,6 @@ const sanJoseHills = { src: '/images/summit-locations/san-jose-hills.webp', widt
     .city .summit-state::before { display: none; }
   }
   @media (max-width: 355px) {
-    .showcase-container { padding-inline: 10px; }
     .featured { padding: 15px; }
     .actions .button { gap: 6px; padding: .84em .6em; }
     .actions .tickets { gap: 4px; }
