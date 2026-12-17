@@ -1,0 +1,287 @@
+---
+import PersonDialog from './PersonDialog.astro';
+import PersonProfileContent from './PersonProfileContent.astro';
+import { companyInitials, type PersonProfile } from '../lib/person-profiles';
+
+interface Props {
+  people: PersonProfile[];
+  href: string;
+  summit: string;
+  intro: string;
+}
+const { people, href, summit, intro } = Astro.props;
+---
+
+<section id="community-investors" aria-labelledby="investor-title" class="west-gallery">
+  <div class="gallery-shell">
+    <h2 id="investor-title">Investors at {summit}</h2>
+    <div class="gallery-intro">
+      <p>{intro}</p>
+      <div class="gallery-actions">
+        <a class="button" aria-label="See more investors and speakers" href={href}>See More</a>
+        <div class="gallery-nav" hidden>
+          <button type="button" data-step="-1" aria-label="Previous investor" aria-controls="investor-track">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7" /></svg>
+          </button>
+          <button type="button" data-rotate aria-label="Pause investor rotation" aria-controls="investor-track">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14" /><path d="M7 5v14l11-7Z" /></svg>
+          </button>
+          <button type="button" data-step="1" aria-label="Next investor" aria-controls="investor-track">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-window">
+      <p class="sr-only" id="investor-track-help" hidden>Swipe, select a side card or use the arrow keys to bring an investor forward. Select the center portrait to open the full profile. Press Escape to stop rotation.</p>
+      <ul id="investor-track" role="list" aria-label="Featured investor profiles" aria-describedby="investor-track-help">
+        {people.map(person => {
+          const id = 'west-overview-' + person.id;
+          return <li data-investor={person.id}>
+            <article data-person-profile aria-labelledby={id + '-name'}>
+              <h3 id={id + '-name'}>{person.name}</h3>
+              <div class="person-portrait">
+                {person.image
+                  ? <img src={person.image.src} width={person.image.width} height={person.image.height} alt="" decoding="async" loading="lazy" draggable="false" />
+                  : <span>{companyInitials(person.name)}</span>}
+              </div>
+              <div class="identity">
+                <p class="person-featured-firm">{person.firm}</p>
+                <span class:list={['person-logo-wrap', { dark: person.companyLogoBackground === 'dark' }]}>
+                  {person.companyLogo
+                    ? <img src={person.companyLogo.src} width={person.companyLogo.width} height={person.companyLogo.height} alt="" loading="lazy" decoding="async" />
+                    : companyInitials(person.firm)}
+                </span>
+              </div>
+              <button type="button" class="open-profile" data-person-open aria-haspopup="dialog"
+                aria-controls={id + '-dialog'} aria-label={'View ' + person.name + '’s profile and company information'} hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
+              </button>
+              <details data-person-inline>
+                <summary>View profile and company information</summary>
+                <PersonProfileContent person={person} featured />
+              </details>
+              <PersonDialog person={person} id={id + '-dialog'} featured />
+            </article>
+          </li>;
+        })}
+      </ul>
+      <p class="sr-only" data-investor-status role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/person-profiles';
+  import '../scripts/west-investor-gallery';
+</script>
+
+<style>
+  .west-gallery {
+    --ink: #102841;
+    --focus: #105697;
+    color: var(--ink);
+    color-scheme: light;
+    padding-block: clamp(46px, 6vw, 88px);
+    background: linear-gradient(125deg, #fff 40%, #f4f8ff);
+  }
+  .gallery-shell { width: min(100%,1440px); padding-inline: clamp(20px,5vw,76px); margin-inline: auto; container-type: inline-size; }
+  h2 { margin: 0 0 16px; }
+  .gallery-intro, .gallery-actions, .gallery-nav { display: flex; align-items: center; }
+  .gallery-intro { justify-content: space-between; gap: 20px 32px; margin-bottom: clamp(24px,3cqw,42px); }
+  .gallery-intro p { max-width: 68ch; color: #40536a; margin: 0; text-wrap: pretty; }
+  .gallery-actions { gap: clamp(16px,2.1cqw,32px); flex-shrink: 0; justify-content: space-between; }
+  .gallery-nav { gap: 8px; }
+  .gallery-nav button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid #9cb0c5;
+    color: var(--ink);
+    background: white;
+    display: grid;
+    place-items: center;
+  }
+  .gallery-nav button:hover, .gallery-nav button:focus-visible { background: var(--ink); color: white; border-color: var(--ink); }
+  .gallery-nav svg, .open-profile svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+  [data-rotate] svg { stroke-width: 2.5; width: 19px; }
+  [data-rotate]:not([data-paused]) path:last-child, [data-paused] path:first-child { display: none; }
+  @container (max-width: 920px) {
+    .gallery-intro { display: block; }
+    .gallery-actions { margin-top: 20px; }
+  }
+  @container (max-width: 360px) {
+    .gallery-actions { gap: 8px; flex-wrap: wrap; }
+    .gallery-actions .button { padding-inline: 13px; min-height: 44px; font-size: 1rem; }
+    .gallery-nav { gap: 4px; }
+  }
+
+  /* Without scripting all profiles remain readable, including their native disclosures. */
+  #investor-track {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 18px;
+    padding: 0;
+    margin: 0;
+  }
+  li { position: relative; margin: 0; padding: 0; min-width: 0; container-type: inline-size; }
+  article { position: relative; padding: 5%; background: white; box-shadow: 0 8px 24px #0b184012; }
+  h3 {
+    width: min-content;
+    max-width: 88%;
+    font: 500 13cqi/.95 var(--font);
+    letter-spacing: -.065em;
+    margin: 0;
+    color: #191742;
+  }
+  .person-portrait {
+    position: relative;
+    aspect-ratio: 1;
+    margin-block: 3% 8%;
+    clip-path: polygon(0 19%, 100% 0, 100% 81%, 0 100%);
+    background: linear-gradient(145deg, #c7d2ef, #e6e5fb 40%, #939ece);
+    overflow: hidden;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    font-size: 20cqi;
+  }
+  .person-portrait img {
+    position: absolute;
+    top: var(--headroom, 8%);
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    mask-image: linear-gradient(transparent, black 6%);
+  }
+  /* The source portraits have different amounts of room above the head. */
+  [data-investor="george-baker"] .person-portrait { --headroom: 14%; background: #c1b8a8; }
+  [data-investor="george-baker"] .person-portrait img { mask-image: linear-gradient(transparent, black 1.5%); }
+  [data-investor="mark-adams"] .person-portrait { --headroom: 12%; background: #e9e9ef; }
+  [data-investor="venkat-atluri"] .person-portrait { --headroom: 10%; background: #707479; }
+  [data-investor="samiz-bayan"] .person-portrait { --headroom: 10%; background: linear-gradient(90deg, #404457 35%, #acb0bf 67%, #666b75); }
+  [data-investor="kareem-afzal"] .person-portrait { --headroom: 3%; }
+  [data-investor="michael-beer"] .person-portrait { --headroom: 6%; }
+  /* Keep the embedded mark in this headshot outside the crop. The real logo sits below. */
+  [data-investor="adit-arora"] .person-portrait img {
+    top: 14%;
+    left: -7%;
+    width: 114%;
+    height: 114%;
+    max-width: none;
+    mask-image: none;
+  }
+  .person-portrait::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(175deg, #859dff14 8%, transparent 44%, #30289259);
+  }
+  .identity { display: grid; grid-template-columns: 1fr 35%; align-items: center; gap: 4%; }
+  .person-featured-firm {
+    margin: 0;
+    color: #1c2046;
+    font: 600 clamp(.8125rem, 5.25cqi, 1.1rem)/1.14 var(--font);
+    letter-spacing: -.035em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .person-logo-wrap { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: center; justify-items: end; height: 12cqi; }
+  .person-logo-wrap.dark { background: #14152d; padding: 1.6cqi; border-radius: 3px; }
+  .person-logo-wrap img { width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: right; }
+  .dark img { object-position: center; }
+  .open-profile {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #323e90;
+    touch-action: pan-y pinch-zoom;
+  }
+  .open-profile svg {
+    position: absolute;
+    top: 3.6%;
+    right: 5%;
+    width: 10cqi;
+    height: 10cqi;
+    padding: 1.9cqi;
+    border: 1px solid #c5cadf;
+    border-radius: 50%;
+  }
+  .open-profile:focus-visible { outline: 3px solid #71dfff; outline-offset: 5px; }
+  details { margin-top: 1rem; padding: 1rem; color: var(--text); background: var(--surface); }
+  summary { cursor: pointer; }
+
+  /* A single row of real cards. Perspective folds the sides away from the active portrait. */
+  [data-gallery-ready] #investor-track {
+    --card: min(327px, 67cqi);
+    --card-height: calc(var(--card) * 1.49);
+    --angle: 60deg;
+    --gap: .55;
+    position: relative;
+    display: block;
+    height: calc(var(--card-height) * 1.15 + clamp(64px,9.5cqi,120px));
+    perspective: 3000px;
+    overflow: clip;
+    border-radius: clamp(14px,1.7cqi,24px);
+    background: radial-gradient(ellipse at 47% 105%, #333675, transparent 67%), linear-gradient(120deg,#101b43,#22143f);
+    user-select: none;
+    touch-action: pan-y pinch-zoom;
+  }
+  [data-gallery-ready] li {
+    --offset: calc(var(--side) * (var(--gap) + var(--depth) * .405) * var(--card));
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--card);
+    height: var(--card-height);
+    transform: translate(-50%, -50%) translateX(calc(var(--offset) + var(--pull, 0px))) scale(var(--zoom, 1)) rotateY(calc(var(--side) * var(--angle) * -1));
+    z-index: calc(10 - var(--depth));
+  }
+  [data-gallery-ready] article {
+    height: 100%;
+    background: #efeff6;
+    box-shadow: 0 0 44px 10px #04082852;
+  }
+  [data-gallery-ready] .person-portrait { position: absolute; inset: 20.3% 5% auto; margin: 0; }
+  [data-gallery-ready] .identity { position: absolute; inset: auto 5% 3.5%; }
+  [data-gallery-ready] li:not([data-selected]) .person-portrait img { filter: grayscale(1); }
+  [data-gallery-ready] li:not([data-selected]) .person-portrait::after {
+    background: linear-gradient(140deg, #959ada, #383272 86%);
+    mix-blend-mode: color;
+  }
+  [data-gallery-ready] li:not([data-selected]) .open-profile svg { opacity: 0; }
+  li[data-selected] { --zoom: 1.15; }
+  li[data-selected] article { background: white; }
+  li[data-selected] h3 { color: #5844cd; }
+  [data-selected] .open-profile:is(:focus-visible, :hover) svg { color: white; background: #5146c9; border-color: transparent; }
+  li[data-far] { visibility: hidden; }
+  @container (max-width: 580px) {
+    [data-gallery-ready] #investor-track { --angle: 52deg; --gap: .535; --card-height: calc(var(--card) * 1.62); }
+    [data-gallery-ready] .person-portrait { top: 21%; }
+    [data-gallery-ready] .identity { bottom: 5%; }
+    .person-logo-wrap { height: 14cqi; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-gallery-ready] li:not([data-far], [data-wrapped]) { transition: transform .65s cubic-bezier(.22,.72,.17,1); }
+    [data-gallery-ready] #investor-track[data-dragging] li { transition-duration: 0s; }
+    [data-gallery-ready] article {
+      transform: perspective(1200px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+      transition: transform .24s ease-out, background .42s;
+    }
+    .person-portrait img { transition: filter .55s; }
+    .open-profile svg, h3 { transition: color .32s, background-color .32s, opacity .32s; }
+  }
+  @media (forced-colors: active) {
+    article, .open-profile svg { border: 1px solid CanvasText; }
+    .person-portrait::after { display: none; }
+    .person-logo-wrap { forced-color-adjust: none; }
+  }
+</style>

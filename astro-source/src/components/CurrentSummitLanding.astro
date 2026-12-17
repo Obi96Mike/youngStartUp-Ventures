@@ -6,7 +6,7 @@ import FaqPanel from './FaqPanel.astro';
 import TestimonialBand from './TestimonialBand.astro';
 import { westAttendanceFaqs } from '../data/west-attendance-faqs';
 import { organisationImpactEvidence } from '../data/organisation-impact';
-import PersonCard from './PersonCard.astro';
+import WestInvestorGallery from './WestInvestorGallery.astro';
 import { getEventContent } from '../data/event-content';
 import { getConfirmedParticipants } from '../lib/event-content';
 import { toEventPersonProfile } from '../lib/person-profiles';
@@ -87,16 +87,8 @@ const audiences = [
       <p>Silicon Valley history is right under your feet at the Computer History Museum. Inside the former Silicon Graphics headquarters, the lobby floor spells out the museum’s original mission in the pattern of a punched card. Join us here for two days of startup pitches and investor panels, with time between sessions to meet the people you’ve just heard on stage.</p>
       <a class="text-link" href={links.venue}>Explore Venue &amp; Travel →</a></div>
   </div></section>
-  <section class="band speakers" id="community-investors" aria-labelledby="investor-title" data-testimonial-carousel data-carousel-autoplay="continuous" data-carousel-label="Investor profiles"><div class="shell">
-    <h2 id="investor-title">Investors at {event.shortName}</h2>
-    <div class="investor-intro"><p>{confirmed.length ? 'Meet the participants confirmed for ' + event.name + '.' : 'Meet members of the venture community from recent summits. The 2027 lineup will appear here as investors are confirmed.'}</p>
-      <a class="button" aria-label="See more investors and speakers" href={links.people}>See More</a></div>
-    <p id="investor-track-help" class="sr-only">Focus the investor list to browse with the arrow keys. Press Escape to stop movement.</p>
-    <ul aria-describedby="investor-track-help" id="investor-track" role="list" tabindex="0" aria-label="Featured investor profiles" data-carousel-list>
-      {featuredInvestors.map(person => <li data-carousel-slide><PersonCard person={person} featured id={'west-overview-' + person.id} /></li>)}
-    </ul>
-    <p class="sr-only" data-carousel-announcement role="status" aria-live="polite"></p>
-  </div></section>
+  <WestInvestorGallery people={featuredInvestors} href={links.people} summit={event.shortName}
+    intro={confirmed.length ? 'Meet the participants confirmed for ' + event.name + '.' : 'Meet members of the venture community from recent summits. The 2027 lineup will appear here as investors are confirmed.'} />
   <section class="band expect" id="explore-summit" aria-labelledby="expect-heading"><div class="shell">
     <div class="center-intro"><h2 id="expect-heading">What to Expect at Venture Summit West</h2>
       <p>Hear founders pitch, learn how investors assess emerging markets, and meet the people behind the companies. Open a card to explore the experience.</p></div>
@@ -171,7 +163,7 @@ const audiences = [
     // The deck changes height during startup. Align West deep links after
     // both its layout and the initial ScrollTrigger measurements settle.
     const hash = location.hash;
-    const target = ['#testimonials', '#questions'].includes(hash) ? document.getElementById(hash.slice(1)) : null;
+    const target = ['#testimonials', '#questions', '#community-investors'].includes(hash) ? document.getElementById(hash.slice(1)) : null;
     const deck = document.querySelector('.west-overview [data-community-deck]');
     if (target && deck) {
       const align = async () => {
@@ -328,17 +320,10 @@ const audiences = [
   .venue-layout h2 { max-width: 14ch; margin-bottom: 12px; }
   .venue-layout address { color: #364652; font-style: normal; margin-bottom: 22px; }
   .venue-layout p { max-width: 54ch; }
-  .speakers { background: #1c2024; color: #fff; }
-  .speakers h2, .pricing h2 { margin-bottom: 16px; }
-  .investor-intro { display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; }
-  .investor-intro p { max-width: 68ch; color: #d9e1ea; margin: 0; }
-  #investor-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 60px)/4); gap: 20px; overflow-x: auto; list-style: none; margin: 24px 0 8px; padding: 6px; scroll-behavior: auto; scrollbar-width: thin; }
-  #investor-track > li { padding: 0; margin: 0; min-width: 0; transform: translateX(var(--testimonial-drift-offset,0px)); }
+  .pricing h2 { margin-bottom: 16px; }
   .pricing .starting-price { margin-bottom: 6px; font-size: var(--type-label); }
   .west-overview #audiences { background-color: #fff4d9; }
-  @media (min-width: 1200px) { #investor-track { grid-auto-columns: calc((100% - 80px)/5); } }
-  @media (max-width: 900px) { #investor-track { grid-auto-columns: calc((100% - 34px)/2.25); } }
-  @media (max-width: 700px) { .venue-layout { grid-template-columns: 1fr; } .venue-figure { width: min(100%,370px); margin-inline: auto; } #investor-track { grid-auto-columns: min(76%,300px); } }
+  @media (max-width: 700px) { .venue-layout { grid-template-columns: 1fr; } .venue-figure { width: min(100%,370px); margin-inline: auto; } }
   .pricing { background: #181b20; color: #fff; }
   .pricing p { color: #e3e4e7; }
   .offer-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; margin-top: 28px; }
