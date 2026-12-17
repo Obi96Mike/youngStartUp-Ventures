@@ -1,4 +1,5 @@
 ---
+import FaqPanel from './FaqPanel.astro';
 import { summitLinks } from '../data/navigation';
 import { availablePackages } from '../data/presentation-pricing';
 import type { Summit } from '../data/site';
@@ -18,16 +19,20 @@ const faqs = [
     answer: west
       ? 'Yes. Meet investors during networking breaks at Venture Summit West 2027. Gold and Platinum passes also let you request one-on-one meetings in the app. Investors accept requests as their schedules allow.'
       : 'Yes. You can meet investors during networking breaks. Check which passes include one-on-one meeting requests. Meetings depend on the other person’s availability and acceptance.',
-    href: links?.startupAttendance ?? '/summits/',
-    action: links ? 'Compare Startup Passes' : 'Explore Summits',
+    link: {
+      href: links?.startupAttendance ?? '/summits/',
+      label: links ? 'Compare Startup Passes' : 'Explore Summits',
+    },
   },
   {
     question: 'Do I need to be fundraising to apply?',
     answer: west
       ? 'No. You can apply to pitch at Venture Summit West 2027 if you plan to raise capital in the next 12–18 months. Tell us when you expect to raise and how much you’ll need.'
       : 'Each summit has its own criteria. Check which stages qualify and tell us when you plan to raise your next round and how much you’ll need.',
-    href: west && links ? `${links.faq}#faq-startup-founders` : links?.startups ?? '/startups/',
-    action: west ? 'See Founder FAQs' : 'Explore Startup Opportunities',
+    link: {
+      href: west && links ? `${links.faq}#faq-startup-founders` : links?.startups ?? '/startups/',
+      label: west ? 'See Founder FAQs' : 'Explore Startup Opportunities',
+    },
   },
   {
     question: 'What does it cost to pitch?',
@@ -36,207 +41,22 @@ const faqs = [
       : west
         ? `It’s free to apply to Venture Summit West 2027. If selected, you pay ${prices}. Each package includes a pitch slot and access to one-on-one matchmaking.`
         : 'Presentation packages vary by summit and funding stage. Review the fee, how many passes it covers and whether it includes one-on-one matchmaking before you apply.',
-    href: soldOut && links ? links.startupAttendance : links?.apply ?? '/startups/apply/',
-    action: soldOut ? 'Compare Startup Passes' : 'View Pitch Packages',
+    link: {
+      href: soldOut && links ? links.startupAttendance : links?.apply ?? '/startups/apply/',
+      label: soldOut ? 'Compare Startup Passes' : 'View Pitch Packages',
+    },
   },
   {
     question: 'How are startups selected to pitch?',
     answer: 'We review each Top Innovator application for stage, traction, market opportunity and fit with participating investors. Buying a ticket doesn’t secure a spot on stage.',
-    href: '/startups/apply/#before-application',
-    action: 'Prepare to Apply',
+    link: {
+      href: '/startups/apply/#before-application',
+      label: 'Prepare to Apply',
+    },
   },
 ];
 ---
 
-<section class="brand-faq" id="questions" aria-labelledby="home-faq-heading">
-  <div class="faq-layout">
-    <div class="faq-heading">
-      <div class="faq-intro" data-home-enter>
-        <h2 id="home-faq-heading">Before You <span>Join Us</span></h2>
-        <p>A few practical answers to help you choose how to take part.</p>
-      </div>
-      <div class="peak-space" aria-hidden="true">
-        <svg class="summit-peaks" viewBox="-28 0 640 320" preserveAspectRatio="xMidYMin meet" focusable="false">
-          <path fill="#409bea" d="M-28 320 292 0l320 320h-62L292 62 34 320Z" />
-          <path fill="#105697" d="M88 320 292 116l204 204h-62L292 178 150 320Z" />
-          <path fill="#409bea" d="M204 320 292 232l88 88Z" />
-        </svg>
-      </div>
-    </div>
-    <div class="questions">
-      {faqs.map((item, index) => (
-        <details name="home-questions" open={index === 0}>
-          <summary>{item.question}<span class="toggle" aria-hidden="true"></span></summary>
-          <div class="answer">
-            <p>{item.answer}</p>
-            <a class="action" href={item.href}>
-              {item.action}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12h20m-8-8 8 8-8 8" /></svg>
-            </a>
-          </div>
-        </details>
-      ))}
-    </div>
-  </div>
-</section>
-
-<style>
-  .brand-faq {
-    --ink: #102841;
-    --focus: #105697;
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-    color-scheme: light;
-    color: var(--ink);
-    background:
-      linear-gradient(transparent 62%, white),
-      radial-gradient(ellipse 70% 90% at 2% 74%, #cde8ff, transparent),
-      linear-gradient(115deg, #f7fbff, #eaf3ff);
-    padding: clamp(56px, 5vw, 80px) var(--page-gutter);
-  }
-  /* Use the space below the intro without making the panel taller. */
-  .faq-heading { display: flex; flex-direction: column; }
-  .peak-space { position: relative; flex: 1; margin-top: 32px; }
-  .summit-peaks {
-    position: absolute;
-    z-index: -1;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: calc(100% + 48px);
-    opacity: .23;
-    mask-image: linear-gradient(black 12%, transparent 98%);
-    pointer-events: none;
-  }
-  .faq-layout {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--home-card-gap);
-  }
-  .faq-intro h2 {
-    margin: 0 0 16px;
-    font-size: var(--type-section);
-    color: var(--ink);
-    text-wrap: balance;
-  }
-  .faq-intro h2 span { color: #105697; white-space: nowrap; }
-  .faq-intro p { margin: 0; text-wrap: balance; color: #344c63; }
-  .action {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-size: clamp(.875rem, 1.2vw, 1.0625rem);
-    font-weight: 650;
-    color: var(--ink);
-    gap: .65em;
-    text-transform: uppercase;
-    text-decoration: none;
-  }
-  .action svg { width: 1.3em; height: 1.3em; flex: none; color: var(--brand-red); }
-  .questions {
-    --row-inset: var(--home-card-inset);
-    overflow: clip;
-    background: white;
-    border-radius: clamp(14px, 1.5vw, 24px);
-    box-shadow: 0 0 0 1px #c3d6e9, 0 12px 48px #1c42670d;
-  }
-  details + details { border-top: 1px solid #879fb8; }
-  details[open] { background-color: #e4f1ff; }
-  details[open] summary { color: #0c4b87; }
-  summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: clamp(18px, 1.45vw, 26px) var(--row-inset);
-    font-size: clamp(1.1875rem, 1.8vw, 1.75rem);
-    line-height: 1.25;
-    letter-spacing: -.025em;
-    font-weight: 600;
-    list-style: none;
-    color: var(--ink);
-    cursor: pointer;
-  }
-  summary::-webkit-details-marker { display: none; }
-  .toggle {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    color: #105697;
-    background: #edf6ff;
-  }
-  .toggle::before, .toggle::after {
-    content: '';
-    grid-area: 1 / 1;
-    background: currentColor;
-    width: 14px;
-    height: 2px;
-  }
-  .toggle::after { rotate: 90deg; }
-  summary:focus-visible { outline: none; }
-  summary:focus-visible .toggle { outline: 2px solid var(--focus); outline-offset: 3px; }
-  details[open] .toggle { background: var(--ink); color: white; }
-  details[open] .toggle::after { rotate: 0deg; }
-  .answer { min-height: 0; overflow: clip; padding-inline: var(--row-inset); }
-  .answer p {
-    max-width: 60ch;
-    margin: 0;
-    color: #394f64;
-    font-size: clamp(1rem, 1.34vw, 1.25rem);
-    line-height: 1.55;
-    text-wrap: pretty;
-  }
-  .answer .action { margin-block: 10px 18px; }
-  .answer .action:focus-visible { outline-offset: -2px; }
-  @media (hover: hover) {
-    summary:hover { color: #105697; }
-    summary:hover .toggle { background: #105697; color: white; }
-    .action:hover { color: var(--brand-red-hover); }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    details, summary, .action, .toggle { transition: color .25s, background-color .25s; }
-    .toggle::after { transition: rotate .32s ease-in-out; }
-    .action svg { transition: transform .28s ease; }
-    .action:is(:hover, :focus-visible) svg { transform: translateX(3px); }
-    details::details-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transition: grid-template-rows .42s cubic-bezier(.4, 0, .2, 1),
-                  content-visibility .42s allow-discrete, opacity .2s ease;
-    }
-    details[open]::details-content { grid-template-rows: 1fr; opacity: 1; transition-delay: 0s, 0s, .1s; }
-  }
-  @media (max-width: 800px) {
-    .brand-faq { padding-block: clamp(48px, 9vw, 72px); }
-    .faq-layout { grid-template-columns: minmax(0, 1fr); }
-    .faq-intro h2 { margin-bottom: 14px; }
-    .faq-intro p { max-width: 44ch; }
-    .questions { margin-top: 26px; }
-    .peak-space { position: static; margin: 0; }
-    .summit-peaks {
-      inset: 8px -18% auto auto;
-      width: min(72%, 420px);
-      height: auto;
-      opacity: .12;
-    }
-    summary { gap: 10px; }
-  }
-  @media (max-width: 560px) {
-    summary { font-size: 1.125rem; }
-    .toggle { width: 28px; height: 28px; }
-  }
-  @media (prefers-contrast: more), (forced-colors: active) {
-    .brand-faq { background: white; }
-    .summit-peaks { display: none; }
-    .questions, .toggle { border: 1px solid; }
-    details + details { border-color: currentColor; }
-  }
-  @media (forced-colors: active) {
-    .toggle::before, .toggle::after { background: ButtonText; forced-color-adjust: none; }
-  }
-</style>
+<FaqPanel items={faqs} headingId="home-faq-heading" group="home-questions"
+  title="Before You" accent="Join Us"
+  description="A few practical answers to help you choose how to take part." />

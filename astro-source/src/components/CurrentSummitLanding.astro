@@ -2,7 +2,8 @@
 import AboutSummitVideo from './AboutSummitVideo.astro';
 import EventNav from './EventNav.astro';
 import LeadForm from './LeadForm.astro';
-import FAQ from './FAQ.astro';
+import FaqPanel from './FaqPanel.astro';
+import TestimonialBand from './TestimonialBand.astro';
 import { westAttendanceFaqs } from '../data/west-attendance-faqs';
 import { organisationImpactEvidence } from '../data/organisation-impact';
 import PersonCard from './PersonCard.astro';
@@ -149,10 +150,15 @@ const audiences = [
     <div><h2>Join Us in Silicon Valley</h2><p class="intro">{event.dates}<br />{event.venue}<br />{event.city}</p><div class="actions"><a class="button" data-ticket-action href={links.tickets}>Get Tickets</a><a class="text-link" href={links.apply}>Apply to Present</a></div><p class="calendar"><a class="text-link" href={links.calendar}>Add to calendar</a></p></div>
     <LeadForm kind="updates" heading="Keep Up With the Summit" defaultEvent={event.id} defaultIntent="general" />
   </div></section>
-  <Testimonials placement="home" limit={8} carousel id="testimonials" title={`Connecting Founders and Investors Since ${organisationImpactEvidence.foundedYear}`} intro="Founders and investors share their experiences across the youngStartup Ventures community." />
-  <section class="band questions" id="questions"><div class="shell"><h2>Frequently Asked Questions</h2>
-    <FAQ items={questions} /><a class="text-link" href={links.faq}>Read all summit FAQs</a>
-  </div></section>
+  <div class="home-page-wide">
+    <TestimonialBand mode="faq">
+      <Testimonials placement="home" limit={8} carousel cardsOnly layout="deck" id="testimonials"
+        title={`Connecting Founders and Investors Since ${organisationImpactEvidence.foundedYear}`} />
+    </TestimonialBand>
+    <FaqPanel items={questions} headingId="west-faq-heading" group="west-questions"
+      title="Frequently Asked" accent="Questions"
+      directoryLink={{ href: links.faq, label: 'Read all summit FAQs' }} />
+  </div>
 </div>
 
 <script>
@@ -162,6 +168,32 @@ const audiences = [
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   gsap.registerPlugin(ScrollTrigger);
   onPage((signal) => {
+    // The deck changes height during startup. Align West deep links after
+    // both its layout and the initial ScrollTrigger measurements settle.
+    const hash = location.hash;
+    const target = ['#testimonials', '#questions'].includes(hash) ? document.getElementById(hash.slice(1)) : null;
+    const deck = document.querySelector('.west-overview [data-community-deck]');
+    if (target && deck) {
+      const align = async () => {
+        await document.fonts.ready;
+        requestAnimationFrame(() => {
+          if (!signal.aborted && location.hash === hash && document.activeElement === document.body) {
+            target.scrollIntoView({ behavior: 'instant' });
+          }
+        });
+      };
+      const onLoad = () => {
+        if (deck.hasAttribute('data-deck-ready')) return void align();
+        const observer = new MutationObserver(() => {
+          observer.disconnect();
+          void align();
+        });
+        observer.observe(deck, { attributes: true, attributeFilter: ['data-deck-ready'] });
+        signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+      };
+      if (document.readyState === 'complete') onLoad();
+      else window.addEventListener('load', onLoad, { once: true, signal });
+    }
     const media = gsap.matchMedia();
     signal.addEventListener('abort', () => media.revert(), { once: true });
     media.add('(prefers-reduced-motion: no-preference)', () => {
@@ -303,7 +335,7 @@ const audiences = [
   #investor-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 60px)/4); gap: 20px; overflow-x: auto; list-style: none; margin: 24px 0 8px; padding: 6px; scroll-behavior: auto; scrollbar-width: thin; }
   #investor-track > li { padding: 0; margin: 0; min-width: 0; transform: translateX(var(--testimonial-drift-offset,0px)); }
   .pricing .starting-price { margin-bottom: 6px; font-size: var(--type-label); }
-  .west-overview #audiences, .questions { background-color: #fff4d9; }
+  .west-overview #audiences { background-color: #fff4d9; }
   @media (min-width: 1200px) { #investor-track { grid-auto-columns: calc((100% - 80px)/5); } }
   @media (max-width: 900px) { #investor-track { grid-auto-columns: calc((100% - 34px)/2.25); } }
   @media (max-width: 700px) { .venue-layout { grid-template-columns: 1fr; } .venue-figure { width: min(100%,370px); margin-inline: auto; } #investor-track { grid-auto-columns: min(76%,300px); } }
@@ -321,9 +353,6 @@ const audiences = [
   .offer span i { display: inline-block; font-style: normal; }
   .offer:is(:hover,:focus-visible) span { border-color: white; }
   .pricing .fees { font-size: var(--type-label); margin: 18px 0 0; }
-  .questions { background: #fff; border-top: 1px solid var(--line); }
-  .questions .shell { max-width: 1060px; }
-  .questions :global(.faq-list) { margin-bottom: 24px; }
   @media (max-width: 900px) { .benefits { grid-template-columns: repeat(2,minmax(0,1fr)); } .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .summit-card { grid-column: auto; } }
   @media (max-width: 720px) { .split-layout, .offer-grid, .startup-story, .card-grid { grid-template-columns: 1fr; } .startup-story img { max-height: 280px; } .startup-story > div { padding-right: 0; } .startup-feature { padding-bottom: 24px; } .west-stage { min-height: 450px; } }
   @media (max-width: 540px) { .audience-grid { grid-template-columns: 1fr; } .benefit summary { padding: 16px; } .benefit[open] summary span { font-size: 1rem; } .benefit[open] .benefit-answer { padding-inline: 16px;  } .benefit summary i { right: 10px; top: 10px; width: 25px; height: 25px; } }
