@@ -1,0 +1,57 @@
+/* A single row of real cards. Perspective folds the sides away from the active portrait. */
+[data-portrait-gallery][data-gallery-ready] .portrait-stage {
+  --card: min(327px, 67cqi);
+  --card-height: calc(var(--card) * 1.49);
+  --angle: 60deg;
+  --gap: .55;
+  position: relative;
+  display: block;
+  height: calc(var(--card-height) * 1.15 + clamp(64px,9.5cqi,120px));
+  perspective: 3000px;
+  overflow: clip;
+  border-radius: clamp(14px,1.7cqi,24px);
+  background: var(--portrait-stage);
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+[data-gallery-ready] .portrait-stage > li {
+  --offset: calc(var(--side) * (var(--gap) + var(--depth) * .405) * var(--card));
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--card);
+  height: var(--card-height);
+  transform: translate(-50%, -50%) translateX(calc(var(--offset) + var(--pull, 0px))) scale(var(--zoom, 1)) rotateY(calc(var(--side) * var(--angle) * -1));
+  z-index: calc(10 - var(--depth));
+}
+[data-gallery-ready] .portrait-stage > li > article {
+  height: 100%;
+  background: var(--portrait-paper);
+  box-shadow: var(--portrait-shadow);
+}
+[data-gallery-ready] .portrait-stage .person-portrait { position: absolute; inset: 20.3% 5% auto; margin: 0; }
+[data-gallery-ready] .portrait-stage .identity { position: absolute; inset: auto 5% 3.5%; }
+[data-gallery-ready] .portrait-stage > li:not([data-selected]) .person-portrait img { filter: brightness(var(--brightness, 1)) grayscale(1); }
+[data-gallery-ready] .portrait-stage > li:not([data-selected]) .person-portrait::after {
+  background: var(--portrait-wash);
+  mix-blend-mode: color;
+}
+.portrait-stage > li[data-selected] { --zoom: 1.15; }
+[data-gallery-ready] .portrait-stage > li[data-selected] > article { background: white; }
+.portrait-stage > li[data-selected] > article > h3 { color: var(--portrait-accent); }
+.portrait-stage > li[data-far] { visibility: hidden; }
+@container (max-width: 580px) {
+  [data-portrait-gallery][data-gallery-ready] .portrait-stage { --angle: 52deg; --gap: .535; --card-height: calc(var(--card) * 1.62); }
+  [data-gallery-ready] .portrait-stage .person-portrait { top: 21%; }
+  [data-gallery-ready] .portrait-stage .identity { bottom: 5%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-gallery-ready] .portrait-stage > li:not([data-far], [data-wrapped]) { transition: transform .65s cubic-bezier(.22,.72,.17,1); }
+  [data-gallery-ready] .portrait-stage[data-dragging] > li:not([data-far]) { transition-duration: 0s; }
+  [data-gallery-ready] .portrait-stage > li > article {
+    transform: perspective(1200px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+    transition: transform .24s ease-out, background .42s;
+  }
+  .portrait-stage > li > article > h3 { transition: color .32s; }
+  .portrait-stage .person-portrait img { transition: filter .55s; }
+}

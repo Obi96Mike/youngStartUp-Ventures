@@ -1,10 +1,11 @@
 ---
+import '../styles/portrait-gallery.css';
 import { pastKeynoteSpeakers } from '../data/homepage-proof';
 
 const total = pastKeynoteSpeakers.length;
 ---
 
-<section class="past-keynote-section" id="past-keynote-speakers" aria-labelledby="past-keynote-heading" data-past-keynote-section>
+<section class="past-keynote-section" id="past-keynote-speakers" aria-labelledby="past-keynote-heading" data-past-keynote-section data-portrait-gallery="speaker">
   <svg class="keynote-ripple" viewBox="0 0 900 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     {Array.from({ length: 13 }, (_, i) => (
       <path
@@ -15,152 +16,88 @@ const total = pastKeynoteSpeakers.length;
   </svg>
   <div class="past-keynote-container">
     <h2 id="past-keynote-heading">Past Keynote Speakers</h2>
-    <p class="sr-only" id="keynote-help">Swipe or use the left and right arrow keys to browse all {total} speakers. Automatic scrolling pauses while the gallery has keyboard focus.</p>
-    <div class="past-keynote-scroller" id="keynote-gallery" role="group" tabindex="0"
+    <p class="sr-only" id="keynote-help" data-gallery-help>Swipe, select a side card or use the left and right arrow keys to browse all {total} speakers. Automatic scrolling pauses while the gallery has keyboard focus.</p>
+    <ul class="portrait-stage" id="keynote-gallery" role="list" tabindex="0"
       aria-labelledby="past-keynote-heading" aria-describedby="keynote-help">
-      <ul class="past-keynote-grid" role="list">
-        {pastKeynoteSpeakers.map(person => (
-          <li class="swiper-slide">
-            <article aria-labelledby={`keynote-${person.id}`} data-keynote-id={person.id}>
-              <h3 id={`keynote-${person.id}`}>{person.name}</h3>
-              <div class="portrait">
-                <img src={person.portrait.src} alt={`Portrait of ${person.name}`} width={person.portrait.width}
-                  height={person.portrait.height} loading="lazy" decoding="async" draggable="false" />
-              </div>
-              <p class="identity">{person.role}, {person.companyLabel}</p>
+      {pastKeynoteSpeakers.map(person => (
+        <li>
+          <article aria-labelledby={`keynote-${person.id}`} data-keynote-id={person.id}>
+            <h3 id={`keynote-${person.id}`}>{person.name}</h3>
+            <div class="portrait person-portrait">
+              <img src={person.portrait.src} alt={`Portrait of ${person.name}`} width={person.portrait.width}
+                height={person.portrait.height} loading="lazy" decoding="async" draggable="false" />
+            </div>
+            <div class="identity">
+              <p>{person.role}, {person.companyLabel}</p>
               <div class="company" aria-hidden="true">
                 <svg viewBox={person.logo.viewport.join(' ')} width={person.logo.viewport[2]} height={person.logo.viewport[3]}
-                  preserveAspectRatio="xMinYMid meet" focusable="false">
+                  preserveAspectRatio="xMaxYMid meet" focusable="false">
                   <image href={person.logo.src} width={person.logo.width} height={person.logo.height} />
                 </svg>
               </div>
-            </article>
-          </li>
-        ))}
-      </ul>
-    </div>
+            </div>
+            <button type="button" data-show-speaker tabindex="-1" aria-label={`Show ${person.name}`} hidden></button>
+          </article>
+        </li>
+      ))}
+    </ul>
 
-    <div class="keynote-controls" hidden>
+    <div class="keynote-controls" data-gallery-controls hidden>
       <span aria-hidden="true"><span data-keynote-number>01</span> / {String(total).padStart(2, '0')}</span>
       <div class="track" aria-hidden="true"><div class="position"></div></div>
-      <button type="button" aria-label="Previous speaker" aria-controls="keynote-gallery" data-previous>
+      <button type="button" aria-label="Previous speaker" aria-controls="keynote-gallery" data-step="-1">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
       </button>
-      <button type="button" aria-label="Next speaker" aria-controls="keynote-gallery" data-next>
+      <button type="button" aria-label="Pause speaker rotation" aria-controls="keynote-gallery" data-rotate>
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M9 5v14M15 5v14" /><path d="M7 5v14l11-7Z" /></svg>
+      </button>
+      <button type="button" aria-label="Next speaker" aria-controls="keynote-gallery" data-step="1" data-next>
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
       </button>
-      <span class="sr-only" role="status" aria-atomic="true"></span>
+      <span class="sr-only" data-gallery-status role="status" aria-atomic="true"></span>
     </div>
   </div>
 </section>
 
 <script>
-  import Swiper from 'swiper';
+  import '../scripts/portrait-gallery';
   import { onPage } from '../scripts/page-lifecycle';
 
+  // The testimonial deck above the keynotes changes height as it initializes.
   onPage(signal => {
-    const section = document.querySelector<HTMLElement>('[data-past-keynote-section]');
-    if (!section) return;
-    const frame = section.querySelector<HTMLElement>('.past-keynote-scroller')!;
-    const slides = [...frame.querySelectorAll<HTMLElement>('.swiper-slide')];
-    const controls = section.querySelector<HTMLElement>('.keynote-controls')!;
-    const number = controls.querySelector<HTMLElement>('[data-keynote-number]')!;
-    const marker = controls.querySelector<HTMLElement>('.position')!;
-    const status = controls.querySelector<HTMLElement>('[role="status"]')!;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const hover = matchMedia('(hover: hover)');
-    const speed = () => reduced.matches ? 0 : 380;
-    const gallery = new Swiper(frame, {
-      wrapperClass: 'past-keynote-grid',
-      slidesPerView: 3,
-      spaceBetween: 8,
-      breakpoints: {
-        700: { slidesPerView: 3, spaceBetween: 12 },
-        900: { slidesPerView: 4, spaceBetween: 12 },
-        1024: { slidesPerView: 5, spaceBetween: 12 },
-        1280: { slidesPerView: 5, spaceBetween: 16 },
-      },
-      loop: true,
-      lazyPreloadPrevNext: 1,
-      speed: speed(),
-    });
-
-    // Swiper moves list items while looping. Index the original speaker order.
-    const sync = () => {
-      const first = gallery.realIndex;
-      const visible = Number(gallery.params.slidesPerView);
-      slides.forEach((slide, index) => {
-        slide.inert = (index - first + slides.length) % slides.length >= visible;
+    const gallery = document.querySelector('[data-past-keynote-section]');
+    if (!gallery || location.hash !== '#past-keynote-speakers') return;
+    const align = async () => {
+      await document.fonts.ready;
+      requestAnimationFrame(() => {
+        if (!signal.aborted && location.hash === '#past-keynote-speakers' && document.activeElement === document.body) {
+          gallery.scrollIntoView({ behavior: 'instant', block: 'start' });
+        }
       });
-      marker.style.transform = `translateX(${first * 100}%)`;
-      number.textContent = String(first + 1).padStart(2, '0');
-      if (section.querySelector(':focus-visible')) {
-        status.textContent = `${first + 1} of ${slides.length}. ${slides[first].querySelector('h3')?.textContent}`;
-      }
     };
-
-    marker.style.width = `${100 / slides.length}%`;
-    sync();
-    gallery.on('realIndexChange', sync);
-    gallery.on('resize', sync);
-    controls.hidden = false;
-    controls.querySelector('[data-previous]')!.addEventListener('click', () => gallery.slidePrev(), { signal });
-    controls.querySelector('[data-next]')!.addEventListener('click', () => gallery.slideNext(), { signal });
-    section.addEventListener('keydown', event => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      switch (event.key) {
-        case 'ArrowRight': gallery.slideNext(); break;
-        case 'ArrowLeft': gallery.slidePrev(); break;
-        case 'Home': gallery.slideToLoop(0); break;
-        case 'End': gallery.slideToLoop(slides.length - 1); break;
-        default: return;
-      }
-      event.preventDefault();
-    }, { signal });
-
-    // Start a fresh reading interval whenever the gallery returns to view or interaction ends.
-    let visible = false;
-    let touching = false;
-    let timer: number | undefined;
-    const syncRotation = () => {
-      window.clearInterval(timer);
-      if (signal.aborted || !visible || document.hidden || reduced.matches || touching
-        || section.querySelector(':focus-visible')
-        || (hover.matches && (frame.matches(':hover') || controls.matches(':hover')))) return;
-      timer = window.setInterval(() => gallery.slideNext(650), 5000);
+    const afterLoad = () => {
+      const deck = document.querySelector('[data-community-deck]:not([data-deck-ready])');
+      if (!deck) return void align();
+      const observer = new MutationObserver(() => {
+        observer.disconnect();
+        void align();
+      });
+      observer.observe(deck, { attributes: true, attributeFilter: ['data-deck-ready'] });
+      signal.addEventListener('abort', () => observer.disconnect(), { once: true });
     };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.intersectionRatio >= .4;
-      syncRotation();
-    }, { threshold: .4 });
-    observer.observe(frame);
-    for (const area of [frame, controls]) {
-      area.addEventListener('mouseenter', syncRotation, { signal });
-      area.addEventListener('mouseleave', syncRotation, { signal });
-    }
-    const endTouch = () => { touching = false; syncRotation(); };
-    gallery.on('touchStart', () => { touching = true; syncRotation(); });
-    gallery.on('touchEnd', endTouch);
-    // Native vertical scrolling can cancel a swipe before Swiper emits touchEnd.
-    frame.addEventListener('pointercancel', endTouch, { signal });
-    section.addEventListener('focusin', syncRotation, { signal });
-    section.addEventListener('focusout', () => queueMicrotask(syncRotation), { signal });
-    section.addEventListener('keydown', syncRotation, { signal });
-    document.addEventListener('visibilitychange', syncRotation, { signal });
-    reduced.addEventListener('change', () => {
-      gallery.params.speed = speed();
-      syncRotation();
-    }, { signal });
-    signal.addEventListener('abort', () => {
-      window.clearInterval(timer);
-      observer.disconnect();
-      gallery.destroy();
-    }, { once: true });
+    if (document.readyState === 'complete') afterLoad();
+    else window.addEventListener('load', afterLoad, { once: true, signal });
   });
 </script>
 
 <style>
   .past-keynote-section {
+    /* Match the sky testimonial gradient and the signup card's navy and azure. */
+    --portrait-stage: linear-gradient(115deg, #e6f3ff, #c5e3ff 53%, #89bdff);
+    --portrait-paper: #f5faff;
+    --portrait-accent: #105697;
+    --portrait-wash: linear-gradient(140deg, #8ba9c2, #254769 86%);
+    --portrait-shadow: 0 16px 48px -6px #10284142, 0 2px 4px #10284112;
     --focus: var(--brand-red);
     position: relative;
     isolation: isolate;
@@ -169,7 +106,7 @@ const total = pastKeynoteSpeakers.length;
     color-scheme: light;
     background: var(--brand-light-gradient);
     padding-block: var(--home-section-space, 112px);
-    scroll-margin-top: var(--site-header-offset);
+    scroll-margin-top: 0;
   }
   .keynote-ripple {
     position: absolute;
@@ -196,73 +133,66 @@ const total = pastKeynoteSpeakers.length;
     .keynote-ripple { width: 95%; height: 64px; }
   }
   .past-keynote-container {
+    container-type: inline-size;
     width: 100%;
     max-width: var(--page-shell-max, 1440px);
     margin-inline: auto;
     padding-inline: var(--page-gutter, 4vw);
   }
   h2 { margin: 0 0 clamp(19px, 3.3vw, 38px); font-size: min(var(--type-section), 8.8vw); }
-  .past-keynote-grid { display: flex; list-style: none; margin: 0; padding: 0; transition-property: transform; }
-  .swiper-slide { flex: none; display: flex; width: 100%; min-width: 0; }
-  .past-keynote-scroller { overflow: clip; touch-action: pan-y pinch-zoom; }
-  /* Native horizontal scrolling keeps every speaker reachable without JavaScript. */
-  .past-keynote-scroller:not(.swiper-initialized) {
+  /* Keep the complete lineup available with native scrolling before enhancement. */
+  .portrait-stage { list-style: none; margin: 0; padding: 0; }
+  [data-past-keynote-section]:not([data-gallery-ready]) .portrait-stage {
+    display: flex;
+    gap: 12px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    touch-action: auto;
   }
-  .past-keynote-scroller:not(.swiper-initialized) .past-keynote-grid { gap: 8px; }
-  .past-keynote-scroller:not(.swiper-initialized) li {
-    scroll-snap-align: start;
-    width: calc((100% - 16px) / 3);
-  }
-  @media (min-width: 700px) {
-    .past-keynote-scroller:not(.swiper-initialized) .past-keynote-grid { gap: 12px; }
-    .past-keynote-scroller:not(.swiper-initialized) li { width: calc((100% - 24px) / 3); }
-  }
-  @media (min-width: 900px) {
-    .past-keynote-scroller:not(.swiper-initialized) li { width: calc((100% - 36px) / 4); }
-  }
-  @media (min-width: 1024px) {
-    .past-keynote-scroller:not(.swiper-initialized) li { width: calc((100% - 48px) / 5); }
-  }
-  @media (min-width: 1280px) {
-    .past-keynote-scroller:not(.swiper-initialized) .past-keynote-grid { gap: 16px; }
-    .past-keynote-scroller:not(.swiper-initialized) li { width: calc((100% - 64px) / 5); }
-  }
-  /* Use the West gallery's diagonal portrait and name treatment, kept flat
-     so all five desktop / three mobile speakers can be read side by side. */
-  article {
+  li {
     container-type: inline-size;
+    flex: 0 0 min(80%, 300px);
+    scroll-snap-align: start;
+    margin: 0;
+    padding: 0;
+  }
+  article {
+    position: relative;
+    padding: 5%;
+    color: #102841;
+    background: white;
+    cursor: grab;
+  }
+  article:active { cursor: grabbing; }
+  [data-show-speaker] {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    color: #161e43;
-    background: #fff;
-    border: 1px solid #d5dfed;
+    height: 100%;
+    background: transparent;
+    padding: 0;
+    border: 0;
+    touch-action: pan-y pinch-zoom;
   }
   h3 {
     width: min-content;
-    margin: 5.5cqi 5.5cqi 3.25cqi;
-    color: #233d78;
-    font: 520 13.5cqi/.98 var(--font);
-    letter-spacing: -.06em;
-    transition: color .35s;
+    margin: 0;
+    font: 500 13cqi/.95 var(--font);
+    letter-spacing: -.065em;
   }
   .portrait {
     position: relative;
-    flex: none;
-    margin: 0 5.5cqi;
+    margin-block: 3% 8%;
+    isolation: isolate;
     aspect-ratio: 1;
     overflow: hidden;
     clip-path: polygon(0 19%,100% 0,100% 81%,0 100%);
-    background: #dce4f4;
+    background: #c5e3ff;
   }
   .portrait::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(165deg,#d0dbff12 10%,transparent 45%,#2a389346);
+    background: linear-gradient(165deg,#c5e3ff12 10%,transparent 45%,#1056973d);
     pointer-events: none;
   }
   .portrait img {
@@ -298,26 +228,21 @@ const total = pastKeynoteSpeakers.length;
   article:not([data-keynote-id="bob-metcalfe"], [data-keynote-id="ram-shriram"]) img {
     mask-image: linear-gradient(transparent, black 3%);
   }
-  @media (hover: hover) {
-    article:hover h3 { color: #5844cd; }
-    article:hover img { filter: brightness(var(--brightness, 1)) grayscale(1); transform: scale(calc(var(--portrait-scale) * 1.035)); }
-  }
-  article:active img { filter: brightness(var(--brightness, 1)) grayscale(1); }
   .identity {
-    color: #273350;
-    font: 520 clamp(.8125rem, 6.1cqi, 1.1rem)/1.25 var(--font);
-    letter-spacing: -.025em;
-    margin: 6cqi 5.5cqi 0;
-    text-wrap: balance;
-    overflow-wrap: anywhere;
-  }
-  .company {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 33%;
+    gap: 4%;
     align-items: center;
-    margin: auto 5.5cqi 0;
-    padding-block: 8cqi 6cqi;
   }
-  .company svg { width: 48cqi; height: 13.5cqi; }
+  .identity p {
+    color: #102841;
+    font: 550 clamp(.8rem, 4.9cqi, 1.05rem)/1.18 var(--font);
+    letter-spacing: -.03em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .company svg { width: 100%; height: 11cqi; }
+  [data-rotate]:not([data-paused]) path:last-child, [data-paused] path:first-child { display: none; }
   .keynote-controls:not([hidden]) {
     display: flex;
     align-items: center;
@@ -329,7 +254,7 @@ const total = pastKeynoteSpeakers.length;
   }
   .track { flex: 1; overflow: hidden; height: 2px; background: #14253724; margin-right: 8px; }
   .position { height: 100%; background: var(--brand-red); transition: transform .32s; }
-  button {
+  .keynote-controls button {
     display: grid;
     place-items: center;
     width: clamp(44px, 4vw, 56px);
@@ -342,33 +267,31 @@ const total = pastKeynoteSpeakers.length;
     cursor: pointer;
     transition: background-color .2s, color .2s;
   }
-  button[data-next] { background: #15161a; border-color: transparent; color: white; }
+  .keynote-controls button[data-next] { background: #102841; border-color: transparent; color: white; }
   @media (hover: hover) {
-    button:hover { background: var(--brand-red); border-color: transparent; color: white; }
+    .keynote-controls button:hover { background: var(--brand-red); border-color: transparent; color: white; }
   }
-  button:active { background: var(--brand-red); border-color: transparent; color: white; }
-  :is(button, .past-keynote-scroller):focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-  @container (max-width: 165px) {
-    h3 { font-size: max(.9rem, 16cqi); margin-block: 8cqi 6cqi; }
-    .identity { font-size: clamp(.75rem, 9cqi, .8125rem); line-height: 1.25; margin-top: 8cqi; text-wrap: pretty; }
-    .company { padding-block: 12cqi 9cqi; }
-    .company svg { width: 75cqi; height: 21cqi; }
+  .keynote-controls button:active { background: var(--brand-red); border-color: transparent; color: white; }
+  :is(button, .portrait-stage):focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+  @container (max-width: 355px) {
+    .keynote-controls:not([hidden]) { gap: 6px; }
+    .track { margin-right: 0; }
+    .identity p { font-size: max(.69rem, 5.15cqi); }
   }
   @media (max-width: 499px) {
     .past-keynote-section { padding-block: 3.25rem; }
     h2 { margin-bottom: 22px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    h3, .portrait img, .position, button { transition: none; }
-    article:hover img { transform: scale(var(--portrait-scale)); }
+    h3, .portrait img, .position, .keynote-controls button { transition: none; }
   }
   @media (prefers-contrast: more), (forced-colors: active) {
     .keynote-ripple { display: none; }
-    .identity, h3 { color: #08090c; }
+    .identity p, h3 { color: #08090c; }
   }
   @media (forced-colors: active) {
     article, button { border: 1px solid CanvasText; }
-    .identity, h3 { color: CanvasText; }
+    .identity p, h3 { color: CanvasText; }
     .company { forced-color-adjust: none; }
     .track { background: GrayText; }
     .position { background: Highlight; }

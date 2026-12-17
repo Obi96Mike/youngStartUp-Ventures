@@ -42,3 +42,16 @@ test('all seven speaker profiles and their original logos are present before scr
     assert.ok(card.includes(`href="${person.logo.src}"`));
   }
 });
+
+test('keynotes and West share the centered portrait stage and retain their own controls', () => {
+  const west = pages['/events/vsw27/'].body.split('id="community-investors"')[1].split('id="explore-summit"')[0];
+  for (const [section, kind] of [[gallery, 'speaker'], [west, 'investor']]) {
+    assert.match(section, /<ul\b[^>]*class="portrait-stage"/);
+    assert.match(section, /data-gallery-controls/);
+    assert.match(section, /data-gallery-status/);
+    assert.ok(section.includes('aria-label="Pause ' + kind + ' rotation"'));
+    for (const direction of [-1, 1]) assert.ok(section.includes('data-step="' + direction + '"'));
+  }
+  assert.equal((gallery.match(/data-show-speaker/g) || []).length, proof.keynotes.length);
+  assert.doesNotMatch(gallery, /data-person-open|<dialog/);
+});

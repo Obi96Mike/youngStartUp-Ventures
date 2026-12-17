@@ -2,15 +2,21 @@ import { onPage } from './page-lifecycle';
 import { createCarouselRotation } from './testimonial-carousel';
 
 onPage(signal => {
-  const gallery = document.querySelector<HTMLElement>('.west-gallery');
-  const track = gallery?.querySelector<HTMLElement>('#investor-track');
-  if (!gallery || !track || typeof HTMLDialogElement.prototype.showModal !== 'function') return;
-  const items = [...track.querySelectorAll<HTMLElement>('li[data-investor]')];
+  const gallery = document.querySelector<HTMLElement>('[data-portrait-gallery]');
+  const track = gallery?.querySelector<HTMLElement>('.portrait-stage');
+  if (!gallery || !track) return;
+  const kind = gallery.dataset.portraitGallery!;
+  const profiles = kind === 'investor';
+  if (profiles && (typeof HTMLDialogElement === 'undefined' || typeof HTMLDialogElement.prototype.showModal !== 'function')) return;
+  const items = [...track.querySelectorAll<HTMLElement>(':scope > li')];
   if (items.length < 3) return;
-  const buttons = items.map(item => item.querySelector<HTMLButtonElement>('[data-person-open]')!);
-  const controls = gallery.querySelector<HTMLElement>('.gallery-nav')!;
+  const buttons = items.map(item => item.querySelector<HTMLButtonElement>('[data-person-open], [data-show-speaker]')!);
+  const controls = gallery.querySelector<HTMLElement>('[data-gallery-controls]')!;
   const pause = controls.querySelector<HTMLButtonElement>('[data-rotate]')!;
-  const status = gallery.querySelector<HTMLElement>('[data-investor-status]')!;
+  const status = gallery.querySelector<HTMLElement>('[data-gallery-status]')!;
+  const number = controls.querySelector<HTMLElement>('[data-keynote-number]');
+  const marker = controls.querySelector<HTMLElement>('.position');
+  if (marker) marker.style.width = 100 / items.length + '%';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const count = items.length;
   const profileLabels = buttons.map(button => button.getAttribute('aria-label')!);
@@ -24,23 +30,31 @@ onPage(signal => {
     rotate.setBlocked('reduced', reduced.matches);
     rotate.setBlocked('hidden', document.hidden);
     rotate.setBlocked('profile', Boolean(track.querySelector('dialog[open]')));
-    rotate.setBlocked('focus', !!track.querySelector(':focus-visible'));
+    const focusArea = profiles ? track : gallery;
+    rotate.setBlocked('focus', !!focusArea.querySelector(':focus-visible'));
     pause.hidden = reduced.matches;
   };
   function select(index: number, announce = false) {
     current = (index + count) % count;
+    if (number) number.textContent = String(current + 1).padStart(2, '0');
+    if (marker) marker.style.transform = 'translateX(' + current * 100 + '%)';
     const half = Math.floor(count / 2);
     items.forEach((item, i) => {
       // Use the shortest route around the circle and skip the transition
       // when a distant card wraps behind the stage to the opposite edge.
       const distance = (i - current + half + count) % count - half;
       const previous = Number(item.dataset.distance);
-      item.toggleAttribute('data-wrapped', Math.abs(previous - distance) > half);
+      item.toggleAttribute('data-wrapped', !Number.isFinite(previous) || Math.abs(previous - distance) > half);
       item.dataset.distance = String(distance);
       item.style.setProperty('--side', String(Math.sign(distance)));
       item.style.setProperty('--depth', String(Math.abs(distance)));
       item.toggleAttribute('data-far', Math.abs(distance) > 3);
       item.toggleAttribute('data-selected', i === current);
+      // Keynotes have no detail dialog. Only their side cards need a selection button.
+      if (!profiles) {
+        buttons[i].hidden = i === current;
+        return;
+      }
       buttons[i].tabIndex = i === current ? 0 : -1;
       buttons[i].setAttribute('aria-label', i === current ? profileLabels[i] : 'Show ' + item.querySelector('h3')?.textContent);
       if (i === current) buttons[i].setAttribute('aria-current', 'true');
@@ -48,20 +62,20 @@ onPage(signal => {
     });
     if (announce) {
       status.textContent = [current + 1 + ' of ' + count, items[current].querySelector('h3')?.textContent,
-        items[current].querySelector('.person-featured-firm')?.textContent].join('. ');
+        items[current].querySelector('.identity p')?.textContent].join('. ');
     }
     rotate.restart();
   }
   function setPlaying(enabled: boolean) {
     rotate.setEnabled(enabled);
     pause.toggleAttribute('data-paused', !enabled);
-    pause.setAttribute('aria-label', enabled ? 'Pause investor rotation' : 'Resume investor rotation');
+    pause.setAttribute('aria-label', (enabled ? 'Pause ' : 'Resume ') + kind + ' rotation');
   }
 
   select(current);
   gallery.toggleAttribute('data-gallery-ready', true);
   controls.hidden = false;
-  gallery.querySelector<HTMLElement>('#investor-track-help')!.hidden = false;
+  gallery.querySelector<HTMLElement>('[data-gallery-help]')!.hidden = false;
   syncMotion();
   rotate.setBlocked('offscreen', true);
   const visible = new IntersectionObserver(([entry]) => {
@@ -71,9 +85,9 @@ onPage(signal => {
   signal.addEventListener('abort', () => { visible.disconnect(); rotate.dispose(); }, { once: true });
   document.addEventListener('visibilitychange', syncMotion, { signal });
   reduced.addEventListener('change', syncMotion, { signal });
-  track.addEventListener('focusin', syncMotion, { signal });
-  track.addEventListener('keydown', syncMotion, { signal });
-  track.addEventListener('focusout', () => queueMicrotask(syncMotion), { signal });
+  gallery.addEventListener('focusin', syncMotion, { signal });
+  gallery.addEventListener('keydown', syncMotion, { signal });
+  gallery.addEventListener('focusout', () => queueMicrotask(syncMotion), { signal });
   track.addEventListener('close', syncMotion, { signal, capture: true });
   track.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse') rotate.setBlocked('hover', true);
@@ -88,10 +102,11 @@ onPage(signal => {
   let swipe: { x: number; y: number; id: number } | undefined;
   let dragged = false;
   track.addEventListener('pointerdown', event => {
-    const button = (event.target as Element).closest('[data-person-open]');
-    if (!button || !event.isPrimary || event.button !== 0) return;
+    const target = event.target as Element;
+    const handle = target.closest('[data-person-open], [data-show-speaker]') ?? (profiles ? null : target.closest('article'));
+    if (!handle || !event.isPrimary || event.button !== 0) return;
     dragged = false;
-    button.setPointerCapture(event.pointerId);
+    handle.setPointerCapture(event.pointerId);
     swipe = { x: event.clientX, y: event.clientY, id: event.pointerId };
     rotate.setBlocked('swipe', true);
   }, { signal });
@@ -121,9 +136,9 @@ onPage(signal => {
   track.addEventListener('pointercancel', finishSwipe, { signal });
   buttons.forEach((button, i) => {
     const poster = button.closest('article')!;
-    button.addEventListener('pointermove', event => {
-      if (i !== current || reduced.matches || event.pointerType !== 'mouse' || swipe) return;
-      const box = button.getBoundingClientRect();
+    poster.addEventListener('pointermove', event => {
+      if (i !== current || reduced.matches || event.pointerType !== 'mouse' || swipe || poster.querySelector('dialog[open]')) return;
+      const box = poster.getBoundingClientRect();
       poster.style.setProperty('--tilt-x', (0.5 - (event.clientY - box.top) / box.height) * 7 + 'deg');
       poster.style.setProperty('--tilt-y', ((event.clientX - box.left) / box.width - .5) * 9 + 'deg');
     }, { signal });
@@ -131,8 +146,8 @@ onPage(signal => {
       poster.style.removeProperty('--tilt-x');
       poster.style.removeProperty('--tilt-y');
     };
-    button.addEventListener('pointerleave', clearTilt, { signal });
-    button.addEventListener('pointerdown', clearTilt, { signal });
+    poster.addEventListener('pointerleave', clearTilt, { signal });
+    poster.addEventListener('pointerdown', clearTilt, { signal });
     button.addEventListener('click', event => {
       const suppress = dragged && event.detail > 0;
       dragged = false;
@@ -154,6 +169,6 @@ onPage(signal => {
       default: return;
     }
     event.preventDefault();
-    if (track.contains(document.activeElement)) buttons[current].focus({ preventScroll: true });
+    if (profiles && track.contains(document.activeElement)) buttons[current].focus({ preventScroll: true });
   }, { signal });
 });

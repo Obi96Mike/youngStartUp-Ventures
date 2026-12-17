@@ -1,4 +1,5 @@
 ---
+import '../styles/portrait-gallery.css';
 import PersonDialog from './PersonDialog.astro';
 import PersonProfileContent from './PersonProfileContent.astro';
 import { companyInitials, type PersonProfile } from '../lib/person-profiles';
@@ -12,14 +13,14 @@ interface Props {
 const { people, href, summit, intro } = Astro.props;
 ---
 
-<section id="community-investors" aria-labelledby="investor-title" class="west-gallery">
+<section id="community-investors" aria-labelledby="investor-title" class="west-gallery" data-portrait-gallery="investor">
   <div class="gallery-shell">
     <h2 id="investor-title">Investors at {summit}</h2>
     <div class="gallery-intro">
       <p>{intro}</p>
       <div class="gallery-actions">
         <a class="button" aria-label="See more investors and speakers" href={href}>See More</a>
-        <div class="gallery-nav" hidden>
+        <div class="gallery-nav" data-gallery-controls hidden>
           <button type="button" data-step="-1" aria-label="Previous investor" aria-controls="investor-track">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7" /></svg>
           </button>
@@ -33,8 +34,8 @@ const { people, href, summit, intro } = Astro.props;
       </div>
     </div>
     <div class="gallery-window">
-      <p class="sr-only" id="investor-track-help" hidden>Swipe, select a side card or use the arrow keys to bring an investor forward. Select the center portrait to open the full profile. Press Escape to stop rotation.</p>
-      <ul id="investor-track" role="list" aria-label="Featured investor profiles" aria-describedby="investor-track-help">
+      <p class="sr-only" id="investor-track-help" data-gallery-help hidden>Swipe, select a side card or use the arrow keys to bring an investor forward. Select the center portrait to open the full profile. Press Escape to stop rotation.</p>
+      <ul id="investor-track" class="portrait-stage" role="list" aria-label="Featured investor profiles" aria-describedby="investor-track-help">
         {people.map(person => {
           const id = 'west-overview-' + person.id;
           return <li data-investor={person.id}>
@@ -66,18 +67,23 @@ const { people, href, summit, intro } = Astro.props;
           </li>;
         })}
       </ul>
-      <p class="sr-only" data-investor-status role="status" aria-live="polite" aria-atomic="true"></p>
+      <p class="sr-only" data-gallery-status role="status" aria-live="polite" aria-atomic="true"></p>
     </div>
   </div>
 </section>
 
 <script>
   import '../scripts/person-profiles';
-  import '../scripts/west-investor-gallery';
+  import '../scripts/portrait-gallery';
 </script>
 
 <style>
   .west-gallery {
+    --portrait-stage: radial-gradient(ellipse at 47% 105%, #333675, transparent 67%), linear-gradient(120deg,#101b43,#22143f);
+    --portrait-accent: #5844cd;
+    --portrait-paper: #efeff6;
+    --portrait-wash: linear-gradient(140deg, #959ada, #383272 86%);
+    --portrait-shadow: 0 0 44px 10px #04082852;
     --ink: #102841;
     --focus: #105697;
     color: var(--ink);
@@ -118,7 +124,7 @@ const { people, href, summit, intro } = Astro.props;
   }
 
   /* Without scripting all profiles remain readable, including their native disclosures. */
-  #investor-track {
+  .portrait-stage {
     list-style: none;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
@@ -219,65 +225,13 @@ const { people, href, summit, intro } = Astro.props;
   details { margin-top: 1rem; padding: 1rem; color: var(--text); background: var(--surface); }
   summary { cursor: pointer; }
 
-  /* A single row of real cards. Perspective folds the sides away from the active portrait. */
-  [data-gallery-ready] #investor-track {
-    --card: min(327px, 67cqi);
-    --card-height: calc(var(--card) * 1.49);
-    --angle: 60deg;
-    --gap: .55;
-    position: relative;
-    display: block;
-    height: calc(var(--card-height) * 1.15 + clamp(64px,9.5cqi,120px));
-    perspective: 3000px;
-    overflow: clip;
-    border-radius: clamp(14px,1.7cqi,24px);
-    background: radial-gradient(ellipse at 47% 105%, #333675, transparent 67%), linear-gradient(120deg,#101b43,#22143f);
-    user-select: none;
-    touch-action: pan-y pinch-zoom;
-  }
-  [data-gallery-ready] li {
-    --offset: calc(var(--side) * (var(--gap) + var(--depth) * .405) * var(--card));
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: var(--card);
-    height: var(--card-height);
-    transform: translate(-50%, -50%) translateX(calc(var(--offset) + var(--pull, 0px))) scale(var(--zoom, 1)) rotateY(calc(var(--side) * var(--angle) * -1));
-    z-index: calc(10 - var(--depth));
-  }
-  [data-gallery-ready] article {
-    height: 100%;
-    background: #efeff6;
-    box-shadow: 0 0 44px 10px #04082852;
-  }
-  [data-gallery-ready] .person-portrait { position: absolute; inset: 20.3% 5% auto; margin: 0; }
-  [data-gallery-ready] .identity { position: absolute; inset: auto 5% 3.5%; }
-  [data-gallery-ready] li:not([data-selected]) .person-portrait img { filter: grayscale(1); }
-  [data-gallery-ready] li:not([data-selected]) .person-portrait::after {
-    background: linear-gradient(140deg, #959ada, #383272 86%);
-    mix-blend-mode: color;
-  }
   [data-gallery-ready] li:not([data-selected]) .open-profile svg { opacity: 0; }
-  li[data-selected] { --zoom: 1.15; }
-  li[data-selected] article { background: white; }
-  li[data-selected] h3 { color: #5844cd; }
   [data-selected] .open-profile:is(:focus-visible, :hover) svg { color: white; background: #5146c9; border-color: transparent; }
-  li[data-far] { visibility: hidden; }
   @container (max-width: 580px) {
-    [data-gallery-ready] #investor-track { --angle: 52deg; --gap: .535; --card-height: calc(var(--card) * 1.62); }
-    [data-gallery-ready] .person-portrait { top: 21%; }
-    [data-gallery-ready] .identity { bottom: 5%; }
     .person-logo-wrap { height: 14cqi; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    [data-gallery-ready] li:not([data-far], [data-wrapped]) { transition: transform .65s cubic-bezier(.22,.72,.17,1); }
-    [data-gallery-ready] #investor-track[data-dragging] li { transition-duration: 0s; }
-    [data-gallery-ready] article {
-      transform: perspective(1200px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
-      transition: transform .24s ease-out, background .42s;
-    }
-    .person-portrait img { transition: filter .55s; }
-    .open-profile svg, h3 { transition: color .32s, background-color .32s, opacity .32s; }
+    .open-profile svg { transition: color .32s, background-color .32s, opacity .32s; }
   }
   @media (forced-colors: active) {
     article, .open-profile svg { border: 1px solid CanvasText; }
