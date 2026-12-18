@@ -1,0 +1,49 @@
+/* Shared by the homepage and About Us, including the impact and portrait sections. */
+.brand-palette {
+  --brand-light-gradient: linear-gradient(135deg, #fff 0%, #f5f8ff 32%, #e7efff 68%, #e9f7ff 100%);
+}
+@media (prefers-contrast: more) { .brand-palette { --brand-light-gradient: #edf4ff; } }
+@media (forced-colors: active) { .brand-palette { --brand-light-gradient: Canvas; } }
+
+.brand-benefits {
+  --focus: #fff;
+  --benefit-base: #103fb6;
+  --benefit-edge: #192b83;
+  --benefit-glow: #39e2f4;
+  --benefit-mid: #117efa;
+  --benefit-highlight: 49% 74% at 105% 8%;
+  isolation: isolate;
+  position: relative;
+  overflow: clip;
+  color: #fff;
+  /* Concentrate the highlights at the edges and below the white copy. */
+  background:
+    radial-gradient(ellipse 54% 65% at 4% 110%, var(--benefit-glow), transparent 88%),
+    radial-gradient(ellipse 70% 94% at 39% 98%, var(--benefit-mid) 12%, transparent 78%),
+    radial-gradient(ellipse var(--benefit-highlight), var(--benefit-mid), transparent 87%),
+    radial-gradient(ellipse 46% 50% at 89% 110%, var(--benefit-base), transparent),
+    linear-gradient(115deg, var(--benefit-base) 4%, var(--benefit-edge) 89%);
+}
+.brand-benefits::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -12px;
+  right: -12px;
+  width: min(39vw, 620px);
+  height: 74%;
+  background: radial-gradient(circle, #c5e3ff4d 1.6px, transparent 2px) 0 0 / 18px 18px;
+  mask-image: radial-gradient(ellipse at top right, black, transparent 70%);
+  pointer-events: none;
+}
+@media (max-width: 1000px) {
+  /* On narrow screens the introduction wraps into the right side. */
+  .brand-benefits { --benefit-highlight: 42% 55% at 106% 57%; }
+  .brand-benefits::before { opacity: .62; }
+}
+@media (max-width: 560px) {
+  .brand-benefits::before { width: 48%; height: 240px; }
+}
+@media (forced-colors: active) {
+  .brand-benefits::before { display: none; }
+}

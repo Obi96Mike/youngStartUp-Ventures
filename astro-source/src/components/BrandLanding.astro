@@ -1,4 +1,5 @@
 ---
+import '../styles/brand-surfaces.css';
 import HomeHero from './HomeHero.astro';
 import Testimonials from './Testimonials.astro';
 import TestimonialBand from './TestimonialBand.astro';
@@ -16,7 +17,7 @@ interface Props { event?: Summit; proofPreview?: boolean; }
 const { event, proofPreview = false } = Astro.props;
 ---
 
-<div class="brand-landing" data-home-interactions data-homepage-preview={proofPreview ? '' : undefined}>
+<div class="brand-landing brand-palette" data-home-interactions data-homepage-preview={proofPreview ? '' : undefined}>
   <HomeHero featuredEvent={event} />
   <VisualAbout />
   <VentureLogoSlider />
@@ -52,7 +53,7 @@ const { event, proofPreview = false } = Astro.props;
 </script>
 
 <style>
-  .brand-landing { --brand-muted: #c5c9cb; --brand-line: #3c4247; --brand-charcoal: #1c2024; --brand-graphite: #282d33; --brand-light-gradient: linear-gradient(135deg, #fff 0%, #f5f8ff 32%, #e7efff 68%, #e9f7ff 100%); background: #111312; }
+  .brand-landing { --brand-muted: #c5c9cb; --brand-line: #3c4247; --brand-charcoal: #1c2024; --brand-graphite: #282d33; background: #111312; }
   .brand-container { width: 100%; max-width: var(--page-shell-max, 1440px); margin-inline: auto; padding-inline: var(--page-gutter, clamp(24px, 4vw, 64px)); }
   .brand-section { padding-block: var(--home-section-space, clamp(68px, 7.3vw, 112px)); }
   .brand-section h2 { max-width: 760px; margin: 0 0 var(--home-copy-gap, 26px); font-size: var(--type-section); line-height: 1.15; font-weight: 600; letter-spacing: -.03em; text-wrap: balance; }
@@ -118,6 +119,4 @@ const { event, proofPreview = false } = Astro.props;
   @media (max-width: 520px) {
     .brand-section .brand-actions { flex-direction: column; align-items: stretch; gap: 12px; }
   }
-  @media (prefers-contrast: more) { .brand-landing { --brand-light-gradient: #edf4ff; } }
-  @media (forced-colors: active) { .brand-landing { --brand-light-gradient: Canvas; } }
 </style>

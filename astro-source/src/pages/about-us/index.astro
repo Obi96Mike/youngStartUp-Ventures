@@ -1,4 +1,5 @@
 ---
+import '../../styles/brand-surfaces.css';
 import SectionHero from '../../components/SectionHero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import OrganisationImpactStats from '../../components/OrganisationImpactStats.astro';
@@ -27,14 +28,14 @@ const pillars = [
   { title: 'Connection', text: 'Make introductions, arrange meetings and build relationships that continue beyond the summit.', icon: 'connection' },
 ];
 const participation = [
-  { id: 'attend', title: 'Attend — Meet Your Venture Community', text: 'Put yourself in the room with founders, investors and potential partners. Discover new ideas, hear investor perspectives and start your next conversation.', image: assets.photos.networking, action: 'Get Your Ticket', href: ticketHref, dark: true },
-  { id: 'pitch', title: 'Pitch — Put Your Startup in Focus', text: 'Share what you are building with the people backing what comes next. Apply to be considered for a Top Innovator presentation at a Venture Summit.', image: assets.photos.presenting, action: 'Apply to Pitch', href: getApplicationAction().href, dark: false },
-  { id: 'sponsor', title: 'Partner — Be Part of the Connections', text: 'Bring your organisation into the conversation. Connect with founders and investors through a partnership built around your expertise and the venture community.', image: assets.photos.conversation, action: 'Become a Partner', href: links?.partners ?? '/partners/', dark: true },
+  { id: 'attend', title: 'Attend — Meet Your Venture Community', text: 'Put yourself in the room with founders, investors and potential partners. Discover new ideas, hear investor perspectives and start your next conversation.', image: assets.photos.networking, action: 'Get Your Ticket', href: ticketHref, tone: 'navy' },
+  { id: 'pitch', title: 'Pitch — Put Your Startup in Focus', text: 'Share what you are building with the people backing what comes next. Apply to be considered for a Top Innovator presentation at a Venture Summit.', image: assets.photos.presenting, action: 'Apply to Pitch', href: getApplicationAction().href, tone: 'sky' },
+  { id: 'sponsor', title: 'Partner — Be Part of the Connections', text: 'Bring your organisation into the conversation. Connect with founders and investors through a partnership built around your expertise and the venture community.', image: assets.photos.conversation, action: 'Become a Partner', href: links?.partners ?? '/partners/', tone: 'teal' },
 ];
 ---
 
 <BaseLayout title="About youngStartup Ventures" description="youngStartup Ventures hosts events that connect innovative, early-stage companies with active investors. Learn who we are, our story and the people behind the company." image={aboutHeroPhoto.src} hideBreadcrumbs wideHomepage>
-  <div class="about-page">
+  <div class="about-page brand-palette">
     <SectionHero titleId="about-title" title="We are youngStartup Ventures" image={aboutHeroPhoto}
       intro="We host events. Our Venture Summits connect innovative, early-stage companies with active investors."
       target="our-story" scrollLabel="Our story">
@@ -56,7 +57,7 @@ const participation = [
       </div>
     </section>
 
-    <section class="about-purpose about-section" aria-labelledby="about-purpose-title">
+    <section class="about-purpose about-section brand-benefits" aria-labelledby="about-purpose-title">
       <div class="card-shell">
         <div class="about-section-heading"><h2 id="about-purpose-title">More Than an Event</h2><p>New perspectives. Relevant people. Room to move your business forward.</p></div>
         <div class="about-purpose-grid">
@@ -80,7 +81,7 @@ const participation = [
     </section>
 
     <section class="about-participation" id="take-part" aria-label="Attend, pitch or partner with a Venture Summit">
-      {participation.map((item,index) => <article class:list={['about-participation-band', { 'about-participation-dark': item.dark, 'about-participation-reverse': index % 2 === 1 }]} aria-labelledby={`about-${item.id}-title`}>
+      {participation.map((item,index) => <article class:list={['about-participation-band', { 'about-participation-reverse': index % 2 === 1 }]} data-tone={item.tone} aria-labelledby={`about-${item.id}-title`}>
         <div class="card-shell about-participation-grid">
           <div class="about-participation-copy">
             <h2 id={`about-${item.id}-title`}>{item.title}</h2>
@@ -100,7 +101,20 @@ const participation = [
 </BaseLayout>
 
 <style>
-  .about-page { --text: #111312; --muted: #50575b; --line: #d3d6d9; --focus: var(--brand-red); --impact-ink: #111312; --impact-muted: #50575b; --impact-line: #c7cbd0; --impact-accent: var(--brand-red); color-scheme: light; background: #fff; color: var(--text); }
+  .about-page {
+    --text: #111312;
+    --muted: #4d5456;
+    --line: #afbcd0;
+    --focus: var(--brand-red);
+    --impact-ink: var(--text);
+    --impact-muted: var(--muted);
+    --impact-line: var(--line);
+    --impact-accent: var(--brand-red);
+    color-scheme: light;
+    background: #fff;
+    color: var(--text);
+  }
+  .about-story, .about-gallery { background: var(--brand-light-gradient); }
   .about-container { width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: var(--page-gutter,40px); }
   .about-section { padding-block: 72px; }
   .about-page h2 { font-size: var(--type-section); line-height: 1.14; margin: 0; }
@@ -121,16 +135,29 @@ const participation = [
   .about-section-heading > p { max-width: 38ch; margin: 0; }
   .about-purpose .about-section-heading,.about-gallery .about-section-heading { flex-direction: column; align-items: center; text-align: center; gap: 18px; }
   .about-purpose .about-section-heading > p,.about-gallery .about-section-heading > p { max-width: 52ch; }
-  .about-purpose { --muted: #c8cdd1; --focus: #fff; background: #0e1010; color: #fff; color-scheme: dark; }
+  .about-purpose { --muted: #fff; color-scheme: dark; }
   .about-purpose-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--card-grid-gap); }
-  .about-purpose-card { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; min-height: 300px; padding: var(--card-inset); gap: 40px; background: #1a1d1e; border: 1px solid #2d3133; border-radius: var(--card-radius); }
-  .about-purpose-icon { width: 56px; height: 56px; color: var(--brand-red); }
+  .about-purpose-card { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; min-height: 300px; padding: var(--card-inset); gap: 40px; color-scheme: light; color: #102841; background: #fff; border-radius: var(--card-radius); }
+  .about-purpose-icon { width: 56px; height: 56px; color: #105697; }
   .about-purpose-card h3 { font-size: var(--card-heading); margin: 0 0 14px; }
-  .about-purpose-card p { margin: 0; font-size: var(--card-copy); }
-  .about-gallery { background: #f4f5f6; }
+  .about-purpose-card p { color: #393e4e; margin: 0; font-size: var(--card-copy); }
   .about-gallery-carousel { padding-inline: var(--page-gutter,40px); }
-  .about-participation-band { padding-block: 64px; background: #fff; }
-  .about-participation-dark { --muted: #d0d4d7; --focus: #fff; color: #fff; color-scheme: dark; background: radial-gradient(ellipse at 100% 100%,rgb(var(--brand-red-rgb)/.10),transparent 50%),#151718; }
+  .about-participation-band { padding-block: 64px; }
+  .about-participation-band[data-tone="sky"] {
+    --muted: #243e58;
+    color: #102841;
+    background: linear-gradient(115deg, #e6f3ff, #c5e3ff 53%, #89bdff);
+  }
+  .about-participation-band:not([data-tone="sky"]) {
+    --muted: #e6f3ff;
+    --focus: #fff;
+    color: #fff;
+    color-scheme: dark;
+    background: linear-gradient(115deg, #1c4267, #102841);
+  }
+  .about-participation-band[data-tone="teal"] {
+    background: linear-gradient(115deg, #075c70, #0a344e);
+  }
   .about-participation-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; gap: var(--card-pair-gap); }
   .about-participation-copy { min-width: 0; }
   .about-participation-copy h2 { max-width: 18ch; margin: 0 0 24px; }
@@ -143,5 +170,5 @@ const participation = [
   @media (max-width: 900px) { .about-section { padding-block: 56px; } .about-section-heading { align-items: start; flex-direction: column; gap: 18px; } .about-section-heading p { max-width: 55ch; } .about-purpose-card { min-height: 280px; } .about-participation-band { padding-block: 48px; } .about-participation-copy h2 { font-size: var(--type-title); } }
   @media (max-width: 700px) { .about-container { padding-inline: 20px; } .about-section { padding-block: 48px; } .about-centered-intro { margin-bottom: 28px; text-align: left; } .about-centered-intro h2 { margin-bottom: 20px; } .about-centered-intro p { font-size: var(--type-body); } .about-impact-heading { margin-block: 40px 28px; gap: 20px; } .about-impact-heading .about-years { font-size: 5rem; } .about-impact-heading h3 { font-size: var(--type-subhead); } .about-purpose-grid { grid-template-columns: 1fr; } .about-purpose-card { flex-direction: row; justify-content: start; align-items: start; min-height: 0; gap: var(--card-grid-gap); } .about-purpose-icon { flex: 0 0 44px; width: 44px; height: 44px; } .about-gallery-carousel { padding-inline: 20px; } .about-participation-band { padding-block: 40px; } .about-participation-grid { grid-template-columns: 1fr; gap: 28px; } .about-participation-grid figure,.about-participation-reverse figure { grid-column: 1; grid-row: 1; } .about-participation-copy,.about-participation-reverse .about-participation-copy { grid-column: 1; grid-row: 2; } .about-participation-copy h2 { font-size: var(--type-section); max-width: 19ch; } .about-participation-copy p { margin-bottom: 24px; } }
   @media (max-width: 380px) { .about-container { padding-inline: 16px; } .about-impact-heading { gap: 14px; } .about-impact-heading .about-years { font-size: 4.5rem; } .about-impact-heading h3 { font-size: var(--type-body); } .about-purpose-card { padding: 20px; gap: 16px; } .about-purpose-icon { flex-basis: 36px; width: 36px; height: 36px; } }
-  @media (forced-colors: active) { .about-purpose-card { border-color: CanvasText; } .about-page .button { color: ButtonText; background: ButtonFace; border-color: ButtonText; } }
+  @media (forced-colors: active) { .about-purpose-card { border: 1px solid CanvasText; } .about-page .button { color: ButtonText; background: ButtonFace; border-color: ButtonText; } }
 </style>
