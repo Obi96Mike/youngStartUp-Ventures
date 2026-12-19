@@ -8,6 +8,13 @@ const page = pages['/startups/'].body;
 const gallery = page.match(/<section\b[^>]*id="featured-sectors"[^>]*>[\s\S]*?<\/section>/)?.[0];
 const plain = markup => markup.replace(/<[^>]+>/g, '').replaceAll('&amp;', '&').trim();
 
+test('Startups uses the homepage palette across the sector grid, outcomes and benefits', () => {
+  assert.match(page, /class="[^"]*\bbrand-palette\b[^"]*"[\s\S]*?id="featured-sectors"[\s\S]*?id="startup-benefits"/);
+  assert.match(page, /<section\b[^>]*class="[^"]*\bbrand-benefits\b[^"]*"[^>]*id="what-you-get"/);
+  assert.equal((page.match(/data-startup-motion-word\b/g) ?? []).length, 3);
+  assert.equal((page.match(/<details\b[^>]*data-benefit-item\b/g) ?? []).length, 4);
+});
+
 test('Startups keeps its own photo and application actions separate from the homepage video', () => {
   const startups = page.match(/<section\b[^>]*aria-labelledby="innovators-title"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(startups);

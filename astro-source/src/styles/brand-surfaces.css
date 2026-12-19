@@ -1,4 +1,4 @@
-/* Shared by the homepage and About Us, including the impact and portrait sections. */
+/* Shared light and blue surfaces for the homepage, About Us and Startups. */
 .brand-palette {
   --brand-light-gradient: linear-gradient(135deg, #fff 0%, #f5f8ff 32%, #e7efff 68%, #e9f7ff 100%);
 }

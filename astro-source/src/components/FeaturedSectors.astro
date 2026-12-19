@@ -50,10 +50,6 @@ const sectors = westTracks ?? [
     color-scheme: light;
     color: var(--ink);
     padding: clamp(92px, 7.5vw, 124px) var(--layout-gutter) clamp(52px, 5vw, 92px);
-    background:
-      linear-gradient(transparent 70%, white),
-      radial-gradient(ellipse 70% 90% at 2% 74%, #cde8ff, transparent),
-      linear-gradient(115deg, #f7fbff, #eaf3ff);
   }
   .sector-heading {
     display: grid;
@@ -92,8 +88,8 @@ const sectors = westTracks ?? [
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1px;
-    border: 1px solid #192430;
-    background: #192430;
+    border: 1px solid var(--grid-line, #192430);
+    background: var(--grid-line, #192430);
   }
   .sector-card {
     --sapphire: #1746b5;
@@ -108,7 +104,7 @@ const sectors = westTracks ?? [
     padding: var(--pad);
     scroll-margin-top: 20px;
     background-color: #fff;
-    color: #101519;
+    color: var(--card-ink, #101519);
   }
   .sector-card:nth-child(4n+2) { --sapphire: #3044bd; --sky: #7485ff; }
   .sector-card:nth-child(4n+3) { --sapphire: #045aa7; --sky: #00afe1; }
@@ -124,7 +120,11 @@ const sectors = westTracks ?? [
     mask-size: 100% 200%;
     mask-position: top;
   }
-  #featured-sectors { --sector-dash: var(--brand-red); }
+  #featured-sectors {
+    --sector-dash: var(--brand-red);
+    --grid-line: #afbcd0;
+    --card-ink: var(--ink);
+  }
   .sector-title::before {
     content: '';
     display: block;

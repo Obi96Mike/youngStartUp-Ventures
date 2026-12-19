@@ -1,4 +1,5 @@
 ---
+import '../../styles/brand-surfaces.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StartupInnovators from '../../components/StartupInnovators.astro';
 import StartupBenefits from '../../components/StartupBenefits.astro';
@@ -12,11 +13,18 @@ const applicationAction = getApplicationAction();
 ---
 
 <BaseLayout title="Attend or Present at a Venture Summit | youngStartup Ventures" description="Explore startup attendance passes, Top Innovator presentation opportunities, featured sectors and experiences from founders at a youngStartup Venture Summit." hideBreadcrumbs wideHomepage>
-  <StartupInnovators event={featuredSummit} applicationHref={applicationAction.href} applicationLabel={applicationAction.label} ticketHref={ticketHref} ticketLabel={ticketLabel} />
+  <div class="startup-page brand-palette">
+    <StartupInnovators event={featuredSummit} applicationHref={applicationAction.href} applicationLabel={applicationAction.label} ticketHref={ticketHref} ticketLabel={ticketLabel} />
 
-  <StartupBenefits event={featuredSummit} applicationHref={applicationAction.href} applicationLabel={applicationAction.label} ticketHref={ticketHref} ticketLabel={ticketLabel} />
+    <StartupBenefits event={featuredSummit} applicationHref={applicationAction.href} applicationLabel={applicationAction.label} ticketHref={ticketHref} ticketLabel={ticketLabel} />
+  </div>
 
   <FounderStories id="founder-testimonials" allFounders />
 
   <HomeNewsletter id="startup-newsletter" fixedAudience="Startup" />
 </BaseLayout>
+
+<style>
+  /* Keep one continuous light surface beneath the sectors and moving headlines. */
+  .startup-page { background: var(--brand-light-gradient); }
+</style>
