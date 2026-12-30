@@ -21,8 +21,13 @@ test('four steps and all nine speaker panels are available on the invitation pag
   assert.equal(fields.match(/class="hsfc-Step"/g)?.length, 4);
   assert.equal(fields.match(/<details><summary>/g)?.length, 9);
   assert.equal(fields.match(/name="0-1\/vsw27_panel_choice_[123]"/g)?.length, 3);
-  assert.match(page, /alt="Venture Summit West"/);
-  assert.match(page, /alt="youngStartup Ventures"/);
+});
+
+test('banner pairs the official summit and organizer logos above the event details', () => {
+  const brands = page.match(/<div class="brands">([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(brands);
+  assert.match(brands, /src="\/images\/vsw27-hero-logo\.webp"[^>]*alt="Venture Summit West"/);
+  assert.match(brands, /src="\/images\/speaker-invitation-ysv\.png"[^>]*alt="youngStartup Ventures"/);
   assert.match(page, /<div class="facts">[\s\S]*?>In person<\/span>/);
 });
 

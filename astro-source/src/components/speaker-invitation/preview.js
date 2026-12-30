@@ -874,6 +874,10 @@ queueMicrotask(function () {
   const title = by('guideTitle'),
     guide = by('guide'),
     content = by('guideBody');
+  const header = by('site-head');
+  const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
   const toggle = by('toggleNav'),
     mobile = by('mobileNav');
   function menu(open) {
