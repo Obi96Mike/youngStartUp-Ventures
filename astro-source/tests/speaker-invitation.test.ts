@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+const read = (path: string) => readFileSync(new URL('../src/' + path, import.meta.url), 'utf8');
+const page = read('pages/vsw27-investor-speaker/index.astro');
+const fields = read('components/speaker-invitation/fields.html');
+const script = read('components/speaker-invitation/preview.js');
+
+test('invitation is an unindexed preview with no form delivery', () => {
+  assert.match(page, /X-Robots-Tag.*noindex, nofollow/);
+  assert.match(page, /form-action 'none'; connect-src 'none'/);
+  assert.match(fields, /Answers won’t be sent/);
+  assert.doesNotMatch(fields, /<form[^>]+action=|<script|type="submit"/i);
+  assert.doesNotMatch(script, /hsforms\.net|fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage/);
+});
+
+test('four steps and all nine speaker panels are available on the invitation page', () => {
+  assert.equal(fields.match(/class="hsfc-Step"/g)?.length, 4);
+  assert.equal(fields.match(/<details><summary>/g)?.length, 9);
+  assert.equal(fields.match(/name="0-1\/vsw27_panel_choice_[123]"/g)?.length, 3);
+  assert.match(page, /alt="Venture Summit West"/);
+  assert.match(page, /alt="youngStartup Ventures"/);
+});
