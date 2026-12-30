@@ -528,7 +528,7 @@ body{margin:0;font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe U
 
 body.sent{background:#f1f6f9}
 
-#west.sent .on-stage,#west.sent .layout,#west.sent .form-status{display:none}
+#west.sent .on-stage,#west.sent .layout{display:none}
 
 body.sent #sent{display:block;color:#18384b;font:16px/1.6 Arial,sans-serif}
 
@@ -592,7 +592,7 @@ html{scroll-padding-top:calc(var(--head) + 20px);-webkit-text-size-adjust:100%}
 
 #west .layout {
   width:min(94%,1220px);
-  margin:38px auto 0;
+  margin:38px auto clamp(24px,3vw,38px);
   padding:16px;
   display:grid;
   grid-template-columns:clamp(252px,23vw,296px) minmax(0,1fr);
@@ -644,12 +644,6 @@ html{scroll-padding-top:calc(var(--head) + 20px);-webkit-text-size-adjust:100%}
 
 #west #stepDesc{font-size:18px;line-height:1.55;letter-spacing:-.012em;max-width:735px;margin:0;color:var(--ink);text-wrap:pretty}
 
-#west .form-status {
-  margin:20px 0 28px;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-}
 #west .footer {
   --divider-gap:clamp(12px,4vw,30px);
   display:flex;
