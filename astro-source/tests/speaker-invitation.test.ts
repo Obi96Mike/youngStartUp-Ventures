@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+const read = (path: string) => readFileSync(new URL('../src/' + path, import.meta.url), 'utf8');
+const page = read('pages/form1/index.astro');
+const banner = read('components/speaker-invitation/OnStage.astro');
+const fields = read('components/speaker-invitation/fields.html');
+const script = read('components/speaker-invitation/preview.js');
+
+test('invitation is an unindexed preview with no form delivery', () => {
+  assert.match(page, /X-Robots-Tag.*noindex, nofollow/);
+  assert.match(page, /form-action 'none'; connect-src 'none'/);
+  assert.doesNotMatch(fields + script, /preview-note|preview only/i);
+  assert.match(fields, /id="progress"[^>]*>Step 1 of 4/);
+  assert.match(script, /No data is sent/);
+  assert.doesNotMatch(fields, /<form[^>]+action=|<script|type="submit"/i);
+  assert.doesNotMatch(script, /hsforms\.net|fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage/);
+});
+
+test('four steps and all nine speaker panels are available on the invitation page', () => {
+  assert.equal(fields.match(/class="hsfc-Step"/g)?.length, 4);
+  assert.equal(fields.match(/<details><summary>/g)?.length, 9);
+  assert.equal(fields.match(/name="0-1\/vsw27_panel_choice_[123]"/g)?.length, 3);
+});
+
+test('banner pairs the official summit and organizer logos above the event details', () => {
+  assert.match(page, /<OnStage \/>/);
+  const brands = banner.match(/<div class="brands">([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(brands);
+  assert.match(brands, /src="\/images\/vsw27-hero-logo\.webp"[^>]*alt="Venture Summit West"/);
+  assert.match(brands, /src="\/images\/speaker-invitation-ysv\.png"[^>]*alt="youngStartup Ventures"/);
+  assert.equal(banner.match(/\/images\/conference-gallery\/vsw26-/g)?.length, 3);
+  assert.match(banner, /On stage at Venture Summit West 2026/);
+  assert.match(banner, /May 18–19, 2027.*In person/);
+  assert.match(banner, /href="#main">Choose your panels/);
+});
+
+test('judging tracks are direct choices with three ordered preference fields', () => {
+  const group = fields.match(/<fieldset id="judge"[\s\S]*?<\/fieldset>/)?.[0];
+  assert.ok(group);
+  assert.doesNotMatch(group, /combobox|<select/);
+  const options = Array.from(group.matchAll(/track-option" value="([^"]+)"/g), m => m[1]);
+  assert.equal(new Set(options).size, 8);
+  assert.deepEqual(Array.from(group.matchAll(/type="hidden" name="0-1\/([^"]+)"/g), m => m[1]), [
+    'judging_track_contact', 'judging_track_2_contact', 'judging_choice_3',
+  ]);
+});

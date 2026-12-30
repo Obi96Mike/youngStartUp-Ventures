@@ -1,0 +1,55 @@
+---
+import '@fontsource-variable/inter/index.css';
+import '../../components/speaker-invitation/form.css';
+import OnStage from '../../components/speaker-invitation/OnStage.astro';
+import fields from '../../components/speaker-invitation/fields.html?raw';
+
+// This is a self-contained form preview. Never post answers or preview files.
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+Astro.response.headers.set('Content-Security-Policy', "form-action 'none'; connect-src 'none'; frame-ancestors 'none'");
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Featured Investor Speaker | Venture Summit West 2027</title>
+  <meta name="description" content="Preview your speaker preferences for Venture Summit West, May 18–19, 2027, in Mountain View, California." />
+</head>
+<body id="west" class="demo">
+<a class="skip" href="#main">Skip to speaker form</a>
+<OnStage />
+<dialog id="guide" aria-labelledby="guideTitle">
+ <div class="guide-head"><div><p class="kicker">Venture Summit West 2027</p><h2 id="guideTitle"></h2></div>
+ <button type="button" id="dismiss" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+ <div class="guide-body" id="guideBody"></div>
+</dialog>
+<template id="schedule">
+ <p>All times are Pacific. We’ll confirm your schedule after reviewing your preferences.</p>
+ <h3>Tuesday, May 18</h3>
+ <dl>
+ <div><dt>3:30–5:30 PM</dt><dd>Investor-hosted tables<br><small>Host one or both hours.</small></dd></div>
+ <div><dt>5:30–6:15 PM</dt><dd>LP panel or investor-led roundtables<br><small>The Investment Committee panel also starts at 5:30 PM.</small></dd></div>
+ <div><dt>6:15–7:30 PM</dt><dd>Networking reception</dd></div>
+ </dl>
+ <h3>Wednesday, May 19</h3>
+ <dl>
+ <div><dt>9:00 AM</dt><dd>Venture Capital Outlook</dd></div>
+ <div><dt>10:00 AM</dt><dd>Judging round I</dd></div>
+ <div><dt>11:40 AM</dt><dd>Judging round II</dd></div>
+ <div><dt>1:00 PM</dt><dd>Seed &amp; Early-Stage Investing</dd></div>
+ <div><dt>1:50 PM</dt><dd>Judging round III</dd></div>
+ <div><dt>3:10 PM</dt><dd>MedTech &amp; Digital Health, Fundable Deals or AI Infrastructure &amp; Applications</dd></div>
+ <div><dt>4:45 PM</dt><dd>Climate &amp; Energy, Biotech &amp; Life Sciences or Inside the Corporate Deal Room</dd></div>
+ </dl>
+ <button type="button" class="textlink" data-open="topics">Explore the nine panels →</button>
+</template>
+
+  <div id="sent"><section></section><footer>Venture Summit West 2027 · youngStartup Ventures</footer></div>
+  <Fragment set:html={fields} />
+  <script>
+    import '../../components/speaker-invitation/preview.js';
+  </script>
+</body>
+</html>
