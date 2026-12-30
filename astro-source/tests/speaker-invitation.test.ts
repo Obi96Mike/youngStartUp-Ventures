@@ -25,6 +25,16 @@ test('four steps and all nine speaker panels are available on the invitation pag
   assert.equal(fields.match(/name="0-1\/vsw27_panel_choice_[123]"/g)?.length, 3);
 });
 
+test('only the panel question offers the session guide', () => {
+  const header = fields.slice(0, fields.indexOf('<p class="loading"'));
+  assert.match(header, /id="stepTitle"/);
+  assert.doesNotMatch(header, /<(nav|a|button)\b/);
+  assert.doesNotMatch(page, /id="schedule"/);
+  assert.match(fields, /Explore the panel topics and descriptions \(9 sessions\)/);
+  assert.match(script, /link\.addEventListener\('click', topicsGuide\)/);
+  assert.match(script, /anchor\.append\(link\)[\s\S]*anchor\.append\(rankBox\)/);
+});
+
 test('speaker sections keep the original headings and question copy', () => {
   const sections = fields.split('class="hsfc-Step"').slice(1);
   const introductions = [

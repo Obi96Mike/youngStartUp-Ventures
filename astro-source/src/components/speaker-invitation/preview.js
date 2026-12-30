@@ -812,14 +812,6 @@ queueMicrotask(function () {
   const title = by('guideTitle'),
     guide = by('guide'),
     content = by('guideBody');
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-open]');
-    if (!btn) return;
-    if (btn.dataset.open === 'agenda') {
-      content.replaceChildren(by('schedule').content.cloneNode(true));
-      openGuide('Speaker schedule');
-    } else topicsGuide();
-  });
   function openGuide(label) {
     title.textContent = label;
     if (!guide.open) guide.showModal();
@@ -944,6 +936,9 @@ queueMicrotask(function () {
     // Keep the original question and guidance above the three selection buttons.
     const link = make('button', 'textlink', by('panelTemplate').content.querySelector('summary').textContent);
     link.dataset.open = 'topics';
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.setAttribute('aria-controls', 'guide');
+    link.addEventListener('click', topicsGuide);
     anchor.append(link);
     rankBox = make('div', 'ranks');
     rankBox.setAttribute('role', 'group');
