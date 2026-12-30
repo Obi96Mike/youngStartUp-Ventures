@@ -24,3 +24,14 @@ test('four steps and all nine speaker panels are available on the invitation pag
   assert.match(page, /alt="Venture Summit West"/);
   assert.match(page, /alt="youngStartup Ventures"/);
 });
+
+test('judging tracks are direct choices with three ordered preference fields', () => {
+  const group = fields.match(/<fieldset id="judge"[\s\S]*?<\/fieldset>/)?.[0];
+  assert.ok(group);
+  assert.doesNotMatch(group, /combobox|<select/);
+  const options = Array.from(group.matchAll(/track-option" value="([^"]+)"/g), m => m[1]);
+  assert.equal(new Set(options).size, 8);
+  assert.deepEqual(Array.from(group.matchAll(/type="hidden" name="0-1\/([^"]+)"/g), m => m[1]), [
+    'judging_track_contact', 'judging_track_2_contact', 'judging_choice_3',
+  ]);
+});

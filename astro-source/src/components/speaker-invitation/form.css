@@ -472,9 +472,6 @@ header{background:#fff;display:flex;align-items:center;gap:18px;padding:12px max
 #f .cond h3{font-size:18px;color:var(--navy);margin:0 0 6px;line-height:1.28}
 #f .cond .note{font-size:12px;color:var(--muted);margin:6px 0 12px}
 
-#f #judge:has(>.hsfc-Row:not([style*="none"])){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 15px;align-items:start}
-#f #judge h3{grid-column:1/-1}
-
 #f #referral.show{display:block}
 
 #f #f-1882193011609,#f #f-1826036943672,#f #f-2937085202371,#f #f-2089641049478,#f #f-1922339537517,#f #f-2089674411182,#f #f-3233509219182,#f #f-2500034175448,#f #f-3344248886030{margin-top:12px;padding:5px 14px;border:1px solid #d8e6ec;border-radius:8px;background:#f8fbfd}
@@ -520,7 +517,7 @@ header{padding:12px 15px}
 #f .hsfc-Step__Content{padding:16px 16px 0}
 #f .hsfc-NavigationRow{margin:11px -16px 0;padding:14px 16px}
 
-#f #judge:has(>.hsfc-Row:not([style*="none"])),#f #f-1940924794936 .hsfc-CheckboxFieldGroup__Options,#f #f-3389677437800 .hsfc-CheckboxFieldGroup__Options,#f #f-2790401933750 .hsfc-CheckboxFieldGroup__Options{grid-template-columns:minmax(0,1fr)}
+#f #f-1940924794936 .hsfc-CheckboxFieldGroup__Options,#f #f-3389677437800 .hsfc-CheckboxFieldGroup__Options,#f #f-2790401933750 .hsfc-CheckboxFieldGroup__Options{grid-template-columns:minmax(0,1fr)}
 }
 
 @media(prefers-reduced-motion:reduce){ *{transition:none!important}
@@ -534,11 +531,6 @@ header{padding:12px 15px}
 #f #f-2856778932581>p:last-child{font-size:15px;line-height:1.5;color:#28544f;margin-top:10px!important}
 
 #f #f-2856778932581>p:last-child strong{font-size:19px;color:#146b65}
-
-/* Judging tracks: hide "--None--". HubSpot sizes the menu from its first option, so the height must be set here */
-#f #f-3066202679633 li:first-child,#f #f-1817394497185 li:first-child,#f #f-3427289158619 li:first-child{display:none}
-
-#f #f-3066202679633 .hsfc-DropdownOptions,#f #f-1817394497185 .hsfc-DropdownOptions,#f #f-3427289158619 .hsfc-DropdownOptions{min-height:0!important;max-height:320px!important}
 
 #f .cond.show{display:block}
 
@@ -808,12 +800,6 @@ html{scroll-padding-top:calc(var(--head) + 20px);-webkit-text-size-adjust:100%}
 
 #west #f .cond{margin:0;padding:0;border:0;background:transparent}
 
-#west #f #judge:has(>.hsfc-Row:not([style*="none"])){grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px}
-
-#west #f #judge h3{font-size:19px;margin:0;letter-spacing:-.025em}
-
-#west #f #judge .hsfc-Row{grid-column:auto}
-
 #west #f .cond .note,#west #f .conflict{border-left:3px solid var(--teal);padding:10px 16px;color:var(--deep);background:var(--soft);margin:0;font-size:15px}
 
 #west #f .hsfc-NavigationRow{display:block;margin:3px 0 0;padding:30px 0 0;border-top:1px solid var(--line)}
@@ -994,7 +980,7 @@ html:has(dialog[open]){overflow:hidden}
 #west #stepDesc{font-size:16px}
 #west #f .hsfc-Step__Content{padding-top:27px;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
 
- #west #f #judge:has(>.hsfc-Row:not([style*="none"])),.ranks{grid-template-columns:minmax(0,1fr);gap:12px}
+ .ranks{grid-template-columns:minmax(0,1fr);gap:12px}
 
  #west #f .rank{padding:15px 18px;border-radius:26px}
 #west #f .rank span{gap:2px}
@@ -1199,3 +1185,59 @@ html:has(dialog[open]){overflow:hidden}
   #west .scene{background-image:url('/images/west-heroes/speakers-720.webp')}
 
 }
+
+/* Track selection uses the same choice tiles as the judging rounds. */
+#west #f #judge {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#west #f #judge legend {
+  margin: 0;
+  padding: 0;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  color: var(--navy);
+}
+#west #f .track-instructions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 5px 15px;
+  margin-top: 7px;
+  font-size: 15px;
+  color: var(--muted);
+}
+#west #f #track-count {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--deep);
+}
+#west #f #judge .track-option:checked::after {
+  content: attr(data-rank);
+  width: auto;
+  height: auto;
+  border: none;
+  transform: none;
+  color: #fff;
+  font: 700 13px/1 'Inter Variable', sans-serif;
+}
+#west #f #judge label:has(:disabled) {
+  background: #f8fafb;
+  color: #566a76;
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+#west #f #judge .track-option:disabled {
+  border-color: #a8b8c1;
+  cursor: not-allowed;
+}
+#west #f #judge label:has(:focus-visible) {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+#west #f #judge .track-option:focus-visible {outline:none}

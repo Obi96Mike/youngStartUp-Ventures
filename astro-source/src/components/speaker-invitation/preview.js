@@ -471,9 +471,6 @@ queueMicrotask(function () {
   var labels = [
     ['3282201820685', 'Third panel choice', 'optional'],
     ['3387670917497', 'What would you like to discuss?', 'optional'],
-    ['3066202679633', 'First choice', ''],
-    ['1817394497185', 'Second choice', 'optional'],
-    ['3427289158619', 'Third choice', 'optional'],
     ['3181657681925', 'Preferred topic', 'optional'],
     ['3296911683093', 'Would you like to lead a roundtable?', ''],
     ['1854934795256', null, 'optional'],
@@ -495,9 +492,6 @@ queueMicrotask(function () {
     3094162108504: 'Please select',
     2451297901953: 'Please select',
     3282201820685: 'Please select',
-    3066202679633: 'Please select',
-    1817394497185: 'Please select',
-    3427289158619: 'Please select',
     2248375049506: 'Please select',
     3387670917497: 'Tell us about an investment theme or perspective you’d like to share.',
     3181657681925: 'Suggested topic or area of expertise',
@@ -551,14 +545,7 @@ queueMicrotask(function () {
     return -1;
   }
   function decorate() {
-    var h = el('2388998330983'),
-      j,
-      first,
-      rows,
-      r,
-      b,
-      e;
-
+    var h, first, b, e;
     labels.forEach(function (l) {
       var f = el(l[0]),
         lab = f && f.querySelector('.hsfc-FieldLabel');
@@ -576,26 +563,6 @@ queueMicrotask(function () {
       b.id = 'panelError';
       b.setAttribute('role', 'alert');
       e.appendChild(b);
-    }
-    rows = ['2540925427844', '3039841956648', '3408352059421'].map(el);
-    if (rows[0] && !get('judge')) {
-      j = make('div', 'cond');
-      j.id = 'judge';
-      j.appendChild(make('h3', '', 'Which tracks interest you most?'));
-      rows[0].parentNode.insertBefore(j, rows[0]);
-      rows.forEach(function (x) {
-        if (x) j.appendChild(x);
-      });
-      r = make('div', 'cond');
-      r.id = 'referral';
-      r.appendChild(
-        make(
-          'p',
-          'note',
-          'Please share your colleague’s details in the next section. We’ll confirm their participation and judging availability separately.',
-        ),
-      );
-      j.parentNode.insertBefore(r, j.nextSibling);
     }
     h = el('2539105612351');
     if (h && !h.querySelector('.when')) {
@@ -767,6 +734,46 @@ queueMicrotask(function () {
     steps.forEach((s, n) => (s.style.display = i === n ? '' : 'none'));
   }
   f.addEventListener('demo-skip', (e) => go(e.detail));
+  // Keep the existing three property names, ordered by the speaker's selections.
+  const tracks = document.getElementById('judge');
+  const options = Array.from(tracks.querySelectorAll('.track-option'));
+  const slots = Array.from(tracks.querySelectorAll('input[type=hidden]'));
+  const count = document.getElementById('track-count');
+  const hint = document.getElementById('track-hint');
+  const ranked = new Set();
+  const instructions = hint.textContent;
+
+  function updateTracks() {
+    const picks = Array.from(ranked);
+    const full = picks.length === slots.length;
+    slots.forEach((slot, i) => {
+      slot.value = picks[i]?.value ?? '';
+    });
+    for (const option of options) {
+      const rank = picks.indexOf(option) + 1;
+      option.disabled = full && !rank;
+      option.checked = rank > 0;
+      if (rank) {
+        option.dataset.rank = String(rank);
+        option.setAttribute('aria-label', option.value + ', choice ' + rank);
+      } else {
+        delete option.dataset.rank;
+        option.removeAttribute('aria-label');
+      }
+    }
+    hint.textContent = full ? 'Deselect a track to choose another.' : instructions;
+    count.textContent = picks.length + ' of ' + slots.length + ' selected';
+  }
+
+  tracks.addEventListener('change', (event) => {
+    const option = event.target;
+    if (!options.includes(option)) return;
+    if (option.checked && ranked.size < slots.length) ranked.add(option);
+    if (!option.checked) ranked.delete(option);
+    updateTracks();
+  });
+  updateTracks();
+
   function conditional() {
     const picked = (id) => !!el(id + '-input')?.checked;
     const is = (id, n) => !!el(id + '-input-' + n)?.checked;
@@ -775,7 +782,8 @@ queueMicrotask(function () {
     };
     const judges = [0, 1, 2, 3].some((i) => is(3581654030188, i));
     const nominate = is(3581654030188, 4) || is(2427295187539, 1) || picked(3292025957455);
-    [2540925427844, 3039841956648, 3408352059421].forEach((id) => reveal(id, judges));
+    tracks.hidden = !judges;
+    tracks.disabled = !judges;
     [2500034175448, 3344248886030].forEach((id) => reveal(id, nominate));
     reveal(1882193011609, is(3296911683093, 0));
     reveal(1826036943672, is(2427295187539, 0));
@@ -1191,7 +1199,11 @@ queueMicrotask(function () {
       el.closest(
         '.ranks,.hsfc-CheckboxFieldGroup,.hsfc-RadioFieldGroup,.hsfc-CheckboxField,.hsfc-DropdownField',
       ) || el;
-    target.after(alert);
+    if (el.classList.contains('track-option')) {
+      by('track-hint').parentElement.after(alert);
+    } else {
+      target.after(alert);
+    }
     el.setAttribute('aria-errormessage', 'fieldWarning');
     el.focus({ preventScroll: true });
     target.scrollIntoView({ block: 'center' });
@@ -1204,6 +1216,11 @@ queueMicrotask(function () {
     const visible = (e) => !!e?.getClientRects().length;
     for (const input of all('input,textarea', step)) {
       if (!visible(input)) continue;
+      if (input.classList.contains('track-option')) {
+        if (!by('judge').querySelector('.track-option:checked'))
+          return invalid(input, 'Select at least one judging track.');
+        continue;
+      }
       const label =
         by(input.getAttribute('aria-labelledby'))?.textContent.split('*')[0].trim().toLowerCase() ||
         'this field';
