@@ -591,7 +591,7 @@ body.sent #sent{display:block;color:#18384b;font:16px/1.6 Arial,sans-serif}
 body.review #f .hsfc-Step{display:none!important}
 body.review #f .hsfc-Step.on{display:block!important}
 
-:root{--navy:#173951;--head:clamp(85px,15vw,100px);--ink:#152f43;--teal:#137f78;--deep:#0b6863;--soft:#ebf8f6;--muted:#526575;--line:#d4dcdf;--gap:36px;--side:48px}
+:root{--brand-red:#d70026;--navy:#173951;--head:clamp(85px,15vw,100px);--ink:#152f43;--teal:#137f78;--deep:#0b6863;--soft:#ebf8f6;--muted:#526575;--line:#d4dcdf;--gap:36px;--side:48px}
 
 html{scroll-padding-top:calc(var(--head) + 20px);-webkit-text-size-adjust:100%}
 

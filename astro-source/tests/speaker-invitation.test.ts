@@ -32,9 +32,10 @@ test('banner pairs the official summit and organizer logos above the event detai
   assert.match(brands, /src="\/images\/vsw27-hero-logo\.webp"[^>]*alt="Venture Summit West"/);
   assert.match(brands, /src="\/images\/speaker-invitation-ysv\.png"[^>]*alt="youngStartup Ventures"/);
   assert.equal(banner.match(/\/images\/conference-gallery\/vsw26-/g)?.length, 3);
-  assert.match(banner, /On stage at Venture Summit West 2026/);
+  assert.doesNotMatch(banner, /On stage at Venture Summit West 2026|Choose your panels/i);
+  assert.doesNotMatch(banner, /class="star"|<span>\.<\/span>/);
   assert.match(banner, /May 18–19, 2027.*In person/);
-  assert.match(banner, /href="#main">Choose your panels/);
+  assert.match(page, /class="skip" href="#main"/);
 });
 
 test('judging tracks are direct choices with three ordered preference fields', () => {
@@ -53,6 +54,7 @@ test('the four speaker sections share one responsive set of step buttons', () =>
   assert.equal(navigation.match(/title: '/g)?.length, fields.match(/class="hsfc-Step"/g)?.length);
   assert.match(navigation, /<nav class="speaker-steps" aria-label="Speaker form steps">/);
   assert.match(navigation, /aria-controls="questions"/);
+  assert.doesNotMatch(navigation, /class="waves"/);
   assert.match(fields, /id="questions"/);
   assert.match(script, /setAttribute\('aria-current', 'step'\)/);
   assert.doesNotMatch(fields + script, / id="progressbar"|demo-skip|demo-links/i);
