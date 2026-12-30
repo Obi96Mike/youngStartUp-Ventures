@@ -52,10 +52,6 @@ queueMicrotask(function () {
       return d;
     };
   }
-  /* The page template shortens this label to "Third choice"; keep the word "panel" in it */
-  function third() {
-    set(document.getElementById('f-3282201820685-label'), /^Third choice$/, 'Third panel choice');
-  }
   /* Investment focus: [value saved in HubSpot, wording shown], in display order. Options not listed are hidden */
   var regions = '2790401933750',
     lists = {
@@ -340,7 +336,6 @@ queueMicrotask(function () {
   }
   function run() {
     if (!f.querySelector('.hsfc-NavigationRow')) return;
-    third();
     options();
     colleagues();
     buttons('2276992743321', function (s) {
@@ -354,11 +349,6 @@ queueMicrotask(function () {
       lin = el('2788536080956-input');
     if (li && !li.querySelector('.opt')) li.appendChild(mk('span', 'opt', 'optional'));
     if (lin && !lin.placeholder) lin.placeholder = 'https://www.linkedin.com/in/...';
-    set(
-      el('3441961203057') && el('3441961203057').querySelector('.hsfc-FieldLabel'),
-      /^Typical initial investment range/,
-      'Typical initial investment size',
-    );
     sub('2427295187539-label-0', 'Choose one or both hours.');
     sub('2427295187539-label-1', 'Share their details below.');
     var t = el('3225493829022');
@@ -397,16 +387,6 @@ queueMicrotask(function () {
         'If you or your nominated colleague hosts a table, this fulfills the meeting participation expectation. You’re welcome to arrange additional one-on-one meetings throughout the summit.',
       ),
     );
-    set(
-      el('2046136920283'),
-      /1-on-1 matchmaking throughout the summit/,
-      '1-on-1 Matchmaking throughout the Summit',
-    );
-    set(
-      el('2248375049506') && el('2248375049506').querySelector('.hsfc-FieldLabel'),
-      /networking reception\?/,
-      'networking reception on Tuesday, May 18, 6:15–7:30 PM?',
-    );
     near(
       '2935331026184',
       'ackLegend',
@@ -443,36 +423,31 @@ queueMicrotask(function () {
     }, 40);
   }
   new MutationObserver(later).observe(f, { childList: true, subtree: true });
-  new MutationObserver(third).observe(f, { characterData: true, subtree: true });
   f.addEventListener('change', later);
   later();
 });
 
 (function () {
   var heads = [
-    [
-      'Speaking & judging',
-      'Tell us which panels you’d like to join and when you’re available to judge startup pitches.',
-    ],
+    [document.getElementById('stepTitle').textContent, document.getElementById('stepDesc').textContent],
     [
       'Meet the founders',
-      'Host an investor table or nominate a colleague to meet founders on your firm’s behalf.',
+      'Discover investment opportunities through dedicated tables and meaningful 1:1 matchmaking.',
     ],
     [
-      'Your investment focus',
-      'Which startups would you like to meet? We’ll use your answers to match you with founders and panel topics.',
+      'Investment focus',
+      'Help us match you with founders and sessions that reflect your interests.',
     ],
     [
       'Your speaker profile',
-      'Tell us how to introduce you on the summit website, in the event app and in the program.',
+      'Let’s complete the details needed to feature your participation.',
     ],
   ];
   /* Labels: [HubSpot field id, new wording (or null to keep the form's), small grey note] */
   var labels = [
-    ['3282201820685', 'Third panel choice', 'optional'],
-    ['3387670917497', 'What would you like to discuss?', 'optional'],
-    ['3181657681925', 'Preferred topic', 'optional'],
-    ['3296911683093', 'Would you like to lead a roundtable?', ''],
+    ['3282201820685', null, '— optional'],
+    ['3387670917497', null, '— optional'],
+    ['3181657681925', null, 'optional'],
     ['1854934795256', null, 'optional'],
     ['3441961203057', null, 'optional'],
     ['1930807263213', null, 'optional'],
@@ -486,9 +461,9 @@ queueMicrotask(function () {
     ['2828600984951', null, 'optional'],
   ];
   var hints = {
-    6: '',
-    5: '',
-    3: '',
+    6: 'First name',
+    5: 'Last name',
+    3: 'you@yourfirm.com',
     3094162108504: 'Please select',
     2451297901953: 'Please select',
     3282201820685: 'Please select',
@@ -545,7 +520,7 @@ queueMicrotask(function () {
     return -1;
   }
   function decorate() {
-    var h, first, b, e;
+    var b, e;
     labels.forEach(function (l) {
       var f = el(l[0]),
         lab = f && f.querySelector('.hsfc-FieldLabel');
@@ -563,18 +538,6 @@ queueMicrotask(function () {
       b.id = 'panelError';
       b.setAttribute('role', 'alert');
       e.appendChild(b);
-    }
-    h = el('2539105612351');
-    if (h && !h.querySelector('.when')) {
-      first = h.querySelector('p strong');
-      if (first && /\(optional\)/.test(first.textContent)) {
-        first.textContent = first.textContent.replace(/\s*\(optional\)/, '');
-        first.appendChild(make('span', 'opt', 'optional'));
-        first.lastChild.style.cssText = 'font-size:12px!important;color:#62778b!important';
-      }
-      b = make('p', 'when');
-      b.appendChild(make('b', '', 'Tuesday, May 18 · 5:30–6:15 PM Pacific'));
-      h.appendChild(b);
     }
     steps().forEach(function (s, i) {
       var bar = s.querySelector('.hsfc-NavigationRow__Buttons');
@@ -904,10 +867,10 @@ queueMicrotask(function () {
       const name = val(ids[i]),
         entry = topics.find((t) => name.startsWith(t.title));
       btn.classList.toggle('picked', !!name);
-      const copy = entry?.title || name || (i === 2 ? 'Optional' : 'Select a panel');
+      const copy = entry?.title || name || field(ids[i]).placeholder || 'Please select';
       const small = btn.querySelector('small');
       if (small.textContent !== copy) small.textContent = copy;
-      btn.setAttribute('aria-label', bases[i] + ' panel choice, ' + copy);
+      btn.setAttribute('aria-label', bases[i] + ' panel choice, ' + (i === 2 ? 'optional' : 'required') + ', ' + copy);
     });
   }
   function selectPanel(i, name) {
@@ -972,33 +935,27 @@ queueMicrotask(function () {
       }
       content.append(group);
     }
-    openGuide('Choose your ' + bases[n].toLowerCase() + ' panel');
+    openGuide(bases[n] + ' panel choice');
   }
   function buildRanks() {
     const anchor = hs(2388998330983);
-    if (!anchor || anchor.querySelector('.choose')) return;
-    anchor.replaceChildren();
-    const head = make('div', 'choose'),
-      question = make('div', 'question', 'Which panels would you like to join?');
-    question.append(make('span', 'hsfc-FieldLabel__RequiredIndicator', '*'));
-    const link = make('button', 'textlink', 'View all 9 panels');
-    link.dataset.open = 'topics';
-    head.append(question, link);
-    anchor.append(
-      head,
-      make(
-        'div',
-        'details',
-        'Choose two panels in order of preference. You can add a third if you like.',
-      ),
-    );
+    if (!anchor || rankBox) return;
     if (!ids.every((id) => hs(id)?.querySelectorAll('li').length >= 9)) return;
+    // Keep the original question and guidance above the three selection buttons.
+    const link = make('button', 'textlink', by('panelTemplate').content.querySelector('summary').textContent);
+    link.dataset.open = 'topics';
+    anchor.append(link);
     rankBox = make('div', 'ranks');
+    rankBox.setAttribute('role', 'group');
+    rankBox.setAttribute('aria-labelledby', 'panel-question');
     anchor.append(rankBox);
     buttons = ids.map((id, i) => {
       const btn = make('button', 'rank'),
         lbl = make('span');
-      lbl.append(make('strong', '', bases[i] + ' choice'), make('small'));
+      const label = make('strong', '', bases[i] + ' panel choice');
+      if (i < 2) label.append(make('span', 'hsfc-FieldLabel__RequiredIndicator', '*'));
+      else label.append(make('span', 'opt', '— optional'));
+      lbl.append(label, make('small'));
       btn.append(lbl);
       btn.insertAdjacentHTML('beforeend', icon);
       btn.setAttribute('aria-haspopup', 'dialog');
@@ -1008,24 +965,6 @@ queueMicrotask(function () {
       return btn;
     });
     refreshRanks();
-  }
-  function display(id, text) {
-    const label = hs(id);
-    if (!label) return;
-    const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
-    let node;
-    while ((node = walker.nextNode()))
-      if (node.nodeValue.trim()) {
-        if (node.nodeValue !== text) node.nodeValue = text;
-        break;
-      }
-  }
-  function section(id, key, heading, description) {
-    if (!hs(id) || by(key)) return;
-    const block = make('div', 'subhead');
-    block.id = key;
-    block.append(make('h3', '', heading), make('p', 'details', description));
-    hs(id).before(block);
   }
   function overlaps() {
     if (!by('clash')) return;
@@ -1040,47 +979,8 @@ queueMicrotask(function () {
   function mount() {
     if (!form.querySelector('.hsfc-Step__Content') || !by('endNote')) return;
     buildRanks();
-    display('3-label', 'Work email');
-    display('3581654030188-label', 'Which rounds can you judge?');
-    [
-      'Round I · 10:00 AM',
-      'Round II · 11:40 AM',
-      'Round III · 1:50 PM',
-      'All three rounds',
-      'Nominate a colleague to judge',
-      'I won’t be judging',
-    ].forEach((s, i) => display('3581654030188-label-' + i, s));
-    display('3581654030188-description', 'Choose at least two rounds if your schedule allows.');
-    display('2276992743321-label', 'Would you like to attend the LP panel?');
-    display('2427295187539-label', 'Who can host an investor table?');
-    ['I’ll host a table', 'I’ll nominate a colleague', 'Neither of us can host'].forEach((s, i) =>
-      display('2427295187539-label-' + i, s),
-    );
-    display('3292025957455-label', 'I’d like to nominate a colleague to host or judge.');
-    display('3441961203057-label', 'Typical first investment (USD)');
-    display('1930807263213-label', 'Companies in your portfolio');
-    display('2248375049506-label', 'Will you join us for the networking reception?');
-    ['Yes, actively', 'Selectively', 'No new investments'].forEach((s, i) =>
-      display('3274049148696-label-' + i, s),
-    );
-    display(
-      '1940924794936-label',
-      opt(3274049148696, 2) ? 'Which sectors do you focus on?' : 'Which sectors do you invest in?',
-    );
-    display('3389677437800-label', 'Which stages do you focus on?');
-    section(
-      2313016132794,
-      'judge-intro',
-      'Judging startup pitches',
-      'Wednesday, May 19 · Pacific time. Judges score presentations and give founders written feedback.',
-    );
-    section(
-      3044616422980,
-      'tuesday',
-      'Tuesday evening',
-      'May 18 · 5:30–6:15 PM Pacific. You can attend the LP panel or lead a small roundtable with founders and investors. Both are optional.',
-    );
-    if (by('tuesday') && !by('clash')) {
+    const tuesday = hs(3044616422980);
+    if (tuesday && !by('clash')) {
       const notice = make(
         'div',
         'conflict',
@@ -1089,35 +989,8 @@ queueMicrotask(function () {
       notice.id = 'clash';
       notice.hidden = true;
       notice.setAttribute('role', 'status');
-      by('tuesday').after(notice);
+      tuesday.after(notice);
     }
-    if (hs(2427295187539) && !by('table-time')) {
-      const box = make(
-        'div',
-        'details',
-        'Tuesday, May 18 · 3:30–5:30 PM Pacific. If no one hosts, we ask you to accept at least seven one-on-one meetings over the two days.',
-      );
-      box.id = 'table-time';
-      hs('2427295187539-label').after(box);
-    }
-    section(
-      1922339537517,
-      'bio-title',
-      'Your bio and images',
-      'Add a short biography, headshot and firm logo for your speaker profile.',
-    );
-    section(
-      3512135606167,
-      'meeting-title',
-      'One-on-one meetings',
-      'We’ll schedule meetings around your speaking and judging commitments. If no one from your firm hosts a table, we ask you to meet at least seven companies over the two days.',
-    );
-    section(
-      2373764750631,
-      'evening-title',
-      'Networking reception',
-      'Tuesday, May 18 · 6:15–7:30 PM Pacific.',
-    );
     if (preview) {
       if (hs('15').textContent.trim() !== 'Finish preview') hs('15').textContent = 'Finish preview';
       for (const b of all('.hsfc-NavigationRow .hsfc-Button:not(.fakeback)', form)) b.disabled = false;

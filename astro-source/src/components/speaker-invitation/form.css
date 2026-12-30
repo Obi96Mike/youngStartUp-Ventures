@@ -324,16 +324,6 @@ body{margin:0;font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe U
 
 #f .hsfc-Row:has(>.hsfc-ProgressBar){display:none}
 
-#f .hsfc-RichText,#f .hsfc-RichText>p{font-size:15px;line-height:1.55}
-
-#f .hsfc-RichText>p{margin:6px 0 12px!important;color:#536d80}
-
-#f .hsfc-RichText>p span{font-size:inherit!important;color:inherit!important}
-
-#f .hsfc-RichText>p:first-child{font-size:18px;font-weight:700;line-height:1.28;color:var(--navy);margin:0 0 6px!important}
-
-#f .hsfc-RichText>p[style*="border-top"]{margin-top:9px!important;padding-top:24px!important}
-
 #f .hsfc-FieldLabel{display:block;font-size:14px;line-height:1.55;font-weight:660;color:var(--navy);margin:0}
 
 #f .hsfc-FieldLabel strong{font-weight:inherit}
@@ -422,19 +412,6 @@ body{margin:0;font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe U
 #f .panel-list small{display:block;font-size:12px;color:var(--teal);font-weight:650;margin:6px 0}
 #f .panel-list p{font-size:13px;margin:5px 0 2px;color:#536d80}
 
-/* Mint boxes: judging (step 1) and investor table (step 2) */
-#f-2803917257410.hsfc-Row{border-top:1px solid var(--line);margin-top:9px!important;padding-top:24px}
-
-#f #f-3267637384979,#f #f-2856778932581{background:var(--soft);border:1px solid #c9e7df;border-radius:8px;padding:14px 16px;margin:10px 0 15px}
-
-#f #f-3267637384979>p,#f #f-2856778932581>p{margin:5px 0!important;color:#28544f}
-
-#f #f-3267637384979>p:first-child,#f #f-2856778932581>p:nth-child(2){border:0!important;padding:0!important;margin:0!important;color:#146b65;font-size:16px;line-height:1.55;font-weight:700}
-
-#f #f-2856778932581>p:first-child{display:table;background:#dff3ee;color:#15695e;padding:3px 8px!important;border-radius:4px;font-size:12px;line-height:1.55;font-weight:700;margin:0!important}
-
-#f #f-2856778932581>p:last-child{font-size:12px;color:#577a74}
-
 /* Follow-up boxes */
 #f .cond{display:none;margin:12px 0 0;padding:13px 14px;border:1px solid #d8e6ec;border-radius:8px;background:#f8fbfd}
 
@@ -482,11 +459,6 @@ body{margin:0;font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe U
 
 #f .hsfc-RichText strong{font-weight:700}
 
-/* Date line in the "Host an Investor Table" box */
-#f #f-2856778932581>p:last-child{font-size:15px;line-height:1.5;color:#28544f;margin-top:10px!important}
-
-#f #f-2856778932581>p:last-child strong{font-size:19px;color:#146b65}
-
 #f .cond.show{display:block}
 
 #f .hsfc-FieldLabel small{display:block;font-size:12px;font-weight:400;color:#62778b;margin-top:3px}
@@ -497,7 +469,7 @@ body{margin:0;font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe U
 
 #f #f-2833764611161 .hsfc-FieldLabel__RequiredIndicator{display:none}
 
-#f #f-2821961921473>p:nth-child(2),#f #f-2319560613869 .hsfc-FieldDescription{display:none}
+#f #f-2319560613869 .hsfc-FieldDescription{display:none}
 
 /* LP Panel: laid out like the investor-led roundtables section */
 #f #f-3044616422980{border-top:1px solid #dce6ee;margin-top:9px;padding-top:24px}
@@ -678,7 +650,7 @@ html{scroll-padding-top:calc(var(--head) + 20px);-webkit-text-size-adjust:100%}
 @media(min-width:761px) and (max-height:850px){:root{--head:78px}}
 #west #stepTitle{font-size:clamp(34px,3.15vw,44px);line-height:1.12;letter-spacing:-.037em;font-weight:740;color:var(--navy)}
 
-#west #stepDesc{font-size:18px;line-height:1.55;letter-spacing:-.012em;max-width:735px;margin:0;color:var(--ink)}
+#west #stepDesc{font-size:18px;line-height:1.55;letter-spacing:-.012em;max-width:735px;margin:0;color:var(--ink);text-wrap:pretty}
 
 #west .footer{font-size:14px;text-align:center;padding:38px 20px 46px;color:var(--muted)}
 
@@ -690,7 +662,7 @@ html{scroll-padding-top:calc(var(--head) + 20px);-webkit-text-size-adjust:100%}
 
 #west #f .hsfc-Row{gap:var(--gap) 30px;align-items:start}
 
-#west #f :is(#f-2834285290414,#f-1942941835248,#f-1916489564867,#f-3-description,#f-2234855991874,#f-3227066755113,#f-2366715615250,#f-2803917257410,#f-3512135606167,#f-3023317232599,#f-3589252120953,#f-2276992743321 h3,#f-2276992743321 .lpwhen,.fakeback){display:none!important}
+#west #f .fakeback{display:none!important}
 
 #west #f .hsfc-FieldLabel,#west #f .person>label,#west #f .person .roles,#west #f .legend,#west #f .question{font-size:16px;line-height:1.55;font-weight:670;letter-spacing:-.015em;color:var(--ink);margin:0}
 
@@ -713,8 +685,6 @@ html{scroll-padding-top:calc(var(--head) + 20px);-webkit-text-size-adjust:100%}
 #west #f .hsfc-TextareaInput:focus{outline:1px solid var(--teal)}
 
 #west #f :is(input,textarea)::placeholder{color:#647683;opacity:1;font-size:15px}
-
-#west #f :is(#f-6,#f-5,#f-3) input::placeholder{color:transparent}
 
 #west #f .hsfc-DropdownOptions{z-index:42}
 
@@ -747,6 +717,15 @@ html{scroll-padding-top:calc(var(--head) + 20px);-webkit-text-size-adjust:100%}
 
 #west #f :is(#f-3296911683093,#f-3225493829022,#f-2304537309272) .hsfc-RadioFieldGroup__Options{grid-template-columns:repeat(2,minmax(0,1fr))}
 
+/* Sentence-length answers need room to wrap without squeezing the controls. */
+#west #f :is(#f-2427295187539,#f-3274049148696) .hsfc-RadioFieldGroup__Options {
+  grid-template-columns:minmax(0,1fr);
+  gap:10px;
+}
+#west #f #f-3581654030188 .hsfc-CheckboxFieldGroup__Options > div:nth-child(n+4) { grid-column:1/-1 }
+@media(max-width:1110px) {
+  #west #f #f-3581654030188 .hsfc-CheckboxFieldGroup__Options { grid-template-columns:minmax(0,1fr) }
+}
 #west #f .hsfc-CheckboxField label.hsfc-FieldLabel{padding:0;border:none;border-radius:0;min-height:0;background:none;align-items:flex-start;cursor:pointer}
 
 #west #f .hsfc-CheckboxField label.hsfc-FieldLabel input{margin-top:2px}
@@ -777,18 +756,19 @@ html{scroll-padding-top:calc(var(--head) + 20px);-webkit-text-size-adjust:100%}
 
 #west #f #f-1878115567131{display:block}
 
-#west #f .choose{display:flex;align-items:baseline;gap:8px 20px;justify-content:space-between;flex-wrap:wrap}
+#west #f .hsfc-RichText .textlink{margin-top:10px;text-align:left;white-space:normal;text-wrap:balance}
 
 .ranks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
 
 #west #f .rank{justify-content:space-between;padding:15px 19px;align-items:center}
 
-.rank span{display:flex;flex-direction:column;align-items:flex-start}
+.rank>span{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.rank strong .opt{white-space:nowrap}
 
 .rank strong{font-size:15px;font-weight:650}
 .rank small{font-size:13px;color:var(--muted);font-weight:440}
 
-.rank .arrow{width:17px;color:var(--teal)}
+.rank .arrow{width:17px;flex:none;color:var(--teal)}
 
 #west .textlink{background:none;border:0;color:var(--deep);font:620 14px/1.5 'Inter Variable',sans-serif;text-decoration:underline;text-underline-offset:3px;padding:0}
 
@@ -796,11 +776,23 @@ html{scroll-padding-top:calc(var(--head) + 20px);-webkit-text-size-adjust:100%}
 
 #west #f #f-2388998330983{margin:0}
 
-#west #f .subhead{border-top:1px solid var(--line);padding-top:32px;grid-column:1/-1}
+/* Use the source form's section headings and descriptions directly. */
+#west #f .hsfc-RichText { min-width:0; font-size:15px; line-height:1.55; color:var(--muted) }
+#west #f .hsfc-RichText p { margin:7px 0 0; color:inherit; font-weight:420 }
+#west #f .hsfc-RichText .table-intro { margin:0 0 8px; color:var(--deep); font-size:12px; font-weight:700; letter-spacing:.065em }
+#west #f :is(.hsfc-RichText, #f-2276992743321) h3 {
+  font:720 clamp(21px,2vw,24px)/1.25 'Inter Variable',sans-serif;
+  color:var(--navy); letter-spacing:-.03em; margin:0; text-wrap:balance;
+}
+#west #f h3 .opt { display:inline-block; letter-spacing:normal }
+#west #f #f-2276992743321 .lpwhen { margin:7px 0 18px; color:var(--muted) }
+#west #f #f-2276992743321>.hsfc-FieldLabel { font-size:16px; font-weight:670; color:var(--ink) }
+#west #f .hsfc-Row:has(>.hsfc-RichText):not(:first-child), #west #f #f-3044616422980 {
+  border-top:1px solid var(--line);
+  padding-top:calc(var(--gap) - 6px);
+}
+#west #f .hsfc-Row:has(>.hsfc-RichText):not(:has(.ranks))+.hsfc-Row { margin-top:-10px }
 
-#west #f .subhead h3{font-size:24px;color:var(--navy);line-height:1.25;letter-spacing:-.035em;margin:0;font-weight:720}
-
-#west #f .subhead+.hsfc-Row{margin-top:-10px}
 
 #west #guide{border:0;background:white;padding:0;color:var(--ink);border-radius:10px;width:min(760px,94vw);max-height:88dvh;box-shadow:0 12px 70px #08233836}
 
@@ -897,7 +889,7 @@ html:has(dialog[open]){overflow:hidden}
  .ranks{grid-template-columns:minmax(0,1fr);gap:12px}
 
  #west #f .rank{padding:15px 18px;border-radius:26px}
-#west #f .rank span{gap:2px}
+#west #f .rank>span{gap:2px}
 
  #west #f #f-20{gap:var(--gap) 22px}
 #west #f .hsfc-Row{grid-column:1/-1}

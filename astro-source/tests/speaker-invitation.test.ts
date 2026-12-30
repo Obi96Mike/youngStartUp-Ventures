@@ -25,6 +25,23 @@ test('four steps and all nine speaker panels are available on the invitation pag
   assert.equal(fields.match(/name="0-1\/vsw27_panel_choice_[123]"/g)?.length, 3);
 });
 
+test('speaker sections keep the original headings and question copy', () => {
+  const sections = fields.split('class="hsfc-Step"').slice(1);
+  const introductions = [
+    ['Let’s plan your participation', 'Which panels would you most like to join?'],
+    ['Discover your next investment: Host an Investor Table', 'Would you or someone from your investment team like to host an Investor-Hosted Table?'],
+    ['Tell us about your investment interests', 'Which industries do you actively invest in?'],
+    ['Complete your featured speaker profile', 'Will you be joining us for the networking reception on Tuesday, May 18, 6:15–7:30 PM?'],
+  ];
+  introductions.forEach(([heading, question], i) => {
+    const start = sections[i].indexOf(`<h3>${heading}</h3>`);
+    assert.ok(start >= 0 && sections[i].indexOf(question) > start);
+  });
+  assert.match(fields, /Please select at least two rounds, if your schedule permits\./);
+  assert.match(fields, /<h3>1-on-1 Matchmaking throughout the Summit<\/h3>/);
+  assert.doesNotMatch(script, /anchor\.replaceChildren\(|Who can host an investor table\?|Work email/);
+});
+
 test('banner pairs the official summit and organizer logos above the event details', () => {
   assert.match(page, /<OnStage \/>/);
   const brands = banner.match(/<div class="brands">([\s\S]*?)<\/div>/)?.[1];
