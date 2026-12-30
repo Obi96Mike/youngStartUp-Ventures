@@ -5,6 +5,7 @@ import { test } from 'node:test';
 const read = (path: string) => readFileSync(new URL('../src/' + path, import.meta.url), 'utf8');
 const page = read('pages/form1/index.astro');
 const banner = read('components/speaker-invitation/OnStage.astro');
+const navigation = read('components/speaker-invitation/StepNavigation.astro');
 const fields = read('components/speaker-invitation/fields.html');
 const script = read('components/speaker-invitation/preview.js');
 
@@ -13,7 +14,7 @@ test('invitation is an unindexed preview with no form delivery', () => {
   assert.match(page, /form-action 'none'; connect-src 'none'/);
   assert.doesNotMatch(fields + script, /preview-note|preview only/i);
   assert.match(fields, /id="progress"[^>]*>Step 1 of 4/);
-  assert.match(script, /No data is sent/);
+  assert.match(page, /No data is sent/);
   assert.doesNotMatch(fields, /<form[^>]+action=|<script|type="submit"/i);
   assert.doesNotMatch(script, /hsforms\.net|fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage/);
 });
@@ -45,4 +46,14 @@ test('judging tracks are direct choices with three ordered preference fields', (
   assert.deepEqual(Array.from(group.matchAll(/type="hidden" name="0-1\/([^"]+)"/g), m => m[1]), [
     'judging_track_contact', 'judging_track_2_contact', 'judging_choice_3',
   ]);
+});
+
+test('the four speaker sections share one responsive set of step buttons', () => {
+  assert.match(page, /<StepNavigation \/>/);
+  assert.equal(navigation.match(/title: '/g)?.length, fields.match(/class="hsfc-Step"/g)?.length);
+  assert.match(navigation, /<nav class="speaker-steps" aria-label="Speaker form steps">/);
+  assert.match(navigation, /aria-controls="questions"/);
+  assert.match(fields, /id="questions"/);
+  assert.match(script, /setAttribute\('aria-current', 'step'\)/);
+  assert.doesNotMatch(fields + script, / id="progressbar"|demo-skip|demo-links/i);
 });

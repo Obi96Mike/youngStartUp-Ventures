@@ -2,6 +2,7 @@
 import '@fontsource-variable/inter/index.css';
 import '../../components/speaker-invitation/form.css';
 import OnStage from '../../components/speaker-invitation/OnStage.astro';
+import StepNavigation from '../../components/speaker-invitation/StepNavigation.astro';
 import fields from '../../components/speaker-invitation/fields.html?raw';
 
 // This is a self-contained form preview. Never post answers or preview files.
@@ -47,7 +48,11 @@ Astro.response.headers.set('Content-Security-Policy', "form-action 'none'; conne
 </template>
 
   <div id="sent"><section></section><footer>Venture Summit West 2027 · youngStartup Ventures</footer></div>
-  <Fragment set:html={fields} />
+  <main class="layout" id="main" tabindex="-1" aria-labelledby="stepTitle">
+    <StepNavigation />
+    <Fragment set:html={fields} />
+  </main>
+  <footer class="footer">Venture Summit West 2027 &nbsp; · &nbsp; youngStartup Ventures<br>No data is sent.</footer>
   <script>
     import '../../components/speaker-invitation/preview.js';
   </script>

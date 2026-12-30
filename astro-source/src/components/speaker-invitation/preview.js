@@ -611,10 +611,11 @@ queueMicrotask(function () {
     var moved = done || i !== current;
     if (done) i = 4;
     main.classList.toggle('finished', done);
-    get('mainhead').style.display = done ? 'none' : 'block';
-    if (!done) {
+    get('mainhead').hidden = done;
+    if (!done && (moved || !get('mainhead').dataset.ready)) {
+      get('mainhead').dataset.ready = 'true';
       get('progress').textContent = 'Step ' + (i + 1) + ' of 4';
-      get('progressbar').style.width = 25 * (i + 1) + '%';
+      document.title = get('progress').textContent + ' · ' + heads[i][0] + ' | Venture Summit West 2027';
       get('stepTitle').textContent = heads[i][0];
       get('stepDesc').textContent = heads[i][1];
     }
@@ -725,15 +726,6 @@ queueMicrotask(function () {
 (() => {
   const f = document.getElementById('f'),
     el = (id) => document.getElementById('f-' + id);
-  const steps = Array.from(f.querySelectorAll('.hsfc-Step'));
-  let current = 0;
-  el(15).disabled = false;
-  function go(i) {
-    if (i < 0 || i >= steps.length) return;
-    current = i;
-    steps.forEach((s, n) => (s.style.display = i === n ? '' : 'none'));
-  }
-  f.addEventListener('demo-skip', (e) => go(e.detail));
   // Keep the existing three property names, ordered by the speaker's selections.
   const tracks = document.getElementById('judge');
   const options = Array.from(tracks.querySelectorAll('.track-option'));
@@ -815,23 +807,6 @@ queueMicrotask(function () {
         box.querySelector('input').setAttribute('aria-expanded', 'true');
       }
     } else close();
-    const b = e.target.closest('.hsfc-NavigationRow .hsfc-Button');
-    if (!b || b.disabled) return;
-    e.preventDefault();
-    if (b.nextElementSibling) go(current - 1);
-    else if (current < 3) go(current + 1);
-    else {
-      document.body.classList.add('sent');
-      const section = document.querySelector('#sent section');
-      section.innerHTML =
-        '<h2 tabindex="-1">Preview complete</h2><p>This is the end of the speaker form. Your answers stayed in this window. No information was sent.</p><button type="button" class="west-cta">Return to form</button>';
-      section.querySelector('button').onclick = () => {
-        document.body.classList.remove('sent');
-        document.getElementById('main').scrollIntoView({ block: 'start' });
-      };
-      window.scrollTo(0, 0);
-      section.querySelector('h2').focus();
-    }
   });
   f.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') close();
@@ -1188,7 +1163,8 @@ queueMicrotask(function () {
     target.scrollIntoView({ block: 'center' });
     return false;
   }
-  function validate() {
+  function validate(report = true) {
+    const fail = report ? invalid : () => false;
     clearErrors();
     const step = active();
     if (!step) return false;
@@ -1197,7 +1173,7 @@ queueMicrotask(function () {
       if (!visible(input)) continue;
       if (input.classList.contains('track-option')) {
         if (!by('judge').querySelector('.track-option:checked'))
-          return invalid(input, 'Select at least one judging track.');
+          return fail(input, 'Select at least one judging track.');
         continue;
       }
       const label =
@@ -1209,7 +1185,7 @@ queueMicrotask(function () {
             input.closest('[role=group],[role=radiogroup],.hsfc-CheckboxField') ||
             input.closest('label');
           if (!group.querySelector('input:checked'))
-            return invalid(
+            return fail(
               input,
               input.type === 'radio'
                 ? 'Choose an option.'
@@ -1218,7 +1194,7 @@ queueMicrotask(function () {
                   : 'Select at least one option.',
             );
         } else if (!input.value.trim() || input.value === '--None--') {
-          return invalid(
+          return fail(
             input,
             input.readOnly ? 'Select a preference.' : 'Enter your ' + label.replace(/^your /, '') + '.',
           );
@@ -1229,21 +1205,21 @@ queueMicrotask(function () {
         (input.type === 'email' || input === field(2351441089877)) &&
         !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(input.value.trim())
       )
-        return invalid(input, 'Enter a valid email address.');
+        return fail(input, 'Enter a valid email address.');
       if (input.type === 'number' && !input.validity.valid)
-        return invalid(input, 'Enter a valid number.');
+        return fail(input, 'Enter a valid number.');
       if (input === field(2319560613869) && val(2319560613869).split(/\s+/).length > 200)
-        return invalid(input, 'Shorten your bio to 200 words or fewer.');
+        return fail(input, 'Shorten your bio to 200 words or fewer.');
       if (input === field(3) && rankBox && !rankBox.hidden) {
         for (const [i, n] of ids.entries()) {
           const v = val(n);
           if (i < 2 && !v)
-            return invalid(
+            return fail(
               buttons[i],
               'Choose your ' + bases[i].toLowerCase() + ' panel or select the flexible option.',
             );
           if (v && !v.startsWith('Open to') && ids.slice(0, i).some((id) => val(id) === v))
-            return invalid(buttons[i], 'Select a different panel for each preference.');
+            return fail(buttons[i], 'Select a different panel for each preference.');
         }
       }
     }
@@ -1251,17 +1227,63 @@ queueMicrotask(function () {
   }
   form.addEventListener('input', clearErrors);
   form.addEventListener('change', clearErrors);
-  form.addEventListener(
-    'click',
-    (event) => {
-      const btn = event.target.closest('.hsfc-NavigationRow__Buttons .hsfc-Button:last-child');
-      if (btn && !document.body.classList.contains('review') && (pending || !validate())) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-      }
-    },
-    true,
-  );
+  // A single set of buttons drives both the desktop rail and the mobile row.
+  const steps = all('.hsfc-Step', form);
+  const nav = all('[data-speaker-step]');
+  const names = nav.map(button => button.getAttribute('aria-label'));
+  let current = 0;
+
+  function markComplete(index, valid) {
+    nav[index].classList.toggle('complete', valid);
+    nav[index].setAttribute('aria-label', names[index] + (valid ? ', completed' : ''));
+  }
+
+  function go(index) {
+    if (index < 0 || index >= steps.length || pending) return;
+    if (index === current) {
+      by('main').scrollIntoView({ block: 'start' });
+      by('stepTitle').focus({ preventScroll: true });
+      return;
+    }
+    nav[current].removeAttribute('aria-current');
+    current = index;
+    nav[current].setAttribute('aria-current', 'step');
+    steps.forEach((step, i) => { step.style.display = i === current ? '' : 'none'; });
+  }
+
+  // Retain the preview's direct section access. Visiting a step alone never earns a checkmark.
+  nav.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      if (pending) return;
+      if (current !== index) markComplete(current, validate(false));
+      go(index);
+    });
+  });
+
+  form.addEventListener('click', (event) => {
+    const btn = event.target.closest('.hsfc-NavigationRow__Buttons .hsfc-Button');
+    if (!btn || btn.disabled) return;
+    event.preventDefault();
+    if (pending) return;
+    const back = Boolean(btn.nextElementSibling);
+    const valid = validate(!back);
+    markComplete(current, valid);
+    if (back) return go(current - 1);
+    if (!valid) return;
+    if (current < steps.length - 1) return go(current + 1);
+    const skipped = nav.findIndex(button => !button.classList.contains('complete'));
+    if (skipped >= 0) return go(skipped);
+    document.body.classList.add('sent');
+    const section = document.querySelector('#sent section');
+    section.innerHTML =
+      '<h2 tabindex="-1">Preview complete</h2><p>This is the end of the speaker form. Your answers stayed in this window. No information was sent.</p><button type="button" class="west-cta">Return to form</button>';
+    section.querySelector('button').onclick = () => {
+      document.body.classList.remove('sent');
+      document.getElementById('main').scrollIntoView({ block: 'start' });
+    };
+    window.scrollTo(0, 0);
+    section.querySelector('h2').focus();
+  });
   form.addEventListener(
     'keydown',
     (event) => {
@@ -1280,19 +1302,5 @@ queueMicrotask(function () {
     },
     true,
   );
-  if (preview) {
-    const controls = make('div', 'demo-links');
-    controls.append(make('span', '', 'No data is sent'));
-    ['1. Speaking', '2. Meetings', '3. Investment focus', '4. Profile'].forEach((name, i) => {
-      const btn = make('button', '', name);
-      btn.onclick = () => {
-        form.dispatchEvent(new CustomEvent('demo-skip', { detail: i }));
-        by('main').scrollIntoView({ block: 'start' });
-        clearErrors();
-      };
-      controls.append(btn);
-    });
-    document.querySelector('.footer').before(controls);
-  }
   mount();
 })();
