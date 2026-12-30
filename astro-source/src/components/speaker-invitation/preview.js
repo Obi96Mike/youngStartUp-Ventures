@@ -1286,7 +1286,7 @@ queueMicrotask(function () {
   );
   if (preview) {
     const controls = make('div', 'demo-links');
-    controls.append(make('span', '', 'Preview only · No data is sent'));
+    controls.append(make('span', '', 'No data is sent'));
     ['1. Speaking', '2. Meetings', '3. Investment focus', '4. Profile'].forEach((name, i) => {
       const btn = make('button', '', name);
       btn.onclick = () => {

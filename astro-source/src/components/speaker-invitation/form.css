@@ -1193,18 +1193,9 @@ html:has(dialog[open]){overflow:hidden}
 
 }
 
-
-
-/* The private review page never posts data. Keep this visible before the first field. */
-#west .status {flex-wrap:wrap;row-gap:8px}
-
-#west .preview-note {margin-left:auto;color:#526575;font-size:13px;line-height:1.4;font-weight:500}
-
 #west [data-initially-hidden],#west #f:not(.initialized){display:none!important}
 
 @media(max-width:650px) {
-  #west .preview-note{width:100%;margin-left:0;font-size:12px}
-
   #west .scene{background-image:url('/images/west-heroes/speakers-720.webp')}
 
 }

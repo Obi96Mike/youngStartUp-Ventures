@@ -10,7 +10,9 @@ const script = read('components/speaker-invitation/preview.js');
 test('invitation is an unindexed preview with no form delivery', () => {
   assert.match(page, /X-Robots-Tag.*noindex, nofollow/);
   assert.match(page, /form-action 'none'; connect-src 'none'/);
-  assert.match(fields, /Answers won’t be sent/);
+  assert.doesNotMatch(fields + script, /preview-note|preview only/i);
+  assert.match(fields, /id="progress"[^>]*>Step 1 of 4/);
+  assert.match(script, /No data is sent/);
   assert.doesNotMatch(fields, /<form[^>]+action=|<script|type="submit"/i);
   assert.doesNotMatch(script, /hsforms\.net|fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage/);
 });
