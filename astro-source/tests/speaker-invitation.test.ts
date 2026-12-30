@@ -23,6 +23,7 @@ test('four steps and all nine speaker panels are available on the invitation pag
   assert.equal(fields.match(/name="0-1\/vsw27_panel_choice_[123]"/g)?.length, 3);
   assert.match(page, /alt="Venture Summit West"/);
   assert.match(page, /alt="youngStartup Ventures"/);
+  assert.match(page, /<div class="facts">[\s\S]*?>In person<\/span>/);
 });
 
 test('judging tracks are direct choices with three ordered preference fields', () => {
