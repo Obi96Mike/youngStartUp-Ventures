@@ -307,7 +307,6 @@ body{margin:0;font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe U
 .mainhead h2{font-size:26px;color:var(--navy);line-height:1.25;margin:7px 0 4px;letter-spacing:-.5px}
 .mainhead p{margin:5px 0;color:var(--muted);font-size:14px}
 .loading{padding:30px 26px;margin:0;color:var(--muted)}
-.footer{max-width:1170px;margin:10px auto 30px;text-align:center;color:var(--muted);font-size:12px;padding:0 18px}
 
 /* The HubSpot form, styled to match the design */
 #f{ --hsf-global__font-family:inherit;--hsf-field-input__background-color:#fff;--hsf-field-input__border-color:#cadae4;--hsf-field-input__border-radius:7px;--hsf-field-input__border-width:1px;--hsf-field-input__color:#20394f;--hsf-field-input__padding:10px 12px;--hsf-field-textarea__background-color:#fff;--hsf-field-textarea__border-color:#cadae4;--hsf-field-textarea__border-radius:7px;color:var(--ink)}
@@ -529,7 +528,7 @@ body{margin:0;font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe U
 
 body.sent{background:#f1f6f9}
 
-body.sent>header,body.sent .on-stage,body.sent .layout,body.sent .footer{display:none}
+#west.sent .on-stage,#west.sent .layout,#west.sent .form-status{display:none}
 
 body.sent #sent{display:block;color:#18384b;font:16px/1.6 Arial,sans-serif}
 
@@ -550,7 +549,6 @@ body.sent #sent{display:block;color:#18384b;font:16px/1.6 Arial,sans-serif}
 #sent a.secondary{background:#fff;color:#17686c}
 #sent a:focus-visible{outline:3px solid #153c56;outline-offset:3px}
 
-#sent footer{text-align:center;color:#5f7380;font-size:13px;padding:4px 20px 28px}
 
 @media(max-width:800px){ #sent section{margin:20px 16px;padding:24px}
 }
@@ -646,7 +644,48 @@ html{scroll-padding-top:calc(var(--head) + 20px);-webkit-text-size-adjust:100%}
 
 #west #stepDesc{font-size:18px;line-height:1.55;letter-spacing:-.012em;max-width:735px;margin:0;color:var(--ink);text-wrap:pretty}
 
-#west .footer{font-size:14px;text-align:center;padding:38px 20px 46px;color:var(--muted)}
+#west .form-status {
+  margin:20px 0 28px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+#west .footer {
+  --divider-gap:clamp(12px,4vw,30px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:var(--divider-gap);
+  padding:clamp(26px,5vw,44px) clamp(12px,4vw,24px);
+  background:#082a45;
+  color:white;
+}
+#west .footer img {
+  display:block;
+  width:clamp(96px,30vw,162px);
+  height:auto;
+  flex:none;
+  transform:translateY(-5.75%);
+}
+#west .event-details {
+  border-left:1px solid #ffffff80;
+  padding-left:var(--divider-gap);
+  display:grid;
+  gap:5px;
+  line-height:1.35;
+  font-size:clamp(13px,2.8vw,16px);
+  color:#d6e5f5;
+}
+#west .event-details strong {
+  font-size:clamp(16px,3.8vw,21px);
+  line-height:1.2;
+  letter-spacing:-.025em;
+  color:white;
+}
+#west .event-details span { text-wrap:balance }
+@media (max-width:620px) {
+  #west .event-details span { max-width:13em }
+}
 
 #west #f{margin:0;padding:0;letter-spacing:-.012em;font-size:16px;--hsf-global__font-family:'Inter Variable',sans-serif}
 
@@ -940,11 +979,8 @@ html:has(dialog[open]){overflow:hidden}
 
 }
 
-#west.sent .on-stage,#west.sent .layout,#west.sent .footer,#west.sent #sent header{display:none!important}
-
-#west.sent #sent{padding-bottom:20px}
-
-#west.sent #sent footer{margin-top:20px}
+#west.sent { display:flex; flex-direction:column; min-height:100svh }
+#west.sent #sent { flex:1; padding-bottom:40px }
 
 #west #f input.hsfc-RadioInput{border-radius:50%}
 

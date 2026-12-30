@@ -960,6 +960,12 @@ queueMicrotask(function () {
       return btn;
     });
     refreshRanks();
+    // Replacing the three dropdowns changes the footer's initial scroll position.
+    if (location.hash === '#event-footer') {
+      document.fonts.ready.then(() => requestAnimationFrame(() => {
+        by('event-footer').scrollIntoView({ block: 'end' });
+      }));
+    }
   }
   function overlaps() {
     if (!by('clash')) return;

@@ -65,6 +65,14 @@ test('banner pairs the official summit and organizer logos above the event detai
   assert.match(page, /class="skip" href="#main"/);
 });
 
+test('one footer follows the form with the summit logo, date and venue in that order', () => {
+  assert.equal(page.match(/<footer\b/g)?.length, 1);
+  const footer = page.split('</main>')[1].match(/<footer [^>]*id="event-footer"[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+  assert.ok(footer);
+  assert.match(footer, /vsw27-hero-logo\.webp"[^>]*alt="Venture Summit West"/);
+  assert.match(footer, /<strong>May 18–19, 2027<\/strong>\s*<span>Computer History Museum, .*Mountain View, CA<\/span>/);
+});
+
 test('judging tracks are direct choices with three ordered preference fields', () => {
   const group = fields.match(/<fieldset id="judge"[\s\S]*?<\/fieldset>/)?.[0];
   assert.ok(group);

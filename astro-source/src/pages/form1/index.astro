@@ -27,12 +27,19 @@ Astro.response.headers.set('Content-Security-Policy', "form-action 'none'; conne
  <div class="guide-body" id="guideBody"></div>
 </dialog>
 
-  <div id="sent"><section></section><footer>Venture Summit West 2027 · youngStartup Ventures</footer></div>
+  <div id="sent"><section></section></div>
   <main class="layout" id="main" tabindex="-1" aria-labelledby="stepTitle">
     <StepNavigation />
     <Fragment set:html={fields} />
   </main>
-  <footer class="footer">Venture Summit West 2027 &nbsp; · &nbsp; youngStartup Ventures<br>No data is sent.</footer>
+  <p class="form-status">No data is sent.</p>
+  <footer class="footer" id="event-footer">
+    <img src="/images/vsw27-hero-logo.webp" width="1036" height="348" alt="Venture Summit West" />
+    <div class="event-details">
+      <strong>May 18–19, 2027</strong>
+      <span>Computer History Museum, <wbr />Mountain View, CA</span>
+    </div>
+  </footer>
   <script>
     import '../../components/speaker-invitation/preview.js';
   </script>
