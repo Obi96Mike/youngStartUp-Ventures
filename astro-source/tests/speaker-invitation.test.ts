@@ -35,20 +35,27 @@ test('only the panel question offers the session guide', () => {
   assert.match(script, /anchor\.append\(link\)[\s\S]*anchor\.append\(rankBox\)/);
 });
 
-test('speaker sections keep the original headings and question copy', () => {
+test('all four speaker steps use title case for their headings', () => {
+  assert.match(fields, /id="stepTitle"[^>]*>Speaking &amp; Judging Preferences<\/h2>/);
+  for (const title of ['Meet the Founders', 'Investment Focus', 'Your Speaker Profile']) {
+    assert.ok(script.includes(`'${title}'`));
+  }
+});
+
+test('speaker sections keep the original wording with title-cased headings', () => {
   const sections = fields.split('class="hsfc-Step"').slice(1);
   const introductions = [
-    ['Let’s plan your participation', 'Which panels would you most like to join?'],
-    ['Discover your next investment: Host an Investor Table', 'Would you or someone from your investment team like to host an Investor-Hosted Table?'],
-    ['Tell us about your investment interests', 'Which industries do you actively invest in?'],
-    ['Complete your featured speaker profile', 'Will you be joining us for the networking reception on Tuesday, May 18, 6:15–7:30 PM?'],
+    ['Let’s Plan Your Participation', 'Which Panels Would You Most Like to Join?'],
+    ['Discover Your Next Investment: Host an Investor Table', 'Would you or someone from your investment team like to host an Investor-Hosted Table?'],
+    ['Tell Us About Your Investment Interests', 'Which industries do you actively invest in?'],
+    ['Complete Your Featured Speaker Profile', 'Will you be joining us for the networking reception on Tuesday, May 18, 6:15–7:30 PM?'],
   ];
   introductions.forEach(([heading, question], i) => {
     const start = sections[i].indexOf(`<h3>${heading}</h3>`);
     assert.ok(start >= 0 && sections[i].indexOf(question) > start);
   });
   assert.match(fields, /Please select at least two rounds, if your schedule permits\./);
-  assert.match(fields, /<h3>1-on-1 Matchmaking throughout the Summit<\/h3>/);
+  assert.match(fields, /<h3>1-on-1 Matchmaking Throughout the Summit<\/h3>/);
   assert.doesNotMatch(script, /anchor\.replaceChildren\(|Who can host an investor table\?|Work email/);
 });
 

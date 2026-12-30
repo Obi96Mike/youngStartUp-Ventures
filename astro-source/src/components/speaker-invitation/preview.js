@@ -268,9 +268,9 @@ queueMicrotask(function () {
       r.appendChild(l);
     });
     /* Suggested participation: tick either or both */
-    var g = mk('div', 'roles', 'Suggested participation');
+    var g = mk('div', 'roles', 'Suggested Participation');
     g.setAttribute('role', 'group');
-    g.setAttribute('aria-label', 'Suggested participation');
+    g.setAttribute('aria-label', 'Suggested Participation');
     roles.forEach(function (name) {
       var l = mk('label', '', ''),
         i = document.createElement('input');
@@ -391,7 +391,7 @@ queueMicrotask(function () {
       '2935331026184',
       'ackLegend',
       function () {
-        var d = mk('div', 'legend', 'Participation acknowledgement ');
+        var d = mk('div', 'legend', 'Participation Acknowledgement ');
         d.appendChild(mk('span', 'hsfc-FieldLabel__RequiredIndicator', '*'));
         return d;
       },
@@ -431,15 +431,15 @@ queueMicrotask(function () {
   var heads = [
     [document.getElementById('stepTitle').textContent, document.getElementById('stepDesc').textContent],
     [
-      'Meet the founders',
+      'Meet the Founders',
       'Discover investment opportunities through dedicated tables and meaningful 1:1 matchmaking.',
     ],
     [
-      'Investment focus',
+      'Investment Focus',
       'Help us match you with founders and sessions that reflect your interests.',
     ],
     [
-      'Your speaker profile',
+      'Your Speaker Profile',
       'Let’s complete the details needed to feature your participation.',
     ],
   ];
@@ -842,7 +842,7 @@ queueMicrotask(function () {
       row.append(make('summary', '', t.title), make('small', '', t.when + ' PT'), make('p', '', t.body));
       content.append(row);
     });
-    openGuide('Panel topics');
+    openGuide('Panel Topics');
   }
   const ids = [3094162108504, 2451297901953, 3282201820685];
   const bases = ['First', 'Second', 'Third'];
@@ -927,7 +927,7 @@ queueMicrotask(function () {
       }
       content.append(group);
     }
-    openGuide(bases[n] + ' panel choice');
+    openGuide(bases[n] + ' Panel Choice');
   }
   function buildRanks() {
     const anchor = hs(2388998330983);
@@ -1150,7 +1150,7 @@ queueMicrotask(function () {
     document.body.classList.add('sent');
     const section = document.querySelector('#sent section');
     section.innerHTML =
-      '<h2 tabindex="-1">Preview complete</h2><p>This is the end of the speaker form. Your answers stayed in this window. No information was sent.</p><button type="button" class="west-cta">Return to form</button>';
+      '<h2 tabindex="-1">Preview Complete</h2><p>This is the end of the speaker form. Your answers stayed in this window. No information was sent.</p><button type="button" class="west-cta">Return to form</button>';
     section.querySelector('button').onclick = () => {
       document.body.classList.remove('sent');
       document.getElementById('main').scrollIntoView({ block: 'start' });
