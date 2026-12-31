@@ -1,4 +1,8 @@
 ---
+interface Props {
+  roleLabel?: 'Speaker' | 'Judge';
+}
+const { roleLabel = 'Speaker' } = Astro.props;
 const rings = Array.from({ length: 22 }, (_, i) => 99 - 3.8 * i);
 ---
 <header id="site-head">
@@ -34,7 +38,7 @@ const rings = Array.from({ length: 22 }, (_, i) => 99 - 3.8 * i);
     </div>
   </figure>
   <div class="invite">
-    <h1>Join Us as a Featured<br>Investor <em>Speaker<svg viewBox="0 0 180 18" aria-hidden="true">
+    <h1>Join Us as a Featured<br>Investor <em>{roleLabel}<svg viewBox="0 0 180 18" aria-hidden="true">
       <path fill="var(--brand-red)" d="M1 14Q63 -2 174 3L178 10Q92 6 7 18Z"/>
     </svg></em></h1>
     <div class="facts">

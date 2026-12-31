@@ -1,0 +1,195 @@
+---
+import '@fontsource-variable/inter/index.css';
+import '../../components/speaker-invitation/form.css';
+import OnStage from '../../components/speaker-invitation/OnStage.astro';
+import StepNavigation from '../../components/speaker-invitation/StepNavigation.astro';
+import Field from '../../components/judge-invitation/Field.astro';
+import Choices from '../../components/judge-invitation/Choices.astro';
+import { industries, stages, regions, tracks, reception } from '../../components/judge-invitation/choices';
+import { steps } from '../../components/judge-invitation/steps';
+
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+Astro.response.headers.set('Content-Security-Policy', "form-action 'none'; connect-src 'none'; frame-ancestors 'none'");
+const portfolioHint = 'This amount will not be shared publicly. It is only for internal youngStartup data collection.';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Featured Investor Judge | Venture Summit West 2027</title>
+    <meta name="description" content="Choose your judging tracks for Venture Summit West, May 18–19, 2027, at the Computer History Museum in Mountain View, California." />
+  </head>
+  <body id="west">
+    <a class="skip" href="#main">Skip to judging form</a>
+    <OnStage roleLabel="Judge" />
+    <div id="sent">
+      <section>
+        <h2 tabindex="-1">Preview Complete</h2>
+        <p>Your answers and files stayed in this window. No application was submitted.</p>
+        <button type="button" class="west-cta">Return to form</button>
+      </section>
+    </div>
+    <main class="layout" id="main" tabindex="-1" aria-labelledby="stepTitle">
+      <StepNavigation sections={steps} label="Judging form steps" />
+      <div id="questions">
+        <div id="mainhead" class="mainhead">
+          <div id="progress" aria-live="polite" aria-atomic="true">Step 1 of {steps.length}</div>
+          <h2 tabindex="-1" id="stepTitle" aria-describedby="progress">{steps[0].heading}</h2>
+          <p id="stepDesc">{steps[0].description}</p>
+        </div>
+        <noscript>Please enable JavaScript to move between steps.</noscript>
+        <form id="f" class="initialized" aria-label="Investor judging preferences" novalidate autocomplete="off">
+          <section class="judge-step">
+            <Choices name="judge" question="Judging Track Preferences" kind="ranked" options={tracks}
+              hint="Select 1–3 tracks in order of preference." />
+            <Choices name="cocktail_reception_details" question="Would you like to attend the Opening Reception?"
+              hint="Tuesday, May 18, 6:15–7:30 PM Pacific" kind="single" options={reception} />
+            <div class="hsfc-RichText"><h3>Your Contact Details</h3></div>
+            <div class="pair">
+              <Field name="firstname" label="First Name" autocomplete="given-name" required />
+              <Field name="lastname" label="Last Name" autocomplete="family-name" required />
+            </div>
+            <div class="pair">
+              <Field name="email" label="Corporate Email" type="email" autocomplete="email" required
+                hint="Please enter the judge’s own email address." />
+              <Field name="mobilephone" label="Phone number" type="tel" autocomplete="tel" required />
+            </div>
+            <input type="hidden" name="volunteer_days" value="Both Days" />
+          </section>
+
+          <section class="judge-step" hidden>
+            <Choices name="industry_custom" question="Which of the following industries do you invest in?" options={industries} />
+            <Choices name="vc_s_stage_focuses" question="What stages do you (or your firm) invest in?" options={stages} compact />
+            <Choices name="vc_investment_location_s_" question="Which regions do you invest in?" options={regions} compact />
+            <div class="hsfc-RichText"><h3>Portfolio Details</h3></div>
+            <Field name="number_of_companies_in_portfolio" label="How many companies are in your firm's portfolio?"
+              type="number" min="0" step="1" inputmode="numeric" hint={portfolioHint} />
+            <Field name="average_check_size" label="What is the average check size of your firm's investments?"
+              type="number" min="0" step="any" inputmode="decimal" hint={portfolioHint} />
+          </section>
+
+          <section class="judge-step" hidden>
+            <div class="pair">
+              <Field name="jobtitle" label="Job Title" autocomplete="organization-title" required />
+              <Field name="linkedin_uid" label="Your LinkedIn" inputmode="url" />
+            </div>
+            <div class="pair">
+              <Field name="company" label="Company Name" autocomplete="organization" required />
+              <Field name="website" label="Company Website" autocomplete="url" inputmode="url" placeholder="https://www.my-website.com" required />
+            </div>
+            <Field name="bio" label="Bio (200 words max)" multiline wordLimit={200} required />
+            <div class="hsfc-RichText"><h3>Headshot &amp; Company Logo</h3></div>
+            <div class="pair">
+              <Field name="speaker_head_shot" label="Headshot" type="file" required />
+              <Field name="logo" label="Logo" type="file" required />
+            </div>
+          </section>
+
+          <section class="judge-step" hidden>
+            <div class="hsfc-RichText">
+              <h3>One-on-One Matchmaking</h3>
+              <p>Featured Investors are required to participate proactively and agree to meet with <strong>at least seven startups</strong>. Each meeting lasts no more than 12 minutes.</p>
+              <p>Matchmaking opens on the first day of the summit and continues virtually in the app for an additional week.</p>
+            </div>
+            <div class="hsfc-RichText">
+              <h3>Extend Your Firm’s Presence at the Summit</h3>
+              <p>Would you like to invite colleagues or associates from your firm to participate as judges or host curated matchmaking sessions?</p>
+              <p>This is a great way to broaden your firm’s visibility, engage earlier with vetted founders, and ensure the right people from your team are in the room for the conversations that matter.</p>
+            </div>
+            <Field name="recommended_vcs" label="If so, please provide their full name and email address(es) below." multiline />
+            <div class="hsfc-RichText">
+              <h3>Pledge</h3>
+              <p>To ensure the success of our conferences and maintain the integrity of our lineup of featured investors, we kindly request that all investors who sign up to judge affirm their commitment by checking the box below.</p>
+              <p id="commitment">By doing so, you acknowledge your responsibility to honor your commitment to participate in the event as a judge or at the very least to find a replacement. We appreciate your cooperation and dedication to the success of our conferences.</p>
+            </div>
+            <div class="field hsfc-CheckboxField">
+              <label class="hsfc-FieldLabel">
+                <input type="checkbox" class="hsfc-CheckboxInput" name="agree_to_terms_and_conditions" value="true"
+                  required aria-describedby="commitment pledge-error" />
+                <span>I Agree<span class="hsfc-FieldLabel__RequiredIndicator" aria-hidden="true">*</span></span>
+              </label>
+              <span id="pledge-error" class="inline-error" role="alert"></span>
+            </div>
+          </section>
+
+          <div class="hsfc-NavigationRow">
+            <div class="hsfc-NavigationRow__Buttons">
+              <button type="button" class="hsfc-Button" id="back" hidden>Back</button>
+              <button type="button" class="hsfc-Button" id="next">Continue</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+    <footer class="footer" id="event-footer">
+      <img src="/images/vsw27-hero-logo.webp" width="1036" height="348" alt="Venture Summit West" />
+      <div class="event-details">
+        <strong>May 18–19, 2027</strong>
+        <span>Computer History Museum, <wbr />Mountain View, CA</span>
+      </div>
+    </footer>
+    <script>
+      import '../../components/judge-invitation/preview';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .judge-step {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 32px var(--gap);
+  }
+  .judge-step .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap) 30px;
+  }
+  .judge-step .field { min-width: 0; }
+  .judge-step .hsfc-FileInput { width: 100%; }
+  .judge-step .hsfc-RichText:not(:first-child) {
+    border-top: 1px solid var(--line);
+    padding-top: calc(var(--gap) - 6px);
+  }
+  .judge-step .hsfc-RichText + :is(.field, .pair) { margin-top: -10px; }
+  .judge-step .choices { margin: 0; border: 0; min-width: 0; padding: 0; }
+  .judge-step .choices legend {
+    margin: 0;
+    padding: 0;
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -.025em;
+    color: var(--navy);
+  }
+  #west #f .judge-step :is(#judge, #vc_s_stage_focuses) .hsfc-CheckboxFieldGroup__Options {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+  #west #f .judge-step .hsfc-FieldLabel span { overflow-wrap: anywhere; }
+  #west #f .judge-step .field :is(input,textarea)[aria-invalid="true"] { border-color: #a32133; }
+  #west #f .judge-step .choices label:has(input:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; }
+  #west #f .judge-step .choices input:focus-visible { outline: none; }
+  #west #f .judge-step .hsfc-FileInput:focus-visible { outline: 2px solid var(--teal); }
+  @media(min-width: 1200px) {
+    #west #f #industry_custom .hsfc-FieldLabel { font-size: 14px; gap: 9px; padding-inline: 13px; }
+  }
+  @media(min-width: 901px) and (max-width: 1199px) {
+    #west #f #industry_custom .hsfc-CheckboxFieldGroup__Options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media(max-width: 650px) {
+    .judge-step .pair { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media(max-width: 565px) {
+    #west #f .judge-step #judge .hsfc-CheckboxFieldGroup__Options { grid-template-columns: minmax(0,1fr); }
+    #west #f .judge-step .compact .hsfc-CheckboxFieldGroup__Options { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+    #west #f .judge-step .compact label.hsfc-FieldLabel { font-size: 14px; padding: 11px 12px; gap: 8px; border-radius: 23px; }
+    #west #f .hsfc-NavigationRow #back[hidden] + #next { width: 100%; }
+  }
+  @media(max-width: 365px) {
+    #west #f .judge-step :is(.compact, #vc_s_stage_focuses) .hsfc-CheckboxFieldGroup__Options { grid-template-columns: minmax(0,1fr); }
+  }
+</style>

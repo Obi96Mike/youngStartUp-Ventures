@@ -1,12 +1,18 @@
 ---
-const sections = [
+interface Props {
+  label?: string;
+  sections?: { title: string; short: string }[];
+}
+
+const speakerSections = [
   { title: 'Speaking & Judging', short: 'Speaking' },
   { title: 'Meet the Founders', short: 'Founders' },
   { title: 'Investment Focus', short: 'Focus' },
   { title: 'Speaker Profile', short: 'Profile' },
 ];
+const { sections = speakerSections, label = 'Speaker form steps' } = Astro.props;
 ---
-<nav class="speaker-steps" aria-label="Speaker form steps">
+<nav class="speaker-steps" aria-label={label}>
   <ol>
     {sections.map(({ title, short }, i) => (
       <li>

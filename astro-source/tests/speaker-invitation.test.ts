@@ -94,7 +94,8 @@ test('judging tracks are direct choices with three ordered preference fields', (
 test('the four speaker sections share one responsive set of step buttons', () => {
   assert.match(page, /<StepNavigation \/>/);
   assert.equal(navigation.match(/title: '/g)?.length, fields.match(/class="hsfc-Step"/g)?.length);
-  assert.match(navigation, /<nav class="speaker-steps" aria-label="Speaker form steps">/);
+  assert.match(navigation, /sections = speakerSections, label = 'Speaker form steps'/);
+  assert.match(navigation, /<nav class="speaker-steps" aria-label=\{label\}>/);
   assert.match(navigation, /aria-controls="questions"/);
   assert.doesNotMatch(navigation, /class="waves"/);
   assert.match(fields, /id="questions"/);

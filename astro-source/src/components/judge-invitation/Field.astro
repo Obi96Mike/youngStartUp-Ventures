@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'input'> {
+  name: string;
+  label: string;
+  hint?: string;
+  multiline?: boolean;
+  wordLimit?: number;
+}
+
+const { label, hint, multiline, wordLimit, name, type = 'text', required, ...attrs } = Astro.props;
+const description = [hint && name + '-hint', wordLimit && 'wordCount', name + '-error'].filter(Boolean).join(' ');
+const common = { name, id: name, required, 'aria-describedby': description };
+---
+<div class:list={["field", { "hsfc-TextareaField": multiline }]}>
+  <label for={name} class="hsfc-FieldLabel">
+    {label}{required ? <span class="hsfc-FieldLabel__RequiredIndicator" aria-hidden="true">*</span> : <span class="opt">— optional</span>}
+  </label>
+  {multiline
+    ? <textarea {...common} class="hsfc-TextareaInput" data-word-limit={wordLimit}></textarea>
+    : <input {...common} {...attrs} type={type} class={type === 'file' ? 'hsfc-FileInput' : 'hsfc-TextInput'} />}
+  {hint && <span class="hint" id={name + '-hint'}>{hint}</span>}
+  {wordLimit && <div class="hint" id="wordCount">0 / {wordLimit} words</div>}
+  <span id={name + '-error'} class="inline-error" role="alert"></span>
+</div>

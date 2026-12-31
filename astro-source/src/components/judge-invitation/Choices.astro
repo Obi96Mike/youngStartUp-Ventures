@@ -1,0 +1,45 @@
+---
+import type { Choice } from './choices';
+
+interface Props {
+  name: string;
+  question: string;
+  options: Choice[];
+  hint?: string;
+  kind?: 'multiple' | 'single' | 'ranked';
+  compact?: boolean;
+}
+const { name, question, options, hint = 'Please select all relevant options', kind = 'multiple', compact } = Astro.props;
+const single = kind === 'single';
+const ranked = kind === 'ranked';
+const hintID = ranked ? 'track-hint' : name + '-hint';
+---
+<fieldset id={name} class:list={['choices', { compact }]} aria-describedby={hintID + ' ' + name + '-error'}>
+  <legend>{question}<span class="hsfc-FieldLabel__RequiredIndicator" aria-hidden="true">*</span></legend>
+  <div class="track-instructions">
+    <span id={hintID}>{hint}</span>
+    {ranked && <span id="track-count" role="status">0 of 3 selected</span>}
+  </div>
+  <span class="inline-error" id={name + '-error'} role="alert"></span>
+  <div class={single ? 'hsfc-RadioFieldGroup__Options' : 'hsfc-CheckboxFieldGroup__Options'}>
+    {options.map(option => {
+      const [label, value] = typeof option === 'string' ? [option, option] : option;
+      return (
+        <div>
+          <label class="hsfc-FieldLabel">
+            <input type={single ? 'radio' : 'checkbox'} name={ranked ? undefined : name} required={single} value={value}
+              class:list={[single ? 'hsfc-RadioInput' : 'hsfc-CheckboxInput', { 'track-option': ranked }]} />
+            <span>{label}</span>
+          </label>
+        </div>
+      );
+    })}
+  </div>
+  {ranked && (
+    <Fragment>
+      <input type="hidden" name="judging_track_contact" />
+      <input type="hidden" name="judging_track_2_contact" />
+      <input type="hidden" name="judging_choice_3" />
+    </Fragment>
+  )}
+</fieldset>

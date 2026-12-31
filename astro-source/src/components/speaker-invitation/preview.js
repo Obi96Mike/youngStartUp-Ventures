@@ -1,3 +1,5 @@
+import { rankTracks } from './rank-tracks.js';
+
 // The markup is a local snapshot of the four speaker steps. No HubSpot embed or remote form action.
 document.querySelectorAll('[data-initially-hidden]').forEach((field) => {
   field.style.display = 'none';
@@ -691,43 +693,7 @@ queueMicrotask(function () {
     el = (id) => document.getElementById('f-' + id);
   // Keep the existing three property names, ordered by the speaker's selections.
   const tracks = document.getElementById('judge');
-  const options = Array.from(tracks.querySelectorAll('.track-option'));
-  const slots = Array.from(tracks.querySelectorAll('input[type=hidden]'));
-  const count = document.getElementById('track-count');
-  const hint = document.getElementById('track-hint');
-  const ranked = new Set();
-  const instructions = hint.textContent;
-
-  function updateTracks() {
-    const picks = Array.from(ranked);
-    const full = picks.length === slots.length;
-    slots.forEach((slot, i) => {
-      slot.value = picks[i]?.value ?? '';
-    });
-    for (const option of options) {
-      const rank = picks.indexOf(option) + 1;
-      option.disabled = full && !rank;
-      option.checked = rank > 0;
-      if (rank) {
-        option.dataset.rank = String(rank);
-        option.setAttribute('aria-label', option.value + ', choice ' + rank);
-      } else {
-        delete option.dataset.rank;
-        option.removeAttribute('aria-label');
-      }
-    }
-    hint.textContent = full ? 'Deselect a track to choose another.' : instructions;
-    count.textContent = picks.length + ' of ' + slots.length + ' selected';
-  }
-
-  tracks.addEventListener('change', (event) => {
-    const option = event.target;
-    if (!options.includes(option)) return;
-    if (option.checked && ranked.size < slots.length) ranked.add(option);
-    if (!option.checked) ranked.delete(option);
-    updateTracks();
-  });
-  updateTracks();
+  rankTracks(tracks);
 
   function conditional() {
     const picked = (id) => !!el(id + '-input')?.checked;
